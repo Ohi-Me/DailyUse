@@ -64,6 +64,13 @@ export const TEMPLATE_TOOL_IDS = {
     "image.remove-exif",
     "image.black-and-white",
   ],
+  qr: [
+    "qr-barcode.wifi-qr",
+    "qr-barcode.upi-qr",
+    "qr-barcode.vcard-qr",
+    "qr-barcode.whatsapp-qr",
+    "qr-barcode.email-qr",
+  ],
 } as const;
 
 export type TemplateKind = keyof typeof TEMPLATE_TOOL_IDS;

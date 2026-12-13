@@ -4,6 +4,7 @@ import { tools } from "@/registry";
 import { CALC_CONFIGS } from "@/tool-ui/configs/calculators";
 import { TEXT_CONFIGS } from "@/tool-ui/configs/text";
 import { IMAGE_CONFIGS } from "@/tool-ui/templates/image-tool";
+import { buildUpi, buildVcard, buildWifi, QR_CONFIGS } from "@/tool-ui/templates/qr-form";
 import { UNIT_TOOLS } from "@/tool-ui/configs/units";
 import { initialValues } from "@/tool-ui/parts/fields";
 import { TEMPLATE_TOOL_IDS } from "@/tool-ui/template-ids";
@@ -19,6 +20,7 @@ const CONFIG_MAPS: Record<keyof typeof TEMPLATE_TOOL_IDS, Record<string, unknown
   calc: CALC_CONFIGS,
   text: TEXT_CONFIGS,
   image: IMAGE_CONFIGS,
+  qr: QR_CONFIGS,
 };
 
 describe("tool UI loaders", () => {
@@ -68,5 +70,18 @@ describe("calculator configs", () => {
     const c = CALC_CONFIGS["education.attendance"];
     const r = c.compute({ attended: "42", total: "60", required: "75" })!;
     expect(r.stats![1].value).toBe("12 classes");
+  });
+});
+
+describe("QR payloads", () => {
+  it("escapes Wi-Fi fields", () => {
+    expect(buildWifi({ ssid: "Home;Net", password: String.raw`p:a\ss`, security: "WPA", hidden: "false" })).toBe(String.raw`WIFI:T:WPA;S:Home\;Net;P:p\:a\\ss;H:false;;`);
+  });
+  it("builds UPI links and rejects bad IDs", () => {
+    expect(buildUpi({ vpa: "asha@okaxis", name: "Asha K", amount: "250", note: "" })).toEqual({ text: "upi://pay?pa=asha%40okaxis&pn=Asha%20K&am=250.00&cu=INR" });
+    expect(buildUpi({ vpa: "not-an-id" })).toHaveProperty("error");
+  });
+  it("builds a vCard", () => {
+    expect(buildVcard({ first: "Asha", last: "Rao", phone: "+91 98765 43210" })).toContain("TEL;TYPE=CELL:+91 98765 43210");
   });
 });

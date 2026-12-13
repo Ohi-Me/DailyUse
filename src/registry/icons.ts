@@ -142,6 +142,8 @@ export const ICON_NAMES = [
   "FileStack",
   "Paintbrush",
   "Dice5",
+  "MessageCircle",
+  "Mail",
 ] as const;
 
 export type IconName = (typeof ICON_NAMES)[number];

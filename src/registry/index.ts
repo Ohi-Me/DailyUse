@@ -4,6 +4,7 @@ import { calculatorTools } from "./tools/calculators";
 import { converterTools } from "./tools/converters";
 import { developerTools } from "./tools/developer";
 import { imageBatchTools } from "./tools/image-tools";
+import { qrTools } from "./tools/qr-tools";
 import { textTools as textBatch } from "./tools/text-tools";
 import { generatorTools } from "./tools/generators";
 import { imageTools } from "./tools/image";
@@ -25,6 +26,7 @@ const toolInputs = [
   ...calculatorTools,
   ...textBatch,
   ...imageBatchTools,
+  ...qrTools,
 ];
 
 /** Parse once at module load; a broken entry fails the build and every test immediately. */
