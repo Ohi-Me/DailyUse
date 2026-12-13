@@ -110,7 +110,9 @@ export function createSearcher(docs: SearchDoc[]) {
       const doc = byId.get(id)!;
       let score = base * (1 + doc.popularity / 400);
       const name = doc.name.toLowerCase();
-      if (name === q || doc.slug === q.replace(/ /g, "-")) score *= 2;
+      // An exact alias ("loan calculator") is as strong a signal as the tool's own name.
+      const exactAlias = q !== "" && doc.aliases.toLowerCase().split(" · ").includes(q);
+      if (name === q || doc.slug === q.replace(/ /g, "-") || exactAlias) score *= 2;
       else if (q && name.startsWith(q)) score *= 1.3;
 
       let params: Record<string, string> | undefined;

@@ -95,7 +95,7 @@ export const categoryInputs: CategoryInput[] = [
       "Accurate calculators for everyday maths: percentages, ratios, averages and more, each showing how the answer was worked out.",
     icon: "Calculator",
     hue: 220,
-    groups: ["Everyday", "Maths", "Business"],
+    groups: ["Everyday", "Maths", "Business", "Home & energy", "Science"],
     order: 8,
   },
   {
@@ -107,7 +107,7 @@ export const categoryInputs: CategoryInput[] = [
       "Money calculators for loans, EMIs, savings, investments, tax and salary, with India-specific and global formats.",
     icon: "Wallet",
     hue: 140,
-    groups: ["Loans", "Savings", "Tax"],
+    groups: ["Loans", "Savings", "Tax", "Planning"],
     order: 9,
   },
   {

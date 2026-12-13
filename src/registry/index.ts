@@ -1,6 +1,7 @@
 import { categoryInputs } from "./categories";
 import { categoryDefSchema, toolDefSchema, type CategoryDef, type CategoryId, type ToolDef } from "./schema";
 import { calculatorTools } from "./tools/calculators";
+import { calculatorTools2 } from "./tools/calculators-2";
 import { converterTools } from "./tools/converters";
 import { developerTools } from "./tools/developer";
 import { imageBatchTools } from "./tools/image-tools";
@@ -24,6 +25,7 @@ const toolInputs = [
   ...generatorTools,
   ...converterTools,
   ...calculatorTools,
+  ...calculatorTools2,
   ...textBatch,
   ...imageBatchTools,
   ...qrTools,

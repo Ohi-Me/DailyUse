@@ -15,6 +15,8 @@ import Percentage from "@/tool-ui/tools/percentage";
 import QrGenerator from "@/tool-ui/tools/qr-generator";
 import ResizeImage from "@/tool-ui/tools/resize-image";
 import WordCounter from "@/tool-ui/tools/word-counter";
+import Calculator from "@/tool-ui/templates/calculator";
+import { TEMPLATE_TOOL_IDS } from "@/tool-ui/template-ids";
 
 const render = (Tool: ComponentType<ToolProps>, params: Record<string, string> = {}) =>
   renderToStaticMarkup(createElement(Tool, { params, toolId: "test.tool" }));
@@ -35,6 +37,12 @@ describe("tool UIs render on the server", () => {
     ["word-counter", WordCounter],
   ] as [string, ComponentType<ToolProps>][])("%s", (_, Tool) => {
     expect(render(Tool).length).toBeGreaterThan(100);
+  });
+
+  it.each(TEMPLATE_TOOL_IDS.calc.map((id) => [id]))("calculator %s", (id) => {
+    const html = renderToStaticMarkup(createElement(Calculator, { params: {}, toolId: id }));
+    expect(html.length).toBeGreaterThan(100);
+    expect(html).not.toMatch(/>undefined<|>NaN</);
   });
 });
 

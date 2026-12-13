@@ -1,3 +1,4 @@
+import { CALC_CONFIGS_2 } from "./calculators-2";
 import { describe, attendance, parseInBase, parseNumberList, toBase } from "@/engines/calc/stats";
 import { contrastRatio, formatHsl, formatRgb, parseColor, round, toCmyk, toHex, toHsv, toOklch } from "@/engines/color/color";
 import {
@@ -46,7 +47,7 @@ const weekendOf = (v: string) => (v ? v.split(",").map(Number) : []);
 
 const zoneOptions = TIME_ZONES.map(([value, label]) => ({ value, label: `${label} (${value})` }));
 
-export const CALC_CONFIGS: Record<string, CalcConfig> = {
+const WAVE_1: Record<string, CalcConfig> = {
   // ------------------------------------------------------------------ finance
   "finance.sip": {
     money: true,
@@ -704,3 +705,6 @@ function relative(seconds: number): string {
   }
   return "now";
 }
+
+/** Every calculator config, by tool id. */
+export const CALC_CONFIGS: Record<string, CalcConfig> = { ...WAVE_1, ...CALC_CONFIGS_2 };

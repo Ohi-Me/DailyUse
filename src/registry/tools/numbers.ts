@@ -12,7 +12,7 @@ export const numberTools: ToolInput[] = [
     category: "calculators",
     group: "Everyday",
     tags: ["percentage", "percent", "discount", "increase", "decrease", "marks"],
-    aliases: ["percent calculator", "percentage change", "percentage increase", "what percent of", "marks percentage"],
+    aliases: ["percent calculator", "percentage change", "percentage increase", "what percent of"],
     verbs: ["calculate", "find"],
     input: { kind: "form" },
     output: { kind: "value" },

@@ -41,7 +41,7 @@ const GOLDEN: [query: string, slug: string][] = [
   ["camelcase", "case-converter"],
   ["sentence case converter", "case-converter"],
   ["percentage calculator", "percentage-calculator"],
-  ["marks percentage", "percentage-calculator"],
+  ["marks percentage", "marks-percentage-calculator"],
   ["percentage increase", "percentage-calculator"],
   ["emi", "emi-calculator"],
   ["home loan emi", "emi-calculator"],
