@@ -29,8 +29,9 @@ describe("registry", () => {
     expect(resolveSlug("audio")).toBeUndefined(); // no live audio tools yet
   });
 
-  it("ships the 12 Phase 1 pilot tools", () => {
-    expect(tools.map((t) => t.slug).sort()).toEqual(
+  it("keeps all 12 Phase 1 pilot tools", () => {
+    expect(tools.map((t) => t.slug)).toEqual(
+      expect.arrayContaining(
       [
         "base64-encode-decode",
         "case-converter",
@@ -44,8 +45,14 @@ describe("registry", () => {
         "qr-code-generator",
         "resize-image",
         "word-counter",
-      ].sort(),
+        ]),
     );
+  });
+
+  it("gives every tool a unique SEO title within 70 characters", () => {
+    const titles = tools.map((t) => t.seo.title);
+    expect(new Set(titles).size).toBe(titles.length);
+    for (const t of titles) expect(t.length).toBeLessThanOrEqual(70);
   });
 });
 

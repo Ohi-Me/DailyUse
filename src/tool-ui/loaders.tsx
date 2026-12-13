@@ -4,12 +4,19 @@ import dynamic from "next/dynamic";
 import { useSearchParams } from "next/navigation";
 import { Suspense, type ComponentType } from "react";
 import type { ToolProps } from "./params";
+import { TEMPLATE_TOOL_IDS, type TemplateKind } from "./template-ids";
 
 function Loading() {
   return <p className="py-10 text-center text-sm text-muted-foreground">Loading tool…</p>;
 }
 
-/** Tool id → UI. Each UI (and its engine) is its own chunk. */
+/** Shared templates: one chunk each, serving every tool listed for it in template-ids.ts. */
+const TEMPLATES: Record<TemplateKind, ComponentType<ToolProps>> = {
+  unit: dynamic(() => import("./templates/unit-converter"), { loading: Loading }),
+  calc: dynamic(() => import("./templates/calculator"), { loading: Loading }),
+};
+
+/** Tool id → UI. Each bespoke UI (and its engine) is its own chunk. */
 export const TOOL_UIS: Record<string, ComponentType<ToolProps>> = {
   "pdf.merge": dynamic(() => import("./tools/merge-pdf"), { loading: Loading }),
   "image.compress": dynamic(() => import("./tools/compress-image"), { loading: Loading }),
@@ -23,12 +30,15 @@ export const TOOL_UIS: Record<string, ComponentType<ToolProps>> = {
   "converters.length": dynamic(() => import("./tools/length"), { loading: Loading }),
   "qr-barcode.qr-generator": dynamic(() => import("./tools/qr-generator"), { loading: Loading }),
   "security.password-generator": dynamic(() => import("./tools/password-generator"), { loading: Loading }),
+  ...Object.fromEntries(
+    (Object.keys(TEMPLATE_TOOL_IDS) as TemplateKind[]).flatMap((kind) => TEMPLATE_TOOL_IDS[kind].map((id) => [id, TEMPLATES[kind]])),
+  ),
 };
 
-function WithParams({ Tool }: { Tool: ComponentType<ToolProps> }) {
+function WithParams({ Tool, id }: { Tool: ComponentType<ToolProps>; id: string }) {
   const query = useSearchParams();
   // Keyed on the query so that following a preset link re-applies it.
-  return <Tool key={query.toString()} params={Object.fromEntries(query)} />;
+  return <Tool key={query.toString()} toolId={id} params={Object.fromEntries(query)} />;
 }
 
 export function ToolHost({ id }: { id: string }) {
@@ -36,8 +46,8 @@ export function ToolHost({ id }: { id: string }) {
   if (!Tool) return <p role="alert">This tool could not be loaded.</p>;
   return (
     // The fallback is the tool without presets, so the static page already shows the real controls.
-    <Suspense fallback={<Tool params={{}} />}>
-      <WithParams Tool={Tool} />
+    <Suspense fallback={<Tool toolId={id} params={{}} />}>
+      <WithParams Tool={Tool} id={id} />
     </Suspense>
   );
 }

@@ -11,7 +11,7 @@ export const textTools: ToolInput[] = [
     category: "text",
     group: "Analyse",
     tags: ["word count", "character count", "letters", "essay", "reading time"],
-    aliases: ["character counter", "letter counter", "count words", "word count tool", "char count"],
+    aliases: ["character counter", "letter counter", "count words", "word count tool", "char count", "reading time"],
     verbs: ["count", "measure"],
     input: { kind: "text" },
     output: { kind: "value" },

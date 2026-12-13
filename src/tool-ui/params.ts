@@ -2,4 +2,6 @@
 export type ToolParams = Readonly<Record<string, string>>;
 export interface ToolProps {
   params: ToolParams;
+  /** The registry id, so one template component can serve many tools. */
+  toolId: string;
 }

@@ -17,7 +17,7 @@ import ResizeImage from "@/tool-ui/tools/resize-image";
 import WordCounter from "@/tool-ui/tools/word-counter";
 
 const render = (Tool: ComponentType<ToolProps>, params: Record<string, string> = {}) =>
-  renderToStaticMarkup(createElement(Tool, { params }));
+  renderToStaticMarkup(createElement(Tool, { params, toolId: "test.tool" }));
 
 describe("tool UIs render on the server", () => {
   it.each([
