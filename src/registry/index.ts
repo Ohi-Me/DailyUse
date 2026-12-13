@@ -7,6 +7,7 @@ import { developerTools } from "./tools/developer";
 import { imageBatchTools } from "./tools/image-tools";
 import { qrTools } from "./tools/qr-tools";
 import { textTools as textBatch } from "./tools/text-tools";
+import { textTools2 } from "./tools/text-tools-2";
 import { generatorTools } from "./tools/generators";
 import { imageTools } from "./tools/image";
 import { numberTools } from "./tools/numbers";
@@ -27,6 +28,7 @@ const toolInputs = [
   ...calculatorTools,
   ...calculatorTools2,
   ...textBatch,
+  ...textTools2,
   ...imageBatchTools,
   ...qrTools,
 ];

@@ -17,6 +17,7 @@ import ResizeImage from "@/tool-ui/tools/resize-image";
 import WordCounter from "@/tool-ui/tools/word-counter";
 import Calculator from "@/tool-ui/templates/calculator";
 import UnitConverter from "@/tool-ui/templates/unit-converter";
+import TextTool from "@/tool-ui/templates/text-tool";
 import { TEMPLATE_TOOL_IDS } from "@/tool-ui/template-ids";
 
 const render = (Tool: ComponentType<ToolProps>, params: Record<string, string> = {}) =>
@@ -77,6 +78,14 @@ describe("static output", () => {
 describe("unit converters render on the server", () => {
   it.each(TEMPLATE_TOOL_IDS.unit.map((id) => [id]))("%s", (id) => {
     const html = renderToStaticMarkup(createElement(UnitConverter, { params: {}, toolId: id }));
+    expect(html.length).toBeGreaterThan(100);
+    expect(html).not.toMatch(/>undefined<|>NaN</);
+  });
+});
+
+describe("text tools render on the server", () => {
+  it.each(TEMPLATE_TOOL_IDS.text.map((id) => [id]))("%s", (id) => {
+    const html = renderToStaticMarkup(createElement(TextTool, { params: {}, toolId: id }));
     expect(html.length).toBeGreaterThan(100);
     expect(html).not.toMatch(/>undefined<|>NaN</);
   });

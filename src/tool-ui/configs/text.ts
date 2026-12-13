@@ -1,3 +1,4 @@
+import { TEXT_CONFIGS_2 } from "./text-2";
 import {
   decodeEntities, decodeJwt, encodeEntities, formatXml, jsonToCsv, csvToJson, jsonToTs, minifyXml, regexMatches, uuidV4, uuidV7,
 } from "@/engines/dev/convert";
@@ -14,7 +15,7 @@ const toggle = (id: string, label: string, def = false): FieldDef => ({ id, labe
 
 const SAMPLE_LIST = "apple\nbanana\nApple\ncherry\nbanana\n\ndate\ncherry";
 
-export const TEXT_CONFIGS: Record<string, TextConfig> = {
+const WAVE_1: Record<string, TextConfig> = {
   // ------------------------------------------------------------- text
   "text.remove-duplicate-lines": {
     fields: [toggle("ignoreCase", "Ignore case"), toggle("trim", "Ignore spaces at line ends", true), toggle("keepEmpty", "Keep blank lines")],
@@ -456,3 +457,6 @@ export const TEXT_CONFIGS: Record<string, TextConfig> = {
   },
 };
 
+
+/** Every text-template config, by tool id. */
+export const TEXT_CONFIGS: Record<string, TextConfig> = { ...WAVE_1, ...TEXT_CONFIGS_2 };
