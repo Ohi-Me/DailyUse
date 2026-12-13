@@ -16,6 +16,7 @@ import QrGenerator from "@/tool-ui/tools/qr-generator";
 import ResizeImage from "@/tool-ui/tools/resize-image";
 import WordCounter from "@/tool-ui/tools/word-counter";
 import Calculator from "@/tool-ui/templates/calculator";
+import UnitConverter from "@/tool-ui/templates/unit-converter";
 import { TEMPLATE_TOOL_IDS } from "@/tool-ui/template-ids";
 
 const render = (Tool: ComponentType<ToolProps>, params: Record<string, string> = {}) =>
@@ -70,5 +71,13 @@ describe("static output", () => {
   it("shows the default EMI result with Indian grouping", () => {
     // 10,00,000 at 8.5% for 240 months = 8,678 a month.
     expect(render(Emi)).toContain("8,678");
+  });
+});
+
+describe("unit converters render on the server", () => {
+  it.each(TEMPLATE_TOOL_IDS.unit.map((id) => [id]))("%s", (id) => {
+    const html = renderToStaticMarkup(createElement(UnitConverter, { params: {}, toolId: id }));
+    expect(html.length).toBeGreaterThan(100);
+    expect(html).not.toMatch(/>undefined<|>NaN</);
   });
 });

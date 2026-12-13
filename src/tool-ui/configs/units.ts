@@ -15,4 +15,13 @@ export const UNIT_TOOLS: Record<string, UnitTable> = {
   "converters.angle": UNIT_TABLES.angle,
   "converters.frequency": UNIT_TABLES.frequency,
   "converters.fuel-economy": UNIT_TABLES.fuel,
+  "converters.force": UNIT_TABLES.force,
+  "converters.density": UNIT_TABLES.density,
+  "converters.torque": UNIT_TABLES.torque,
+  "converters.acceleration": UNIT_TABLES.acceleration,
+  "converters.flow-rate": UNIT_TABLES.flow,
+  "converters.data-transfer-rate": UNIT_TABLES.rate,
+  "converters.lakh-crore": UNIT_TABLES.numberScale,
+  "converters.typography": UNIT_TABLES.typography,
+  "converters.gold-weight": UNIT_TABLES.preciousMetals,
 };

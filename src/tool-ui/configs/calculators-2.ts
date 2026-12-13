@@ -12,6 +12,7 @@ import {
   solveProportion, triangleASA, triangleSAS, triangleSSS, twoPoints, VOLUME_SHAPES, weightedAverage, Z_FOR_CONFIDENCE, zScore,
   type Triangle,
 } from "@/engines/calc/math";
+import { cookingConvert, INGREDIENTS, KITCHEN_UNITS } from "@/engines/convert/units";
 import { clockSpan, dayOfYear, hms, hoursFromHm, isLeapYear, isoWeek, isoWeeksInYear, isoWeekStart, parseClock, parseShifts } from "@/engines/date/clock";
 import { formatLong, parseYmd, WEEKDAYS } from "@/engines/date/dates";
 import {
@@ -1114,6 +1115,27 @@ export const CALC_CONFIGS_2: Record<string, CalcConfig> = {
       if (!Number.isFinite(d)) return { error: "Enter a number like 7.75" };
       const mins = Math.round(Math.abs(d) * 60);
       return { stats: [text("Hours and minutes", hms(d * 3600), true, true), text("In words", `${d < 0 ? "minus " : ""}${Math.floor(mins / 60)} hours ${mins % 60} minutes`)] };
+    },
+  },
+
+  // ================================================================== converters
+  "converters.cooking": {
+    fields: [
+      numF("amount", "Amount", "1", { min: 0 }),
+      select("from", "Unit", KITCHEN_UNITS.map((k) => [k.id, k.name]), "cup"),
+      select("ing", "Ingredient", INGREDIENTS.map((i) => [i.id, i.name]), "maida"),
+    ],
+    compute: (v) => {
+      const a = num(v.amount);
+      if (!pos(a)) return null;
+      const r = cookingConvert(a, v.from, v.ing);
+      if (!r) return null;
+      const ing = INGREDIENTS.find((i) => i.id === v.ing)!;
+      return {
+        stats: [n("Weight", r.grams, "g", true), n("Volume", r.ml, "mL", true), n("US cups", r.ml / 236.5882365)],
+        table: { caption: `${ing.name}: every unit`, head: ["Unit", "Amount"], rows: r.all.map((k) => [k.name, r2(k.value, 3)]) },
+        note: "Dry ingredients vary with how they are packed: these are for spooned and levelled cups. Weigh flour and sugar for baking that has to be exact.",
+      };
     },
   },
 

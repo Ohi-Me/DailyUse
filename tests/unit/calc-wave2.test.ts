@@ -12,6 +12,7 @@ import {
   retirement, roi, ssy, swp,
 } from "@/engines/finance/planning";
 import { heartZones, leanBodyMass, macros, metCalories, oneRepMax, ovulation, riegel, waistHip } from "@/engines/health/fitness";
+import { convertUnit, cookingConvert, UNIT_TABLES } from "@/engines/convert/units";
 import { CALC_CONFIGS } from "@/tool-ui/configs/calculators";
 import { CALC_CONFIGS_2 } from "@/tool-ui/configs/calculators-2";
 import { initialValues } from "@/tool-ui/parts/fields";
@@ -255,7 +256,7 @@ describe("clock engine", () => {
 describe("wave 2 calculator configs", () => {
   it("are all merged and each shows a result for its default values", () => {
     const ids = Object.keys(CALC_CONFIGS_2);
-    expect(ids).toHaveLength(66);
+    expect(ids).toHaveLength(67);
     for (const id of ids) {
       const c = CALC_CONFIGS[id];
       const v = initialValues(c.fields);
@@ -273,5 +274,35 @@ describe("wave 2 calculator configs", () => {
     const v = { ...initialValues(area.fields), shape: "circle", circle0: "2" };
     expect(area.fields.filter((f) => !f.show || f.show(v)).map((f) => f.id)).toEqual(["shape", "circle0"]);
     expect(area.compute(v)!.stats![0].value).toBeCloseTo(4 * Math.PI, 10);
+  });
+});
+
+describe("wave 2 unit tables", () => {
+  const conv = (t: keyof typeof UNIT_TABLES, v: number, a: string, b: string) => convertUnit(UNIT_TABLES[t], v, a, b);
+  it("convert with exact definitions", () => {
+    expect(conv("force", 1, "kgf", "n")).toBeCloseTo(9.80665, 12);
+    expect(conv("force", 1, "lbf", "ozf")).toBeCloseTo(16, 10);
+    expect(conv("density", 1, "gcm3", "lbft3")).toBeCloseTo(62.42796, 4);
+    expect(conv("torque", 200, "nm", "lbfft")).toBeCloseTo(147.512, 3);
+    expect(conv("torque", 1, "lbfft", "lbfin")).toBeCloseTo(12, 10);
+    expect(conv("acceleration", 1, "g", "fts2")).toBeCloseTo(32.174, 3);
+    expect(conv("flow", 1, "cfm", "m3h")).toBeCloseTo(1.699, 3);
+    expect(conv("flow", 1, "galmin", "lmin")).toBeCloseTo(3.785411784, 9);
+    expect(conv("rate", 100, "mbps", "mbs")).toBe(12.5);
+    expect(conv("numberScale", 1, "crore", "million")).toBe(10);
+    expect(conv("numberScale", 1, "billion", "crore")).toBe(100);
+    expect(conv("typography", 24, "px", "rem")).toBe(1.5);
+    expect(conv("typography", 12, "pt", "px")).toBeCloseTo(16, 12);
+    expect(conv("preciousMetals", 1, "ozt", "g")).toBe(31.1034768);
+    expect(conv("preciousMetals", 1, "tola", "ratti")).toBeCloseTo(96, 10);
+  });
+
+  it("converts cooking measures by ingredient", () => {
+    const flour = cookingConvert(1, "cup", "maida")!;
+    expect(flour.grams).toBeCloseTo(125, 8);
+    const sugar = cookingConvert(100, "g", "sugar")!;
+    expect(sugar.all.find((u) => u.id === "cup")!.value).toBeCloseTo(0.5, 8);
+    expect(cookingConvert(1, "tbsp", "water")!.grams).toBe(15);
+    expect(cookingConvert(1, "cup", "nope")).toBeNull();
   });
 });

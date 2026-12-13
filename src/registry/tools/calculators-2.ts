@@ -463,6 +463,15 @@ export const calculatorTools2: ToolInput[] = [
     related: ["date-time.hours-worked", "converters.time"], icon: "Hourglass", popularity: 38,
   }),
 
+  // ------------------------------------------------------------- converters
+  calc({
+    id: "converters.cooking", slug: "cups-to-grams-converter", name: "Cups to Grams (Cooking Converter)", category: "converters", group: "Cooking",
+    summary: "Convert cups, tablespoons and teaspoons to grams and back for flour, sugar, rice, butter, ghee and more.",
+    tags: ["cooking", "baking", "cups", "grams", "tablespoon", "recipe"], aliases: ["cups to grams", "grams to cups", "1 cup flour in grams", "tablespoon to grams", "baking converter"],
+    faq: [["Why does a cup of flour weigh less than a cup of sugar?", "Flour is lighter and airier. A US cup holds about 125 g of maida but 200 g of sugar, so the ingredient matters."]],
+    related: ["converters.volume", "converters.weight"], icon: "Beaker", seoTitle: "Flour, Sugar, Rice, Butter", popularity: 56,
+  }),
+
   // ------------------------------------------------------------- education
   calc({
     id: "education.marks-percentage", slug: "marks-percentage-calculator", name: "Marks Percentage Calculator", category: "education",

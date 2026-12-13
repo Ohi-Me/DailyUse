@@ -161,9 +161,155 @@ export const UNIT_TABLES = {
       { id: "mpguk", name: "Miles per gallon (UK)", symbol: "mpg (UK)", toBase: (v) => (v * 1.609344) / 4.54609, fromBase: (v) => (v * 4.54609) / 1.609344 },
     ],
   },
+  // ---------------------------------------------------------------- wave 2
+  force: {
+    id: "force", start: 1, from: "kgf", to: "n",
+    common: [["kgf", "n"], ["n", "kgf"], ["lbf", "n"], ["kn", "kgf"]],
+    units: [
+      u("n", "Newtons", "N", 1, ["newton"]), u("kn", "Kilonewtons", "kN", 1000, ["kilonewton"]), u("dyn", "Dynes", "dyn", 1e-5, ["dyne"]),
+      u("kgf", "Kilogram-force", "kgf", 9.80665, ["kilogram force", "kilopond"]), u("tf", "Tonne-force", "tf", 9806.65),
+      u("lbf", "Pound-force", "lbf", 4.4482216152605, ["pound force"]), u("ozf", "Ounce-force", "ozf", 0.27801385095378125),
+      u("pdl", "Poundals", "pdl", 0.138254954376),
+    ],
+  },
+  density: {
+    id: "density", start: 1, from: "gcm3", to: "kgm3",
+    common: [["gcm3", "kgm3"], ["kgm3", "gcm3"], ["kgm3", "lbft3"], ["lbft3", "kgm3"]],
+    units: [
+      u("kgm3", "Kilograms per cubic metre", "kg/m³", 1), u("gcm3", "Grams per cubic centimetre", "g/cm³", 1000, ["g/cc"]),
+      u("gml", "Grams per millilitre", "g/mL", 1000), u("kgl", "Kilograms per litre", "kg/L", 1000), u("gl", "Grams per litre", "g/L", 1),
+      u("lbft3", "Pounds per cubic foot", "lb/ft³", 16.018463373960138), u("lbin3", "Pounds per cubic inch", "lb/in³", 27679.904710203125),
+      u("lbgal", "Pounds per US gallon", "lb/gal", 119.82642731689663), u("ozin3", "Ounces per cubic inch", "oz/in³", 1729.994044387695),
+    ],
+  },
+  torque: {
+    id: "torque", start: 1, from: "nm", to: "lbfft",
+    common: [["nm", "lbfft"], ["lbfft", "nm"], ["kgfm", "nm"], ["nm", "kgfcm"]],
+    units: [
+      u("nm", "Newton metres", "N·m", 1, ["newton meter"]), u("knm", "Kilonewton metres", "kN·m", 1000),
+      u("kgfm", "Kilogram-force metres", "kgf·m", 9.80665), u("kgfcm", "Kilogram-force centimetres", "kgf·cm", 0.0980665),
+      u("lbfft", "Pound-force feet", "lbf·ft", 1.3558179483314004, ["foot pound", "ft-lb"]), u("lbfin", "Pound-force inches", "lbf·in", 0.1129848290276167, ["inch pound"]),
+      u("ozfin", "Ounce-force inches", "ozf·in", 0.007061551814226044), u("dyncm", "Dyne centimetres", "dyn·cm", 1e-7),
+    ],
+  },
+  acceleration: {
+    id: "acceleration", start: 1, from: "g", to: "ms2",
+    common: [["g", "ms2"], ["ms2", "g"], ["ms2", "fts2"], ["kmhs", "ms2"]],
+    units: [
+      u("ms2", "Metres per second squared", "m/s²", 1), u("g", "Standard gravity", "g", 9.80665, ["g force", "g-force"]),
+      u("fts2", "Feet per second squared", "ft/s²", 0.3048), u("gal", "Gal (cm/s²)", "Gal", 0.01, ["galileo"]),
+      u("kmhs", "Km/h per second", "km/h/s", 1 / 3.6), u("mphs", "Miles per hour per second", "mph/s", 0.44704),
+    ],
+  },
+  flow: {
+    id: "flow", start: 1, from: "lmin", to: "galmin",
+    common: [["lmin", "galmin"], ["galmin", "lmin"], ["m3h", "lmin"], ["cfm", "m3h"], ["lh", "lmin"]],
+    units: [
+      u("m3s", "Cubic metres per second", "m³/s", 1, ["cumecs"]), u("m3h", "Cubic metres per hour", "m³/h", 1 / 3600),
+      u("ls", "Litres per second", "L/s", 1e-3), u("lmin", "Litres per minute", "L/min", 1e-3 / 60, ["lpm"]), u("lh", "Litres per hour", "L/h", 1e-3 / 3600, ["lph"]),
+      u("mlmin", "Millilitres per minute", "mL/min", 1e-6 / 60), u("galmin", "US gallons per minute", "gpm", 0.003785411784 / 60, ["gpm"]),
+      u("ukgalmin", "UK gallons per minute", "UK gpm", 0.00454609 / 60), u("cfm", "Cubic feet per minute", "CFM", 0.028316846592 / 60),
+      u("cfs", "Cubic feet per second", "ft³/s", 0.028316846592),
+    ],
+  },
+  rate: {
+    id: "rate", start: 100, from: "mbps", to: "mbs",
+    note: "Network speeds use bits (lower-case b); file sizes use bytes (B). 1 byte = 8 bits.",
+    common: [["mbps", "mbs"], ["mbs", "mbps"], ["gbps", "mbps"], ["kbps", "kbs"]],
+    units: [
+      u("bps", "Bits per second", "bit/s", 1), u("kbps", "Kilobits per second", "kbps", 1e3), u("mbps", "Megabits per second", "Mbps", 1e6, ["megabit"]),
+      u("gbps", "Gigabits per second", "Gbps", 1e9), u("bs", "Bytes per second", "B/s", 8), u("kbs", "Kilobytes per second", "KB/s", 8e3),
+      u("mbs", "Megabytes per second", "MB/s", 8e6, ["megabyte per second"]), u("gbs", "Gigabytes per second", "GB/s", 8e9),
+      u("kibs", "Kibibytes per second", "KiB/s", 8 * 1024), u("mibs", "Mebibytes per second", "MiB/s", 8 * 2 ** 20),
+    ],
+  },
+  numberScale: {
+    id: "number-scale", start: 1, from: "crore", to: "million",
+    note: "Indian system: 1 lakh = 1,00,000 and 1 crore = 100 lakh. Short scale (US/UK today): 1 billion = 1,000 million.",
+    common: [["crore", "million"], ["million", "lakh"], ["lakh", "thousand"], ["billion", "crore"], ["arab", "billion"]],
+    units: [
+      u("one", "Ones", "", 1), u("hundred", "Hundred", "", 100), u("thousand", "Thousand", "K", 1e3), u("lakh", "Lakh", "L", 1e5, ["lac", "lakhs"]),
+      u("million", "Million", "M", 1e6, ["mn"]), u("crore", "Crore", "Cr", 1e7, ["cr", "crores"]), u("billion", "Billion", "B", 1e9, ["bn"]),
+      u("arab", "Arab (100 crore)", "Arab", 1e9), u("kharab", "Kharab (100 arab)", "Kharab", 1e11), u("trillion", "Trillion", "T", 1e12, ["tn"]),
+    ],
+  },
+  typography: {
+    id: "typography", start: 16, from: "px", to: "rem",
+    note: "em and rem assume a 16 px base font size, the browser default. 1 pt = 1/72 inch; CSS uses 96 px per inch.",
+    common: [["px", "rem"], ["rem", "px"], ["pt", "px"], ["px", "pt"], ["px", "mm"]],
+    units: [
+      u("px", "Pixels (CSS)", "px", 1, ["pixel"]), u("rem", "rem (16 px root)", "rem", 16), u("em", "em (16 px base)", "em", 16),
+      u("pt", "Points", "pt", 96 / 72, ["point"]), u("pc", "Picas", "pc", 16), u("in", "Inches", "in", 96),
+      u("cm", "Centimetres", "cm", 96 / 2.54), u("mm", "Millimetres", "mm", 96 / 25.4), u("q", "Quarter-millimetres", "Q", 96 / 101.6),
+    ],
+  },
+  preciousMetals: {
+    id: "precious-metals", start: 1, from: "tola", to: "g",
+    note: "Precious metals are weighed in troy ounces (31.1035 g), heavier than the everyday ounce (28.35 g). The bullion tola (also vori or bhori) is 11.6638 g; a sovereign or pavan is 8 g.",
+    common: [["tola", "g"], ["ozt", "g"], ["g", "tola"], ["sovereign", "g"], ["kg", "ozt"]],
+    units: [
+      u("mg", "Milligrams", "mg", 1e-3), u("g", "Grams", "g", 1, ["gram", "grams", "gm"]), u("kg", "Kilograms", "kg", 1000),
+      u("ozt", "Troy ounces", "ozt", 31.1034768, ["troy ounce", "troy oz"]), u("lbt", "Troy pounds", "lb t", 373.2417216),
+      u("dwt", "Pennyweights", "dwt", 1.55517384), u("gr", "Grains", "gr", 0.06479891), u("ct", "Carats", "ct", 0.2, ["carat"]),
+      u("tola", "Tola", "tola", 11.6638038, ["tolas", "vori", "bhori"]), u("masha", "Masha", "masha", 11.6638038 / 12), u("ratti", "Ratti", "ratti", 11.6638038 / 96),
+      u("sovereign", "Sovereign / pavan", "pavan", 8, ["pavan", "pawan"]),
+    ],
+  },
 } satisfies Record<string, UnitTable>;
 
 export type UnitTableId = keyof typeof UNIT_TABLES;
+
+// -------------------------------------------------------------------- cooking (volume ↔ weight)
+
+const US_CUP_ML = 236.5882365;
+
+/** Typical densities in g/mL (from grams per US cup of 236.6 mL, spooned and levelled). */
+export const INGREDIENTS: { id: string; name: string; density: number }[] = [
+  { id: "water", name: "Water", density: 1 },
+  { id: "milk", name: "Milk", density: 1.03 },
+  { id: "curd", name: "Curd / yogurt", density: 1.03 },
+  { id: "maida", name: "Maida / all-purpose flour", density: 125 / US_CUP_ML },
+  { id: "atta", name: "Atta / whole-wheat flour", density: 120 / US_CUP_ML },
+  { id: "besan", name: "Besan / gram flour", density: 92 / US_CUP_ML },
+  { id: "sooji", name: "Sooji / semolina", density: 167 / US_CUP_ML },
+  { id: "sugar", name: "Sugar, granulated", density: 200 / US_CUP_ML },
+  { id: "brown-sugar", name: "Brown sugar, packed", density: 220 / US_CUP_ML },
+  { id: "icing-sugar", name: "Icing / powdered sugar", density: 120 / US_CUP_ML },
+  { id: "rice", name: "Rice, uncooked", density: 185 / US_CUP_ML },
+  { id: "oats", name: "Rolled oats", density: 90 / US_CUP_ML },
+  { id: "butter", name: "Butter", density: 227 / US_CUP_ML },
+  { id: "ghee", name: "Ghee", density: 0.91 },
+  { id: "oil", name: "Cooking oil", density: 0.92 },
+  { id: "honey", name: "Honey", density: 340 / US_CUP_ML },
+  { id: "salt", name: "Salt, table", density: 1.2 },
+  { id: "cocoa", name: "Cocoa powder", density: 85 / US_CUP_ML },
+  { id: "coconut", name: "Coconut, desiccated", density: 80 / US_CUP_ML },
+];
+
+/** Kitchen units: volumes in mL, weights in g. Spoons are metric (15 mL, 5 mL). */
+export const KITCHEN_UNITS: { id: string; name: string; kind: "volume" | "weight"; size: number }[] = [
+  { id: "cup", name: "Cups (US, 236.6 mL)", kind: "volume", size: US_CUP_ML },
+  { id: "mcup", name: "Cups (metric, 250 mL)", kind: "volume", size: 250 },
+  { id: "tbsp", name: "Tablespoons (15 mL)", kind: "volume", size: 15 },
+  { id: "tsp", name: "Teaspoons (5 mL)", kind: "volume", size: 5 },
+  { id: "ml", name: "Millilitres", kind: "volume", size: 1 },
+  { id: "l", name: "Litres", kind: "volume", size: 1000 },
+  { id: "floz", name: "Fluid ounces (US)", kind: "volume", size: 29.5735295625 },
+  { id: "g", name: "Grams", kind: "weight", size: 1 },
+  { id: "kg", name: "Kilograms", kind: "weight", size: 1000 },
+  { id: "oz", name: "Ounces", kind: "weight", size: 28.349523125 },
+  { id: "lb", name: "Pounds", kind: "weight", size: 453.59237 },
+];
+
+/** Converts an amount of an ingredient into every kitchen unit. */
+export function cookingConvert(amount: number, from: string, ingredient: string) {
+  const unit = KITCHEN_UNITS.find((k) => k.id === from);
+  const ing = INGREDIENTS.find((i) => i.id === ingredient);
+  if (!unit || !ing) return null;
+  const ml = unit.kind === "volume" ? amount * unit.size : (amount * unit.size) / ing.density;
+  const grams = ml * ing.density;
+  return { ml, grams, all: KITCHEN_UNITS.map((k) => ({ ...k, value: (k.kind === "volume" ? ml : grams) / k.size })) };
+}
 
 export function findUnit(table: UnitTable, id: string): UnitDef | undefined {
   return table.units.find((x) => x.id === id);
