@@ -66,7 +66,7 @@ export function ImageBatch({
           key,
           source: file,
           output,
-          name: `${baseName(file.name)}-${suffix}.${extensionFor(output.blob.type)}`,
+          name: `${baseName(file.name)}${suffix ? `-${suffix}` : ""}.${extensionFor(output.blob.type)}`,
           url: URL.createObjectURL(output.blob),
         });
       } catch (e) {

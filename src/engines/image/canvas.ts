@@ -144,3 +144,42 @@ export function sameFormatType(file: File): OutputType {
 export function extensionFor(type: string): string {
   return type === "image/jpeg" ? "jpg" : type === "image/webp" ? "webp" : "png";
 }
+
+export interface EditOptions {
+  type: OutputType;
+  quality?: number;
+  /** Clockwise degrees. */
+  rotate?: 0 | 90 | 180 | 270;
+  flipH?: boolean;
+  flipV?: boolean;
+  /** CSS filter string, e.g. "grayscale(1)". */
+  filter?: string;
+}
+
+/**
+ * Re-encodes an image with optional rotation, flips and a filter. Orientation from EXIF is applied first,
+ * and re-encoding drops all metadata (EXIF, GPS, camera details).
+ */
+export async function editImage(file: File, o: EditOptions): Promise<EncodedImage> {
+  const bitmap = await decodeImage(file, file.name);
+  try {
+    const turn = o.rotate === 90 || o.rotate === 270;
+    const size: Size = turn ? { width: bitmap.height, height: bitmap.width } : { width: bitmap.width, height: bitmap.height };
+    const canvas = makeCanvas(size);
+    const ctx = canvas.getContext("2d")!;
+    if (o.type === "image/jpeg") {
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, size.width, size.height);
+    }
+    if (o.filter) ctx.filter = o.filter;
+    ctx.translate(size.width / 2, size.height / 2);
+    ctx.rotate(((o.rotate ?? 0) * Math.PI) / 180);
+    ctx.scale(o.flipH ? -1 : 1, o.flipV ? -1 : 1);
+    ctx.drawImage(bitmap, -bitmap.width / 2, -bitmap.height / 2);
+    const blob = await toBlob(canvas, o.type, o.type === "image/png" ? undefined : (o.quality ?? 0.92));
+    canvas.width = canvas.height = 0;
+    return { blob, width: size.width, height: size.height, quality: o.quality, fellBackFrom: blob.type !== o.type ? o.type : undefined };
+  } finally {
+    bitmap.close();
+  }
+}

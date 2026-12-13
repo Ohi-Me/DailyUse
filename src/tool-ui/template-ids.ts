@@ -54,6 +54,16 @@ export const TEMPLATE_TOOL_IDS = {
     "fun.random-picker",
     "fun.dice-roller",
   ],
+  image: [
+    "image.png-to-jpg",
+    "image.jpg-to-png",
+    "image.webp-to-png",
+    "image.webp-to-jpg",
+    "image.convert-to-webp",
+    "image.rotate-flip",
+    "image.remove-exif",
+    "image.black-and-white",
+  ],
 } as const;
 
 export type TemplateKind = keyof typeof TEMPLATE_TOOL_IDS;
