@@ -3,6 +3,7 @@ import { categoryDefSchema, toolDefSchema, type CategoryDef, type CategoryId, ty
 import { calculatorTools } from "./tools/calculators";
 import { calculatorTools2 } from "./tools/calculators-2";
 import { scienceTools } from "./tools/science";
+import { mathsTools } from "./tools/maths";
 import { converterTools } from "./tools/converters";
 import { developerTools } from "./tools/developer";
 import { imageBatchTools } from "./tools/image-tools";
@@ -29,6 +30,7 @@ const toolInputs = [
   ...calculatorTools,
   ...calculatorTools2,
   ...scienceTools,
+  ...mathsTools,
   ...textBatch,
   ...textTools2,
   ...imageBatchTools,
