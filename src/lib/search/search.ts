@@ -100,7 +100,7 @@ export function createSearcher(docs: SearchDoc[]) {
         const { from, to } = intent.formatPair;
         if (d.formatsIn.includes(from) && d.formatsOut.includes(to)) bonus += 30;
       }
-      if (intent.targetBytes && d.presetKeys.includes("target")) bonus += 20;
+      if (intent.targetBytes && d.presetKeys.includes("target")) bonus += 40;
       if (bonus) scores.set(d.id, (scores.get(d.id) ?? 0) + bonus);
     }
 

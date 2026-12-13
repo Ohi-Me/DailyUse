@@ -14,6 +14,7 @@ function Loading() {
 const TEMPLATES: Record<TemplateKind, ComponentType<ToolProps>> = {
   unit: dynamic(() => import("./templates/unit-converter"), { loading: Loading }),
   calc: dynamic(() => import("./templates/calculator"), { loading: Loading }),
+  text: dynamic(() => import("./templates/text-tool"), { loading: Loading }),
 };
 
 /** Tool id → UI. Each bespoke UI (and its engine) is its own chunk. */

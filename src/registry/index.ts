@@ -3,6 +3,7 @@ import { categoryDefSchema, toolDefSchema, type CategoryDef, type CategoryId, ty
 import { calculatorTools } from "./tools/calculators";
 import { converterTools } from "./tools/converters";
 import { developerTools } from "./tools/developer";
+import { textTools as textBatch } from "./tools/text-tools";
 import { generatorTools } from "./tools/generators";
 import { imageTools } from "./tools/image";
 import { numberTools } from "./tools/numbers";
@@ -21,6 +22,7 @@ const toolInputs = [
   ...generatorTools,
   ...converterTools,
   ...calculatorTools,
+  ...textBatch,
 ];
 
 /** Parse once at module load; a broken entry fails the build and every test immediately. */

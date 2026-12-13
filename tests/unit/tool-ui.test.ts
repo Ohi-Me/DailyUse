@@ -2,6 +2,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { tools } from "@/registry";
 import { CALC_CONFIGS } from "@/tool-ui/configs/calculators";
+import { TEXT_CONFIGS } from "@/tool-ui/configs/text";
 import { UNIT_TOOLS } from "@/tool-ui/configs/units";
 import { initialValues } from "@/tool-ui/parts/fields";
 import { TEMPLATE_TOOL_IDS } from "@/tool-ui/template-ids";
@@ -15,6 +16,7 @@ const templated = Object.values(TEMPLATE_TOOL_IDS).flat() as string[];
 const CONFIG_MAPS: Record<keyof typeof TEMPLATE_TOOL_IDS, Record<string, unknown>> = {
   unit: UNIT_TOOLS,
   calc: CALC_CONFIGS,
+  text: TEXT_CONFIGS,
 };
 
 describe("tool UI loaders", () => {
