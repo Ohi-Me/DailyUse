@@ -11,7 +11,7 @@ export const pdfTools: ToolInput[] = [
     category: "pdf",
     group: "Organise",
     tags: ["pdf", "merge", "combine", "join", "documents"],
-    aliases: ["combine pdf", "join pdf", "merge pdf files", "pdf joiner", "pdf combiner", "append pdf"],
+    aliases: ["pdf", "combine pdf", "join pdf", "merge pdf files", "pdf joiner", "pdf combiner", "append pdf"],
     verbs: ["merge", "combine", "join", "append"],
     input: { kind: "files", accept: ["pdf"], multiple: true, maxSizeMB: 500 },
     output: { kind: "file", formats: ["pdf"] },

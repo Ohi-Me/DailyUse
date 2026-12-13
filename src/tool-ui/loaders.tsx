@@ -17,6 +17,7 @@ const TEMPLATES: Record<TemplateKind, ComponentType<ToolProps>> = {
   text: dynamic(() => import("./templates/text-tool"), { loading: Loading }),
   image: dynamic(() => import("./templates/image-tool"), { loading: Loading }),
   qr: dynamic(() => import("./templates/qr-form"), { loading: Loading }),
+  file: dynamic(() => import("./templates/file-tool"), { loading: Loading }),
 };
 
 /** Tool id → UI. Each bespoke UI (and its engine) is its own chunk. */

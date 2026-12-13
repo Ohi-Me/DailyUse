@@ -1,0 +1,130 @@
+import { defineTool } from "../define";
+import type { ToolInput } from "../schema";
+
+type Group = "Organise" | "Convert" | "Edit" | "Secure" | "Optimise";
+
+const p = (
+  key: string, slug: string, name: string, group: Group, icon: string, popularity: number, summary: string,
+  tags: string[], aliases: string[], faq: [string, string], related: string[],
+  o: { accept?: string[]; multiple?: boolean; out?: string[]; outKind?: "file" | "files" | "text"; seoTitle?: string; verbs?: string[] } = {},
+): ToolInput =>
+  defineTool({
+    id: `pdf.${key}`, slug, name, category: "pdf", group, template: "file-transform", icon, popularity, summary, tags, aliases,
+    verbs: o.verbs ?? [], input: { kind: "files", accept: o.accept ?? ["pdf"], multiple: o.multiple ?? false, maxSizeMB: 200 },
+    output: { kind: o.outKind ?? "file", formats: o.out ?? ["pdf"] }, presets: [], faq: [faq], related, seoTitle: o.seoTitle,
+    addedAt: "2026-12-14",
+  });
+
+const ENC: [string, string] = ["Does it work with password-protected PDFs?", "Not yet. Remove the password first; the tool tells you if a file is protected."];
+
+export const pdfOrganiseTools: ToolInput[] = [
+  p("split", "split-pdf", "Split PDF", "Organise", "Scissors", 92,
+    "Split a PDF by page ranges, every N pages or into single pages, then download each part or all as a ZIP.",
+    ["pdf", "split", "separate", "pages"], ["split pdf pages", "separate pdf", "pdf splitter", "cut pdf", "divide pdf"],
+    ["Can I split into many files at once?", "Yes. Type several ranges like 1-3, 4-6, 7- and you get one file per range, or split every N pages."], ["pdf.extract-pages", "pdf.merge"],
+    { outKind: "files", seoTitle: "By Range or Every N Pages, No Upload", verbs: ["split", "separate"] }),
+  p("extract-pages", "extract-pdf-pages", "Extract PDF Pages", "Organise", "FileOutput", 74,
+    "Pull chosen pages out of a PDF into a new file, in any order you list them.",
+    ["pdf", "extract", "pages", "select"], ["extract pages from pdf", "save pdf pages", "pdf page extractor"],
+    ["Can I change the order?", "Yes. Pages come out in the order you type, so 5, 1, 2 puts page 5 first."], ["pdf.split", "pdf.delete-pages"]),
+  p("delete-pages", "delete-pdf-pages", "Delete PDF Pages", "Organise", "FileMinus2", 76,
+    "Remove unwanted pages from a PDF and keep the rest in order.",
+    ["pdf", "delete", "remove", "pages"], ["remove pages from pdf", "delete page pdf", "pdf page remover"],
+    ["Is the original changed?", "No. You get a new file without those pages; the original on your device stays as it was."], ["pdf.extract-pages", "pdf.reorder-pages"]),
+  p("reorder-pages", "reorder-pdf-pages", "Reorder PDF Pages", "Organise", "ListOrdered", 62,
+    "Rearrange, drop or duplicate PDF pages by typing the new page order.",
+    ["pdf", "reorder", "organise", "sort", "pages"], ["rearrange pdf pages", "organize pdf", "move pdf pages", "sort pdf pages"],
+    ["How do I duplicate a page?", "List it twice, for example 1, 1, 2-5 gives two copies of page 1."], ["pdf.reverse", "pdf.delete-pages"]),
+  p("reverse", "reverse-pdf", "Reverse PDF Pages", "Organise", "Repeat", 40,
+    "Flip the page order of PDFs so the last page comes first, handy for back-to-front scans.",
+    ["pdf", "reverse", "order", "scan"], ["reverse pdf order", "flip pdf page order", "backwards pdf"],
+    ["Can I do several files?", "Yes. Each PDF you add is reversed separately; download them one by one or as a ZIP."], ["pdf.reorder-pages", "pdf.alternate-mix"], { multiple: true }),
+  p("rotate", "rotate-pdf", "Rotate PDF", "Organise", "RotateCw", 84,
+    "Rotate all or selected PDF pages by 90° or 180° and save the result permanently.",
+    ["pdf", "rotate", "turn", "orientation"], ["rotate pdf pages", "turn pdf", "pdf rotation", "flip pdf sideways"],
+    ["Is quality lost?", "No. Rotation is stored as a page setting; text and images are not re-encoded."], ["pdf.split", "image.rotate-flip"], { multiple: true }),
+  p("insert-blank-pages", "add-blank-page-to-pdf", "Insert Blank Pages", "Organise", "FilePlus2", 38,
+    "Add blank pages to a PDF after every page, after chosen pages, or at the start or end.",
+    ["pdf", "blank", "insert", "page"], ["add blank page pdf", "insert empty page", "pdf blank page"],
+    ["What size are the blank pages?", "Each blank page matches the size of the page before it."], ["pdf.booklet", "pdf.reorder-pages"]),
+  p("alternate-mix", "alternate-mix-pdf", "Interleave PDF (Alternate & Mix)", "Organise", "Shuffle", 44,
+    "Combine a fronts scan and a backs scan into one double-sided PDF, page by page.",
+    ["pdf", "interleave", "duplex", "scan", "mix"], ["alternate mix pdf", "merge odd even pages", "collate scanned pages", "duplex scan merge"],
+    ["My backs are in reverse order. Is that OK?", "Yes, that's normal when you flip the stack. Leave “Backs were scanned in reverse order” on."], ["pdf.merge", "pdf.reverse"], { multiple: true }),
+  p("n-up", "n-up-pdf", "N-up PDF (Pages per Sheet)", "Organise", "Grid3x3", 36,
+    "Put 2, 4, 6, 9 or 16 PDF pages on each sheet to save paper when printing handouts.",
+    ["pdf", "n-up", "print", "handout", "pages per sheet"], ["multiple pages per sheet", "2 pages per sheet pdf", "4 up pdf", "pdf handout"],
+    ["Does it shrink the text?", "Pages are scaled down to fit their slot; vector text stays sharp when printed."], ["pdf.booklet", "pdf.resize-pages"]),
+  p("booklet", "pdf-booklet-maker", "PDF Booklet Maker", "Organise", "BookOpen", 34,
+    "Arrange PDF pages for saddle-stitch booklet printing: print double-sided, fold and staple.",
+    ["pdf", "booklet", "imposition", "print", "zine"], ["make booklet from pdf", "booklet printing", "pdf imposition", "zine maker"],
+    ["What if the page count isn't a multiple of 4?", "Blank pages are added at the end so the booklet folds correctly."], ["pdf.n-up", "pdf.insert-blank-pages"]),
+  p("split-in-half", "split-pdf-pages-in-half", "Split Scanned Pages in Half", "Organise", "FlipHorizontal2", 30,
+    "Cut each two-page book scan into separate left and right pages.",
+    ["pdf", "scan", "book", "split", "half"], ["split double page scan", "split pdf page in two", "book scan splitter"],
+    ["Is the content cropped or removed?", "Each half is shown through a crop box, so nothing is re-encoded and quality is unchanged."], ["pdf.crop", "pdf.split"]),
+];
+
+export const pdfEditTools: ToolInput[] = [
+  p("crop", "crop-pdf", "Crop PDF", "Edit", "Crop", 58,
+    "Trim margins from PDF pages by millimetres on each side, for all or selected pages.",
+    ["pdf", "crop", "trim", "margins"], ["crop pdf pages", "trim pdf margins", "cut pdf margins"],
+    ["Can I undo a crop later?", "The output uses a crop box, so most PDF editors can expand it again."], ["pdf.resize-pages", "pdf.split-in-half"]),
+  p("resize-pages", "resize-pdf-pages", "Resize PDF Pages", "Edit", "Scaling", 46,
+    "Fit PDF pages onto A4, Letter, Legal, A3 or A5, with an optional margin.",
+    ["pdf", "resize", "a4", "letter", "page size"], ["convert pdf to a4", "pdf letter to a4", "change pdf page size", "scale pdf"],
+    ["Is the content stretched?", "No. Each page is scaled evenly and centred, so proportions stay the same."], ["pdf.add-margins", "pdf.n-up"], { multiple: true }),
+  p("add-margins", "add-margins-to-pdf", "Add Margins to PDF", "Edit", "Box", 28,
+    "Add white space around every PDF page, for binding, notes or print-safe borders.",
+    ["pdf", "margin", "border", "binding"], ["add border to pdf", "pdf white space", "pdf binding margin"],
+    ["Does the page get bigger?", "Yes. The page grows by the margin on each side; the content stays at full size."], ["pdf.resize-pages", "pdf.crop"], { multiple: true }),
+  p("page-numbers", "add-page-numbers-to-pdf", "Add Page Numbers to PDF", "Edit", "Hash", 80,
+    "Number PDF pages in any corner, as 1, Page 1 or Page 1 of 9, starting from any number.",
+    ["pdf", "page numbers", "numbering", "footer"], ["number pdf pages", "pdf page numbering", "insert page numbers"],
+    ["Can I skip the cover page?", "Yes. Turn on “Skip the first page” and numbering starts on page 2."], ["pdf.header-footer", "pdf.bates-numbering"], { multiple: true }),
+  p("watermark", "watermark-pdf", "Watermark PDF", "Edit", "Droplet", 72,
+    "Stamp text like CONFIDENTIAL or DRAFT across PDF pages, with your own size, angle, colour and opacity.",
+    ["pdf", "watermark", "stamp", "confidential", "draft"], ["add watermark to pdf", "pdf watermark text", "confidential stamp pdf"],
+    ["Which characters are supported?", "Latin letters, digits and common punctuation. Other scripts are replaced with “?” for now."], ["pdf.add-image", "pdf.header-footer"], { multiple: true }),
+  p("header-footer", "pdf-header-footer", "PDF Header & Footer", "Edit", "Rows3", 42,
+    "Add header and footer text to every PDF page, with page numbers and page counts.",
+    ["pdf", "header", "footer", "page numbers"], ["add header to pdf", "pdf footer", "pdf running header"],
+    ["Can the footer show the page number?", "Yes. Use {n} for the page number and {total} for the page count."], ["pdf.page-numbers", "pdf.watermark"], { multiple: true }),
+  p("bates-numbering", "bates-numbering-pdf", "Bates Numbering", "Edit", "Stamp", 26,
+    "Add Bates numbers (prefix plus zero-padded count) across one or many PDFs, for legal and audit files.",
+    ["pdf", "bates", "legal", "numbering", "discovery"], ["bates stamp", "bates numbering pdf", "legal page numbering"],
+    ["Does numbering continue across files?", "Yes. Files are numbered in the order listed; drag to change it."], ["pdf.page-numbers"], { multiple: true, outKind: "files" }),
+  p("add-image", "add-image-to-pdf", "Add Image, Logo or Signature to PDF", "Edit", "Signature", 54,
+    "Place a PNG or JPG logo, stamp or signature on PDF pages at any position, size and opacity.",
+    ["pdf", "image", "logo", "signature", "stamp"], ["add signature to pdf", "add logo to pdf", "insert image in pdf", "stamp pdf"],
+    ["Is this a legal e-signature?", "It places a picture of your signature. It is not a certified digital signature."], ["pdf.watermark", "pdf.flatten"], { accept: ["pdf", "png", "jpg", "jpeg"], multiple: true }),
+  p("flatten", "flatten-pdf", "Flatten PDF", "Edit", "FileStack", 40,
+    "Turn fillable form fields into fixed page content so they can't be changed and print reliably.",
+    ["pdf", "flatten", "form", "fields"], ["flatten pdf form", "lock pdf form", "make pdf non editable"],
+    ["Is the filled-in text kept?", "Yes. The values you typed become part of the page; only the editable boxes go away."], ["pdf.add-image", "pdf.remove-hidden-data"], { multiple: true }),
+  p("edit-metadata", "edit-pdf-metadata", "Edit PDF Metadata", "Edit", "Tag", 32,
+    "View and change a PDF's title, author, subject and keywords.",
+    ["pdf", "metadata", "title", "author", "properties"], ["change pdf title", "pdf properties editor", "edit pdf author"],
+    ["Why change the title?", "Browsers and readers show the title in the tab and search results instead of the file name."], ["pdf.info", "pdf.remove-hidden-data"]),
+  p("info", "pdf-info", "PDF Info & Page Sizes", "Edit", "Info", 30,
+    "See a PDF's page count, page sizes, version, metadata and form fields.",
+    ["pdf", "info", "page size", "metadata", "properties"], ["pdf page size checker", "how many pages pdf", "pdf properties"],
+    ["Which page sizes are recognised?", "A3, A4, A5, Letter, Legal and Tabloid by name; others are shown in millimetres."], ["pdf.edit-metadata"], { outKind: "text", out: ["txt"] }),
+];
+
+export const pdfSecureTools: ToolInput[] = [
+  p("remove-hidden-data", "remove-pdf-metadata", "Remove PDF Metadata & Hidden Data", "Secure", "Eraser", 44,
+    "Strip author, software, dates, JavaScript, attachments and optionally comments from PDFs before sharing.",
+    ["pdf", "metadata", "privacy", "sanitize", "redact"], ["remove pdf metadata", "sanitize pdf", "clean pdf", "strip pdf author"],
+    ENC, ["pdf.edit-metadata", "image.remove-exif"], { multiple: true, seoTitle: "Sanitize Before Sharing, No Upload" }),
+];
+
+export const pdfConvertTools: ToolInput[] = [
+  p("images-to-pdf", "jpg-to-pdf", "Images to PDF (JPG, PNG to PDF)", "Convert", "Images", 94,
+    "Turn JPG, PNG, WebP and other images into one PDF, in the order you choose, on A4, Letter or fit-to-image pages.",
+    ["pdf", "jpg", "png", "image", "convert", "scan"], ["jpg to pdf", "png to pdf", "image to pdf", "photo to pdf", "convert images to pdf", "webp to pdf"],
+    ["Are my photos compressed?", "JPG files are placed as they are, without re-compression. Other formats are stored losslessly."], ["pdf.merge", "image.compress"],
+    { accept: ["jpg", "jpeg", "png", "webp", "gif", "bmp", "avif"], multiple: true, seoTitle: "Free, Private, No Upload", verbs: ["convert"] }),
+];
+
+export const pdfFileTools: ToolInput[] = [...pdfOrganiseTools, ...pdfEditTools, ...pdfSecureTools, ...pdfConvertTools];

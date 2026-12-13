@@ -5,6 +5,7 @@ import { CALC_CONFIGS } from "@/tool-ui/configs/calculators";
 import { TEXT_CONFIGS } from "@/tool-ui/configs/text";
 import { IMAGE_CONFIGS } from "@/tool-ui/templates/image-tool";
 import { buildUpi, buildVcard, buildWifi, QR_CONFIGS } from "@/tool-ui/templates/qr-form";
+import { FILE_CONFIGS } from "@/tool-ui/configs/files";
 import { UNIT_TOOLS } from "@/tool-ui/configs/units";
 import { initialValues } from "@/tool-ui/parts/fields";
 import { TEMPLATE_TOOL_IDS } from "@/tool-ui/template-ids";
@@ -21,6 +22,7 @@ const CONFIG_MAPS: Record<keyof typeof TEMPLATE_TOOL_IDS, Record<string, unknown
   text: TEXT_CONFIGS,
   image: IMAGE_CONFIGS,
   qr: QR_CONFIGS,
+  file: FILE_CONFIGS,
 };
 
 describe("tool UI loaders", () => {

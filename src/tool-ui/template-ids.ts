@@ -106,6 +106,9 @@ export const TEMPLATE_TOOL_IDS = {
     "qr-barcode.whatsapp-qr",
     "qr-barcode.email-qr",
   ],
+  file: [
+    "pdf.split", "pdf.extract-pages", "pdf.delete-pages", "pdf.reorder-pages", "pdf.reverse", "pdf.rotate", "pdf.insert-blank-pages", "pdf.alternate-mix", "pdf.n-up", "pdf.booklet", "pdf.crop", "pdf.resize-pages", "pdf.add-margins", "pdf.split-in-half", "pdf.page-numbers", "pdf.watermark", "pdf.header-footer", "pdf.bates-numbering", "pdf.add-image", "pdf.flatten", "pdf.edit-metadata", "pdf.remove-hidden-data", "pdf.images-to-pdf", "pdf.info",
+  ],
 } as const;
 
 export type TemplateKind = keyof typeof TEMPLATE_TOOL_IDS;
