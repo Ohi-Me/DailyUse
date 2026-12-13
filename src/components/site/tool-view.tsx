@@ -4,7 +4,9 @@ import { getCategory, relatedTools, type ToolDef } from "@/registry";
 import { SITE_URL } from "@/lib/site";
 import { ToolHost } from "@/tool-ui/loaders";
 import { Breadcrumbs } from "./breadcrumbs";
+import { IconTile } from "./icon";
 import { JsonLd } from "./json-ld";
+import { ToolActions } from "./tool-actions";
 import { ToolGrid } from "./tool-card";
 
 export function ToolView({ tool }: { tool: ToolDef }) {
@@ -17,16 +19,24 @@ export function ToolView({ tool }: { tool: ToolDef }) {
           { name: tool.name, href: `/${tool.slug}` },
         ]}
       />
-      <h1 className="mt-4 text-3xl font-semibold">{tool.name}</h1>
-      <p className="mt-2 text-muted-foreground">{tool.summary}</p>
+      <div className="mt-4 flex flex-wrap items-start justify-between gap-x-6 gap-y-3">
+        <div className="flex min-w-0 items-start gap-3">
+          <IconTile name={tool.icon} hue={category.hue} className="mt-1 size-11 rounded-xl" />
+          <div className="min-w-0">
+            <h1 className="text-3xl font-semibold tracking-tight">{tool.name}</h1>
+            <p className="mt-1 text-muted-foreground">{tool.summary}</p>
+          </div>
+        </div>
+        <ToolActions slug={tool.slug} name={tool.name} />
+      </div>
       {tool.processing === "local" && (
         <p className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-success-soft px-2.5 py-1 text-xs font-medium text-success">
           <Lock className="size-3.5" aria-hidden="true" />
-          Runs on your device
+          Runs on your device · nothing is uploaded
         </p>
       )}
 
-      <section aria-label={`${tool.name} workspace`} className="mt-6 rounded-2xl border bg-card p-4 sm:p-6">
+      <section aria-label={`${tool.name} workspace`} className="mt-6 rounded-2xl border bg-card p-4 shadow-[0_1px_0_0_oklch(0_0_0/0.03),0_12px_32px_-20px_oklch(0_0_0/0.25)] sm:p-6">
         <ToolHost id={tool.id} />
       </section>
 
