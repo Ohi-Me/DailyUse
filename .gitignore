@@ -1,0 +1,49 @@
+# --- Local-only planning & assistant files (never pushed) ---
+CLAUDE.md
+CLAUDE.local.md
+.claude/
+AGENTS.md
+Idea.md
+PROGRESS.md
+.local/
+
+# --- Dependencies ---
+node_modules/
+.pnpm-store/
+
+# --- Next.js / build output ---
+.next/
+out/
+build/
+dist/
+*.tsbuildinfo
+next-env.d.ts
+
+# --- Testing ---
+coverage/
+playwright-report/
+test-results/
+blob-report/
+.vitest/
+
+# --- Env & secrets ---
+.env
+.env.*
+!.env.example
+
+# --- Vercel ---
+.vercel/
+
+# --- Logs & OS/editor noise ---
+npm-debug.log*
+pnpm-debug.log*
+yarn-error.log*
+.DS_Store
+Thumbs.db
+*.log
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# --- HPC job outputs (if model prep is added later) ---
+hpc/logs/

@@ -1,0 +1,108 @@
+import { describe, expect, it } from "vitest";
+import { categories, tools } from "@/registry";
+import { detectIntent, normalizeQuery, parseSize } from "@/lib/search/intent";
+import { buildSearchDocs, createSearcher } from "@/lib/search/search";
+
+const search = createSearcher(buildSearchDocs(tools, categories));
+const top = (q: string, n = 1) => search(q, n).map((r) => r.doc.slug);
+
+/** Golden queries (plan §10.1): real phrasings → expected first result. Grows with every tool. */
+const GOLDEN: [query: string, slug: string][] = [
+  ["merge pdf", "merge-pdf"],
+  ["combine pdfs", "merge-pdf"],
+  ["join pdf files", "merge-pdf"],
+  ["pdf joiner", "merge-pdf"],
+  ["merge", "merge-pdf"],
+  ["pdf", "merge-pdf"],
+  ["compress image", "compress-image"],
+  ["reduce photo size", "compress-image"],
+  ["photo to 50kb", "compress-image"],
+  ["image under 100 kb", "compress-image"],
+  ["shrink jpg", "compress-image"],
+  ["compress png", "compress-image"],
+  ["comprss image", "compress-image"],
+  ["resize image", "resize-image"],
+  ["change photo dimensions", "resize-image"],
+  ["image resizer", "resize-image"],
+  ["json formatter", "json-formatter"],
+  ["beautify json", "json-formatter"],
+  ["validate json", "json-formatter"],
+  ["json formater", "json-formatter"],
+  ["json minify", "json-formatter"],
+  ["base64 decode", "base64-encode-decode"],
+  ["base64", "base64-encode-decode"],
+  ["b64", "base64-encode-decode"],
+  ["word count", "word-counter"],
+  ["character counter", "word-counter"],
+  ["count letters", "word-counter"],
+  ["reading time", "word-counter"],
+  ["uppercase", "case-converter"],
+  ["title case", "case-converter"],
+  ["camelcase", "case-converter"],
+  ["sentence case converter", "case-converter"],
+  ["percentage calculator", "percentage-calculator"],
+  ["marks percentage", "percentage-calculator"],
+  ["percentage increase", "percentage-calculator"],
+  ["emi", "emi-calculator"],
+  ["home loan emi", "emi-calculator"],
+  ["loan calculator", "emi-calculator"],
+  ["mortgage", "emi-calculator"],
+  ["cm to inches", "length-converter"],
+  ["feet to meters", "length-converter"],
+  ["km 2 miles", "length-converter"],
+  ["height converter", "length-converter"],
+  ["qr code", "qr-code-generator"],
+  ["url to qr", "qr-code-generator"],
+  ["qr maker", "qr-code-generator"],
+  ["strong password", "password-generator"],
+  ["random password generator", "password-generator"],
+  ["pasword generator", "password-generator"],
+];
+
+describe("golden search queries", () => {
+  it.each(GOLDEN)("%s → %s", (query, slug) => {
+    expect(top(query)[0]).toBe(slug);
+  });
+});
+
+describe("search intents", () => {
+  it("passes a size target to tools that accept it", () => {
+    const [first] = search("photo to 50kb");
+    expect(first.params).toEqual({ target: "50kb" });
+  });
+
+  it("passes unit pairs to the length converter", () => {
+    const [first] = search("cm to inches");
+    expect(first.params).toEqual({ from: "cm", to: "in" });
+  });
+
+  it("returns nothing for empty or meaningless queries", () => {
+    expect(search("")).toEqual([]);
+    expect(search("   ")).toEqual([]);
+  });
+
+  it("does not throw on odd input", () => {
+    expect(() => search("((([[[*+?")).not.toThrow();
+    expect(() => search("😀 emoji")).not.toThrow();
+  });
+});
+
+describe("query parsing", () => {
+  it("normalises arrows, x2y and extensions", () => {
+    expect(normalizeQuery("JSON → CSV")).toBe("json to csv");
+    expect(normalizeQuery("json2csv")).toBe("json to csv");
+    expect(normalizeQuery("convert .PDF")).toBe("convert pdf");
+  });
+
+  it("parses sizes", () => {
+    expect(parseSize("under 50 kb")).toEqual({ bytes: 51200, label: "50kb" });
+    expect(parseSize("1.5mb")).toEqual({ bytes: 1572864, label: "1.5mb" });
+    expect(parseSize("no size")).toBeUndefined();
+  });
+
+  it("detects format pairs only for known formats", () => {
+    const formats = new Set(["pdf", "jpg"]);
+    expect(detectIntent("pdf to jpg", formats).formatPair).toEqual({ from: "pdf", to: "jpg" });
+    expect(detectIntent("photo to friend", formats).formatPair).toBeUndefined();
+  });
+});
