@@ -91,8 +91,8 @@ export default function Calculator({ params, toolId }: ToolProps) {
         <div className="space-y-4" aria-live="polite">
           {big.length > 0 && (
             <dl className="grid gap-3 sm:grid-cols-2">
-              {big.map((s) => (
-                <div key={s.label} className="rounded-xl border bg-brand-soft/40 p-4">
+              {big.map((s, i) => (
+                <div key={`${s.label}-${i}`} className="rounded-xl border bg-brand-soft/40 p-4">
                   <dt className="text-sm text-muted-foreground">{s.label}</dt>
                   <dd
                     className={cn(
@@ -134,8 +134,8 @@ export default function Calculator({ params, toolId }: ToolProps) {
 
           {small.length > 0 && (
             <dl className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-              {small.map((s) => (
-                <div key={s.label} className="flex items-start justify-between gap-2 rounded-lg border p-3">
+              {small.map((s, i) => (
+                <div key={`${s.label}-${i}`} className="flex items-start justify-between gap-2 rounded-lg border p-3">
                   <div className="min-w-0">
                     <dt className="text-xs text-muted-foreground">{s.label}</dt>
                     <dd

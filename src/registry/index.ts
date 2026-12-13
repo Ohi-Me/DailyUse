@@ -5,6 +5,7 @@ import { calculatorTools2 } from "./tools/calculators-2";
 import { scienceTools } from "./tools/science";
 import { mathsTools } from "./tools/maths";
 import { universityTools } from "./tools/university";
+import { engineeringTools } from "./tools/engineering";
 import { converterTools } from "./tools/converters";
 import { developerTools } from "./tools/developer";
 import { imageBatchTools } from "./tools/image-tools";
@@ -33,6 +34,7 @@ const toolInputs = [
   ...scienceTools,
   ...mathsTools,
   ...universityTools,
+  ...engineeringTools,
   ...textBatch,
   ...textTools2,
   ...imageBatchTools,

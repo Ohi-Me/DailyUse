@@ -188,6 +188,11 @@ export const ICON_NAMES = [
   "Wind",
   "TestTubes",
   "Scan",
+  "Cog",
+  "Cpu",
+  "Construction",
+  "Wrench",
+  "Cable",
 
 ] as const;
 

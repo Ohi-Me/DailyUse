@@ -180,6 +180,11 @@ import {
   Wind,
   TestTubes,
   Scan,
+  Cog,
+  Cpu,
+  Construction,
+  Wrench,
+  Cable,
 
   type LucideIcon,
   type LucideProps,
@@ -232,6 +237,11 @@ const ICONS: Record<IconName, LucideIcon> = {
   Wind,
   TestTubes,
   Scan,
+  Cog,
+  Cpu,
+  Construction,
+  Wrench,
+  Cable,
 
   MessageCircle,
   Activity,
