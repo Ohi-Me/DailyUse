@@ -95,7 +95,7 @@ export const categoryInputs: CategoryInput[] = [
       "Accurate calculators for everyday maths: percentages, ratios, averages and more, each showing how the answer was worked out.",
     icon: "Calculator",
     hue: 220,
-    groups: ["Everyday", "Maths", "Business", "Home & energy", "Science", "Physics", "Chemistry"],
+    groups: ["Everyday", "Maths", "Business", "Home & energy", "Science", "Physics", "Chemistry", "Statistics"],
     order: 8,
   },
   {
