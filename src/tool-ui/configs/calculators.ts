@@ -1,4 +1,5 @@
 import { CALC_CONFIGS_2 } from "./calculators-2";
+import { CALC_CONFIGS_SCIENCE } from "./science";
 import { describe, attendance, parseInBase, parseNumberList, toBase } from "@/engines/calc/stats";
 import { contrastRatio, formatHsl, formatRgb, parseColor, round, toCmyk, toHex, toHsv, toOklch } from "@/engines/color/color";
 import {
@@ -707,4 +708,4 @@ function relative(seconds: number): string {
 }
 
 /** Every calculator config, by tool id. */
-export const CALC_CONFIGS: Record<string, CalcConfig> = { ...WAVE_1, ...CALC_CONFIGS_2 };
+export const CALC_CONFIGS: Record<string, CalcConfig> = { ...WAVE_1, ...CALC_CONFIGS_2, ...CALC_CONFIGS_SCIENCE };

@@ -12,6 +12,7 @@ export const TEMPLATE_TOOL_IDS = {
     "converters.data-transfer-rate", "converters.lakh-crore", "converters.typography", "converters.gold-weight",
   ],
   calc: [
+    "calculators.suvat", "calculators.projectile", "calculators.force", "calculators.kinetic-energy", "calculators.work-power", "calculators.lens-mirror", "calculators.snell", "calculators.resistors", "calculators.coulomb", "calculators.gravitation", "calculators.half-life", "calculators.density", "calculators.wave-speed", "calculators.pendulum", "calculators.specific-heat", "calculators.molar-mass", "calculators.moles", "calculators.molarity", "calculators.dilution", "calculators.ph", "calculators.ideal-gas", "calculators.gas-laws", "calculators.balance-equation",
     "finance.sip", "finance.compound-interest", "finance.simple-interest", "finance.fd", "finance.rd", "finance.ppf",
     "finance.cagr", "finance.inflation", "finance.gst", "calculators.discount", "calculators.tip", "business.profit-margin",
     "health.bmi", "health.calories", "health.body-fat", "health.ideal-weight", "health.due-date",

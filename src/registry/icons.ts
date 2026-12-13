@@ -177,6 +177,17 @@ export const ICON_NAMES = [
   "School",
   "Award",
   "LifeBuoy",
+  // wave3
+  "Atom",
+  "FlaskConical",
+  "Magnet",
+  "Orbit",
+  "Waves",
+  "Focus",
+  "Rocket",
+  "Wind",
+  "TestTubes",
+  "Scan",
 
 ] as const;
 
