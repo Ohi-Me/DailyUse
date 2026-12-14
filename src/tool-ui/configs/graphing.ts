@@ -7,25 +7,25 @@ import type { CalcConfig, CalcResult, CalcStat } from "../templates/calc-types";
 
 type NumberField = Extract<FieldDef, { kind: "number" }>;
 const numF = (id: string, label: string, def: string, extra: Partial<Omit<NumberField, "id" | "label" | "kind">> = {}): FieldDef => ({ id, label, kind: "number", default: def, ...extra });
-const textF = (id: string, label: string, def: string, hint?: string): FieldDef => ({ id, label, kind: "text", default: def, hint, mono: true, width: "full" } as FieldDef);
+export const textF = (id: string, label: string, def: string, hint?: string): FieldDef => ({ id, label, kind: "text", default: def, hint, mono: true, width: "full" } as FieldDef);
 const seg = (id: string, label: string, options: [string, string][], def?: string): FieldDef => ({
   id, label, kind: "segmented", default: def ?? options[0][0], options: options.map(([value, l]) => ({ value, label: l })),
 });
 
-const HINT = "Use x, + − * / ^, sin cos tan, sqrt, ln, log, abs, exp, pi, e. 2x and x(x+1) work. Angles are in radians.";
+export const HINT = "Use x, + − * / ^, sin cos tan, sqrt, ln, log, abs, exp, pi, e. 2x and x(x+1) work. Angles are in radians.";
 /** Short, readable number: up to 10 significant digits, no trailing zeros, scientific for very big or small values. */
 export const nice = (v: number) => {
   if (!Number.isFinite(v)) return Number.isNaN(v) ? "undefined" : v > 0 ? "∞" : "−∞";
   if (v !== 0 && (Math.abs(v) >= 1e12 || Math.abs(v) < 1e-6)) return v.toExponential(6).replace(/\.?0+e/, "e");
   return String(Number(v.toPrecision(10)));
 };
-const svgUrl = (svg: string) => `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
-const graph = (svg: string, label: string): CalcResult["preview"] => ({ style: { backgroundImage: svgUrl(svg), backgroundSize: "contain", backgroundRepeat: "no-repeat", backgroundPosition: "center", aspectRatio: "8 / 5", borderRadius: "0.5rem" }, text: label, wide: true });
-function tryCompile(src: string | undefined): { f?: (x: number) => number; error?: string } {
+export const svgUrl = (svg: string) => `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
+export const graph = (svg: string, label: string): CalcResult["preview"] => ({ style: { backgroundImage: svgUrl(svg), backgroundSize: "contain", backgroundRepeat: "no-repeat", backgroundPosition: "center", aspectRatio: "8 / 5", borderRadius: "0.5rem" }, text: label, wide: true });
+export function tryCompile(src: string | undefined): { f?: (x: number) => number; error?: string } {
   if (!src?.trim()) return {};
   try { return { f: compile(src) }; } catch (e) { return { error: e instanceof ExprError ? e.message : "Can't read that expression." }; }
 }
-const COLORS = ["#2563eb", "#e11d48", "#16a34a"];
+export const COLORS = ["#2563eb", "#e11d48", "#16a34a"];
 
 export const CALC_CONFIGS_GRAPHING: Record<string, CalcConfig> = {
   "calculators.graph-plotter": {

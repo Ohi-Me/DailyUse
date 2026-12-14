@@ -1,6 +1,6 @@
 # DailyUse tools
 
-**536 tools** in 23 categories. Every tool runs in the browser; nothing is uploaded.
+**543 tools** in 23 categories. Every tool runs in the browser; nothing is uploaded.
 Each tool lives at `/<slug>` and each category at `/<category-slug>`.
 
 _Generated from the registry by `tests/unit/tools-md.test.ts`; don't edit by hand._
@@ -16,7 +16,7 @@ _Generated from the registry by `tests/unit/tools-md.test.ts`; don't edit by han
 | [Text & Writing](#text-writing) | 36 | `/text` |
 | [Developer](#developer) | 30 | `/developer` |
 | [Security & Privacy](#security-privacy) | 9 | `/security` |
-| [Calculators](#calculators) | 134 | `/calculators` |
+| [Calculators](#calculators) | 141 | `/calculators` |
 | [Finance & Money](#finance-money) | 36 | `/finance` |
 | [Health & Fitness](#health-fitness) | 30 | `/health` |
 | [Date & Time](#date-time) | 15 | `/date-time` |
@@ -373,7 +373,7 @@ Passwords, hashes, encryption and metadata removal. (9 tools)
 
 ## Calculators
 
-Everyday, maths and business calculators with clear workings. (134 tools)
+Everyday, maths and business calculators with clear workings. (141 tools)
 
 ### Everyday
 
@@ -396,9 +396,12 @@ Everyday, maths and business calculators with clear workings. (134 tools)
 
 | Tool | Slug | What it does |
 | --- | --- | --- |
+| Arc Length Calculator | `arc-length-calculator` | Length of a curve y = f(x) between two x values, compared with the straight-line distance. |
+| Area Between Curves Calculator | `area-between-curves-calculator` | Find the area enclosed between two curves, with crossing points found for you and the region shaded. |
 | Area Calculator | `area-calculator` | Area and perimeter of squares, rectangles, triangles, circles, trapeziums, rhombuses, ellipses and sectors. |
 | Arithmetic Progression (AP) Calculator | `arithmetic-progression-calculator` | nth term and sum of an AP, the first terms, and whether a number belongs to it. |
 | Average Calculator | `average-calculator` | Mean, median, mode, range and standard deviation of a list of numbers. |
+| Average Rate of Change Calculator | `average-rate-of-change-calculator` | Average rate of change of a function between two points, the secant line and the mean value theorem point. |
 | Binomial Expansion Calculator | `binomial-expansion-calculator` | Expand (ax + by)ⁿ with every term and coefficient, using Pascal's triangle values. |
 | Circle Calculator | `circle-calculator` | From a radius, diameter, circumference or area, find all the other circle measurements. |
 | Complex Number Calculator | `complex-number-calculator` | Add, subtract, multiply, divide and raise complex numbers to powers, with modulus, argument and polar form. |
@@ -418,12 +421,16 @@ Everyday, maths and business calculators with clear workings. (134 tools)
 | Long Division Calculator with Steps | `long-division-calculator` | Quotient, remainder and step-by-step long division, plus the decimal with any repeating digits marked. |
 | Matrix Calculator | `matrix-calculator` | Determinant, inverse, transpose, rank, A², and A × B, A + B, A − B for matrices of any size. |
 | Modulo Calculator (a mod n) | `modulo-calculator` | Find a mod n, the quotient and remainder, with the different rules languages use for negative numbers. |
+| Newton's Method Calculator (Step by Step) | `newtons-method-calculator` | Find a root with Newton–Raphson iteration and see every step in a table. |
+| Parametric Equation Grapher | `parametric-equation-grapher` | Plot parametric curves x(t), y(t) with true proportions, start and end points and the curve length. |
 | Percentage Error Calculator | `percentage-error-calculator` | Absolute, relative and percentage error between a measured value and the true value. |
 | Permutation & Combination Calculator | `permutation-combination-calculator` | nPr and nCr, with or without repetition, as exact whole numbers however large. |
+| Polar Graph Plotter | `polar-graph-plotter` | Draw polar curves r(θ) like roses, cardioids and spirals, with the area swept and curve length. |
 | Prime Checker & Factorisation | `prime-factorization-calculator` | Check whether a number is prime and break it into prime factors, with its divisor count and nearest primes. |
 | Probability Calculator (Two Events) | `probability-calculator` | P(A and B), P(A or B), conditional probability and more, for independent, exclusive or overlapping events. |
 | Quadratic Equation Solver | `quadratic-equation-solver` | Solve ax² + bx + c = 0 for real or complex roots, with the discriminant and vertex. |
 | Ratio & Proportion Calculator | `ratio-calculator` | Solve A : B = C : x for the missing value, or reduce any ratio to its simplest form. |
+| Riemann Sum Calculator (with Graph) | `riemann-sum-calculator` | Left, right, midpoint and trapezoid sums with the rectangles drawn, compared with the exact integral. |
 | Sample Size Calculator | `sample-size-calculator` | How many survey responses you need for a confidence level and margin of error, for any population. |
 | Scientific Notation & Significant Figures | `scientific-notation-converter` | Convert to scientific, E and engineering notation, count significant figures and round to any number of them. |
 | Section Formula & Midpoint | `section-formula-calculator` | The point dividing a line segment in a ratio m : n, internally or externally, with the midpoint and length. |

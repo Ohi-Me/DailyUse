@@ -176,40 +176,57 @@ export function roots(f: (x: number) => number, a: number, b: number, steps = 40
   return out.filter((r, i) => i === 0 || Math.abs(r - out[i - 1]) > h / 2);
 }
 
-/** Sample a function and draw it as a standalone SVG (returned as a string) with axes and grid. */
+export interface Series { pts: (readonly [number, number])[]; color: string; fill?: boolean; dot?: boolean }
+
+/** Sample functions of x and draw them as a standalone SVG with axes and grid. */
 export function plotSvg(fs: { f: (x: number) => number; color: string }[], x0: number, x1: number, yRange?: [number, number], w = 640, h = 400): { svg: string; y0: number; y1: number } {
   const N = 600;
-  const samples = fs.map(({ f }) => Array.from({ length: N + 1 }, (_, i) => { const x = x0 + ((x1 - x0) * i) / N; return [x, f(x)] as const; }));
-  let y0: number, y1: number;
-  if (yRange) [y0, y1] = yRange;
-  else {
-    const ys = samples.flat().map(([, y]) => y).filter(Number.isFinite).sort((a, b) => a - b);
-    if (!ys.length) { y0 = -1; y1 = 1; }
-    else { y0 = ys[Math.floor(ys.length * 0.02)]; y1 = ys[Math.ceil(ys.length * 0.98) - 1]; }
-    if (y1 - y0 < 1e-9) { y0 -= 1; y1 += 1; }
-    const pad = (y1 - y0) * 0.08; y0 -= pad; y1 += pad;
+  const series = fs.map(({ f, color }) => ({ color, pts: Array.from({ length: N + 1 }, (_, i) => { const x = x0 + ((x1 - x0) * i) / N; return [x, f(x)] as const; }) }));
+  return plotSeriesSvg(series, [x0, x1], yRange, w, h);
+}
+
+/** Draw point series (curves, filled polygons, dots) as an SVG. Ranges default to the data, robust to spikes. */
+export function plotSeriesSvg(series: Series[], xRange?: [number, number], yRange?: [number, number], w = 640, h = 400, equal = false): { svg: string; y0: number; y1: number } {
+  const finite = (sel: (p: readonly [number, number]) => number) => series.flatMap((s) => s.pts.map(sel)).filter(Number.isFinite).sort((a, b) => a - b);
+  const robust = (v: number[]): [number, number] => {
+    if (!v.length) return [-1, 1];
+    let lo = v[Math.floor(v.length * 0.02)], hi = v[Math.ceil(v.length * 0.98) - 1];
+    if (v.length < 50) { lo = v[0]; hi = v[v.length - 1]; }
+    if (hi - lo < 1e-9) { lo -= 1; hi += 1; }
+    const pad = (hi - lo) * 0.08;
+    return [lo - pad, hi + pad];
+  };
+  let [x0, x1] = xRange ?? robust(finite((p) => p[0]));
+  let [y0, y1] = yRange ?? robust(finite((p) => p[1]));
+  if (equal) {
+    // Same scale on both axes (circles look round): grow the narrower range.
+    const sx = (x1 - x0) / w, sy = (y1 - y0) / h;
+    if (sx > sy) { const c = (y0 + y1) / 2, half = (sx * h) / 2; y0 = c - half; y1 = c + half; }
+    else { const c = (x0 + x1) / 2, half = (sy * w) / 2; x0 = c - half; x1 = c + half; }
   }
   const X = (x: number) => ((x - x0) / (x1 - x0)) * w, Y = (y: number) => h - ((y - y0) / (y1 - y0)) * h;
   const step = (span: number) => { const raw = span / 8, p = 10 ** Math.floor(Math.log10(raw)), m = raw / p; return (m < 1.5 ? 1 : m < 3.5 ? 2 : m < 7.5 ? 5 : 10) * p; };
   const grid: string[] = [];
-  const fmtTick = (v: number) => String(Number(v.toPrecision(6)));
+  const fmtTick = (v: number, st: number) => String(Number((Math.round(v / st) * st).toPrecision(6)));
   const sx = step(x1 - x0), sy = step(y1 - y0);
-  for (let gx = Math.ceil(x0 / sx) * sx; gx <= x1; gx += sx) grid.push(`<line x1="${X(gx).toFixed(1)}" y1="0" x2="${X(gx).toFixed(1)}" y2="${h}" stroke="#94a3b8" stroke-opacity=".25"/><text x="${(X(gx) + 3).toFixed(1)}" y="${Math.min(h - 4, Math.max(12, Y(0) + 13)).toFixed(1)}" font-size="11" fill="#64748b">${fmtTick(gx)}</text>`);
-  for (let gy = Math.ceil(y0 / sy) * sy; gy <= y1; gy += sy) grid.push(`<line x1="0" y1="${Y(gy).toFixed(1)}" x2="${w}" y2="${Y(gy).toFixed(1)}" stroke="#94a3b8" stroke-opacity=".25"/><text x="${(Math.min(w - 40, Math.max(3, X(0) + 4))).toFixed(1)}" y="${(Y(gy) - 3).toFixed(1)}" font-size="11" fill="#64748b">${fmtTick(gy)}</text>`);
+  for (let gx = Math.ceil(x0 / sx) * sx; gx <= x1; gx += sx) grid.push(`<line x1="${X(gx).toFixed(1)}" y1="0" x2="${X(gx).toFixed(1)}" y2="${h}" stroke="#94a3b8" stroke-opacity=".25"/><text x="${(X(gx) + 3).toFixed(1)}" y="${Math.min(h - 4, Math.max(12, Y(0) + 13)).toFixed(1)}" font-size="11" fill="#64748b">${fmtTick(gx, sx)}</text>`);
+  for (let gy = Math.ceil(y0 / sy) * sy; gy <= y1; gy += sy) grid.push(`<line x1="0" y1="${Y(gy).toFixed(1)}" x2="${w}" y2="${Y(gy).toFixed(1)}" stroke="#94a3b8" stroke-opacity=".25"/><text x="${(Math.min(w - 40, Math.max(3, X(0) + 4))).toFixed(1)}" y="${(Y(gy) - 3).toFixed(1)}" font-size="11" fill="#64748b">${fmtTick(gy, sy)}</text>`);
   const axes = `${x0 <= 0 && x1 >= 0 ? `<line x1="${X(0).toFixed(1)}" y1="0" x2="${X(0).toFixed(1)}" y2="${h}" stroke="#64748b"/>` : ""}${y0 <= 0 && y1 >= 0 ? `<line x1="0" y1="${Y(0).toFixed(1)}" x2="${w}" y2="${Y(0).toFixed(1)}" stroke="#64748b"/>` : ""}`;
-  const paths = samples.map((pts, k) => {
+  const shapes = series.map((sr) => {
+    if (sr.dot) return sr.pts.filter(([x, y]) => Number.isFinite(x) && Number.isFinite(y)).map(([x, y]) => `<circle cx="${X(x).toFixed(1)}" cy="${Y(y).toFixed(1)}" r="4" fill="${sr.color}"/>`).join("");
+    if (sr.fill) return `<polygon points="${sr.pts.filter(([x, y]) => Number.isFinite(x) && Number.isFinite(y)).map(([x, y]) => `${X(x).toFixed(1)},${Y(Math.max(y0 - (y1 - y0), Math.min(y1 + (y1 - y0), y))).toFixed(1)}`).join(" ")}" fill="${sr.color}" fill-opacity=".28" stroke="${sr.color}" stroke-opacity=".7" stroke-width="1"/>`;
     let d = "", pen = false;
-    for (let i = 0; i < pts.length; i++) {
-      const [x, y] = pts[i];
-      const ok = Number.isFinite(y) && y > y0 - (y1 - y0) * 4 && y < y1 + (y1 - y0) * 4;
+    for (let i = 0; i < sr.pts.length; i++) {
+      const [x, y] = sr.pts[i];
+      const ok = Number.isFinite(x) && Number.isFinite(y) && y > y0 - (y1 - y0) * 4 && y < y1 + (y1 - y0) * 4;
       // Lift the pen across asymptotes: a jump bigger than the whole view between neighbours.
-      const jump = i > 0 && Number.isFinite(pts[i - 1][1]) && Math.abs(y - pts[i - 1][1]) > (y1 - y0) * 1.5;
+      const jump = i > 0 && Number.isFinite(sr.pts[i - 1][1]) && Math.abs(y - sr.pts[i - 1][1]) > (y1 - y0) * 1.5;
       if (!ok || jump) { pen = false; if (!ok) continue; }
       d += `${pen ? "L" : "M"}${X(x).toFixed(1)} ${Y(y).toFixed(1)}`;
       pen = true;
     }
-    return `<path d="${d}" fill="none" stroke="${fs[k].color}" stroke-width="2.25" stroke-linejoin="round"/>`;
+    return `<path d="${d}" fill="none" stroke="${sr.color}" stroke-width="2.25" stroke-linejoin="round"/>`;
   });
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}"><rect width="${w}" height="${h}" fill="#ffffff"/>${grid.join("")}${axes}${paths.join("")}</svg>`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}"><rect width="${w}" height="${h}" fill="#ffffff"/>${grid.join("")}${axes}${shapes.join("")}</svg>`;
   return { svg, y0, y1 };
 }
