@@ -26,7 +26,7 @@ describe("registry", () => {
     expect(resolveSlug("merge-pdf")).toMatchObject({ kind: "tool" });
     expect(resolveSlug("pdf")).toMatchObject({ kind: "category" });
     expect(resolveSlug("does-not-exist")).toBeUndefined();
-    expect(resolveSlug("audio")).toBeUndefined(); // no live audio tools yet
+    expect(resolveSlug("audio")).toMatchObject({ kind: "category" });
   });
 
   it("keeps all 12 Phase 1 pilot tools", () => {
@@ -47,6 +47,14 @@ describe("registry", () => {
         "word-counter",
         ]),
     );
+  });
+
+  it("never repeats an FAQ question within a tool (React keys and FAQ schema)", () => {
+    const dupes = allTools.flatMap((t) => {
+      const qs = t.faqs.map((f) => f.q.trim().toLowerCase());
+      return qs.filter((q, i) => qs.indexOf(q) !== i).map((q) => `${t.id}: ${q}`);
+    });
+    expect(dupes).toEqual([]);
   });
 
   it("gives every tool a unique SEO title within 70 characters", () => {

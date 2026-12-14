@@ -11,6 +11,7 @@ const csp = [
   `script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'${isDev ? " 'unsafe-eval'" : ""}`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' blob: data:",
+  "media-src 'self' blob: data:",
   "font-src 'self'",
   `connect-src 'self'${isDev ? " ws:" : ""}`,
   "worker-src 'self' blob:",

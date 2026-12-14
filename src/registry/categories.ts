@@ -176,6 +176,7 @@ export const categoryInputs: CategoryInput[] = [
     description: "Audio tools to trim, convert, normalise and record sound without uploading your files.",
     icon: "AudioLines",
     hue: 285,
+    groups: ["Edit", "Convert", "Generate"],
     order: 15,
   },
   {
@@ -186,6 +187,7 @@ export const categoryInputs: CategoryInput[] = [
     description: "Video tools to trim, compress and convert clips and make GIFs, processed on your device.",
     icon: "Video",
     hue: 0,
+    groups: ["Convert", "Extract"],
     order: 16,
   },
   {

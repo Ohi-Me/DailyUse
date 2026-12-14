@@ -13,7 +13,7 @@ const tool = (
     output: { kind: o.outKind ?? "file", formats: o.out ?? [] }, presets: [], faq: [faq], related, seoTitle: o.seoTitle, addedAt: "2026-12-14",
   });
 
-const LOCAL: [string, string] = ["Are my files uploaded?", "No. Everything happens in your browser, so even large or private files never leave your device."];
+const LOCAL: [string, string] = ["Is there a file size limit?", "There is no upload cap because nothing is uploaded. Files of 1 GB or more work on most computers; very large files depend on your device's memory."];
 
 export const filesTools: ToolInput[] = [
   tool("files.zip-files", "zip-files", "Create ZIP File", "Archives", "FolderArchive", 62,

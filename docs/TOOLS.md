@@ -1,6 +1,6 @@
 # DailyUse tools
 
-**413 tools** in 20 categories. Every tool runs in the browser; nothing is uploaded.
+**433 tools** in 22 categories. Every tool runs in the browser; nothing is uploaded.
 Each tool lives at `/<slug>` and each category at `/<category-slug>`.
 
 _Generated from the registry by `tests/unit/tools-md.test.ts`; don't edit by hand._
@@ -10,7 +10,7 @@ _Generated from the registry by `tests/unit/tools-md.test.ts`; don't edit by han
 | Category | Tools | Page |
 | --- | ---: | --- |
 | [PDF](#pdf) | 36 | `/pdf` |
-| [Image](#image) | 34 | `/image` |
+| [Image](#image) | 35 | `/image` |
 | [Documents](#documents) | 17 | `/document` |
 | [Data & Spreadsheets](#data-spreadsheets) | 5 | `/data` |
 | [Text & Writing](#text-writing) | 26 | `/text` |
@@ -23,6 +23,8 @@ _Generated from the registry by `tests/unit/tools-md.test.ts`; don't edit by han
 | [Unit Converters](#unit-converters) | 24 | `/converters` |
 | [QR & Barcode](#qr-barcode) | 6 | `/qr-barcode` |
 | [Color & Design](#color-design) | 2 | `/color-design` |
+| [Audio](#audio) | 14 | `/audio` |
+| [Video](#video) | 5 | `/video` |
 | [Education & Learning](#education-learning) | 9 | `/education` |
 | [Business & Career](#business-career) | 1 | `/business` |
 | [Web, SEO & Social](#web-seo-social) | 5 | `/web-seo` |
@@ -97,7 +99,7 @@ Merge, split, compress, convert and secure PDFs on your device. (36 tools)
 
 ## Image
 
-Compress, resize, convert and edit photos without uploading them. (34 tools)
+Compress, resize, convert and edit photos without uploading them. (35 tools)
 
 ### Optimise
 
@@ -122,6 +124,7 @@ Compress, resize, convert and edit photos without uploading them. (34 tools)
 | Convert Images to PNG | `convert-to-png` | Convert JPG, WebP, AVIF, GIF, BMP and SVG images to lossless PNG, in bulk. |
 | Convert Images to WebP | `convert-to-webp` | Convert JPG and PNG images to WebP, usually 25–35% smaller at the same quality. |
 | Favicon Generator | `favicon-generator` | Make favicon.ico, Apple touch and Android icons plus a web manifest from one logo, with the HTML tags. |
+| GIF Maker (Images to GIF) | `gif-maker` | Make an animated GIF from photos or frames, with timing, size and looping options. |
 | Image to Base64 | `image-to-base64` | Turn images into Base64 data URIs, CSS backgrounds or HTML img tags for embedding in code and emails. |
 | JPG to PNG Converter | `jpg-to-png` | Convert JPG photos to lossless PNG images, in bulk. |
 | PNG to JPG Converter | `png-to-jpg` | Convert PNG images to smaller JPG files, in bulk, without uploading them. |
@@ -678,6 +681,58 @@ Palettes, contrast checks, gradients and CSS helpers. (2 tools)
 | --- | --- | --- |
 | Color Contrast Checker | `contrast-checker` | Check text and background colours against WCAG 2.2 AA and AAA contrast rules. |
 | Color Converter | `color-converter` | Convert colours between HEX, RGB, HSL, HSV, CMYK and OKLCH, with a colour picker. |
+
+## Audio
+
+Trim, convert and record audio in your browser. (14 tools)
+
+### Edit
+
+| Tool | Slug | What it does |
+| --- | --- | --- |
+| Change Audio Speed (Speed Up / Slow Down) | `change-audio-speed` | Speed up or slow down audio from 0.25× to 4×, with the pitch moving like a tape: nightcore or slowed. |
+| Change Audio Volume | `change-audio-volume` | Make audio louder or quieter by a set number of decibels. |
+| Fade In / Fade Out Audio | `fade-audio` | Add a smooth fade in at the start and fade out at the end of any audio. |
+| Merge Audio Files | `merge-audio` | Join songs and recordings into one file in any order, with optional gaps and fades. |
+| Normalize Audio | `normalize-audio` | Bring audio up to a target peak level so quiet recordings are as loud as possible without clipping. |
+| Remove Silence from Audio | `remove-silence-from-audio` | Cut dead air from the start and end of recordings and shorten long pauses in voice notes and podcasts. |
+| Reverse Audio | `reverse-audio` | Play any audio backwards: hidden messages, sound effects and fun. |
+| Trim Audio & Ringtone Cutter | `trim-audio` | Cut a clip from any song or recording by start and end time, with optional fades: great for ringtones. |
+
+### Convert
+
+| Tool | Slug | What it does |
+| --- | --- | --- |
+| Audio File Info & Loudness | `audio-info` | Length, channels, sample rate, bitrate, peak and loudness of audio files. |
+| Audio to WAV Converter | `audio-to-wav` | Convert MP3, M4A, OGG, FLAC and more to WAV, with sample rate, channel and bit-depth choices. |
+| Stereo to Mono & Channel Tool | `stereo-to-mono` | Mix stereo to mono, keep one side, swap left and right, or turn mono into stereo. |
+
+### Generate
+
+| Tool | Slug | What it does |
+| --- | --- | --- |
+| Audio Waveform Image | `audio-waveform-image` | Turn a song or podcast into a waveform or bar image in your colours, for artwork and videos. |
+| Tone Generator (Frequency) | `tone-generator` | Generate sine, square, triangle or sawtooth tones at any frequency to test speakers or tune. |
+| White, Pink & Brown Noise Generator | `white-noise-generator` | Make white, pink or brown noise of any length to download, for sleep, focus or masking sound. |
+
+## Video
+
+Trim, compress and convert video, and make GIFs. (5 tools)
+
+### Convert
+
+| Tool | Slug | What it does |
+| --- | --- | --- |
+| Extract Audio from Video | `extract-audio-from-video` | Save the soundtrack of an MP4, WebM or MOV video as an audio file. |
+| Video to GIF | `video-to-gif` | Turn a part of a video into an animated GIF with your choice of length, frame rate and size. |
+
+### Extract
+
+| Tool | Slug | What it does |
+| --- | --- | --- |
+| Video Frame Extractor | `video-frame-extractor` | Save stills from a video at full resolution: one frame, a frame every few seconds or a set number. |
+| Video Info (Resolution, Length) | `video-info` | Resolution, aspect ratio, length, size and bitrate of video files. |
+| Video Thumbnail Sheet | `video-contact-sheet` | One image with a grid of evenly spaced thumbnails and timestamps: a preview of a whole video. |
 
 ## Education & Learning
 
