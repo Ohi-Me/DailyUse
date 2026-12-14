@@ -47,3 +47,6 @@ Thumbs.db
 
 # --- HPC job outputs (if model prep is added later) ---
 hpc/logs/
+
+# --- Copied pdf.js assets (scripts/copy-pdfjs.mjs) ---
+public/pdfjs/

@@ -107,6 +107,7 @@ export const TEMPLATE_TOOL_IDS = {
     "qr-barcode.email-qr",
   ],
   file: [
+    "pdf.to-images", "pdf.to-long-image", "pdf.to-text", "pdf.word-count", "pdf.compare", "pdf.compress", "pdf.grayscale", "pdf.dark-mode", "pdf.scan-effect", "pdf.remove-blank-pages", "pdf.extract-images",
     "pdf.split", "pdf.extract-pages", "pdf.delete-pages", "pdf.reorder-pages", "pdf.reverse", "pdf.rotate", "pdf.insert-blank-pages", "pdf.alternate-mix", "pdf.n-up", "pdf.booklet", "pdf.crop", "pdf.resize-pages", "pdf.add-margins", "pdf.split-in-half", "pdf.page-numbers", "pdf.watermark", "pdf.header-footer", "pdf.bates-numbering", "pdf.add-image", "pdf.flatten", "pdf.edit-metadata", "pdf.remove-hidden-data", "pdf.images-to-pdf", "pdf.info",
   ],
 } as const;

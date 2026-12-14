@@ -1,7 +1,9 @@
 import type { FileToolConfig } from "../templates/file-types";
 import { FILE_CONFIGS_PDF } from "./files-pdf";
+import { FILE_CONFIGS_PDFJS } from "./files-pdfjs";
 
 /** Every tool served by the shared file template (templates/file-tool.tsx), keyed by registry id. */
 export const FILE_CONFIGS: Record<string, FileToolConfig> = {
   ...FILE_CONFIGS_PDF,
+  ...FILE_CONFIGS_PDFJS,
 };
