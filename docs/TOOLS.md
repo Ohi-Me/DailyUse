@@ -1,6 +1,6 @@
 # DailyUse tools
 
-**543 tools** in 23 categories. Every tool runs in the browser; nothing is uploaded.
+**550 tools** in 23 categories. Every tool runs in the browser; nothing is uploaded.
 Each tool lives at `/<slug>` and each category at `/<category-slug>`.
 
 _Generated from the registry by `tests/unit/tools-md.test.ts`; don't edit by hand._
@@ -14,7 +14,7 @@ _Generated from the registry by `tests/unit/tools-md.test.ts`; don't edit by han
 | [Documents](#documents) | 17 | `/document` |
 | [Data & Spreadsheets](#data-spreadsheets) | 12 | `/data` |
 | [Text & Writing](#text-writing) | 36 | `/text` |
-| [Developer](#developer) | 30 | `/developer` |
+| [Developer](#developer) | 36 | `/developer` |
 | [Security & Privacy](#security-privacy) | 9 | `/security` |
 | [Calculators](#calculators) | 141 | `/calculators` |
 | [Finance & Money](#finance-money) | 36 | `/finance` |
@@ -28,7 +28,7 @@ _Generated from the registry by `tests/unit/tools-md.test.ts`; don't edit by han
 | [Productivity](#productivity) | 7 | `/productivity` |
 | [Education & Learning](#education-learning) | 14 | `/education` |
 | [Business & Career](#business-career) | 12 | `/business` |
-| [Web, SEO & Social](#web-seo-social) | 11 | `/web-seo` |
+| [Web, SEO & Social](#web-seo-social) | 12 | `/web-seo` |
 | [Language & Unicode](#language-unicode) | 6 | `/language` |
 | [Random & Fun](#random-fun) | 13 | `/fun` |
 | [Files & Archives](#files-archives) | 15 | `/files` |
@@ -281,7 +281,7 @@ Count, clean, compare and change the case of text. (36 tools)
 
 ## Developer
 
-Format, validate, encode and convert code and data. (30 tools)
+Format, validate, encode and convert code and data. (36 tools)
 
 ### Format
 
@@ -317,9 +317,14 @@ Format, validate, encode and convert code and data. (30 tools)
 | Chmod Calculator | `chmod-calculator` | Convert Unix file permissions between 755-style numbers and rwxr-xr-x letters, including setuid, setgid and sticky bits. |
 | Cron Expression Explainer | `cron-expression-explainer` | Explain cron schedules in plain English, one expression per line. |
 | CSV to JSON Converter | `csv-to-json` | Convert CSV to a JSON array, with quoted fields, custom delimiters and number detection. |
+| curl to fetch / Python Converter | `curl-to-fetch` | Convert a curl command into JavaScript fetch or Python requests code, with headers, body and auth. |
+| HTTP Status Codes Lookup | `http-status-codes` | Look up any HTTP status code or search by meaning: 200, 301, 404, 429, 503 and the rest, in plain words. |
 | IP Subnet Calculator | `ip-subnet-calculator` | Network, broadcast, host range, mask and wildcard for any IPv4 address and prefix (CIDR). |
 | JSON to CSV Converter | `json-to-csv` | Convert a JSON array to CSV for Excel or Google Sheets, flattening nested objects. |
+| MIME Type Lookup | `mime-type-lookup` | Find the MIME type for a file extension, or the extensions for a MIME type, for Content-Type headers. |
 | Number Base Converter | `number-base-converter` | Convert between binary, octal, decimal, hexadecimal and any base up to 36, for numbers of any size. |
+| Port Numbers Lookup (TCP/UDP) | `port-number-lookup` | Which service uses a port: 22, 443, 3306, 5432, 6379 and more, or find the port for a service. |
+| Semver Range Checker | `semver-range-checker` | Check which versions match an npm-style range like ^1.2.0, ~2.3 or >=1 <2, and see what the range means. |
 | Unix Timestamp Converter | `unix-timestamp-converter` | Convert Unix epoch seconds or milliseconds to a readable date, and a date back to a timestamp. |
 | User Agent Parser | `user-agent-parser` | Read the browser, version, operating system, device type and engine from a user-agent string. |
 | YAML ↔ JSON Converter | `yaml-to-json` | Convert YAML to JSON and JSON to YAML, with clear error messages. |
@@ -330,6 +335,7 @@ Format, validate, encode and convert code and data. (30 tools)
 | --- | --- | --- |
 | .gitignore Generator | `gitignore-generator` | Build a .gitignore for Node, Python, Java, Go, Rust, Android, iOS, Unity and editors in one go. |
 | JSON to TypeScript | `json-to-typescript` | Generate TypeScript interfaces from a JSON sample, with optional fields detected. |
+| ULID Generator & Decoder | `ulid-generator` | Generate sortable ULIDs in bulk with a secure random source, or read the timestamp inside a ULID. |
 | UUID Generator | `uuid-generator` | Generate random v4 or time-ordered v7 UUIDs in bulk. |
 
 ### Other
@@ -870,7 +876,7 @@ Invoices, quotes, resumes and signatures. (12 tools)
 
 ## Web, SEO & Social
 
-Meta tags, robots.txt, sitemaps and social sizes. (11 tools)
+Meta tags, robots.txt, sitemaps and social sizes. (12 tools)
 
 | Tool | Slug | What it does |
 | --- | --- | --- |
@@ -879,6 +885,7 @@ Meta tags, robots.txt, sitemaps and social sizes. (11 tools)
 | Google SERP Snippet Preview | `serp-preview-tool` | Preview how your title and meta description look in Google results, with pixel-width checks. |
 | Hreflang Tag Generator | `hreflang-tag-generator` | Generate hreflang link tags or sitemap entries for every language version of a page, with x-default. |
 | Keyword Density Checker | `keyword-density-checker` | Find the most used words and 2–3 word phrases in your page text and the density of a focus keyword. |
+| Link Cleaner (Remove Tracking from URLs) | `url-tracking-remover` | Strip utm_, fbclid, gclid and other trackers from links, unwrap redirect links and shorten Amazon links. |
 | Meta Tag Generator | `meta-tag-generator` | Generate title, description, canonical, robots and theme-colour tags for your page, with length checks. |
 | Open Graph Tag Generator | `open-graph-generator` | Create Open Graph and X card tags so links show a title, description and image when shared. |
 | Robots.txt Generator | `robots-txt-generator` | Build a robots.txt that allows or blocks crawlers, hides private paths, lists your sitemap and can block AI crawlers. |
