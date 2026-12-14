@@ -111,7 +111,7 @@ export default function TextTool({ params, toolId }: ToolProps) {
             {result.error}
           </p>
         ) : result && !empty ? (
-          <Output result={result} config={{ label: config.outputLabel, mono: config.mono }} file={`${name}.${config.extension ?? "txt"}`} />
+          <Output result={result} config={{ label: config.outputLabel, mono: config.mono }} file={`${name}.${result.extension ?? config.extension ?? "txt"}`} />
         ) : null}
       </div>
     </div>

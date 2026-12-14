@@ -15,7 +15,7 @@ import { filesTools } from "./tools/files-tools";
 import { mediaTools } from "./tools/media-tools";
 import { everydayTools } from "./tools/everyday-tools";
 import { textExtraTools } from "./tools/text-extra-tools";
-import { dataDevTools, funRandomTools, webSeoTools } from "./tools/data-dev-tools";
+import { dataDevTools, funRandomTools, subtitleCiteTools, webSeoTools } from "./tools/data-dev-tools";
 import { businessTools, graphingTools, householdTools } from "./tools/household-tools";
 import { designTools } from "./tools/design-tools";
 import { converterTools } from "./tools/converters";
@@ -59,6 +59,7 @@ const toolInputs = [
   ...dataDevTools,
   ...webSeoTools,
   ...funRandomTools,
+  ...subtitleCiteTools,
   ...householdTools,
   ...businessTools,
   ...graphingTools,

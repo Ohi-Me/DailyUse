@@ -16,6 +16,8 @@ export interface TextResult {
   meter?: { score: number; label: string };
   error?: string;
   note?: string;
+  /** Overrides the config's download extension for this result (e.g. the chosen subtitle format). */
+  extension?: string;
 }
 
 export interface TextConfig {

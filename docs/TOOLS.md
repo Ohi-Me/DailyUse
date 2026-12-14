@@ -1,6 +1,6 @@
 # DailyUse tools
 
-**528 tools** in 23 categories. Every tool runs in the browser; nothing is uploaded.
+**536 tools** in 23 categories. Every tool runs in the browser; nothing is uploaded.
 Each tool lives at `/<slug>` and each category at `/<category-slug>`.
 
 _Generated from the registry by `tests/unit/tools-md.test.ts`; don't edit by hand._
@@ -24,9 +24,9 @@ _Generated from the registry by `tests/unit/tools-md.test.ts`; don't edit by han
 | [QR & Barcode](#qr-barcode) | 6 | `/qr-barcode` |
 | [Color & Design](#color-design) | 13 | `/color-design` |
 | [Audio](#audio) | 14 | `/audio` |
-| [Video](#video) | 5 | `/video` |
+| [Video](#video) | 11 | `/video` |
 | [Productivity](#productivity) | 7 | `/productivity` |
-| [Education & Learning](#education-learning) | 12 | `/education` |
+| [Education & Learning](#education-learning) | 14 | `/education` |
 | [Business & Career](#business-career) | 12 | `/business` |
 | [Web, SEO & Social](#web-seo-social) | 11 | `/web-seo` |
 | [Language & Unicode](#language-unicode) | 6 | `/language` |
@@ -784,19 +784,25 @@ Trim, convert and record audio in your browser. (14 tools)
 
 ## Video
 
-Trim, compress and convert video, and make GIFs. (5 tools)
+Trim, compress and convert video, and make GIFs. (11 tools)
 
 ### Convert
 
 | Tool | Slug | What it does |
 | --- | --- | --- |
+| Bilingual Subtitles (Merge Two Languages) | `bilingual-subtitles` | Combine two subtitle files into dual-language subtitles, matched by time, for language learning. |
 | Extract Audio from Video | `extract-audio-from-video` | Save the soundtrack of an MP4, WebM or MOV video as an audio file. |
+| Subtitle Cleaner (Remove SDH) | `subtitle-cleaner` | Remove sound descriptions, speaker names, music notes and formatting tags from subtitles. |
+| Subtitle Converter (SRT, VTT, SBV, LRC) | `subtitle-converter` | Convert subtitles between SRT, WebVTT, YouTube SBV and LRC formats, keeping every timing. |
+| Subtitle Sync & Time Shift | `subtitle-sync-shift` | Fix out-of-sync subtitles: shift all times earlier or later, from a point on, and fix frame-rate drift. |
+| Text to Subtitles (Script to SRT) | `text-to-srt` | Turn a script or transcript into timed SRT, VTT or SBV subtitles based on reading speed. |
 | Video to GIF | `video-to-gif` | Turn a part of a video into an animated GIF with your choice of length, frame rate and size. |
 
 ### Extract
 
 | Tool | Slug | What it does |
 | --- | --- | --- |
+| Subtitles to Transcript (SRT to Text) | `subtitle-to-text` | Turn SRT or VTT subtitles into a clean, readable transcript, with paragraphs or timestamps. |
 | Video Frame Extractor | `video-frame-extractor` | Save stills from a video at full resolution: one frame, a frame every few seconds or a set number. |
 | Video Info (Resolution, Length) | `video-info` | Resolution, aspect ratio, length, size and bitrate of video files. |
 | Video Thumbnail Sheet | `video-contact-sheet` | One image with a grid of evenly spaced thumbnails and timestamps: a preview of a whole video. |
@@ -817,12 +823,14 @@ Notes, lists, planners and focus timers. (7 tools)
 
 ## Education & Learning
 
-Maths practice, flashcards, grades and citations. (12 tools)
+Maths practice, flashcards, grades and citations. (14 tools)
 
 | Tool | Slug | What it does |
 | --- | --- | --- |
 | Attendance Calculator | `attendance-calculator` | Your attendance percentage, classes needed to reach 75%, or classes you can still miss. |
+| BibTeX to APA / MLA Reference List | `bibtex-to-apa` | Turn BibTeX entries from Google Scholar, Zotero or a .bib file into a formatted reference list. |
 | CGPA to Percentage Converter | `cgpa-to-percentage` | Convert CGPA to percentage and back, with the CBSE 9.5 rule or your university's multiplier. |
+| Citation Generator (APA, MLA, Chicago, Harvard) | `citation-generator` | References for articles, books, chapters and web pages in APA 7, MLA 9, Chicago, Harvard, IEEE and BibTeX. |
 | Flashcard Maker & Study Mode | `flashcard-maker` | Paste questions and answers, then study with flip cards, ‘knew it / again’ and shuffle. Deck saved locally. |
 | German Grade Converter (Bavarian formula) | `german-grade-calculator` | Convert a grade from any scale to the German 1.0–5.0 system using the modified Bavarian formula. |
 | GPA Calculator (4.0 scale) | `gpa-calculator` | Term and cumulative GPA on the US 4.0 scale from letter grades and credit hours. |
