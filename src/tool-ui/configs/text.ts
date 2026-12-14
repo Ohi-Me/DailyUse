@@ -2,6 +2,7 @@ import { TEXT_CONFIGS_2 } from "./text-2";
 import { TEXT_CONFIGS_3 } from "./text-3";
 import { TEXT_CONFIGS_4 } from "./text-4";
 import { TEXT_CONFIGS_5 } from "./text-5";
+import { TEXT_CONFIGS_6 } from "./text-6";
 import {
   decodeEntities, decodeJwt, encodeEntities, formatXml, jsonToCsv, csvToJson, jsonToTs, minifyXml, regexMatches, uuidV4, uuidV7,
 } from "@/engines/dev/convert";
@@ -462,4 +463,4 @@ const WAVE_1: Record<string, TextConfig> = {
 
 
 /** Every text-template config, by tool id. */
-export const TEXT_CONFIGS: Record<string, TextConfig> = { ...WAVE_1, ...TEXT_CONFIGS_2, ...TEXT_CONFIGS_3, ...TEXT_CONFIGS_4, ...TEXT_CONFIGS_5 };
+export const TEXT_CONFIGS: Record<string, TextConfig> = { ...WAVE_1, ...TEXT_CONFIGS_2, ...TEXT_CONFIGS_3, ...TEXT_CONFIGS_4, ...TEXT_CONFIGS_5, ...TEXT_CONFIGS_6 };

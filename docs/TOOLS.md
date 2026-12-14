@@ -1,6 +1,6 @@
 # DailyUse tools
 
-**509 tools** in 23 categories. Every tool runs in the browser; nothing is uploaded.
+**517 tools** in 23 categories. Every tool runs in the browser; nothing is uploaded.
 Each tool lives at `/<slug>` and each category at `/<category-slug>`.
 
 _Generated from the registry by `tests/unit/tools-md.test.ts`; don't edit by hand._
@@ -30,7 +30,7 @@ _Generated from the registry by `tests/unit/tools-md.test.ts`; don't edit by han
 | [Business & Career](#business-career) | 12 | `/business` |
 | [Web, SEO & Social](#web-seo-social) | 11 | `/web-seo` |
 | [Language & Unicode](#language-unicode) | 6 | `/language` |
-| [Random & Fun](#random-fun) | 5 | `/fun` |
+| [Random & Fun](#random-fun) | 13 | `/fun` |
 | [Files & Archives](#files-archives) | 15 | `/files` |
 
 ## PDF
@@ -875,14 +875,22 @@ Unicode, scripts, Morse, Braille and numerals. (6 tools)
 
 ## Random & Fun
 
-Pickers, dice, wheels and random generators. (5 tools)
+Pickers, dice, wheels and random generators. (13 tools)
 
 | Tool | Slug | What it does |
 | --- | --- | --- |
 | Dice Roller & Coin Flip | `dice-roller` | Roll one or more dice (d4 to d100) or flip coins. |
 | Dog & Cat Age in Human Years | `dog-age-calculator` | Convert your dog's or cat's age into human years by size, with its life stage. |
+| Flip a Coin (Heads or Tails) | `flip-a-coin` | Flip one coin or up to 1,000 at once with a fair cryptographic random generator, with a heads/tails count. |
+| Lottery Number Generator | `lottery-number-generator` | Pick random lottery numbers for any game: how many numbers, the range, bonus balls and several tickets. |
+| Random Colour Generator | `random-color-generator` | Generate random colours in HEX: any colour, pastel, vivid, dark or greys. |
+| Random Date Generator | `random-date-generator` | Generate random dates between two dates, optionally weekdays only, with the day of the week. |
+| Random Letter Generator | `random-letter-generator` | Pick random letters from A–Z, vowels, consonants or Hindi letters, with or without repeats. |
 | Random Name Picker & Team Maker | `random-name-picker` | Pick a winner from a list, shuffle names, or split people into fair random teams. |
 | Random Number Generator | `random-number-generator` | Pick random numbers in any range, with no repeats or sorting if you like. |
+| Random Playing Card Draw | `random-card-generator` | Shuffle a deck and draw random playing cards, with jokers and multiple decks if you like. |
+| Round Robin Schedule Generator | `round-robin-generator` | Create a round-robin fixture list where every team plays every other, with rests for odd numbers and home/away. |
+| Secret Santa Generator | `secret-santa-generator` | Draw Secret Santa names so nobody gets themselves, with optional pairs (like couples) who shouldn't draw each other. |
 | Spin the Wheel (Decision Maker) | `spin-the-wheel` | Type your options and spin a colourful wheel to pick one fairly, with an option to remove the winner. |
 
 ## Files & Archives
