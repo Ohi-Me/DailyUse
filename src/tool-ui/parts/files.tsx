@@ -22,11 +22,13 @@ export function Dropzone({
   label: string;
 }) {
   const [over, setOver] = useState(false);
+  /** "*" accepts any file type. */
+  const any = accept.includes("*");
 
   function take(list: FileList | null) {
     const ok: PickedFile[] = [];
     for (const file of Array.from(list ?? [])) {
-      if (!hasExtension(file, accept)) toast.error(`"${file.name}" is not a supported file type`);
+      if (!any && !hasExtension(file, accept)) toast.error(`"${file.name}" is not a supported file type`);
       else if (file.size > maxSizeMB * 1024 * 1024) toast.error(`"${file.name}" is over ${maxSizeMB} MB`);
       else ok.push({ key: crypto.randomUUID(), file });
     }
@@ -53,12 +55,12 @@ export function Dropzone({
       <FileUp className="size-7 text-muted-foreground" aria-hidden="true" />
       <span className="font-medium">{label}</span>
       <span className="text-xs text-muted-foreground">
-        or drop them here · {accept.join(", ").toUpperCase()} · up to {maxSizeMB} MB each
+        or drop them here · {any ? "Any file type" : accept.join(", ").toUpperCase()} · up to {maxSizeMB} MB each
       </span>
       <input
         type="file"
         multiple
-        accept={accept.map((a) => `.${a}`).join(",")}
+        accept={any ? undefined : accept.map((a) => `.${a}`).join(",")}
         className="sr-only"
         onChange={(e) => {
           take(e.target.files);

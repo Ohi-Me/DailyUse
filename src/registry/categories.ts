@@ -85,7 +85,7 @@ export const categoryInputs: CategoryInput[] = [
       "Privacy-first security tools: strong password generation, hashing, encryption and removing hidden metadata from files.",
     icon: "ShieldCheck",
     hue: 175,
-    groups: ["Passwords", "Hashing", "Privacy"],
+    groups: ["Passwords", "Hashing", "Encryption", "Privacy"],
     order: 7,
   },
   {
@@ -256,6 +256,7 @@ export const categoryInputs: CategoryInput[] = [
     description: "File utilities: create and open ZIP archives, detect real file types, view hex and batch rename files locally.",
     icon: "FolderArchive",
     hue: 40,
+    groups: ["Archives", "Inspect", "Convert"],
     order: 23,
   },
 ];

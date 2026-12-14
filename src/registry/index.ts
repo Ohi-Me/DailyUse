@@ -11,6 +11,7 @@ import { identifierTools } from "./tools/identifiers";
 import { pdfFileTools } from "./tools/pdf-tools";
 import { imageFileTools } from "./tools/image-files";
 import { documentFileTools } from "./tools/document-files";
+import { filesTools } from "./tools/files-tools";
 import { converterTools } from "./tools/converters";
 import { developerTools } from "./tools/developer";
 import { imageBatchTools } from "./tools/image-tools";
@@ -45,6 +46,7 @@ const toolInputs = [
   ...pdfFileTools,
   ...imageFileTools,
   ...documentFileTools,
+  ...filesTools,
   ...textBatch,
   ...textTools2,
   ...imageBatchTools,

@@ -1,0 +1,771 @@
+# DailyUse tools
+
+**413 tools** in 20 categories. Every tool runs in the browser; nothing is uploaded.
+Each tool lives at `/<slug>` and each category at `/<category-slug>`.
+
+_Generated from the registry by `tests/unit/tools-md.test.ts`; don't edit by hand._
+
+## Categories
+
+| Category | Tools | Page |
+| --- | ---: | --- |
+| [PDF](#pdf) | 36 | `/pdf` |
+| [Image](#image) | 34 | `/image` |
+| [Documents](#documents) | 17 | `/document` |
+| [Data & Spreadsheets](#data-spreadsheets) | 5 | `/data` |
+| [Text & Writing](#text-writing) | 26 | `/text` |
+| [Developer](#developer) | 25 | `/developer` |
+| [Security & Privacy](#security-privacy) | 9 | `/security` |
+| [Calculators](#calculators) | 121 | `/calculators` |
+| [Finance & Money](#finance-money) | 29 | `/finance` |
+| [Health & Fitness](#health-fitness) | 30 | `/health` |
+| [Date & Time](#date-time) | 12 | `/date-time` |
+| [Unit Converters](#unit-converters) | 24 | `/converters` |
+| [QR & Barcode](#qr-barcode) | 6 | `/qr-barcode` |
+| [Color & Design](#color-design) | 2 | `/color-design` |
+| [Education & Learning](#education-learning) | 9 | `/education` |
+| [Business & Career](#business-career) | 1 | `/business` |
+| [Web, SEO & Social](#web-seo-social) | 5 | `/web-seo` |
+| [Language & Unicode](#language-unicode) | 4 | `/language` |
+| [Random & Fun](#random-fun) | 3 | `/fun` |
+| [Files & Archives](#files-archives) | 15 | `/files` |
+
+## PDF
+
+Merge, split, compress, convert and secure PDFs on your device. (36 tools)
+
+### Organise
+
+| Tool | Slug | What it does |
+| --- | --- | --- |
+| Delete PDF Pages | `delete-pdf-pages` | Remove unwanted pages from a PDF and keep the rest in order. |
+| Extract PDF Pages | `extract-pdf-pages` | Pull chosen pages out of a PDF into a new file, in any order you list them. |
+| Insert Blank Pages | `add-blank-page-to-pdf` | Add blank pages to a PDF after every page, after chosen pages, or at the start or end. |
+| Interleave PDF (Alternate & Mix) | `alternate-mix-pdf` | Combine a fronts scan and a backs scan into one double-sided PDF, page by page. |
+| Merge PDF | `merge-pdf` | Combine several PDF files into one, in the order you choose. |
+| N-up PDF (Pages per Sheet) | `n-up-pdf` | Put 2, 4, 6, 9 or 16 PDF pages on each sheet to save paper when printing handouts. |
+| PDF Booklet Maker | `pdf-booklet-maker` | Arrange PDF pages for saddle-stitch booklet printing: print double-sided, fold and staple. |
+| Remove Blank Pages | `remove-blank-pages-from-pdf` | Find and remove empty pages from scanned or exported PDFs automatically. |
+| Reorder PDF Pages | `reorder-pdf-pages` | Rearrange, drop or duplicate PDF pages by typing the new page order. |
+| Reverse PDF Pages | `reverse-pdf` | Flip the page order of PDFs so the last page comes first, handy for back-to-front scans. |
+| Rotate PDF | `rotate-pdf` | Rotate all or selected PDF pages by 90° or 180° and save the result permanently. |
+| Split PDF | `split-pdf` | Split a PDF by page ranges, every N pages or into single pages, then download each part or all as a ZIP. |
+| Split Scanned Pages in Half | `split-pdf-pages-in-half` | Cut each two-page book scan into separate left and right pages. |
+
+### Convert
+
+| Tool | Slug | What it does |
+| --- | --- | --- |
+| Extract Images from PDF | `extract-images-from-pdf` | Save the photos and pictures embedded in a PDF as PNG or JPG files, at their original resolution. |
+| Images to PDF (JPG, PNG to PDF) | `jpg-to-pdf` | Turn JPG, PNG, WebP and other images into one PDF, in the order you choose, on A4, Letter or fit-to-image pages. |
+| PDF to JPG, PNG or WebP | `pdf-to-jpg` | Turn every PDF page, or the ones you pick, into JPG, PNG or WebP images at 96–600 DPI. |
+| PDF to One Long Image | `pdf-to-long-image` | Stitch PDF pages into a single tall PNG or JPG, easy to share in chat apps. |
+| PDF to Text | `pdf-to-text` | Extract the text from a PDF in reading order, with optional page markers, then copy or download it. |
+| PDF Word Counter | `pdf-word-counter` | Count words, characters and pages in one or more PDFs, with an estimated reading time. |
+
+### Edit
+
+| Tool | Slug | What it does |
+| --- | --- | --- |
+| Add Image, Logo or Signature to PDF | `add-image-to-pdf` | Place a PNG or JPG logo, stamp or signature on PDF pages at any position, size and opacity. |
+| Add Margins to PDF | `add-margins-to-pdf` | Add white space around every PDF page, for binding, notes or print-safe borders. |
+| Add Page Numbers to PDF | `add-page-numbers-to-pdf` | Number PDF pages in any corner, as 1, Page 1 or Page 1 of 9, starting from any number. |
+| Bates Numbering | `bates-numbering-pdf` | Add Bates numbers (prefix plus zero-padded count) across one or many PDFs, for legal and audit files. |
+| Compare PDF Text | `compare-pdf` | Compare the text of two PDFs line by line and see exactly what was added or removed. |
+| Crop PDF | `crop-pdf` | Trim margins from PDF pages by millimetres on each side, for all or selected pages. |
+| Edit PDF Metadata | `edit-pdf-metadata` | View and change a PDF's title, author, subject and keywords. |
+| Flatten PDF | `flatten-pdf` | Turn fillable form fields into fixed page content so they can't be changed and print reliably. |
+| Make PDF Look Scanned | `make-pdf-look-scanned` | Give a digital PDF the look of a paper scan: grey tones, grain and a slight tilt. |
+| PDF Dark Mode | `pdf-dark-mode` | Make a dark version of a PDF for comfortable night reading on tablets and e-readers. |
+| PDF Header & Footer | `pdf-header-footer` | Add header and footer text to every PDF page, with page numbers and page counts. |
+| PDF Info & Page Sizes | `pdf-info` | See a PDF's page count, page sizes, version, metadata and form fields. |
+| Resize PDF Pages | `resize-pdf-pages` | Fit PDF pages onto A4, Letter, Legal, A3 or A5, with an optional margin. |
+| Watermark PDF | `watermark-pdf` | Stamp text like CONFIDENTIAL or DRAFT across PDF pages, with your own size, angle, colour and opacity. |
+
+### Secure
+
+| Tool | Slug | What it does |
+| --- | --- | --- |
+| Remove PDF Metadata & Hidden Data | `remove-pdf-metadata` | Strip author, software, dates, JavaScript, attachments and optionally comments from PDFs before sharing. |
+
+### Optimise
+
+| Tool | Slug | What it does |
+| --- | --- | --- |
+| Compress PDF | `compress-pdf` | Shrink scanned and photo-heavy PDFs by re-compressing pages, with light, recommended or strong levels. |
+| Grayscale PDF | `grayscale-pdf` | Convert colour PDFs to grayscale or pure black and white to save printer ink. |
+
+## Image
+
+Compress, resize, convert and edit photos without uploading them. (34 tools)
+
+### Optimise
+
+| Tool | Slug | What it does |
+| --- | --- | --- |
+| Compress Image | `compress-image` | Shrink JPG, PNG and WebP photos to a target size like 50 KB. |
+
+### Resize
+
+| Tool | Slug | What it does |
+| --- | --- | --- |
+| Crop Image | `crop-image` | Crop photos to 1:1, 4:5, 9:16, 16:9, passport or any custom ratio, in bulk. |
+| Make Image Square (No Crop) | `make-image-square` | Fit whole photos into a square with a blurred or coloured background, without cropping, for Instagram. |
+| Resize Image | `resize-image` | Change image width and height in pixels or by percentage. |
+
+### Convert
+
+| Tool | Slug | What it does |
+| --- | --- | --- |
+| Convert Images to BMP | `convert-to-bmp` | Convert images to uncompressed 24-bit BMP for older software, printers and embedded displays. |
+| Convert Images to JPG | `convert-to-jpg` | Convert PNG, WebP, AVIF, GIF, BMP and SVG images to JPG with your choice of quality and background. |
+| Convert Images to PNG | `convert-to-png` | Convert JPG, WebP, AVIF, GIF, BMP and SVG images to lossless PNG, in bulk. |
+| Convert Images to WebP | `convert-to-webp` | Convert JPG and PNG images to WebP, usually 25–35% smaller at the same quality. |
+| Favicon Generator | `favicon-generator` | Make favicon.ico, Apple touch and Android icons plus a web manifest from one logo, with the HTML tags. |
+| Image to Base64 | `image-to-base64` | Turn images into Base64 data URIs, CSS backgrounds or HTML img tags for embedding in code and emails. |
+| JPG to PNG Converter | `jpg-to-png` | Convert JPG photos to lossless PNG images, in bulk. |
+| PNG to JPG Converter | `png-to-jpg` | Convert PNG images to smaller JPG files, in bulk, without uploading them. |
+| SVG to PNG | `svg-to-png` | Render SVG graphics as sharp PNG images at any width, with a transparent or white background. |
+| WebP to JPG Converter | `webp-to-jpg` | Convert WebP images to JPG for apps and sites that don't accept WebP. |
+| WebP to PNG Converter | `webp-to-png` | Convert WebP images to PNG so they open everywhere, keeping transparency. |
+
+### Edit
+
+| Tool | Slug | What it does |
+| --- | --- | --- |
+| Add Border to Image | `add-border-to-image` | Add a coloured border or frame around photos, sized as a share of the image width. |
+| Add Text or Watermark to Image | `add-text-to-image` | Add a copyright line or watermark text to photos, in a corner, centred or tiled, in bulk. |
+| Black & White Photo | `black-and-white-image` | Turn photos black and white or sepia, in bulk. |
+| Blur Image | `blur-image` | Blur whole photos smoothly, for backgrounds, wallpapers and soft effects. |
+| Brightness, Contrast & Saturation | `adjust-image-brightness-contrast` | Brighten dark photos and adjust contrast and colour saturation, in bulk. |
+| Circle Crop (Profile Picture) | `circle-crop-image` | Crop photos into a circle with a transparent background, ready for profile pictures. |
+| Combine Images | `combine-images` | Join two or more images side by side or top to bottom into one picture. |
+| Fill Transparent Background | `fill-transparent-background` | Replace transparent areas of PNG images with white or any colour, and save as JPG, PNG or WebP. |
+| Image Colour Palette Extractor | `image-color-palette` | Pull the main colours from a photo as HEX, RGB and CSS variables, with a swatch image. |
+| Image Info & Dimensions | `image-info` | See an image's real format, pixel size, megapixels, aspect ratio, transparency and print size. |
+| Invert Image Colours | `invert-image-colors` | Invert the colours of images to make negatives or high-contrast versions. |
+| Meme Generator | `meme-generator` | Add classic bold top and bottom captions to any picture to make a meme. |
+| Photo Collage Maker | `photo-collage-maker` | Arrange photos into a neat grid collage with your choice of columns, tile shape, gaps and background. |
+| Pixelate Image | `pixelate-image` | Turn photos into chunky pixel blocks for a retro look or to hide detail. |
+| Remove EXIF Data | `remove-exif-data` | Strip GPS location, camera details and other metadata from photos before sharing. |
+| Rotate & Flip Image | `rotate-image` | Rotate images by 90° steps or mirror them horizontally or vertically. |
+| Round Image Corners | `round-image-corners` | Give images rounded corners with transparent edges, for app icons, cards and slides. |
+| Sharpen Image | `sharpen-image` | Sharpen slightly soft or blurry photos with an adjustable unsharp mask. |
+| Split Image into Grid | `split-image-grid` | Cut an image into equal tiles, such as a 3 × 3 Instagram grid or a panorama carousel. |
+
+## Documents
+
+Word, Markdown, HTML, eBooks and slides, converted locally. (17 tools)
+
+### Convert
+
+| Tool | Slug | What it does |
+| --- | --- | --- |
+| HTML to Markdown | `html-to-markdown` | Convert HTML into tidy Markdown: headings, links, lists, code, quotes and tables. |
+| HTML to PDF | `html-to-pdf` | Turn an HTML file or pasted HTML into a PDF, safely: scripts never run. |
+| Markdown to HTML | `markdown-to-html` | Convert Markdown to clean HTML or a full styled page, with GitHub tables and optional MathML maths. |
+| Markdown to PDF | `markdown-to-pdf` | Turn Markdown, including tables, code and LaTeX maths, into a clean, printable PDF. |
+| Markdown to Word | `markdown-to-word` | Convert Markdown to an editable Word .docx with real headings, lists, tables and links. |
+| Word to HTML | `word-to-html` | Convert Word .docx files to clean, semantic HTML with pictures embedded. |
+| Word to Markdown | `word-to-markdown` | Convert Word .docx documents to Markdown for docs sites, GitHub and note apps. |
+| Word to PDF | `word-to-pdf` | Convert Word .docx documents to PDF in your browser, keeping headings, lists, tables and pictures. |
+
+### Create
+
+| Tool | Slug | What it does |
+| --- | --- | --- |
+| LaTeX Equation Renderer | `latex-equation-renderer` | Render LaTeX equations as MathML for Word and the web, or as a print-quality PDF. |
+| Text or Code to PDF | `text-to-pdf` | Turn text, notes or source code into a PDF, in any language, with optional line numbers. |
+| Text to Word | `text-to-word` | Turn plain text into a Word .docx file with your choice of font and size. |
+
+### Extract
+
+| Tool | Slug | What it does |
+| --- | --- | --- |
+| Document Word Counter | `word-count-docx` | Count words, characters and paragraphs in Word, ODT, RTF and text files without opening them. |
+| EPUB to Text | `epub-to-text` | Extract the full text of a DRM-free EPUB eBook in reading order. |
+| ODT to Text | `odt-to-text` | Extract plain text from OpenDocument (.odt) files made in LibreOffice or OpenOffice. |
+| PowerPoint to Text | `pptx-to-text` | Extract the text and speaker notes from PowerPoint .pptx slides, slide by slide. |
+| RTF to Text | `rtf-to-text` | Convert Rich Text Format (.rtf) files to plain text, keeping paragraphs and special characters. |
+| Word to Text | `word-to-text` | Extract the plain text from Word .docx documents, in bulk. |
+
+## Data & Spreadsheets
+
+CSV, Excel and JSON tables: convert, clean, merge and chart. (5 tools)
+
+### Convert
+
+| Tool | Slug | What it does |
+| --- | --- | --- |
+| CSV to Excel | `csv-to-excel` | Turn CSV files into an Excel .xlsx workbook, one sheet per file, with numbers kept as numbers. |
+| CSV to PDF Table | `csv-to-pdf` | Print CSV data as a neat PDF table with a repeating header, striped rows and right-aligned numbers. |
+| Excel to CSV | `excel-to-csv` | Convert every sheet of an Excel .xlsx workbook to CSV or TSV, with dates kept readable. |
+| Excel to JSON | `excel-to-json` | Convert Excel .xlsx sheets to JSON, using the header row as keys. |
+| JSON to Excel | `json-to-excel` | Convert a JSON array of objects into an Excel .xlsx sheet with a frozen header row. |
+
+## Text & Writing
+
+Count, clean, compare and change the case of text. (26 tools)
+
+### Analyse
+
+| Tool | Slug | What it does |
+| --- | --- | --- |
+| Compare Two Lists | `compare-two-lists` | Find items only in list A, only in list B, and in both. |
+| Readability Checker | `readability-checker` | Flesch reading ease and grade level for English text, with sentence statistics. |
+| Social Media Character Counter | `social-media-character-counter` | Check a post against X, Threads, Instagram, LinkedIn, YouTube and SMS limits at once, with X's link and emoji rules. |
+| Text Compare (Diff) | `text-compare` | Compare two texts and see added and removed lines or words highlighted. |
+| Word Counter | `word-counter` | Count words, characters, sentences, paragraphs and reading time. |
+| Word Frequency Counter | `word-frequency-counter` | Count how often each word appears, with common words left out if you like. |
+
+### Transform
+
+| Tool | Slug | What it does |
+| --- | --- | --- |
+| Add Line Numbers | `add-line-numbers` | Number each line of text, starting anywhere, with your choice of format. |
+| Atbash & A1Z26 Cipher | `atbash-a1z26-cipher` | Encode and decode the Atbash (A↔Z) and A1Z26 (A = 1) puzzle ciphers. |
+| Caesar Cipher & ROT13 | `caesar-cipher` | Encode or decode text with a Caesar shift, including ROT13. |
+| Case Converter | `case-converter` | Change text to UPPER, lower, Title, Sentence, camelCase and more. |
+| Find and Replace | `find-and-replace` | Find and replace text, with whole-word, match-case and regular expression options. |
+| Hashtag Formatter | `hashtag-formatter` | Turn words and phrases into clean, de-duplicated #CamelCase or #lowercase hashtags. |
+| Lorem Ipsum Generator | `lorem-ipsum-generator` | Generate placeholder paragraphs, sentences or words for designs and mock-ups. |
+| Morse Code Translator | `morse-code-translator` | Translate text to Morse code and Morse code back to text. |
+| Reverse Text | `reverse-text` | Reverse letters, word order or line order. Emoji and accents stay intact. |
+| Roman Numeral Converter | `roman-numeral-converter` | Convert numbers to Roman numerals and back, from 1 to 3,999, with strict checking of the numeral form. |
+| Slug Generator | `slug-generator` | Turn titles into clean, URL-friendly slugs, one per line. |
+| Sort Lines | `sort-lines` | Sort lines alphabetically, by length or numerically, or reverse their order. |
+| Text Repeater | `text-repeater` | Repeat a word, line or emoji many times, separated however you like. |
+| Text to Binary Converter | `text-to-binary` | Convert text to binary (UTF-8 bytes) and binary back to text. |
+| Thread Splitter | `thread-splitter` | Split long text into numbered posts for X, Threads or Bluesky, breaking at sentences where possible. |
+| Vigenère Cipher | `vigenere-cipher` | Encrypt or decrypt text with a keyword using the classic Vigenère cipher. |
+| YouTube Chapters Formatter | `youtube-chapters-generator` | Tidy timestamps into YouTube chapters: sorts them, fixes the format and checks YouTube's rules. |
+
+### Clean
+
+| Tool | Slug | What it does |
+| --- | --- | --- |
+| Remove Duplicate Lines | `remove-duplicate-lines` | Delete repeated lines from a list while keeping the original order. |
+| Remove Line Breaks | `remove-line-breaks` | Join broken lines into flowing text, keeping paragraphs if you want. Ideal for text copied from PDFs. |
+| Text Cleaner | `text-cleaner` | Remove extra spaces, blank lines, invisible characters and smart quotes from pasted text. |
+
+## Developer
+
+Format, validate, encode and convert code and data. (25 tools)
+
+### Format
+
+| Tool | Slug | What it does |
+| --- | --- | --- |
+| CSS Minifier & Beautifier | `css-minifier` | Minify CSS to save bytes, or beautify it into readable, indented rules, without touching strings. |
+| JSON Formatter & Validator | `json-formatter` | Pretty-print, minify and validate JSON with clear error positions. |
+| Regex Tester | `regex-tester` | Test JavaScript regular expressions and see every match and capture group. |
+| SQL Formatter | `sql-formatter` | Format SQL queries for PostgreSQL, MySQL, SQL Server, SQLite and BigQuery. |
+| Unicode Character Inspector | `unicode-character-inspector` | See every character's code point, type, UTF-8 and UTF-16 bytes and HTML entity, and find hidden invisible characters. |
+| XML Formatter | `xml-formatter` | Pretty-print or minify XML and check that it is well formed. |
+
+### Encode
+
+| Tool | Slug | What it does |
+| --- | --- | --- |
+| Base32 Encode & Decode | `base32-encode-decode` | Encode text as RFC 4648 Base32, as used in 2FA secret keys, or decode Base32 back to text. |
+| Base64 Encode / Decode | `base64-encode-decode` | Encode text to Base64 or decode Base64 back to text (UTF-8 safe). |
+| Hex Encode & Decode | `hex-encode-decode` | Convert text to hexadecimal UTF-8 bytes and back, with space, colon or no separators. |
+| HTML Entity Encoder / Decoder | `html-entity-encoder` | Escape text for HTML (&lt; &amp; &quot;) or decode HTML entities back to characters. |
+| JavaScript String Escape | `javascript-string-escape` | Escape text for a JavaScript string literal (quotes, backslashes, new lines), or unescape it back. |
+| JWT Decoder | `jwt-decoder` | Decode a JSON Web Token's header and payload and check its expiry time. |
+| URL Encode / Decode | `url-encode-decode` | Percent-encode text for URLs or decode %20-style URLs back to readable text. |
+
+### Convert
+
+| Tool | Slug | What it does |
+| --- | --- | --- |
+| Chmod Calculator | `chmod-calculator` | Convert Unix file permissions between 755-style numbers and rwxr-xr-x letters, including setuid, setgid and sticky bits. |
+| Cron Expression Explainer | `cron-expression-explainer` | Explain cron schedules in plain English, one expression per line. |
+| CSV to JSON Converter | `csv-to-json` | Convert CSV to a JSON array, with quoted fields, custom delimiters and number detection. |
+| IP Subnet Calculator | `ip-subnet-calculator` | Network, broadcast, host range, mask and wildcard for any IPv4 address and prefix (CIDR). |
+| JSON to CSV Converter | `json-to-csv` | Convert a JSON array to CSV for Excel or Google Sheets, flattening nested objects. |
+| Number Base Converter | `number-base-converter` | Convert between binary, octal, decimal, hexadecimal and any base up to 36, for numbers of any size. |
+| Unix Timestamp Converter | `unix-timestamp-converter` | Convert Unix epoch seconds or milliseconds to a readable date, and a date back to a timestamp. |
+| User Agent Parser | `user-agent-parser` | Read the browser, version, operating system, device type and engine from a user-agent string. |
+| YAML ↔ JSON Converter | `yaml-to-json` | Convert YAML to JSON and JSON to YAML, with clear error messages. |
+
+### Generate
+
+| Tool | Slug | What it does |
+| --- | --- | --- |
+| JSON to TypeScript | `json-to-typescript` | Generate TypeScript interfaces from a JSON sample, with optional fields detected. |
+| UUID Generator | `uuid-generator` | Generate random v4 or time-ordered v7 UUIDs in bulk. |
+
+### Other
+
+| Tool | Slug | What it does |
+| --- | --- | --- |
+| Case Converter | `case-converter` | Change text to UPPER, lower, Title, Sentence, camelCase and more. |
+
+## Security & Privacy
+
+Passwords, hashes, encryption and metadata removal. (9 tools)
+
+### Passwords
+
+| Tool | Slug | What it does |
+| --- | --- | --- |
+| 2FA Code Generator (TOTP) | `totp-generator` | Generate time-based 2FA codes from a setup key, for testing or as a backup. |
+| Password Generator | `password-generator` | Create strong random passwords with your choice of length and characters. |
+| Password Strength Checker | `password-strength-checker` | Check how strong a password is and how long it would take to crack, privately. |
+| Random String & API Key Generator | `random-string-generator` | Generate secure random strings, tokens and API keys in any length and character set. |
+
+### Hashing
+
+| Tool | Slug | What it does |
+| --- | --- | --- |
+| Hash Generator (SHA-256) | `hash-generator` | SHA-1, SHA-256, SHA-384 and SHA-512 hashes of any text, computed in your browser. |
+| HMAC Generator & Verifier | `hmac-generator` | Create and verify HMAC-SHA256/512 signatures, as used by webhooks and APIs. |
+
+### Encryption
+
+| Tool | Slug | What it does |
+| --- | --- | --- |
+| Decrypt File | `decrypt-file` | Unlock files that were encrypted with Encrypt File, using the same password. |
+| Encrypt File | `encrypt-file` | Lock any file with a password using AES-256-GCM, right in your browser. |
+
+### Privacy
+
+| Tool | Slug | What it does |
+| --- | --- | --- |
+| Text Encryption | `encrypt-text` | Encrypt and decrypt text with a password using AES-256-GCM, entirely in your browser. |
+
+## Calculators
+
+Everyday, maths and business calculators with clear workings. (121 tools)
+
+### Everyday
+
+| Tool | Slug | What it does |
+| --- | --- | --- |
+| Aspect Ratio Calculator | `aspect-ratio-calculator` | Find the aspect ratio of any size and scale it to a new width or height without stretching. |
+| Discount Calculator | `discount-calculator` | Final price and savings after a discount, including stacked offers like 20% + 10% off. |
+| Download Time Calculator | `download-time-calculator` | How long a file takes to download or upload at your internet speed, from KB to TB. |
+| Fuel Cost & Trip Calculator | `fuel-cost-calculator` | Petrol or diesel cost of a trip from distance, mileage and fuel price, split between travellers. |
+| Percentage Calculator | `percentage-calculator` | Find X% of a number, what percent one number is of another, and % change. |
+| Rent Split Calculator | `rent-split-calculator` | Split rent fairly between flatmates by room size, with a shared part split equally. |
+| Speed, Distance & Time | `speed-distance-time-calculator` | Find time, speed or distance from the other two, for trips, commutes and physics homework. |
+| Tip & Split Bill Calculator | `tip-calculator` | Add a tip and split a restaurant bill between friends, with optional rounding up. |
+| Unit Price Comparison | `unit-price-calculator` | Compare pack sizes by price per gram, ml or piece, and see which is the best value and by how much. |
+
+### Maths
+
+| Tool | Slug | What it does |
+| --- | --- | --- |
+| Area Calculator | `area-calculator` | Area and perimeter of squares, rectangles, triangles, circles, trapeziums, rhombuses, ellipses and sectors. |
+| Arithmetic Progression (AP) Calculator | `arithmetic-progression-calculator` | nth term and sum of an AP, the first terms, and whether a number belongs to it. |
+| Average Calculator | `average-calculator` | Mean, median, mode, range and standard deviation of a list of numbers. |
+| Binomial Expansion Calculator | `binomial-expansion-calculator` | Expand (ax + by)ⁿ with every term and coefficient, using Pascal's triangle values. |
+| Circle Calculator | `circle-calculator` | From a radius, diameter, circumference or area, find all the other circle measurements. |
+| Complex Number Calculator | `complex-number-calculator` | Add, subtract, multiply, divide and raise complex numbers to powers, with modulus, argument and polar form. |
+| Cubic Equation Solver | `cubic-equation-solver` | All roots of ax³ + bx² + cx + d = 0, real and complex. |
+| Dice Probability Calculator | `dice-probability-calculator` | Exact chance of rolling a total, at least or at most a total, with up to 30 dice of any common type. |
+| Exponent & Root Calculator | `exponent-calculator` | Raise any number to a power (exact for whole numbers, even huge ones) or find any nth root. |
+| Factorial Calculator | `factorial-calculator` | Exact n! for n up to 20,000, with its digit count and trailing zeros. |
+| Fraction Calculator | `fraction-calculator` | Add, subtract, multiply and divide fractions and mixed numbers, with the answer in lowest terms. |
+| Geometric Progression (GP) Calculator | `geometric-progression-calculator` | nth term, sum of n terms and sum to infinity of a GP. |
+| LCM & GCD (HCF) Calculator | `lcm-gcd-calculator` | Least common multiple and greatest common divisor (HCF) of two or more whole numbers, of any size. |
+| Logarithm & Antilog Calculator | `log-calculator` | log base 10, natural log (ln), log base 2 or any base, plus the antilog. |
+| Long Division Calculator with Steps | `long-division-calculator` | Quotient, remainder and step-by-step long division, plus the decimal with any repeating digits marked. |
+| Matrix Calculator | `matrix-calculator` | Determinant, inverse, transpose, rank, A², and A × B, A + B, A − B for matrices of any size. |
+| Percentage Error Calculator | `percentage-error-calculator` | Absolute, relative and percentage error between a measured value and the true value. |
+| Permutation & Combination Calculator | `permutation-combination-calculator` | nPr and nCr, with or without repetition, as exact whole numbers however large. |
+| Prime Checker & Factorisation | `prime-factorization-calculator` | Check whether a number is prime and break it into prime factors, with its divisor count and nearest primes. |
+| Probability Calculator (Two Events) | `probability-calculator` | P(A and B), P(A or B), conditional probability and more, for independent, exclusive or overlapping events. |
+| Quadratic Equation Solver | `quadratic-equation-solver` | Solve ax² + bx + c = 0 for real or complex roots, with the discriminant and vertex. |
+| Ratio & Proportion Calculator | `ratio-calculator` | Solve A : B = C : x for the missing value, or reduce any ratio to its simplest form. |
+| Sample Size Calculator | `sample-size-calculator` | How many survey responses you need for a confidence level and margin of error, for any population. |
+| Scientific Notation & Significant Figures | `scientific-notation-converter` | Convert to scientific, E and engineering notation, count significant figures and round to any number of them. |
+| Section Formula & Midpoint | `section-formula-calculator` | The point dividing a line segment in a ratio m : n, internally or externally, with the midpoint and length. |
+| Set Operations (Venn) Calculator | `set-operations-calculator` | Union, intersection, difference, complement and symmetric difference of two sets, with their sizes. |
+| Slope, Distance & Midpoint | `slope-distance-midpoint-calculator` | From two points: the distance, slope, midpoint, line equation and angle with the x-axis. |
+| System of Linear Equations Solver | `system-of-equations-solver` | Solve 2, 3 or more simultaneous linear equations typed as you write them, like 2x + 3y = 8. |
+| Triangle Calculator | `triangle-calculator` | Solve a triangle from three sides, two sides and an angle, or two angles and a side: every side, angle and the area. |
+| Triangle from Coordinates | `area-of-triangle-coordinates` | Area, perimeter, centroid and type of a triangle from its three vertices; checks collinearity. |
+| Trigonometry Calculator | `trigonometry-calculator` | All six trig ratios for any angle with exact surd values, or the angle from a ratio (sin⁻¹, cos⁻¹, tan⁻¹). |
+| Vector Calculator (Dot & Cross Product) | `vector-calculator` | Dot and cross product, angle, projection, magnitudes and areas for two 3D vectors in i, j, k form. |
+| Volume Calculator | `volume-calculator` | Volume and surface area of cubes, boxes, cylinders, cones, spheres, hemispheres and pyramids. |
+| Weighted Average Calculator | `weighted-average-calculator` | Average values that count for different amounts, such as marks with weightage or prices with quantities. |
+| Z-Score & Percentile Calculator | `z-score-calculator` | How many standard deviations a value is from the mean, and its percentile on a normal curve. |
+
+### Home & energy
+
+| Tool | Slug | What it does |
+| --- | --- | --- |
+| AC Tonnage Calculator | `ac-tonnage-calculator` | Which AC size suits a room: tons and BTU from room size, ceiling height, sun, floor and people. |
+| Appliance Power Consumption | `power-consumption-calculator` | Units (kWh) an appliance uses and what it costs per day, month or year. |
+| Electricity Bill Calculator | `electricity-bill-calculator` | Estimate your electricity bill from units used, with your board's slab rates, fixed charge and duty. |
+| Inverter Battery Backup Calculator | `inverter-battery-backup-calculator` | How long an inverter battery runs your load, and the inverter VA rating you need. |
+| Paint Calculator | `paint-calculator` | Litres of paint for a room's walls and ceiling, after doors and windows, for any number of coats. |
+| Solar Panel Size Calculator | `solar-panel-calculator` | Rooftop solar system size, number of panels and roof area for your monthly electricity use. |
+| Tile & Flooring Calculator | `tile-calculator` | Tiles and boxes needed for a floor from the room size and tile size, with extra for cuts. |
+
+### Science
+
+| Tool | Slug | What it does |
+| --- | --- | --- |
+| Ohm's Law Calculator | `ohms-law-calculator` | Voltage, current, resistance and power from any two of them. |
+| Screen Size & PPI Calculator | `ppi-calculator` | Pixel density, dot pitch and physical width and height of a screen from its resolution and diagonal. |
+
+### Physics
+
+| Tool | Slug | What it does |
+| --- | --- | --- |
+| Coulomb's Law Calculator | `coulombs-law-calculator` | Electrostatic force between two charges and its direction, in vacuum or another medium. |
+| Density, Mass & Volume Calculator | `density-calculator` | Find density, mass or volume from the other two, and whether it floats in water. |
+| Force Calculator (F = ma) | `force-calculator` | Newton's second law: find force, mass or acceleration from the other two. |
+| Gravitational Force Calculator | `gravitational-force-calculator` | Newton's law of gravitation, with g, escape velocity and orbital speed for the larger mass. |
+| Half-Life & Radioactive Decay | `half-life-calculator` | Amount left after a time, decay constant and mean life, with a half-life table. Works for carbon dating and medicines. |
+| Heat Energy Calculator (Q = mcΔT) | `specific-heat-calculator` | Heat needed to warm or cool a material, in joules, calories and kWh. |
+| Kinematics (SUVAT) Solver | `kinematics-calculator` | Enter any three of displacement, initial and final velocity, acceleration and time; get the other two. |
+| Kinetic Energy & Momentum Calculator | `kinetic-energy-calculator` | Kinetic energy, momentum and potential energy of a moving mass, with its total mechanical energy. |
+| Lens & Mirror Formula Calculator | `lens-mirror-formula-calculator` | Image distance, magnification and nature of the image for lenses and mirrors, with NCERT sign convention. |
+| Projectile Motion Calculator | `projectile-motion-calculator` | Range, time of flight and maximum height for a launch speed and angle, from the ground or a height. |
+| Series & Parallel Calculator | `series-parallel-resistor-calculator` | Total resistance, capacitance or inductance of components in series and in parallel. |
+| Simple Pendulum Calculator | `pendulum-calculator` | Period and frequency of a simple pendulum from its length, on Earth, the Moon or Mars. |
+| Snell's Law & Critical Angle | `snells-law-calculator` | Angle of refraction between two media, the critical angle and whether total internal reflection happens. |
+| Wave Speed, Frequency & Wavelength | `wave-speed-calculator` | v = fλ: find wave speed, frequency or wavelength, with period and angular frequency. |
+| Work & Power Calculator | `work-power-calculator` | Work done by a force over a distance at any angle, and the power when you know the time. |
+
+### Chemistry
+
+| Tool | Slug | What it does |
+| --- | --- | --- |
+| Boyle's, Charles's & Combined Gas Law | `gas-laws-calculator` | P₁V₁/T₁ = P₂V₂/T₂: find the missing pressure, volume or temperature when a gas changes state. |
+| Chemical Equation Balancer | `chemical-equation-balancer` | Balance any chemical equation, including redox and ionic ones, with the smallest whole-number coefficients. |
+| Dilution Calculator (C₁V₁ = C₂V₂) | `dilution-calculator` | How much stock solution and solvent to mix for a target concentration and volume. |
+| Grams ↔ Moles ↔ Particles | `moles-calculator` | Convert between mass, moles and number of particles for any formula, plus gas volume at STP. |
+| Ideal Gas Law (PV = nRT) | `ideal-gas-law-calculator` | Solve for pressure, volume, moles or temperature of a gas from the other three. |
+| Molar Mass Calculator | `molar-mass-calculator` | Molar mass of any formula, including brackets and hydrates, with each element's percent composition. |
+| Molarity Calculator | `molarity-calculator` | Molarity from grams and volume, or how many grams to weigh for a target molarity. |
+| pH Calculator | `ph-calculator` | pH, pOH, [H⁺] and [OH⁻] from any one of them, and whether the solution is acidic or basic. |
+
+### Statistics
+
+| Tool | Slug | What it does |
+| --- | --- | --- |
+| Binomial Distribution Calculator | `binomial-distribution-calculator` | Exactly, at most or at least k successes in n trials, with mean, variance and the full table. |
+| Chi-Square Test Calculator | `chi-square-calculator` | Chi-square test of independence or goodness of fit, with p-value, expected counts and Cramér's V. |
+| Confidence Interval Calculator | `confidence-interval-calculator` | Confidence intervals for a mean (t-based) or a proportion (Wilson and Wald), with margin of error. |
+| Correlation Coefficient Calculator | `correlation-coefficient-calculator` | Pearson r, Spearman ρ, r², covariance and significance for two lists of numbers. |
+| Linear Regression Calculator | `linear-regression-calculator` | Least-squares line of best fit with slope, intercept, R², slope significance and predictions with intervals. |
+| Normal Distribution Calculator | `normal-distribution-calculator` | Probabilities below, above or between values for any normal distribution, and the value at any percentile. |
+| One-Way ANOVA Calculator | `anova-calculator` | Compare the means of three or more groups: F statistic, p-value, full ANOVA table and η². |
+| Poisson Distribution Calculator | `poisson-distribution-calculator` | Probability of a number of events in an interval given the average rate λ. |
+| Quartile, Percentile & IQR Calculator | `quartile-calculator` | Five-number summary, interquartile range, outliers, percentile rank of a value and the value at any percentile. |
+| t-Test Calculator | `t-test-calculator` | One-sample, paired and two-sample (Welch or Student) t-tests from raw data, with p-values, CI and Cohen's d. |
+
+### Engineering
+
+| Tool | Slug | What it does |
+| --- | --- | --- |
+| 555 Timer Calculator | `555-timer-calculator` | Frequency, duty cycle and timings for 555 astable circuits, and pulse width for monostable. |
+| Beam Deflection & Bending Moment Calculator | `beam-deflection-calculator` | Maximum deflection, bending moment, shear and reactions for simply supported and cantilever beams. |
+| Belt Length & Pulley Calculator | `belt-length-calculator` | Open or crossed belt length, wrap angle, driven speed and belt speed for two pulleys. |
+| Concrete Mix Calculator | `concrete-mix-calculator` | Cement bags, sand, aggregate and water for M7.5 to M25 nominal mixes, from slab size or volume. |
+| CRC Checksum Calculator | `crc-calculator` | CRC-32, CRC-16 (CCITT, MODBUS), CRC-8 and Adler-32 of text or hex bytes. |
+| Decibel (dB) Calculator | `decibel-calculator` | Convert power or voltage ratios to dB and back, and dBm to watts. |
+| Gear Ratio Calculator | `gear-ratio-calculator` | Gear ratio, output speed and output torque from tooth counts, with efficiency. |
+| Hamming Code Calculator | `hamming-code-calculator` | Encode data bits with Hamming parity, or check a received codeword and correct a single-bit error. |
+| IEEE-754 Floating Point Converter | `ieee-754-converter` | See the sign, exponent and mantissa bits of any number in 32- or 64-bit floating point, and decode hex. |
+| LC Resonance & Reactance Calculator | `lc-resonance-calculator` | Resonant frequency of an LC circuit, plus inductive and capacitive reactance at any frequency. |
+| LED Resistor Calculator | `led-resistor-calculator` | Series resistor for one or more LEDs, with the nearest standard value and power rating. |
+| Moment of Inertia Calculator | `moment-of-inertia-calculator` | Second moment of area, section modulus and radius of gyration for rectangles, circles, tubes and I-beams. |
+| Op-Amp Gain Calculator | `op-amp-gain-calculator` | Gain and output voltage of inverting, non-inverting and difference amplifiers, with rail clipping. |
+| Pipe Pressure Drop Calculator | `pipe-pressure-drop-calculator` | Friction head loss and pressure drop in a pipe (Darcy–Weisbach with Swamee–Jain friction factor). |
+| Power Factor Correction Calculator | `power-factor-correction-calculator` | kVAR and capacitance needed to raise power factor, with kVA and current before and after. |
+| RC & RL Time Constant Calculator | `rc-time-constant-calculator` | Time constant, settling time, cutoff frequency and the charging curve for RC or RL circuits. |
+| Reynolds Number Calculator | `reynolds-number-calculator` | Reynolds number and flow regime (laminar, transitional, turbulent) for common fluids or your own. |
+| Steel Bar & Plate Weight Calculator | `steel-weight-calculator` | Weight of reinforcement bars (d²/162) and steel plates, with a unit-weight table. |
+| Stress, Strain & Young's Modulus Calculator | `stress-strain-calculator` | Axial stress, strain, Young's modulus and factor of safety from force, area and extension. |
+| Thermal Expansion Calculator | `thermal-expansion-calculator` | How much a length of steel, aluminium, copper, concrete, glass or PVC grows with temperature. |
+| Three-Phase Power Calculator | `three-phase-power-calculator` | kW, kVA and kVAR from line voltage and current, or the current drawn by a three-phase load or motor. |
+| Torque, Power & RPM Calculator | `torque-power-rpm-calculator` | Solve for power, torque or speed from the other two, in kW, hp, N·m and lb·ft. |
+| Transformer Turns Ratio Calculator | `transformer-calculator` | Secondary voltage, currents, VA and reflected impedance from turns and primary voltage. |
+| Truth Table & K-Map Simplifier | `truth-table-generator` | Truth table, minterms and the simplest sum-of-products for a Boolean expression or a minterm list. |
+| Two's Complement Calculator | `twos-complement-calculator` | Convert signed integers to two's complement binary and hex at 4 to 64 bits, and back. |
+| Voltage Divider Calculator | `voltage-divider-calculator` | Output voltage of a resistor divider, or the R2 needed for a target voltage, with loading and E12 values. |
+| Wire Gauge (AWG ↔ mm²) & Voltage Drop Calculator | `wire-gauge-calculator` | Convert AWG to mm² and diameter, find the next metric size, resistance and cable voltage drop. |
+
+### Codes & IDs
+
+| Tool | Slug | What it does |
+| --- | --- | --- |
+| Aadhaar Number Validator (Verhoeff) | `aadhaar-number-validator` | Check an Aadhaar number's format and Verhoeff checksum on your device, or calculate the 12th digit. |
+| Barcode Check Digit Calculator (EAN/UPC) | `barcode-check-digit-calculator` | Validate or complete EAN-13, EAN-8, UPC-A and GTIN-14 numbers, and see which GS1 office issued them. |
+| GSTIN Validator | `gstin-validator` | Check a GST number's format, state code, embedded PAN and check character. |
+| IBAN Validator | `iban-validator` | Check an IBAN's length and check digits for 75+ countries, and see its parts and print format. |
+| ISBN Validator & Converter | `isbn-validator` | Validate ISBN-10 and ISBN-13, convert between them, and calculate a missing check digit. |
+| Luhn Check & Card Number Validator | `luhn-validator` | Run the Luhn check on card numbers, IMEIs and IDs, detect the card network and get the check digit. |
+| PAN Format Checker | `pan-card-validator` | Check an Indian PAN's format and read the holder type and name initial it encodes. |
+| VIN Decoder & Check Digit | `vin-decoder` | Check a vehicle identification number's check digit and read its region, maker, model year and serial. |
+
+## Finance & Money
+
+Loans, EMI, savings, tax and salary calculators. (29 tools)
+
+### Loans
+
+| Tool | Slug | What it does |
+| --- | --- | --- |
+| Credit Card Interest Calculator | `credit-card-interest-calculator` | How long paying only the minimum due takes to clear a card balance, and the interest it costs. |
+| EMI Calculator | `emi-calculator` | Monthly EMI, total interest and a full repayment schedule for any loan. |
+| Flat vs Reducing Rate Calculator | `flat-vs-reducing-rate-calculator` | Turn a flat interest rate into the real reducing-balance rate, with the EMI and total interest. |
+| Loan Prepayment Calculator | `loan-prepayment-calculator` | Interest saved by part-prepaying a loan, and whether to cut the tenure or the EMI. |
+| Simple Interest Calculator | `simple-interest-calculator` | Work out simple interest and the total amount from principal, rate and time in years or months. |
+
+### Savings
+
+| Tool | Slug | What it does |
+| --- | --- | --- |
+| CAGR Calculator | `cagr-calculator` | Compound annual growth rate between a starting and ending value over any number of years. |
+| Compound Interest Calculator | `compound-interest-calculator` | Grow a lump sum with yearly, quarterly, monthly or daily compounding, with the effective annual rate. |
+| EPF Calculator | `epf-calculator` | Your provident fund at retirement from basic pay, with employer share, salary hikes and the EPF rate. |
+| FD Calculator | `fd-calculator` | Fixed deposit maturity amount and interest, with quarterly or monthly compounding. |
+| Inflation Calculator | `inflation-calculator` | Future cost of today's expenses, and what a future amount is worth in today's money. |
+| NSC Calculator | `nsc-calculator` | National Savings Certificate maturity value and the interest each year for your 80C claim. |
+| PPF Calculator | `ppf-calculator` | Public Provident Fund maturity value over 15 years or more, with a yearly breakdown. |
+| RD Calculator | `rd-calculator` | Recurring deposit maturity value for a monthly deposit, calculated the way Indian banks do. |
+| ROI Calculator | `roi-calculator` | Return on investment as a percentage, the gain or loss, and the annualised return over the holding period. |
+| SIP Calculator | `sip-calculator` | See what a monthly SIP grows to, with an optional yearly step-up and a year-by-year table. |
+| Stock Average Calculator | `stock-average-calculator` | Average buy price across several purchases, profit or loss now, and shares to buy to reach a target average. |
+| Sukanya Samriddhi Calculator | `sukanya-samriddhi-calculator` | Sukanya Samriddhi Yojana maturity value for your daughter, with yearly deposits for 15 years. |
+
+### Tax
+
+| Tool | Slug | What it does |
+| --- | --- | --- |
+| GST Calculator | `gst-calculator` | Add or remove GST at any rate, with the CGST and SGST or IGST split. |
+| HRA Exemption Calculator | `hra-exemption-calculator` | How much of your house rent allowance is tax-free under section 10(13A), and how much is taxable. |
+| Income Tax Calculator (Old vs New) | `income-tax-calculator` | Compare income tax under the old and new regimes for FY 2025-26 and see which saves more. |
+| Salary Calculator (CTC to In-hand) | `salary-calculator` | Monthly take-home pay from CTC, after PF, gratuity, professional tax and income tax. |
+
+### Planning
+
+| Tool | Slug | What it does |
+| --- | --- | --- |
+| 50/30/20 Budget Calculator | `50-30-20-budget-calculator` | Split take-home pay into needs, wants and savings with the 50/30/20 rule, or your own split. |
+| Emergency Fund Calculator | `emergency-fund-calculator` | How big your emergency fund should be and how long it takes to build at your saving rate. |
+| FIRE Calculator | `fire-calculator` | Your FIRE number and how long until you reach financial independence at your saving rate. |
+| Goal SIP Calculator | `goal-sip-calculator` | The monthly SIP needed to reach a goal like a house, education or a car, adjusted for inflation. |
+| Gratuity Calculator | `gratuity-calculator` | Gratuity you're owed from your last salary and years of service, under the Payment of Gratuity Act. |
+| NPS Calculator | `nps-calculator` | National Pension System corpus, lump sum and monthly pension from your contributions and annuity choice. |
+| Retirement Calculator | `retirement-calculator` | The corpus you need to retire and the monthly SIP to get there, with inflation before and after retirement. |
+| SWP Calculator | `swp-calculator` | Systematic withdrawal plan: monthly withdrawals from a corpus, the balance left and how long it lasts. |
+
+## Health & Fitness
+
+BMI, calories, sleep and fitness calculators. (30 tools)
+
+| Tool | Slug | What it does |
+| --- | --- | --- |
+| Anion Gap Calculator | `anion-gap-calculator` | Serum anion gap with optional potassium and the albumin-corrected gap. |
+| APGAR Score Calculator | `apgar-score-calculator` | Newborn APGAR score from appearance, pulse, grimace, activity and respiration. |
+| BMI Calculator | `bmi-calculator` | Body mass index in kg/cm or lb/ft, with WHO or South Asian cut-offs and your healthy weight range. |
+| Body Fat Calculator | `body-fat-calculator` | Estimate body fat percentage from a tape measure using the US Navy method. |
+| Body Surface Area (BSA) Calculator | `body-surface-area-calculator` | Body surface area by the Mosteller, Du Bois and Haycock formulas from height and weight. |
+| Calorie Calculator (BMR & TDEE) | `calorie-calculator` | Daily calories to maintain, lose or gain weight, from your BMR and activity level. |
+| Calories Burned Calculator | `calories-burned-calculator` | Calories burned walking, running, cycling, swimming, yoga, cricket and more, from MET values. |
+| CHA₂DS₂-VASc Score Calculator | `cha2ds2-vasc-calculator` | Stroke risk score for atrial fibrillation from age, sex and medical history, point by point. |
+| Corrected Calcium Calculator | `corrected-calcium-calculator` | Total calcium corrected for low albumin (Payne formula), in mg/dL and mmol/L. |
+| Corrected Sodium for Glucose | `corrected-sodium-calculator` | Sodium corrected for high blood glucose with the Katz (1.6) and Hillier (2.4) factors. |
+| Creatinine Clearance (Cockcroft–Gault) | `creatinine-clearance-calculator` | Creatinine clearance by Cockcroft–Gault using actual or ideal body weight. |
+| eGFR Calculator (CKD-EPI 2021) | `egfr-calculator` | Estimated GFR from creatinine, age and sex with the race-free CKD-EPI 2021 equation and CKD stage. |
+| Glasgow Coma Scale (GCS) Calculator | `glasgow-coma-scale-calculator` | GCS total and E-V-M breakdown from eye, verbal and motor responses. |
+| HbA1c ↔ Average Glucose Converter | `hba1c-calculator` | Convert HbA1c between % and mmol/mol and to estimated average glucose (eAG). |
+| Heart Rate Zone Calculator | `heart-rate-zone-calculator` | Your maximum heart rate and five training zones, with the Karvonen method if you know your resting rate. |
+| Ideal Weight Calculator | `ideal-weight-calculator` | Ideal body weight for your height from four classic formulas and the healthy BMI range. |
+| IV Drip Rate Calculator | `iv-drip-rate-calculator` | Drops per minute and mL per hour for a prescribed volume, time and giving-set drop factor. |
+| Lab Value Unit Converter (mg/dL ↔ mmol/L) | `lab-unit-converter` | Convert glucose, cholesterol, creatinine, calcium, vitamin D and other lab results between US and SI units. |
+| LDL Cholesterol Calculator | `ldl-cholesterol-calculator` | LDL by the Friedewald and NIH (Sampson) equations, plus non-HDL cholesterol, in mg/dL or mmol/L. |
+| Lean Body Mass Calculator | `lean-body-mass-calculator` | Lean body mass from height and weight by the Boer, James and Hume formulas, with implied body fat. |
+| Macro Calculator | `macro-calculator` | Daily grams of protein, carbs and fat for your calorie target and diet style, per day and per meal. |
+| Mean Arterial Pressure (MAP) Calculator | `mean-arterial-pressure-calculator` | Mean arterial pressure and pulse pressure from systolic and diastolic blood pressure. |
+| One-Rep Max Calculator | `one-rep-max-calculator` | Estimate your one-rep max from a set of reps, with training loads at each percentage. |
+| Ovulation Calculator | `ovulation-calculator` | Your likely ovulation day, fertile window and next period for the next three cycles. |
+| Pregnancy Due Date Calculator | `pregnancy-due-date-calculator` | Estimated due date, current week of pregnancy and trimester from your last period. |
+| QTc Calculator | `qtc-calculator` | Corrected QT interval by the Bazett, Fridericia, Framingham and Hodges formulas. |
+| Running Pace Calculator | `pace-calculator` | Pace per km and mile and speed from distance and time, with predicted 5K, 10K, half and full marathon times. |
+| Sleep Cycle Calculator | `sleep-calculator` | The best times to go to bed or wake up so you wake between 90-minute sleep cycles. |
+| Waist-to-Hip Ratio Calculator | `waist-to-hip-ratio-calculator` | Your waist-to-hip ratio and what it means for heart and diabetes risk under the WHO cut-offs. |
+| Water Intake Calculator | `water-intake-calculator` | How much water to drink a day for your weight, exercise and climate, in litres and glasses. |
+
+## Date & Time
+
+Age, date differences, time zones and timers. (12 tools)
+
+| Tool | Slug | What it does |
+| --- | --- | --- |
+| Add or Subtract Days | `add-days-to-date` | Add or subtract days, weeks, months, years or working days from any date. |
+| Age Calculator | `age-calculator` | Exact age in years, months and days, total days lived and days to your next birthday. |
+| Date Difference Calculator | `date-difference-calculator` | Days, weeks, months and years between two dates, plus working days. |
+| Day of the Week Finder | `day-of-week-calculator` | What day of the week any date falls on, past or future, with its day of the year and week number. |
+| Decimal Hours Converter | `decimal-hours-converter` | Convert hours and minutes to decimal hours and back, for timesheets and billing. |
+| Hours Worked & Timesheet | `hours-worked-calculator` | Total hours from a list of shifts with breaks, including night shifts, and the pay at an hourly rate. |
+| Leap Year Checker | `leap-year-checker` | Whether a year is a leap year and why, with the previous and next leap years. |
+| Time Duration Calculator | `time-duration-calculator` | Hours and minutes between two clock times, including past midnight, in decimal hours too. |
+| Time Zone Converter | `time-zone-converter` | Convert a time between India, the US, the UK, the Gulf and other zones, with daylight saving. |
+| Unix Timestamp Converter | `unix-timestamp-converter` | Convert Unix epoch seconds or milliseconds to a readable date, and a date back to a timestamp. |
+| Week Number Calculator | `week-number-calculator` | The ISO week number of any date, with the week's Monday-to-Sunday dates and weeks in the year. |
+| Working Days Calculator | `working-days-calculator` | Count business days between two dates, skipping weekends and your own holiday list. |
+
+## Unit Converters
+
+Length, weight, temperature, data size and more. (24 tools)
+
+### Common
+
+| Tool | Slug | What it does |
+| --- | --- | --- |
+| Area Converter | `area-converter` | Convert square feet, square metres, acres, hectares, gaj, cents and guntha. |
+| Data Transfer Rate Converter | `data-transfer-rate-converter` | Convert Mbps, Gbps, MB/s, KB/s and MiB/s for internet and drive speeds. |
+| Fuel Economy Converter | `fuel-economy-converter` | Convert km per litre, litres per 100 km and miles per gallon (US and UK). |
+| Gold Weight Converter | `gold-weight-converter` | Convert tola, grams, troy ounces, sovereign (pavan), masha, ratti and carats for gold and silver. |
+| Lakh & Crore Converter | `lakh-crore-converter` | Convert lakh, crore, arab and kharab to thousand, million, billion and trillion. |
+| Length Converter | `length-converter` | Convert between metres, feet, inches, centimetres, miles and more. |
+| PX to REM Converter | `typography-converter` | Convert CSS pixels, rem, em, points, picas, inches and millimetres for type and layout. |
+| Speed Converter | `speed-converter` | Convert km/h, mph, metres per second, knots and feet per second. |
+| Temperature Converter | `temperature-converter` | Convert Celsius, Fahrenheit, Kelvin and Rankine, including body and oven temperatures. |
+| Time Converter | `time-converter` | Convert seconds, minutes, hours, days, weeks, months and years. |
+| Volume Converter | `volume-converter` | Convert litres, millilitres, gallons, cups, tablespoons, cubic metres and more. |
+| Weight Converter | `weight-converter` | Convert kilograms, pounds, grams, ounces, stones, tonnes and tola. |
+
+### Science
+
+| Tool | Slug | What it does |
+| --- | --- | --- |
+| Acceleration Converter | `acceleration-converter` | Convert m/s², g-force, ft/s², Gal and km/h per second. |
+| Angle Converter | `angle-converter` | Convert degrees, radians, gradians, turns, and minutes or seconds of arc. |
+| Data Storage Converter | `data-storage-converter` | Convert bits, bytes, KB, MB, GB, TB and their binary KiB, MiB, GiB forms. |
+| Density Converter | `density-converter` | Convert kg/m³, g/cm³, g/mL, kg/L, lb/ft³ and lb/gal. |
+| Energy Converter | `energy-converter` | Convert joules, calories, kilocalories, kWh units, BTU and electronvolts. |
+| Flow Rate Converter | `flow-rate-converter` | Convert litres per minute and hour, m³/h, gallons per minute and CFM. |
+| Force Converter | `force-converter` | Convert newtons, kilonewtons, kilogram-force, pound-force, dynes and poundals. |
+| Frequency Converter | `frequency-converter` | Convert hertz, kilohertz, megahertz, gigahertz and revolutions per minute. |
+| Power Converter | `power-converter` | Convert watts, kilowatts, horsepower, BTU per hour and air-conditioner tons. |
+| Pressure Converter | `pressure-converter` | Convert bar, psi, pascals, atmospheres, mmHg and more, for tyres, weather and lab work. |
+| Torque Converter | `torque-converter` | Convert newton metres, kgf·m, kgf·cm, pound-feet and pound-inches. |
+
+### Cooking
+
+| Tool | Slug | What it does |
+| --- | --- | --- |
+| Cups to Grams (Cooking Converter) | `cups-to-grams-converter` | Convert cups, tablespoons and teaspoons to grams and back for flour, sugar, rice, butter, ghee and more. |
+
+## QR & Barcode
+
+Create and scan QR codes and barcodes. (6 tools)
+
+| Tool | Slug | What it does |
+| --- | --- | --- |
+| Contact QR Code (vCard) | `vcard-qr-code-generator` | Turn your contact details into a QR code that phones can save in one tap. |
+| Email QR Code Generator | `email-qr-code-generator` | A QR code that opens a new email with the address, subject and message filled in. |
+| QR Code Generator | `qr-code-generator` | Make a QR code for a link or text and download it as PNG or SVG. |
+| UPI QR Code Generator | `upi-qr-code-generator` | Create a UPI payment QR for your UPI ID, with an optional fixed amount and note. |
+| WhatsApp QR Code Generator | `whatsapp-qr-code-generator` | A QR code that opens a WhatsApp chat with your number, with a message ready to send. |
+| Wi-Fi QR Code Generator | `wifi-qr-code-generator` | Make a QR code that joins your Wi-Fi network when scanned, without typing the password. |
+
+## Color & Design
+
+Palettes, contrast checks, gradients and CSS helpers. (2 tools)
+
+| Tool | Slug | What it does |
+| --- | --- | --- |
+| Color Contrast Checker | `contrast-checker` | Check text and background colours against WCAG 2.2 AA and AAA contrast rules. |
+| Color Converter | `color-converter` | Convert colours between HEX, RGB, HSL, HSV, CMYK and OKLCH, with a colour picker. |
+
+## Education & Learning
+
+Maths practice, flashcards, grades and citations. (9 tools)
+
+| Tool | Slug | What it does |
+| --- | --- | --- |
+| Attendance Calculator | `attendance-calculator` | Your attendance percentage, classes needed to reach 75%, or classes you can still miss. |
+| CGPA to Percentage Converter | `cgpa-to-percentage` | Convert CGPA to percentage and back, with the CBSE 9.5 rule or your university's multiplier. |
+| German Grade Converter (Bavarian formula) | `german-grade-calculator` | Convert a grade from any scale to the German 1.0–5.0 system using the modified Bavarian formula. |
+| GPA Calculator (4.0 scale) | `gpa-calculator` | Term and cumulative GPA on the US 4.0 scale from letter grades and credit hours. |
+| Grouped Data Mean, Median & Mode | `grouped-data-mean-median-mode` | Mean, median, mode and standard deviation of a frequency table with class intervals, with the full working. |
+| Marks Percentage Calculator | `marks-percentage-calculator` | Overall percentage from marks in each subject, for board exams, semesters and entrance tests. |
+| SGPA & CGPA Calculator (10-point) | `sgpa-cgpa-calculator` | SGPA from subject grades and credits, and CGPA from semester SGPAs, on the Indian 10-point CBCS scale. |
+| UK Degree Classification Calculator | `uk-degree-classification-calculator` | Your weighted average and degree class (First, 2:1, 2:2, Third), and what you need in the final year for the next class. |
+| Weighted Grade Calculator | `grade-calculator` | Your current weighted grade and the score you need on the final exam to reach your target. |
+
+## Business & Career
+
+Invoices, quotes, resumes and signatures. (1 tools)
+
+| Tool | Slug | What it does |
+| --- | --- | --- |
+| Profit Margin Calculator | `profit-margin-calculator` | Profit, margin and markup from cost and selling price, or the price needed for a target margin. |
+
+## Web, SEO & Social
+
+Meta tags, robots.txt, sitemaps and social sizes. (5 tools)
+
+| Tool | Slug | What it does |
+| --- | --- | --- |
+| Meta Tag Generator | `meta-tag-generator` | Generate title, description, canonical, robots and theme-colour tags for your page, with length checks. |
+| Open Graph Tag Generator | `open-graph-generator` | Create Open Graph and X card tags so links show a title, description and image when shared. |
+| Robots.txt Generator | `robots-txt-generator` | Build a robots.txt that allows or blocks crawlers, hides private paths, lists your sitemap and can block AI crawlers. |
+| Schema Markup (JSON-LD) Generator | `schema-markup-generator` | Generate JSON-LD structured data for FAQ pages, articles, products and organisations. |
+| UTM Link Builder | `utm-builder` | Add utm_source, utm_medium and utm_campaign tags to a link so analytics shows where visits came from. |
+
+## Language & Unicode
+
+Unicode, scripts, Morse, Braille and numerals. (4 tools)
+
+| Tool | Slug | What it does |
+| --- | --- | --- |
+| Braille Translator | `braille-translator` | Turn English text into Grade 1 Braille using Unicode Braille characters, with capital and number signs. |
+| NATO Phonetic Alphabet | `nato-phonetic-alphabet` | Spell out names, codes and booking references with the NATO alphabet (Alfa, Bravo, Charlie…), or read them back. |
+| Number to Words | `number-to-words` | Write numbers in words in the Indian (lakh, crore) or international system, or as a cheque amount in rupees or dollars. |
+| Russian to Latin Transliteration | `russian-to-latin-transliteration` | Transliterate Russian Cyrillic into Latin letters using the ICAO table that Russian passports use. |
+
+## Random & Fun
+
+Pickers, dice, wheels and random generators. (3 tools)
+
+| Tool | Slug | What it does |
+| --- | --- | --- |
+| Dice Roller & Coin Flip | `dice-roller` | Roll one or more dice (d4 to d100) or flip coins. |
+| Random Name Picker & Team Maker | `random-name-picker` | Pick a winner from a list, shuffle names, or split people into fair random teams. |
+| Random Number Generator | `random-number-generator` | Pick random numbers in any range, with no repeats or sorting if you like. |
+
+## Files & Archives
+
+ZIP, file type checks, hex view and batch rename. (15 tools)
+
+### Archives
+
+| Tool | Slug | What it does |
+| --- | --- | --- |
+| Create ZIP File | `zip-files` | Put many files into one ZIP archive in your browser, with your choice of compression. |
+| Extract TAR / TAR.GZ | `extract-tar-gz` | Open .tar, .tar.gz and .tgz archives and download the files inside. |
+| Gzip Compress | `gzip-compress` | Compress files to .gz with your choice of speed or size. |
+| Gzip Decompress | `gzip-decompress` | Decompress .gz files back to the original file, keeping its stored name. |
+| Unzip Files (Extract ZIP) | `unzip-files` | Open a ZIP file and download what's inside, one file at a time or all together. |
+
+### Inspect
+
+| Tool | Slug | What it does |
+| --- | --- | --- |
+| Compare Two Files | `compare-files` | Check whether two files are byte-for-byte identical, and see where they first differ. |
+| File Checksum (MD5, SHA-256) | `file-checksum` | Calculate MD5, SHA-1, SHA-256, SHA-512 and CRC-32 checksums of files and verify downloads. |
+| File Type Checker | `file-type-checker` | Find out what a file really is from its contents, and spot wrong or fake extensions. |
+| Hex Viewer | `hex-viewer` | Look inside any file as hex and text, from any offset, without uploading it. |
+
+### Convert
+
+| Tool | Slug | What it does |
+| --- | --- | --- |
+| Base64 to File | `base64-to-file` | Turn Base64 or a data URI back into a downloadable file, with its type detected automatically. |
+| Batch Rename Files | `batch-rename-files` | Rename many files at once with numbers, dates, find-and-replace and case changes, then download a ZIP. |
+| File to Base64 | `file-to-base64` | Encode any file as Base64, Base64URL or a data URI for embedding in code, JSON or email. |
+| Join Files | `join-files` | Join split parts (.001, .002 …) or any files back into one file, in order. |
+| Split File | `split-file` | Cut a large file into smaller numbered parts for email or upload limits. |
+| Text Encoding Converter (to UTF-8) | `text-encoding-converter` | Fix garbled characters by converting text files and subtitles from old encodings to UTF-8. |
