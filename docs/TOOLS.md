@@ -1,6 +1,6 @@
 # DailyUse tools
 
-**472 tools** in 23 categories. Every tool runs in the browser; nothing is uploaded.
+**486 tools** in 23 categories. Every tool runs in the browser; nothing is uploaded.
 Each tool lives at `/<slug>` and each category at `/<category-slug>`.
 
 _Generated from the registry by `tests/unit/tools-md.test.ts`; don't edit by hand._
@@ -16,8 +16,8 @@ _Generated from the registry by `tests/unit/tools-md.test.ts`; don't edit by han
 | [Text & Writing](#text-writing) | 36 | `/text` |
 | [Developer](#developer) | 30 | `/developer` |
 | [Security & Privacy](#security-privacy) | 9 | `/security` |
-| [Calculators](#calculators) | 121 | `/calculators` |
-| [Finance & Money](#finance-money) | 29 | `/finance` |
+| [Calculators](#calculators) | 123 | `/calculators` |
+| [Finance & Money](#finance-money) | 36 | `/finance` |
 | [Health & Fitness](#health-fitness) | 30 | `/health` |
 | [Date & Time](#date-time) | 15 | `/date-time` |
 | [Unit Converters](#unit-converters) | 24 | `/converters` |
@@ -27,10 +27,10 @@ _Generated from the registry by `tests/unit/tools-md.test.ts`; don't edit by han
 | [Video](#video) | 5 | `/video` |
 | [Productivity](#productivity) | 7 | `/productivity` |
 | [Education & Learning](#education-learning) | 12 | `/education` |
-| [Business & Career](#business-career) | 1 | `/business` |
+| [Business & Career](#business-career) | 5 | `/business` |
 | [Web, SEO & Social](#web-seo-social) | 6 | `/web-seo` |
 | [Language & Unicode](#language-unicode) | 6 | `/language` |
-| [Random & Fun](#random-fun) | 4 | `/fun` |
+| [Random & Fun](#random-fun) | 5 | `/fun` |
 | [Files & Archives](#files-archives) | 15 | `/files` |
 
 ## PDF
@@ -373,7 +373,7 @@ Passwords, hashes, encryption and metadata removal. (9 tools)
 
 ## Calculators
 
-Everyday, maths and business calculators with clear workings. (121 tools)
+Everyday, maths and business calculators with clear workings. (123 tools)
 
 ### Everyday
 
@@ -383,7 +383,9 @@ Everyday, maths and business calculators with clear workings. (121 tools)
 | Discount Calculator | `discount-calculator` | Final price and savings after a discount, including stacked offers like 20% + 10% off. |
 | Download Time Calculator | `download-time-calculator` | How long a file takes to download or upload at your internet speed, from KB to TB. |
 | Fuel Cost & Trip Calculator | `fuel-cost-calculator` | Petrol or diesel cost of a trip from distance, mileage and fuel price, split between travellers. |
+| Itemised Bill Splitter | `bill-splitter` | Split a restaurant or grocery bill by who had what, with tax, tip and delivery shared fairly. |
 | Percentage Calculator | `percentage-calculator` | Find X% of a number, what percent one number is of another, and % change. |
+| Recipe Scaler | `recipe-scaler` | Scale a recipe's ingredients up or down for any number of servings, with kitchen-friendly fractions. |
 | Rent Split Calculator | `rent-split-calculator` | Split rent fairly between flatmates by room size, with a shared part split equally. |
 | Speed, Distance & Time | `speed-distance-time-calculator` | Find time, speed or distance from the other two, for trips, commutes and physics homework. |
 | Tip & Split Bill Calculator | `tip-calculator` | Add a tip and split a restaurant bill between friends, with optional rounding up. |
@@ -543,15 +545,17 @@ Everyday, maths and business calculators with clear workings. (121 tools)
 
 ## Finance & Money
 
-Loans, EMI, savings, tax and salary calculators. (29 tools)
+Loans, EMI, savings, tax and salary calculators. (36 tools)
 
 ### Loans
 
 | Tool | Slug | What it does |
 | --- | --- | --- |
 | Credit Card Interest Calculator | `credit-card-interest-calculator` | How long paying only the minimum due takes to clear a card balance, and the interest it costs. |
+| Debt Payoff Calculator (Avalanche & Snowball) | `debt-payoff-calculator` | Plan paying off several debts with the avalanche or snowball method: debt-free date, interest and payoff order. |
 | EMI Calculator | `emi-calculator` | Monthly EMI, total interest and a full repayment schedule for any loan. |
 | Flat vs Reducing Rate Calculator | `flat-vs-reducing-rate-calculator` | Turn a flat interest rate into the real reducing-balance rate, with the EMI and total interest. |
+| Loan Affordability Calculator | `loan-affordability-calculator` | How big a home or personal loan you can afford from your income, existing EMIs, rate and term. |
 | Loan Prepayment Calculator | `loan-prepayment-calculator` | Interest saved by part-prepaying a loan, and whether to cut the tenure or the EMI. |
 | Simple Interest Calculator | `simple-interest-calculator` | Work out simple interest and the total amount from principal, rate and time in years or months. |
 
@@ -568,6 +572,8 @@ Loans, EMI, savings, tax and salary calculators. (29 tools)
 | PPF Calculator | `ppf-calculator` | Public Provident Fund maturity value over 15 years or more, with a yearly breakdown. |
 | RD Calculator | `rd-calculator` | Recurring deposit maturity value for a monthly deposit, calculated the way Indian banks do. |
 | ROI Calculator | `roi-calculator` | Return on investment as a percentage, the gain or loss, and the annualised return over the holding period. |
+| Rule of 72 (Doubling Time) | `rule-of-72-calculator` | How long money takes to double (or triple) at a given return, exactly and by the rule of 72. |
+| Savings Goal Calculator (Time to Goal) | `savings-goal-calculator` | How many months until you reach a savings goal, from what you have, what you save and the interest you earn. |
 | SIP Calculator | `sip-calculator` | See what a monthly SIP grows to, with an optional yearly step-up and a year-by-year table. |
 | Stock Average Calculator | `stock-average-calculator` | Average buy price across several purchases, profit or loss now, and shares to buy to reach a target average. |
 | Sukanya Samriddhi Calculator | `sukanya-samriddhi-calculator` | Sukanya Samriddhi Yojana maturity value for your daughter, with yearly deposits for 15 years. |
@@ -590,8 +596,11 @@ Loans, EMI, savings, tax and salary calculators. (29 tools)
 | FIRE Calculator | `fire-calculator` | Your FIRE number and how long until you reach financial independence at your saving rate. |
 | Goal SIP Calculator | `goal-sip-calculator` | The monthly SIP needed to reach a goal like a house, education or a car, adjusted for inflation. |
 | Gratuity Calculator | `gratuity-calculator` | Gratuity you're owed from your last salary and years of service, under the Payment of Gratuity Act. |
+| Hourly to Salary Converter | `hourly-to-salary-calculator` | Convert pay between hourly, daily, weekly, monthly and yearly, with your own hours and paid weeks. |
+| Net Worth Calculator | `net-worth-calculator` | Total your assets and loans to see your net worth, debt-to-asset ratio and liquid assets. |
 | NPS Calculator | `nps-calculator` | National Pension System corpus, lump sum and monthly pension from your contributions and annuity choice. |
 | Retirement Calculator | `retirement-calculator` | The corpus you need to retire and the monthly SIP to get there, with inflation before and after retirement. |
+| Subscription Cost Calculator | `subscription-cost-calculator` | Add up streaming, apps, gym and other subscriptions to see what they really cost per month, year and five years. |
 | SWP Calculator | `swp-calculator` | Systematic withdrawal plan: monthly withdrawals from a corpus, the balance left and how long it lasts. |
 
 ## Health & Fitness
@@ -805,10 +814,14 @@ Maths practice, flashcards, grades and citations. (12 tools)
 
 ## Business & Career
 
-Invoices, quotes, resumes and signatures. (1 tools)
+Invoices, quotes, resumes and signatures. (5 tools)
 
 | Tool | Slug | What it does |
 | --- | --- | --- |
+| Break-Even Calculator | `break-even-calculator` | Units and sales you need to cover fixed costs, contribution margin and profit at your expected sales. |
+| Customer Lifetime Value (LTV) Calculator | `customer-lifetime-value-calculator` | Lifetime value of a customer from order value, frequency, margin and retention, with LTV:CAC and payback time. |
+| Freelance Hourly Rate Calculator | `freelance-rate-calculator` | The hourly and day rate you need as a freelancer, from target income, costs, tax, time off and billable hours. |
+| Markup & Selling Price Calculator | `markup-calculator` | Selling price from cost with a markup or target margin, plus price with GST/VAT and the difference between the two. |
 | Profit Margin Calculator | `profit-margin-calculator` | Profit, margin and markup from cost and selling price, or the price needed for a target margin. |
 
 ## Web, SEO & Social
@@ -839,11 +852,12 @@ Unicode, scripts, Morse, Braille and numerals. (6 tools)
 
 ## Random & Fun
 
-Pickers, dice, wheels and random generators. (4 tools)
+Pickers, dice, wheels and random generators. (5 tools)
 
 | Tool | Slug | What it does |
 | --- | --- | --- |
 | Dice Roller & Coin Flip | `dice-roller` | Roll one or more dice (d4 to d100) or flip coins. |
+| Dog & Cat Age in Human Years | `dog-age-calculator` | Convert your dog's or cat's age into human years by size, with its life stage. |
 | Random Name Picker & Team Maker | `random-name-picker` | Pick a winner from a list, shuffle names, or split people into fair random teams. |
 | Random Number Generator | `random-number-generator` | Pick random numbers in any range, with no repeats or sorting if you like. |
 | Spin the Wheel (Decision Maker) | `spin-the-wheel` | Type your options and spin a colourful wheel to pick one fairly, with an option to remove the winner. |

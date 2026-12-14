@@ -1,4 +1,5 @@
 import { CALC_CONFIGS_2 } from "./calculators-2";
+import { CALC_CONFIGS_HOUSEHOLD } from "./household";
 import { CALC_CONFIGS_SCIENCE } from "./science";
 import { CALC_CONFIGS_MATHS } from "./maths";
 import { CALC_CONFIGS_UNIVERSITY } from "./university";
@@ -713,4 +714,4 @@ function relative(seconds: number): string {
 }
 
 /** Every calculator config, by tool id. */
-export const CALC_CONFIGS: Record<string, CalcConfig> = { ...WAVE_1, ...CALC_CONFIGS_2, ...CALC_CONFIGS_SCIENCE, ...CALC_CONFIGS_MATHS, ...CALC_CONFIGS_UNIVERSITY, ...CALC_CONFIGS_ENGINEERING, ...CALC_CONFIGS_MEDICAL, ...CALC_CONFIGS_IDENTIFIERS };
+export const CALC_CONFIGS: Record<string, CalcConfig> = { ...WAVE_1, ...CALC_CONFIGS_2, ...CALC_CONFIGS_SCIENCE, ...CALC_CONFIGS_MATHS, ...CALC_CONFIGS_UNIVERSITY, ...CALC_CONFIGS_ENGINEERING, ...CALC_CONFIGS_MEDICAL, ...CALC_CONFIGS_IDENTIFIERS, ...CALC_CONFIGS_HOUSEHOLD };
