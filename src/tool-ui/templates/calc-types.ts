@@ -24,6 +24,8 @@ export interface CalcResult {
   note?: string;
   swatches?: { label: string; color: string }[];
   sample?: { fg: string; bg: string };
+  /** A live CSS preview: a box styled with `style` (camelCase keys) on a backdrop, for CSS generators. */
+  preview?: { style: Record<string, string>; text?: string; backdrop?: "plain" | "colourful" };
 }
 
 export interface CalcConfig {

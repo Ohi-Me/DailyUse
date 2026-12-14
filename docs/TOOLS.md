@@ -1,6 +1,6 @@
 # DailyUse tools
 
-**486 tools** in 23 categories. Every tool runs in the browser; nothing is uploaded.
+**497 tools** in 23 categories. Every tool runs in the browser; nothing is uploaded.
 Each tool lives at `/<slug>` and each category at `/<category-slug>`.
 
 _Generated from the registry by `tests/unit/tools-md.test.ts`; don't edit by hand._
@@ -22,7 +22,7 @@ _Generated from the registry by `tests/unit/tools-md.test.ts`; don't edit by han
 | [Date & Time](#date-time) | 15 | `/date-time` |
 | [Unit Converters](#unit-converters) | 24 | `/converters` |
 | [QR & Barcode](#qr-barcode) | 6 | `/qr-barcode` |
-| [Color & Design](#color-design) | 2 | `/color-design` |
+| [Color & Design](#color-design) | 13 | `/color-design` |
 | [Audio](#audio) | 14 | `/audio` |
 | [Video](#video) | 5 | `/video` |
 | [Productivity](#productivity) | 7 | `/productivity` |
@@ -720,12 +720,23 @@ Create and scan QR codes and barcodes. (6 tools)
 
 ## Color & Design
 
-Palettes, contrast checks, gradients and CSS helpers. (2 tools)
+Palettes, contrast checks, gradients and CSS helpers. (13 tools)
 
 | Tool | Slug | What it does |
 | --- | --- | --- |
+| Color Blindness Simulator (Palette) | `color-blindness-simulator` | See how your colours look with protanopia, deuteranopia, tritanopia and achromatopsia, and which pairs clash. |
 | Color Contrast Checker | `contrast-checker` | Check text and background colours against WCAG 2.2 AA and AAA contrast rules. |
 | Color Converter | `color-converter` | Convert colours between HEX, RGB, HSL, HSV, CMYK and OKLCH, with a colour picker. |
+| Color Mixer | `color-mixer` | Mix two colours in any proportion, see the steps between them and copy the CSS color-mix(). |
+| Color Palette Generator (Harmonies) | `color-palette-generator` | Build complementary, analogous, triadic, tetradic and monochromatic palettes from one colour, with CSS variables. |
+| Color Temperature (Kelvin) to RGB | `color-temperature-to-rgb` | Turn a colour temperature in kelvin into HEX, RGB and HSL, from candlelight to blue sky. |
+| CSS Border Radius Generator | `border-radius-generator` | Set each corner's radius or make an organic blob shape, with a live preview and CSS. |
+| CSS Box Shadow Generator | `box-shadow-generator` | Design soft, layered or inset box shadows with a live preview and copy the CSS. |
+| CSS Gradient Generator | `css-gradient-generator` | Create linear, radial and conic CSS gradients with two or three colours and a live preview. |
+| Fluid Typography (CSS clamp) Generator | `css-clamp-generator` | Generate a CSS clamp() font size that scales smoothly between a phone and a desktop width. |
+| Glassmorphism CSS Generator | `glassmorphism-generator` | Create frosted-glass panels with backdrop blur, transparency and a subtle border, with a live preview. |
+| Tints & Shades Generator (50–950) | `tints-and-shades-generator` | Make a 50–950 colour scale from one colour, with contrast checks, CSS variables and a Tailwind theme block. |
+| Type Scale Generator | `type-scale-generator` | Build a modular type scale from a base size and ratio, with px, rem and CSS variables. |
 
 ## Audio
 

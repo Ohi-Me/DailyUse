@@ -17,6 +17,7 @@ import { everydayTools } from "./tools/everyday-tools";
 import { textExtraTools } from "./tools/text-extra-tools";
 import { dataDevTools } from "./tools/data-dev-tools";
 import { householdTools } from "./tools/household-tools";
+import { designTools } from "./tools/design-tools";
 import { converterTools } from "./tools/converters";
 import { developerTools } from "./tools/developer";
 import { imageBatchTools } from "./tools/image-tools";
@@ -57,6 +58,7 @@ const toolInputs = [
   ...textExtraTools,
   ...dataDevTools,
   ...householdTools,
+  ...designTools,
   ...textBatch,
   ...textTools2,
   ...imageBatchTools,

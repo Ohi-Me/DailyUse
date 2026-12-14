@@ -173,6 +173,18 @@ export default function Calculator({ params, toolId }: ToolProps) {
             </div>
           )}
 
+          {result.preview && (
+            <div
+              className="grid min-h-56 place-items-center rounded-xl border p-8"
+              style={result.preview.backdrop === "colourful" ? { background: "linear-gradient(135deg, #f97316, #db2777 45%, #6366f1)" } : { background: "var(--muted)" }}
+              aria-label="Preview"
+            >
+              <div className="grid min-h-28 w-full max-w-64 place-items-center p-4 text-center text-sm font-medium" style={result.preview.style}>
+                {result.preview.text ?? "Preview"}
+              </div>
+            </div>
+          )}
+
           {result.note && <p className="text-sm text-muted-foreground">{result.note}</p>}
 
           {result.table && result.table.rows.length > 0 && (
