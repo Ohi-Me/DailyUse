@@ -1,6 +1,6 @@
 # DailyUse tools
 
-**497 tools** in 23 categories. Every tool runs in the browser; nothing is uploaded.
+**504 tools** in 23 categories. Every tool runs in the browser; nothing is uploaded.
 Each tool lives at `/<slug>` and each category at `/<category-slug>`.
 
 _Generated from the registry by `tests/unit/tools-md.test.ts`; don't edit by hand._
@@ -27,7 +27,7 @@ _Generated from the registry by `tests/unit/tools-md.test.ts`; don't edit by han
 | [Video](#video) | 5 | `/video` |
 | [Productivity](#productivity) | 7 | `/productivity` |
 | [Education & Learning](#education-learning) | 12 | `/education` |
-| [Business & Career](#business-career) | 5 | `/business` |
+| [Business & Career](#business-career) | 12 | `/business` |
 | [Web, SEO & Social](#web-seo-social) | 6 | `/web-seo` |
 | [Language & Unicode](#language-unicode) | 6 | `/language` |
 | [Random & Fun](#random-fun) | 5 | `/fun` |
@@ -825,15 +825,22 @@ Maths practice, flashcards, grades and citations. (12 tools)
 
 ## Business & Career
 
-Invoices, quotes, resumes and signatures. (5 tools)
+Invoices, quotes, resumes and signatures. (12 tools)
 
 | Tool | Slug | What it does |
 | --- | --- | --- |
+| A/B Test Significance Calculator | `ab-test-significance-calculator` | Check whether variant B really beats A: conversion rates, uplift, p-value and a clear verdict. |
+| Ad Metrics Calculator (CPM, CPC, CTR, CPA, ROAS) | `cpm-cpc-ctr-calculator` | Work out CPM, CTR, CPC, conversion rate, CPA and ROAS from your ad spend, views, clicks and sales. |
 | Break-Even Calculator | `break-even-calculator` | Units and sales you need to cover fixed costs, contribution margin and profit at your expected sales. |
+| Churn & Retention Rate Calculator | `churn-rate-calculator` | Customer churn and retention rates, net growth, average lifetime and the revenue lost. |
 | Customer Lifetime Value (LTV) Calculator | `customer-lifetime-value-calculator` | Lifetime value of a customer from order value, frequency, margin and retention, with LTV:CAC and payback time. |
+| EOQ & Reorder Point Calculator | `eoq-reorder-point-calculator` | Economic order quantity and reorder point for stock: how much to order and when. |
 | Freelance Hourly Rate Calculator | `freelance-rate-calculator` | The hourly and day rate you need as a freelancer, from target income, costs, tax, time off and billable hours. |
 | Markup & Selling Price Calculator | `markup-calculator` | Selling price from cost with a markup or target margin, plus price with GST/VAT and the difference between the two. |
+| Meeting Cost Calculator | `meeting-cost-calculator` | What a meeting really costs in salary time, per minute and per year if it repeats. |
+| Net Promoter Score (NPS) Calculator | `net-promoter-score-calculator` | Calculate your Net Promoter Score from promoters, passives and detractors, with the breakdown. |
 | Profit Margin Calculator | `profit-margin-calculator` | Profit, margin and markup from cost and selling price, or the price needed for a target margin. |
+| Startup Runway Calculator | `startup-runway-calculator` | How many months your cash lasts with your spending, revenue and growth, month by month. |
 
 ## Web, SEO & Social
 

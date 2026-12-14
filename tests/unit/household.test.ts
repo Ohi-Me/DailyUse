@@ -59,3 +59,14 @@ describe("household calculators", () => {
     expect(petHumanYears(10, "cat")).toBe(56);
   });
 });
+
+import { abTest } from "@/tool-ui/configs/business";
+describe("business metrics", () => {
+  it("runs a two-proportion z-test", () => {
+    const r = abTest(5000, 200, 5000, 245);
+    expect(r.pA).toBe(0.04);
+    expect(r.z).toBeCloseTo(2.17, 1);
+    expect(r.pValue).toBeLessThan(0.05);
+    expect(abTest(100, 10, 100, 11).pValue).toBeGreaterThan(0.5);
+  });
+});

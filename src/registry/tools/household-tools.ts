@@ -103,3 +103,55 @@ export const householdTools: ToolInput[] = [
     related: ["fun.random-picker"], icon: "Heart", popularity: 50,
   }),
 ];
+
+export const businessTools: ToolInput[] = [
+  calc({
+    id: "business.ab-test-significance", slug: "ab-test-significance-calculator", name: "A/B Test Significance Calculator", category: "business",
+    summary: "Check whether variant B really beats A: conversion rates, uplift, p-value and a clear verdict.",
+    tags: ["ab test", "split test", "significance", "conversion", "p-value"], aliases: ["split test calculator", "ab test calculator", "statistical significance calculator"],
+    faq: [["How many visitors do I need?", "Enough that each version gets at least a few hundred conversions for small uplifts; decide the size before you start."]],
+    related: ["business.ad-metrics", "calculators.sample-size"], icon: "FlaskConical", popularity: 44,
+  }),
+  calc({
+    id: "business.ad-metrics", slug: "cpm-cpc-ctr-calculator", name: "Ad Metrics Calculator (CPM, CPC, CTR, CPA, ROAS)", category: "business",
+    summary: "Work out CPM, CTR, CPC, conversion rate, CPA and ROAS from your ad spend, views, clicks and sales.",
+    tags: ["cpm", "cpc", "ctr", "roas", "ads"], aliases: ["roas calculator", "cpc calculator", "cpm calculator", "ctr calculator", "cpa calculator"],
+    faq: [["What is a good ROAS?", "It depends on your margin: at a 40% margin you need at least 2.5× just to break even on the product cost."]],
+    related: ["business.ab-test-significance", "business.customer-ltv"], icon: "Target", popularity: 48,
+  }),
+  calc({
+    id: "business.runway", slug: "startup-runway-calculator", name: "Startup Runway Calculator", category: "business",
+    summary: "How many months your cash lasts with your spending, revenue and growth, month by month.",
+    tags: ["runway", "burn rate", "startup", "cash"], aliases: ["burn rate calculator", "cash runway", "how long will my money last business"],
+    faq: [["What's the difference between gross and net burn?", "Gross burn is all spending; net burn is spending minus revenue, which is what actually drains the bank."]],
+    related: ["business.break-even"], icon: "Rocket", popularity: 36,
+  }),
+  calc({
+    id: "business.nps", slug: "net-promoter-score-calculator", name: "Net Promoter Score (NPS) Calculator", category: "business",
+    summary: "Calculate your Net Promoter Score from promoters, passives and detractors, with the breakdown.",
+    tags: ["nps", "net promoter score", "survey", "customers"], aliases: ["nps score calculator", "customer nps"],
+    faq: [["How is NPS worked out?", "Percentage of promoters (9–10) minus percentage of detractors (0–6). Passives count only in the total."]],
+    related: ["business.churn"], icon: "Award", popularity: 34,
+  }),
+  calc({
+    id: "business.churn", slug: "churn-rate-calculator", name: "Churn & Retention Rate Calculator", category: "business",
+    summary: "Customer churn and retention rates, net growth, average lifetime and the revenue lost.",
+    tags: ["churn", "retention", "subscribers", "saas"], aliases: ["customer churn calculator", "retention rate calculator", "subscriber churn"],
+    faq: [["What churn rate is normal?", "For monthly subscriptions, 3–7% is common; under 2% is excellent for business software."]],
+    related: ["business.customer-ltv", "business.nps"], icon: "Users", popularity: 36,
+  }),
+  calc({
+    id: "business.eoq", slug: "eoq-reorder-point-calculator", name: "EOQ & Reorder Point Calculator", category: "business",
+    summary: "Economic order quantity and reorder point for stock: how much to order and when.",
+    tags: ["eoq", "inventory", "reorder point", "stock"], aliases: ["economic order quantity", "reorder level calculator", "inventory calculator"],
+    faq: [["What does EOQ balance?", "The cost of placing orders against the cost of holding stock; EOQ is where the two are lowest together."]],
+    related: ["business.break-even"], icon: "Box", popularity: 30,
+  }),
+  calc({
+    id: "business.meeting-cost", slug: "meeting-cost-calculator", name: "Meeting Cost Calculator", category: "business",
+    summary: "What a meeting really costs in salary time, per minute and per year if it repeats.",
+    tags: ["meeting", "cost", "productivity", "salary"], aliases: ["cost of a meeting", "meeting cost per hour"],
+    faq: [["Is this exact?", "It's an estimate from average salary plus overhead, but it makes the cost of recurring meetings visible."]],
+    related: ["finance.pay-converter"], icon: "Clock3", popularity: 34,
+  }),
+];
