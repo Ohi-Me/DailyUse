@@ -12,6 +12,7 @@ export const TEMPLATE_TOOL_IDS = {
     "converters.data-transfer-rate", "converters.lakh-crore", "converters.typography", "converters.gold-weight",
   ],
   calc: [
+    "calculators.graph-plotter", "calculators.definite-integral", "calculators.derivative", "calculators.equation-solver", "calculators.function-table", "calculators.final-grade", "calculators.significant-figures", "calculators.modulo", "calculators.bayes", "calculators.expected-value", "calculators.fibonacci",
     "business.ab-test-significance", "business.ad-metrics", "business.runway", "business.nps", "business.churn", "business.eoq", "business.meeting-cost",
     "color-design.palette-generator", "color-design.tints-shades", "color-design.gradient-generator", "color-design.color-mixer", "color-design.color-blindness-simulator", "color-design.kelvin-to-rgb",
     "color-design.box-shadow-generator", "color-design.border-radius-generator", "color-design.fluid-typography", "color-design.type-scale", "color-design.glassmorphism-generator",

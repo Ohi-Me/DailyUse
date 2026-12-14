@@ -1,6 +1,6 @@
 # DailyUse tools
 
-**517 tools** in 23 categories. Every tool runs in the browser; nothing is uploaded.
+**528 tools** in 23 categories. Every tool runs in the browser; nothing is uploaded.
 Each tool lives at `/<slug>` and each category at `/<category-slug>`.
 
 _Generated from the registry by `tests/unit/tools-md.test.ts`; don't edit by hand._
@@ -16,7 +16,7 @@ _Generated from the registry by `tests/unit/tools-md.test.ts`; don't edit by han
 | [Text & Writing](#text-writing) | 36 | `/text` |
 | [Developer](#developer) | 30 | `/developer` |
 | [Security & Privacy](#security-privacy) | 9 | `/security` |
-| [Calculators](#calculators) | 123 | `/calculators` |
+| [Calculators](#calculators) | 134 | `/calculators` |
 | [Finance & Money](#finance-money) | 36 | `/finance` |
 | [Health & Fitness](#health-fitness) | 30 | `/health` |
 | [Date & Time](#date-time) | 15 | `/date-time` |
@@ -373,7 +373,7 @@ Passwords, hashes, encryption and metadata removal. (9 tools)
 
 ## Calculators
 
-Everyday, maths and business calculators with clear workings. (123 tools)
+Everyday, maths and business calculators with clear workings. (134 tools)
 
 ### Everyday
 
@@ -382,6 +382,7 @@ Everyday, maths and business calculators with clear workings. (123 tools)
 | Aspect Ratio Calculator | `aspect-ratio-calculator` | Find the aspect ratio of any size and scale it to a new width or height without stretching. |
 | Discount Calculator | `discount-calculator` | Final price and savings after a discount, including stacked offers like 20% + 10% off. |
 | Download Time Calculator | `download-time-calculator` | How long a file takes to download or upload at your internet speed, from KB to TB. |
+| Final Exam Grade Calculator | `final-grade-calculator` | What score you need on the final exam to reach the overall grade you want. |
 | Fuel Cost & Trip Calculator | `fuel-cost-calculator` | Petrol or diesel cost of a trip from distance, mileage and fuel price, split between travellers. |
 | Itemised Bill Splitter | `bill-splitter` | Split a restaurant or grocery bill by who had what, with tax, tip and delivery shared fairly. |
 | Percentage Calculator | `percentage-calculator` | Find X% of a number, what percent one number is of another, and % change. |
@@ -402,15 +403,21 @@ Everyday, maths and business calculators with clear workings. (123 tools)
 | Circle Calculator | `circle-calculator` | From a radius, diameter, circumference or area, find all the other circle measurements. |
 | Complex Number Calculator | `complex-number-calculator` | Add, subtract, multiply, divide and raise complex numbers to powers, with modulus, argument and polar form. |
 | Cubic Equation Solver | `cubic-equation-solver` | All roots of ax³ + bx² + cx + d = 0, real and complex. |
+| Definite Integral Calculator | `integral-calculator` | Work out the definite integral of a function between two limits, with the area and a graph. |
+| Derivative & Tangent Line Calculator | `derivative-calculator` | Find the slope (derivative) of a function at a point, the second derivative and the tangent line, with a graph. |
 | Dice Probability Calculator | `dice-probability-calculator` | Exact chance of rolling a total, at least or at most a total, with up to 30 dice of any common type. |
+| Equation Solver (Any Function) | `equation-solver` | Solve equations like x³ = 2x + 4 or cos x = x numerically and see both sides plotted. |
 | Exponent & Root Calculator | `exponent-calculator` | Raise any number to a power (exact for whole numbers, even huge ones) or find any nth root. |
 | Factorial Calculator | `factorial-calculator` | Exact n! for n up to 20,000, with its digit count and trailing zeros. |
+| Fibonacci Number Calculator | `fibonacci-calculator` | Find the nth Fibonacci number exactly (up to n = 5,000) and see the sequence and golden ratio. |
 | Fraction Calculator | `fraction-calculator` | Add, subtract, multiply and divide fractions and mixed numbers, with the answer in lowest terms. |
 | Geometric Progression (GP) Calculator | `geometric-progression-calculator` | nth term, sum of n terms and sum to infinity of a GP. |
+| Graphing Calculator (Function Plotter) | `graphing-calculator` | Plot up to three functions of x, see where they cross zero and get a table of values. |
 | LCM & GCD (HCF) Calculator | `lcm-gcd-calculator` | Least common multiple and greatest common divisor (HCF) of two or more whole numbers, of any size. |
 | Logarithm & Antilog Calculator | `log-calculator` | log base 10, natural log (ln), log base 2 or any base, plus the antilog. |
 | Long Division Calculator with Steps | `long-division-calculator` | Quotient, remainder and step-by-step long division, plus the decimal with any repeating digits marked. |
 | Matrix Calculator | `matrix-calculator` | Determinant, inverse, transpose, rank, A², and A × B, A + B, A − B for matrices of any size. |
+| Modulo Calculator (a mod n) | `modulo-calculator` | Find a mod n, the quotient and remainder, with the different rules languages use for negative numbers. |
 | Percentage Error Calculator | `percentage-error-calculator` | Absolute, relative and percentage error between a measured value and the true value. |
 | Permutation & Combination Calculator | `permutation-combination-calculator` | nPr and nCr, with or without repetition, as exact whole numbers however large. |
 | Prime Checker & Factorisation | `prime-factorization-calculator` | Check whether a number is prime and break it into prime factors, with its divisor count and nearest primes. |
@@ -423,6 +430,7 @@ Everyday, maths and business calculators with clear workings. (123 tools)
 | Set Operations (Venn) Calculator | `set-operations-calculator` | Union, intersection, difference, complement and symmetric difference of two sets, with their sizes. |
 | Slope, Distance & Midpoint | `slope-distance-midpoint-calculator` | From two points: the distance, slope, midpoint, line equation and angle with the x-axis. |
 | System of Linear Equations Solver | `system-of-equations-solver` | Solve 2, 3 or more simultaneous linear equations typed as you write them, like 2x + 3y = 8. |
+| Table of Values Calculator | `table-of-values-calculator` | Make a table of x and f(x) values for any function, with your own start, end and step. |
 | Triangle Calculator | `triangle-calculator` | Solve a triangle from three sides, two sides and an angle, or two angles and a side: every side, angle and the area. |
 | Triangle from Coordinates | `area-of-triangle-coordinates` | Area, perimeter, centroid and type of a triangle from its three vertices; checks collinearity. |
 | Trigonometry Calculator | `trigonometry-calculator` | All six trig ratios for any angle with exact surd values, or the angle from a ratio (sin⁻¹, cos⁻¹, tan⁻¹). |
@@ -449,6 +457,7 @@ Everyday, maths and business calculators with clear workings. (123 tools)
 | --- | --- | --- |
 | Ohm's Law Calculator | `ohms-law-calculator` | Voltage, current, resistance and power from any two of them. |
 | Screen Size & PPI Calculator | `ppi-calculator` | Pixel density, dot pitch and physical width and height of a screen from its resolution and diagonal. |
+| Significant Figures Calculator | `significant-figures-calculator` | Count significant figures and round any number to a chosen number of significant figures. |
 
 ### Physics
 
@@ -487,10 +496,12 @@ Everyday, maths and business calculators with clear workings. (123 tools)
 
 | Tool | Slug | What it does |
 | --- | --- | --- |
+| Bayes' Theorem Calculator | `bayes-theorem-calculator` | How likely something is after a positive test, from the base rate, sensitivity and false-positive rate. |
 | Binomial Distribution Calculator | `binomial-distribution-calculator` | Exactly, at most or at least k successes in n trials, with mean, variance and the full table. |
 | Chi-Square Test Calculator | `chi-square-calculator` | Chi-square test of independence or goodness of fit, with p-value, expected counts and Cramér's V. |
 | Confidence Interval Calculator | `confidence-interval-calculator` | Confidence intervals for a mean (t-based) or a proportion (Wilson and Wald), with margin of error. |
 | Correlation Coefficient Calculator | `correlation-coefficient-calculator` | Pearson r, Spearman ρ, r², covariance and significance for two lists of numbers. |
+| Expected Value Calculator | `expected-value-calculator` | Expected value and spread of outcomes with probabilities, and whether a bet or game is worth it. |
 | Linear Regression Calculator | `linear-regression-calculator` | Least-squares line of best fit with slope, intercept, R², slope significance and predictions with intervals. |
 | Normal Distribution Calculator | `normal-distribution-calculator` | Probabilities below, above or between values for any normal distribution, and the value at any percentile. |
 | One-Way ANOVA Calculator | `anova-calculator` | Compare the means of three or more groups: F statistic, p-value, full ANOVA table and η². |

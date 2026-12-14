@@ -175,12 +175,12 @@ export default function Calculator({ params, toolId }: ToolProps) {
 
           {result.preview && (
             <div
-              className="grid min-h-56 place-items-center rounded-xl border p-8"
+              className={`grid place-items-center rounded-xl border ${result.preview.wide ? "p-2" : "min-h-56 p-8"}`}
               style={result.preview.backdrop === "colourful" ? { background: "linear-gradient(135deg, #f97316, #db2777 45%, #6366f1)" } : { background: "var(--muted)" }}
               aria-label="Preview"
             >
-              <div className="grid min-h-28 w-full max-w-64 place-items-center p-4 text-center text-sm font-medium" style={result.preview.style}>
-                {result.preview.text ?? "Preview"}
+              <div className={result.preview.wide ? "w-full" : "grid min-h-28 w-full max-w-64 place-items-center p-4 text-center text-sm font-medium"} style={result.preview.style} role={result.preview.wide ? "img" : undefined} aria-label={result.preview.wide ? result.preview.text : undefined}>
+                {result.preview.wide ? null : (result.preview.text ?? "Preview")}
               </div>
             </div>
           )}
