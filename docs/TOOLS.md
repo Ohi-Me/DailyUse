@@ -1,6 +1,6 @@
 # DailyUse tools
 
-**550 tools** in 23 categories. Every tool runs in the browser; nothing is uploaded.
+**553 tools** in 23 categories. Every tool runs in the browser; nothing is uploaded.
 Each tool lives at `/<slug>` and each category at `/<category-slug>`.
 
 _Generated from the registry by `tests/unit/tools-md.test.ts`; don't edit by hand._
@@ -16,7 +16,7 @@ _Generated from the registry by `tests/unit/tools-md.test.ts`; don't edit by han
 | [Text & Writing](#text-writing) | 36 | `/text` |
 | [Developer](#developer) | 36 | `/developer` |
 | [Security & Privacy](#security-privacy) | 9 | `/security` |
-| [Calculators](#calculators) | 141 | `/calculators` |
+| [Calculators](#calculators) | 143 | `/calculators` |
 | [Finance & Money](#finance-money) | 36 | `/finance` |
 | [Health & Fitness](#health-fitness) | 30 | `/health` |
 | [Date & Time](#date-time) | 15 | `/date-time` |
@@ -26,7 +26,7 @@ _Generated from the registry by `tests/unit/tools-md.test.ts`; don't edit by han
 | [Audio](#audio) | 14 | `/audio` |
 | [Video](#video) | 11 | `/video` |
 | [Productivity](#productivity) | 7 | `/productivity` |
-| [Education & Learning](#education-learning) | 14 | `/education` |
+| [Education & Learning](#education-learning) | 15 | `/education` |
 | [Business & Career](#business-career) | 12 | `/business` |
 | [Web, SEO & Social](#web-seo-social) | 12 | `/web-seo` |
 | [Language & Unicode](#language-unicode) | 6 | `/language` |
@@ -379,7 +379,7 @@ Passwords, hashes, encryption and metadata removal. (9 tools)
 
 ## Calculators
 
-Everyday, maths and business calculators with clear workings. (141 tools)
+Everyday, maths and business calculators with clear workings. (143 tools)
 
 ### Everyday
 
@@ -499,11 +499,13 @@ Everyday, maths and business calculators with clear workings. (141 tools)
 | Boyle's, Charles's & Combined Gas Law | `gas-laws-calculator` | P₁V₁/T₁ = P₂V₂/T₂: find the missing pressure, volume or temperature when a gas changes state. |
 | Chemical Equation Balancer | `chemical-equation-balancer` | Balance any chemical equation, including redox and ionic ones, with the smallest whole-number coefficients. |
 | Dilution Calculator (C₁V₁ = C₂V₂) | `dilution-calculator` | How much stock solution and solvent to mix for a target concentration and volume. |
+| Electron Configuration Calculator | `electron-configuration-calculator` | Full and noble-gas electron configuration of any element, with shells, valence and unpaired electrons. |
 | Grams ↔ Moles ↔ Particles | `moles-calculator` | Convert between mass, moles and number of particles for any formula, plus gas volume at STP. |
 | Ideal Gas Law (PV = nRT) | `ideal-gas-law-calculator` | Solve for pressure, volume, moles or temperature of a gas from the other three. |
 | Molar Mass Calculator | `molar-mass-calculator` | Molar mass of any formula, including brackets and hydrates, with each element's percent composition. |
 | Molarity Calculator | `molarity-calculator` | Molarity from grams and volume, or how many grams to weigh for a target molarity. |
 | pH Calculator | `ph-calculator` | pH, pOH, [H⁺] and [OH⁻] from any one of them, and whether the solution is acidic or basic. |
+| Protons, Neutrons & Electrons Calculator | `protons-neutrons-electrons-calculator` | Find protons, neutrons and electrons for any isotope or ion from its element, mass number and charge. |
 
 ### Statistics
 
@@ -836,7 +838,7 @@ Notes, lists, planners and focus timers. (7 tools)
 
 ## Education & Learning
 
-Maths practice, flashcards, grades and citations. (14 tools)
+Maths practice, flashcards, grades and citations. (15 tools)
 
 | Tool | Slug | What it does |
 | --- | --- | --- |
@@ -850,6 +852,7 @@ Maths practice, flashcards, grades and citations. (14 tools)
 | Grouped Data Mean, Median & Mode | `grouped-data-mean-median-mode` | Mean, median, mode and standard deviation of a frequency table with class intervals, with the full working. |
 | Marks Percentage Calculator | `marks-percentage-calculator` | Overall percentage from marks in each subject, for board exams, semesters and entrance tests. |
 | Mental Maths & Times Tables Practice | `maths-practice` | Timed practice for addition, subtraction, multiplication, division and times tables, with mistakes to review. |
+| Periodic Table of Elements (Searchable) | `periodic-table` | All 118 elements with atomic mass, group, period, type and state; search, filter and sort. |
 | SGPA & CGPA Calculator (10-point) | `sgpa-cgpa-calculator` | SGPA from subject grades and credits, and CGPA from semester SGPAs, on the Indian 10-point CBCS scale. |
 | Typing Speed Test (WPM) | `typing-speed-test` | Test your typing speed in words per minute and accuracy with easy, medium and hard passages. |
 | UK Degree Classification Calculator | `uk-degree-classification-calculator` | Your weighted average and degree class (First, 2:1, 2:2, Third), and what you need in the final year for the next class. |

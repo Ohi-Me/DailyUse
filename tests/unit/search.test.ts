@@ -67,6 +67,8 @@ const GOLDEN: [query: string, slug: string][] = [
   ["what does 403 mean", "http-status-codes"],
   ["curl to python", "curl-to-fetch"],
   ["caret vs tilde", "semver-range-checker"],
+  ["periodic table", "periodic-table"],
+  ["electron configuration", "electron-configuration-calculator"],
   ["mp3 cutter", "trim-audio"],
   ["mp4 to gif", "video-to-gif"],
   ["video to audio", "extract-audio-from-video"],

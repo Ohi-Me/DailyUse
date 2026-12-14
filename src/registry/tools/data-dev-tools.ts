@@ -180,3 +180,18 @@ export const devReferenceTools: ToolInput[] = [
     ["ulid", "unique id", "identifier", "sortable"], ["ulid decoder", "generate ulid", "sortable uuid"],
     ["ULID or UUID?", "Both are unique; ULIDs sort by creation time, which keeps database indexes tidy."], ["developer.uuid-generator"]),
 ];
+
+export const chemistryTools: ToolInput[] = [
+  tool("education.periodic-table", "periodic-table", "Periodic Table of Elements (Searchable)", "generator", undefined, "Atom", 56,
+    "All 118 elements with atomic mass, group, period, type and state; search, filter and sort.",
+    ["periodic table", "elements", "chemistry", "atomic mass"], ["periodic table of elements", "element list", "atomic number list", "element lookup"],
+    ["Where do the masses come from?", "IUPAC standard atomic weights; for unstable elements, the mass number of the longest-lived isotope."], ["calculators.electron-configuration", "calculators.molar-mass"]),
+  tool("calculators.electron-configuration", "electron-configuration-calculator", "Electron Configuration Calculator", "generator", "Chemistry", "Atom", 46,
+    "Full and noble-gas electron configuration of any element, with shells, valence and unpaired electrons.",
+    ["electron configuration", "orbitals", "aufbau", "chemistry"], ["electron configuration finder", "noble gas configuration", "orbital notation", "electrons per shell"],
+    ["Why is chromium 3d⁵ 4s¹?", "A half-filled d subshell is more stable, so one 4s electron moves to 3d. The tool knows these exceptions."], ["education.periodic-table", "calculators.atom-calculator"]),
+  tool("calculators.atom-calculator", "protons-neutrons-electrons-calculator", "Protons, Neutrons & Electrons Calculator", "generator", "Chemistry", "Atom", 44,
+    "Find protons, neutrons and electrons for any isotope or ion from its element, mass number and charge.",
+    ["protons", "neutrons", "electrons", "isotope", "ion"], ["atom calculator", "how many neutrons", "isotope calculator", "ion electrons"],
+    ["How do I find neutrons?", "Mass number minus atomic number: chlorine-37 has 37 − 17 = 20 neutrons."], ["calculators.electron-configuration"]),
+];
