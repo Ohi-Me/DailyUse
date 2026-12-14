@@ -14,6 +14,7 @@ import { documentFileTools } from "./tools/document-files";
 import { filesTools } from "./tools/files-tools";
 import { mediaTools } from "./tools/media-tools";
 import { everydayTools } from "./tools/everyday-tools";
+import { textExtraTools } from "./tools/text-extra-tools";
 import { converterTools } from "./tools/converters";
 import { developerTools } from "./tools/developer";
 import { imageBatchTools } from "./tools/image-tools";
@@ -51,6 +52,7 @@ const toolInputs = [
   ...filesTools,
   ...mediaTools,
   ...everydayTools,
+  ...textExtraTools,
   ...textBatch,
   ...textTools2,
   ...imageBatchTools,

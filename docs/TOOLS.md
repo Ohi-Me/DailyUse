@@ -1,6 +1,6 @@
 # DailyUse tools
 
-**447 tools** in 23 categories. Every tool runs in the browser; nothing is uploaded.
+**459 tools** in 23 categories. Every tool runs in the browser; nothing is uploaded.
 Each tool lives at `/<slug>` and each category at `/<category-slug>`.
 
 _Generated from the registry by `tests/unit/tools-md.test.ts`; don't edit by hand._
@@ -13,7 +13,7 @@ _Generated from the registry by `tests/unit/tools-md.test.ts`; don't edit by han
 | [Image](#image) | 35 | `/image` |
 | [Documents](#documents) | 17 | `/document` |
 | [Data & Spreadsheets](#data-spreadsheets) | 5 | `/data` |
-| [Text & Writing](#text-writing) | 26 | `/text` |
+| [Text & Writing](#text-writing) | 36 | `/text` |
 | [Developer](#developer) | 25 | `/developer` |
 | [Security & Privacy](#security-privacy) | 9 | `/security` |
 | [Calculators](#calculators) | 121 | `/calculators` |
@@ -29,7 +29,7 @@ _Generated from the registry by `tests/unit/tools-md.test.ts`; don't edit by han
 | [Education & Learning](#education-learning) | 12 | `/education` |
 | [Business & Career](#business-career) | 1 | `/business` |
 | [Web, SEO & Social](#web-seo-social) | 5 | `/web-seo` |
-| [Language & Unicode](#language-unicode) | 4 | `/language` |
+| [Language & Unicode](#language-unicode) | 6 | `/language` |
 | [Random & Fun](#random-fun) | 4 | `/fun` |
 | [Files & Archives](#files-archives) | 15 | `/files` |
 
@@ -209,16 +209,21 @@ CSV, Excel and JSON tables: convert, clean, merge and chart. (5 tools)
 
 ## Text & Writing
 
-Count, clean, compare and change the case of text. (26 tools)
+Count, clean, compare and change the case of text. (36 tools)
 
 ### Analyse
 
 | Tool | Slug | What it does |
 | --- | --- | --- |
 | Compare Two Lists | `compare-two-lists` | Find items only in list A, only in list B, and in both. |
+| Email Address Extractor | `email-extractor` | Pull every email address out of text, remove duplicates and sort them, one per line. |
+| Hashtag Extractor | `hashtag-extractor` | Collect every hashtag from posts or captions, without duplicates, ready to reuse. |
+| Number Extractor | `number-extractor` | Extract every number from text, including decimals, negatives and thousands separators. |
+| Phone Number Extractor | `phone-number-extractor` | Find phone numbers in text in local and international formats and list them once each. |
 | Readability Checker | `readability-checker` | Flesch reading ease and grade level for English text, with sentence statistics. |
 | Social Media Character Counter | `social-media-character-counter` | Check a post against X, Threads, Instagram, LinkedIn, YouTube and SMS limits at once, with X's link and emoji rules. |
 | Text Compare (Diff) | `text-compare` | Compare two texts and see added and removed lines or words highlighted. |
+| URL & Link Extractor | `url-extractor` | Find every web link in text or pasted HTML and list them without duplicates. |
 | Word Counter | `word-counter` | Count words, characters, sentences, paragraphs and reading time. |
 | Word Frequency Counter | `word-frequency-counter` | Count how often each word appears, with common words left out if you like. |
 
@@ -230,6 +235,7 @@ Count, clean, compare and change the case of text. (26 tools)
 | Atbash & A1Z26 Cipher | `atbash-a1z26-cipher` | Encode and decode the Atbash (A↔Z) and A1Z26 (A = 1) puzzle ciphers. |
 | Caesar Cipher & ROT13 | `caesar-cipher` | Encode or decode text with a Caesar shift, including ROT13. |
 | Case Converter | `case-converter` | Change text to UPPER, lower, Title, Sentence, camelCase and more. |
+| Fancy Text Generator | `fancy-text-generator` | Turn text into bold, italic, script, gothic, bubble, monospace and other Unicode styles you can paste anywhere. |
 | Find and Replace | `find-and-replace` | Find and replace text, with whole-word, match-case and regular expression options. |
 | Hashtag Formatter | `hashtag-formatter` | Turn words and phrases into clean, de-duplicated #CamelCase or #lowercase hashtags. |
 | Lorem Ipsum Generator | `lorem-ipsum-generator` | Generate placeholder paragraphs, sentences or words for designs and mock-ups. |
@@ -239,15 +245,19 @@ Count, clean, compare and change the case of text. (26 tools)
 | Slug Generator | `slug-generator` | Turn titles into clean, URL-friendly slugs, one per line. |
 | Sort Lines | `sort-lines` | Sort lines alphabetically, by length or numerically, or reverse their order. |
 | Text Repeater | `text-repeater` | Repeat a word, line or emoji many times, separated however you like. |
+| Text Splitter (Split into Parts) | `text-splitter` | Split long text into parts by characters, words or lines, keeping words whole, with optional numbering. |
 | Text to Binary Converter | `text-to-binary` | Convert text to binary (UTF-8 bytes) and binary back to text. |
 | Thread Splitter | `thread-splitter` | Split long text into numbered posts for X, Threads or Bluesky, breaking at sentences where possible. |
+| Upside Down & Mirror Text | `upside-down-text` | Flip text upside down or mirror it so it reads backwards, then copy it anywhere. |
 | Vigenère Cipher | `vigenere-cipher` | Encrypt or decrypt text with a keyword using the classic Vigenère cipher. |
+| Word Wrap (Fixed Line Width) | `word-wrap` | Wrap text to a fixed number of characters per line without breaking words, for emails, code and plain text. |
 | YouTube Chapters Formatter | `youtube-chapters-generator` | Tidy timestamps into YouTube chapters: sorts them, fixes the format and checks YouTube's rules. |
 
 ### Clean
 
 | Tool | Slug | What it does |
 | --- | --- | --- |
+| Invisible Character Detector & Remover | `invisible-character-remover` | Find and remove zero-width spaces, hidden joiners, direction marks, soft hyphens and odd spaces, with a count of each. |
 | Remove Duplicate Lines | `remove-duplicate-lines` | Delete repeated lines from a list while keeping the original order. |
 | Remove Line Breaks | `remove-line-breaks` | Join broken lines into flowing text, keeping paragraphs if you want. Ideal for text copied from PDFs. |
 | Text Cleaner | `text-cleaner` | Remove extra spaces, blank lines, invisible characters and smart quotes from pasted text. |
@@ -793,14 +803,16 @@ Meta tags, robots.txt, sitemaps and social sizes. (5 tools)
 
 ## Language & Unicode
 
-Unicode, scripts, Morse, Braille and numerals. (4 tools)
+Unicode, scripts, Morse, Braille and numerals. (6 tools)
 
 | Tool | Slug | What it does |
 | --- | --- | --- |
 | Braille Translator | `braille-translator` | Turn English text into Grade 1 Braille using Unicode Braille characters, with capital and number signs. |
+| Hindi to English Letters (Transliteration) | `hindi-to-english-transliteration` | Write Hindi, Marathi, Nepali or Sanskrit Devanagari text in Roman letters, easy or scholarly spelling. |
 | NATO Phonetic Alphabet | `nato-phonetic-alphabet` | Spell out names, codes and booking references with the NATO alphabet (Alfa, Bravo, Charlie…), or read them back. |
 | Number to Words | `number-to-words` | Write numbers in words in the Indian (lakh, crore) or international system, or as a cheque amount in rupees or dollars. |
 | Russian to Latin Transliteration | `russian-to-latin-transliteration` | Transliterate Russian Cyrillic into Latin letters using the ICAO table that Russian passports use. |
+| Unicode Normalizer (NFC, NFD, NFKC, NFKD) | `unicode-normalizer` | Convert text to NFC, NFD, NFKC or NFKD and see exactly which characters changed. |
 
 ## Random & Fun
 

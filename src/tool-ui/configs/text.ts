@@ -1,4 +1,5 @@
 import { TEXT_CONFIGS_2 } from "./text-2";
+import { TEXT_CONFIGS_3 } from "./text-3";
 import {
   decodeEntities, decodeJwt, encodeEntities, formatXml, jsonToCsv, csvToJson, jsonToTs, minifyXml, regexMatches, uuidV4, uuidV7,
 } from "@/engines/dev/convert";
@@ -459,4 +460,4 @@ const WAVE_1: Record<string, TextConfig> = {
 
 
 /** Every text-template config, by tool id. */
-export const TEXT_CONFIGS: Record<string, TextConfig> = { ...WAVE_1, ...TEXT_CONFIGS_2 };
+export const TEXT_CONFIGS: Record<string, TextConfig> = { ...WAVE_1, ...TEXT_CONFIGS_2, ...TEXT_CONFIGS_3 };
