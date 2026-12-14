@@ -1,6 +1,6 @@
 # DailyUse tools
 
-**459 tools** in 23 categories. Every tool runs in the browser; nothing is uploaded.
+**472 tools** in 23 categories. Every tool runs in the browser; nothing is uploaded.
 Each tool lives at `/<slug>` and each category at `/<category-slug>`.
 
 _Generated from the registry by `tests/unit/tools-md.test.ts`; don't edit by hand._
@@ -12,9 +12,9 @@ _Generated from the registry by `tests/unit/tools-md.test.ts`; don't edit by han
 | [PDF](#pdf) | 36 | `/pdf` |
 | [Image](#image) | 35 | `/image` |
 | [Documents](#documents) | 17 | `/document` |
-| [Data & Spreadsheets](#data-spreadsheets) | 5 | `/data` |
+| [Data & Spreadsheets](#data-spreadsheets) | 12 | `/data` |
 | [Text & Writing](#text-writing) | 36 | `/text` |
-| [Developer](#developer) | 25 | `/developer` |
+| [Developer](#developer) | 30 | `/developer` |
 | [Security & Privacy](#security-privacy) | 9 | `/security` |
 | [Calculators](#calculators) | 121 | `/calculators` |
 | [Finance & Money](#finance-money) | 29 | `/finance` |
@@ -28,7 +28,7 @@ _Generated from the registry by `tests/unit/tools-md.test.ts`; don't edit by han
 | [Productivity](#productivity) | 7 | `/productivity` |
 | [Education & Learning](#education-learning) | 12 | `/education` |
 | [Business & Career](#business-career) | 1 | `/business` |
-| [Web, SEO & Social](#web-seo-social) | 5 | `/web-seo` |
+| [Web, SEO & Social](#web-seo-social) | 6 | `/web-seo` |
 | [Language & Unicode](#language-unicode) | 6 | `/language` |
 | [Random & Fun](#random-fun) | 4 | `/fun` |
 | [Files & Archives](#files-archives) | 15 | `/files` |
@@ -195,7 +195,7 @@ Word, Markdown, HTML, eBooks and slides, converted locally. (17 tools)
 
 ## Data & Spreadsheets
 
-CSV, Excel and JSON tables: convert, clean, merge and chart. (5 tools)
+CSV, Excel and JSON tables: convert, clean, merge and chart. (12 tools)
 
 ### Convert
 
@@ -203,9 +203,26 @@ CSV, Excel and JSON tables: convert, clean, merge and chart. (5 tools)
 | --- | --- | --- |
 | CSV to Excel | `csv-to-excel` | Turn CSV files into an Excel .xlsx workbook, one sheet per file, with numbers kept as numbers. |
 | CSV to PDF Table | `csv-to-pdf` | Print CSV data as a neat PDF table with a repeating header, striped rows and right-aligned numbers. |
+| CSV to SQL (CREATE + INSERT) | `csv-to-sql` | Turn CSV into CREATE TABLE and INSERT statements for PostgreSQL, MySQL, SQLite or SQL Server. |
 | Excel to CSV | `excel-to-csv` | Convert every sheet of an Excel .xlsx workbook to CSV or TSV, with dates kept readable. |
 | Excel to JSON | `excel-to-json` | Convert Excel .xlsx sheets to JSON, using the header row as keys. |
 | JSON to Excel | `json-to-excel` | Convert a JSON array of objects into an Excel .xlsx sheet with a frozen header row. |
+
+### Clean
+
+| Tool | Slug | What it does |
+| --- | --- | --- |
+| CSV Column Selector & Reorder | `csv-column-selector` | Keep, remove or reorder CSV columns by name, number or spreadsheet letter. |
+| CSV Row Filter | `csv-filter` | Keep only the CSV rows where a column matches a condition: greater than, contains, empty, regex and more. |
+| CSV Sorter | `csv-sorter` | Sort CSV rows by any column, as numbers or in natural text order, ascending or descending. |
+| Remove Duplicate Rows (CSV) | `remove-duplicate-rows-csv` | Remove duplicate rows from CSV or pasted spreadsheet data, comparing whole rows or chosen columns. |
+| Transpose CSV (Rows ↔ Columns) | `transpose-csv` | Swap rows and columns of CSV or pasted spreadsheet data. |
+
+### Analyse
+
+| Tool | Slug | What it does |
+| --- | --- | --- |
+| CSV Profiler (Column Summary) | `csv-profiler` | See each column's type, empty cells, unique values, min, max, mean and most common values. |
 
 ## Text & Writing
 
@@ -264,14 +281,18 @@ Count, clean, compare and change the case of text. (36 tools)
 
 ## Developer
 
-Format, validate, encode and convert code and data. (25 tools)
+Format, validate, encode and convert code and data. (30 tools)
 
 ### Format
 
 | Tool | Slug | What it does |
 | --- | --- | --- |
+| .env File Checker | `env-file-checker` | Check a .env file for typos, duplicates, unquoted spaces and keys missing from .env.example, with values hidden. |
 | CSS Minifier & Beautifier | `css-minifier` | Minify CSS to save bytes, or beautify it into readable, indented rules, without touching strings. |
+| JSON Diff (Compare JSON) | `json-diff` | Compare two JSON documents and list every added, removed and changed value by path. |
 | JSON Formatter & Validator | `json-formatter` | Pretty-print, minify and validate JSON with clear error positions. |
+| JSONPath Tester | `jsonpath-tester` | Run JSONPath queries with wildcards, recursive search, slices and filters, and see each match's path. |
+| Markdown Table Generator & Formatter | `markdown-table-generator` | Turn CSV or copied spreadsheet cells into a Markdown table, or tidy an existing one with aligned columns. |
 | Regex Tester | `regex-tester` | Test JavaScript regular expressions and see every match and capture group. |
 | SQL Formatter | `sql-formatter` | Format SQL queries for PostgreSQL, MySQL, SQL Server, SQLite and BigQuery. |
 | Unicode Character Inspector | `unicode-character-inspector` | See every character's code point, type, UTF-8 and UTF-16 bytes and HTML entity, and find hidden invisible characters. |
@@ -307,6 +328,7 @@ Format, validate, encode and convert code and data. (25 tools)
 
 | Tool | Slug | What it does |
 | --- | --- | --- |
+| .gitignore Generator | `gitignore-generator` | Build a .gitignore for Node, Python, Java, Go, Rust, Android, iOS, Unity and editors in one go. |
 | JSON to TypeScript | `json-to-typescript` | Generate TypeScript interfaces from a JSON sample, with optional fields detected. |
 | UUID Generator | `uuid-generator` | Generate random v4 or time-ordered v7 UUIDs in bulk. |
 
@@ -791,7 +813,7 @@ Invoices, quotes, resumes and signatures. (1 tools)
 
 ## Web, SEO & Social
 
-Meta tags, robots.txt, sitemaps and social sizes. (5 tools)
+Meta tags, robots.txt, sitemaps and social sizes. (6 tools)
 
 | Tool | Slug | What it does |
 | --- | --- | --- |
@@ -800,6 +822,7 @@ Meta tags, robots.txt, sitemaps and social sizes. (5 tools)
 | Robots.txt Generator | `robots-txt-generator` | Build a robots.txt that allows or blocks crawlers, hides private paths, lists your sitemap and can block AI crawlers. |
 | Schema Markup (JSON-LD) Generator | `schema-markup-generator` | Generate JSON-LD structured data for FAQ pages, articles, products and organisations. |
 | UTM Link Builder | `utm-builder` | Add utm_source, utm_medium and utm_campaign tags to a link so analytics shows where visits came from. |
+| XML Sitemap Generator | `sitemap-generator` | Make a valid sitemap.xml from a list of pages, with last-modified date, change frequency and priority. |
 
 ## Language & Unicode
 

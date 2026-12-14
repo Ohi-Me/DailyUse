@@ -49,7 +49,7 @@ export const categoryInputs: CategoryInput[] = [
       "Work with tables and data files. Convert between CSV, Excel and JSON, clean and merge sheets, and turn statements into spreadsheets.",
     icon: "Table2",
     hue: 155,
-    groups: ["Convert"],
+    groups: ["Convert", "Clean", "Analyse"],
     order: 4,
   },
   {
