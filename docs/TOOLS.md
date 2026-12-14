@@ -1,6 +1,6 @@
 # DailyUse tools
 
-**433 tools** in 22 categories. Every tool runs in the browser; nothing is uploaded.
+**447 tools** in 23 categories. Every tool runs in the browser; nothing is uploaded.
 Each tool lives at `/<slug>` and each category at `/<category-slug>`.
 
 _Generated from the registry by `tests/unit/tools-md.test.ts`; don't edit by hand._
@@ -19,17 +19,18 @@ _Generated from the registry by `tests/unit/tools-md.test.ts`; don't edit by han
 | [Calculators](#calculators) | 121 | `/calculators` |
 | [Finance & Money](#finance-money) | 29 | `/finance` |
 | [Health & Fitness](#health-fitness) | 30 | `/health` |
-| [Date & Time](#date-time) | 12 | `/date-time` |
+| [Date & Time](#date-time) | 15 | `/date-time` |
 | [Unit Converters](#unit-converters) | 24 | `/converters` |
 | [QR & Barcode](#qr-barcode) | 6 | `/qr-barcode` |
 | [Color & Design](#color-design) | 2 | `/color-design` |
 | [Audio](#audio) | 14 | `/audio` |
 | [Video](#video) | 5 | `/video` |
-| [Education & Learning](#education-learning) | 9 | `/education` |
+| [Productivity](#productivity) | 7 | `/productivity` |
+| [Education & Learning](#education-learning) | 12 | `/education` |
 | [Business & Career](#business-career) | 1 | `/business` |
 | [Web, SEO & Social](#web-seo-social) | 5 | `/web-seo` |
 | [Language & Unicode](#language-unicode) | 4 | `/language` |
-| [Random & Fun](#random-fun) | 3 | `/fun` |
+| [Random & Fun](#random-fun) | 4 | `/fun` |
 | [Files & Archives](#files-archives) | 15 | `/files` |
 
 ## PDF
@@ -600,22 +601,25 @@ BMI, calories, sleep and fitness calculators. (30 tools)
 
 ## Date & Time
 
-Age, date differences, time zones and timers. (12 tools)
+Age, date differences, time zones and timers. (15 tools)
 
 | Tool | Slug | What it does |
 | --- | --- | --- |
 | Add or Subtract Days | `add-days-to-date` | Add or subtract days, weeks, months, years or working days from any date. |
 | Age Calculator | `age-calculator` | Exact age in years, months and days, total days lived and days to your next birthday. |
+| Calendar Event (.ics) Generator | `ics-calendar-event-generator` | Create an .ics calendar event with time, location, reminder and repeats that opens in any calendar app. |
 | Date Difference Calculator | `date-difference-calculator` | Days, weeks, months and years between two dates, plus working days. |
 | Day of the Week Finder | `day-of-week-calculator` | What day of the week any date falls on, past or future, with its day of the year and week number. |
 | Decimal Hours Converter | `decimal-hours-converter` | Convert hours and minutes to decimal hours and back, for timesheets and billing. |
 | Hours Worked & Timesheet | `hours-worked-calculator` | Total hours from a list of shifts with breaks, including night shifts, and the pay at an hourly rate. |
 | Leap Year Checker | `leap-year-checker` | Whether a year is a leap year and why, with the previous and next leap years. |
+| Printable Calendar Maker | `printable-calendar` | Make a printable monthly or yearly calendar with your own marked dates, week numbers and colours. |
 | Time Duration Calculator | `time-duration-calculator` | Hours and minutes between two clock times, including past midnight, in decimal hours too. |
 | Time Zone Converter | `time-zone-converter` | Convert a time between India, the US, the UK, the Gulf and other zones, with daylight saving. |
 | Unix Timestamp Converter | `unix-timestamp-converter` | Convert Unix epoch seconds or milliseconds to a readable date, and a date back to a timestamp. |
 | Week Number Calculator | `week-number-calculator` | The ISO week number of any date, with the week's Monday-to-Sunday dates and weeks in the year. |
 | Working Days Calculator | `working-days-calculator` | Count business days between two dates, skipping weekends and your own holiday list. |
+| World Clock | `world-clock` | Live clocks for cities around the world with day or night, UTC offset and the difference from your time. |
 
 ## Unit Converters
 
@@ -734,19 +738,36 @@ Trim, compress and convert video, and make GIFs. (5 tools)
 | Video Info (Resolution, Length) | `video-info` | Resolution, aspect ratio, length, size and bitrate of video files. |
 | Video Thumbnail Sheet | `video-contact-sheet` | One image with a grid of evenly spaced thumbnails and timestamps: a preview of a whole video. |
 
+## Productivity
+
+Notes, lists, planners and focus timers. (7 tools)
+
+| Tool | Slug | What it does |
+| --- | --- | --- |
+| Checklist & To-Do List Maker | `checklist-maker` | Make checklists and to-do lists with ticks, reordering, ready-made starters, printing and copy as text. |
+| Countdown Timers (Several at Once) | `countdown-timer` | Run as many named countdown timers as you need, with an alarm, quick presets and progress bars. |
+| Habit Tracker | `habit-tracker` | Track daily habits with a tick grid, streaks, best streak and 30-day completion, stored on your device. |
+| Online Notepad (Autosave) | `online-notepad` | A clean notepad that saves as you type, keeps several notes and downloads them as .txt or .md. |
+| Online Stopwatch with Laps | `online-stopwatch` | A precise stopwatch with lap and split times, fastest/slowest laps and CSV copy. |
+| Pomodoro Focus Timer | `pomodoro-timer` | A Pomodoro timer with focus and break cycles, a gentle chime and settings that stay on your device. |
+| Printable Lined, Graph & Dot Paper | `printable-paper` | Print lined, graph, dot-grid, isometric, handwriting, music staff or Cornell note paper at exact sizes. |
+
 ## Education & Learning
 
-Maths practice, flashcards, grades and citations. (9 tools)
+Maths practice, flashcards, grades and citations. (12 tools)
 
 | Tool | Slug | What it does |
 | --- | --- | --- |
 | Attendance Calculator | `attendance-calculator` | Your attendance percentage, classes needed to reach 75%, or classes you can still miss. |
 | CGPA to Percentage Converter | `cgpa-to-percentage` | Convert CGPA to percentage and back, with the CBSE 9.5 rule or your university's multiplier. |
+| Flashcard Maker & Study Mode | `flashcard-maker` | Paste questions and answers, then study with flip cards, ‘knew it / again’ and shuffle. Deck saved locally. |
 | German Grade Converter (Bavarian formula) | `german-grade-calculator` | Convert a grade from any scale to the German 1.0–5.0 system using the modified Bavarian formula. |
 | GPA Calculator (4.0 scale) | `gpa-calculator` | Term and cumulative GPA on the US 4.0 scale from letter grades and credit hours. |
 | Grouped Data Mean, Median & Mode | `grouped-data-mean-median-mode` | Mean, median, mode and standard deviation of a frequency table with class intervals, with the full working. |
 | Marks Percentage Calculator | `marks-percentage-calculator` | Overall percentage from marks in each subject, for board exams, semesters and entrance tests. |
+| Mental Maths & Times Tables Practice | `maths-practice` | Timed practice for addition, subtraction, multiplication, division and times tables, with mistakes to review. |
 | SGPA & CGPA Calculator (10-point) | `sgpa-cgpa-calculator` | SGPA from subject grades and credits, and CGPA from semester SGPAs, on the Indian 10-point CBCS scale. |
+| Typing Speed Test (WPM) | `typing-speed-test` | Test your typing speed in words per minute and accuracy with easy, medium and hard passages. |
 | UK Degree Classification Calculator | `uk-degree-classification-calculator` | Your weighted average and degree class (First, 2:1, 2:2, Third), and what you need in the final year for the next class. |
 | Weighted Grade Calculator | `grade-calculator` | Your current weighted grade and the score you need on the final exam to reach your target. |
 
@@ -783,13 +804,14 @@ Unicode, scripts, Morse, Braille and numerals. (4 tools)
 
 ## Random & Fun
 
-Pickers, dice, wheels and random generators. (3 tools)
+Pickers, dice, wheels and random generators. (4 tools)
 
 | Tool | Slug | What it does |
 | --- | --- | --- |
 | Dice Roller & Coin Flip | `dice-roller` | Roll one or more dice (d4 to d100) or flip coins. |
 | Random Name Picker & Team Maker | `random-name-picker` | Pick a winner from a list, shuffle names, or split people into fair random teams. |
 | Random Number Generator | `random-number-generator` | Pick random numbers in any range, with no repeats or sorting if you like. |
+| Spin the Wheel (Decision Maker) | `spin-the-wheel` | Type your options and spin a colourful wheel to pick one fairly, with an option to remove the winner. |
 
 ## Files & Archives
 

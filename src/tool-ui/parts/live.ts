@@ -1,0 +1,123 @@
+"use client";
+
+/**
+ * Helpers for live, interactive tools (timers, planners, trackers): a ticking clock, state saved in this browser's
+ * localStorage, a short beep via Web Audio, and time formatting. Nothing here talks to a server.
+ */
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
+
+/** Re-renders every `ms` while `active`; returns Date.now() (0 during prerender so static HTML never holds a time). */
+export function useNow(ms = 250, active = true): number {
+  const [now, setNow] = useState(0);
+  useEffect(() => {
+    if (!active) return;
+    const tick = () => setNow(Date.now());
+    tick();
+    const id = setInterval(tick, ms);
+    return () => clearInterval(id);
+  }, [ms, active]);
+  return now;
+}
+
+/** True once mounted in the browser: gate anything that depends on the clock, locale or localStorage. */
+export function useMounted(): boolean {
+  return useSyncExternalStore(() => () => {}, () => true, () => false);
+}
+
+/**
+ * useState that persists to localStorage under `dailyuse:<key>`. Loads after mount (no hydration mismatch);
+ * corrupt or missing data falls back to `initial`. Pass key=null to keep state in memory only.
+ */
+export function useStoredState<T>(key: string | null, initial: T): [T, (next: T | ((prev: T) => T)) => void, boolean] {
+  const [value, setValue] = useState<T>(initial);
+  const [loaded, setLoaded] = useState(false);
+  const full = key ? `dailyuse:${key}` : null;
+  useEffect(() => {
+    if (full) {
+      try {
+        const raw = localStorage.getItem(full);
+        // eslint-disable-next-line react-hooks/set-state-in-effect -- reading browser storage must wait for mount
+        if (raw != null) setValue(JSON.parse(raw) as T);
+      } catch { /* ignore unreadable data */ }
+    }
+    setLoaded(true);
+  }, [full]);
+  const set = useCallback((next: T | ((prev: T) => T)) => {
+    setValue((prev) => {
+      const v = typeof next === "function" ? (next as (p: T) => T)(prev) : next;
+      if (full) { try { localStorage.setItem(full, JSON.stringify(v)); } catch { /* storage full or blocked */ } }
+      return v;
+    });
+  }, [full]);
+  return [value, set, loaded];
+}
+
+let audio: AudioContext | null = null;
+/** A short, gentle beep (or `count` beeps). Needs a prior user gesture on the page, which starting a timer is. */
+export function beep(count = 3, freq = 880) {
+  try {
+    audio ??= new AudioContext();
+    const t0 = audio.currentTime + 0.05;
+    for (let i = 0; i < count; i++) {
+      const o = audio.createOscillator(), g = audio.createGain();
+      o.frequency.value = freq;
+      g.gain.setValueAtTime(0.0001, t0 + i * 0.35);
+      g.gain.exponentialRampToValueAtTime(0.25, t0 + i * 0.35 + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + i * 0.35 + 0.25);
+      o.connect(g).connect(audio.destination);
+      o.start(t0 + i * 0.35);
+      o.stop(t0 + i * 0.35 + 0.3);
+    }
+  } catch { /* audio unavailable */ }
+}
+
+/** Unlocks audio inside a click handler so later beeps (from timers) are allowed to play. */
+export function primeAudio() {
+  try { audio ??= new AudioContext(); void audio.resume(); } catch { /* ignore */ }
+}
+
+/** 3723456 ms → "1:02:03" (or "1:02:03.45" with hundredths); under an hour → "02:03". */
+export function fmtDuration(ms: number, hundredths = false): string {
+  const neg = ms < 0;
+  const t = Math.abs(ms);
+  const h = Math.floor(t / 3_600_000), m = Math.floor((t % 3_600_000) / 60_000), s = Math.floor((t % 60_000) / 1000);
+  const cs = Math.floor((t % 1000) / 10);
+  const core = h ? `${h}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}` : `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+  return `${neg ? "-" : ""}${core}${hundredths ? `.${String(cs).padStart(2, "0")}` : ""}`;
+}
+
+/** Sets document.title while `title` is non-null (e.g. a running timer), restoring the original afterwards. */
+export function useTitle(title: string | null) {
+  const original = useRef<string | null>(null);
+  useEffect(() => {
+    original.current ??= document.title;
+    document.title = title ?? original.current;
+  }, [title]);
+  useEffect(() => () => { if (original.current) document.title = original.current; }, []);
+}
+
+/** Saves text as a download. */
+export function downloadText(name: string, text: string, type = "text/plain;charset=utf-8") {
+  const url = URL.createObjectURL(new Blob([text], { type }));
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = name;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+/** Single-key shortcuts that ignore typing in fields and modified keys. */
+export function useKey(handler: (e: KeyboardEvent) => void) {
+  const ref = useRef(handler);
+  useEffect(() => { ref.current = handler; });
+  useEffect(() => {
+    const on = (e: KeyboardEvent) => {
+      const t = e.target as HTMLElement | null;
+      if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT|BUTTON)$/.test(t.tagName))) return;
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      ref.current(e);
+    };
+    window.addEventListener("keydown", on);
+    return () => window.removeEventListener("keydown", on);
+  }, []);
+}

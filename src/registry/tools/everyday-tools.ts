@@ -1,0 +1,95 @@
+import { defineTool } from "../define";
+import type { ToolInput } from "../schema";
+
+type Cat = "productivity" | "date-time" | "education" | "fun";
+type O = { template?: "custom" | "file-transform"; howTo?: string[]; description?: string; seoTitle?: string; stores?: boolean };
+
+const tool = (
+  id: string, slug: string, name: string, icon: string, popularity: number, summary: string,
+  tags: string[], aliases: string[], faq: [string, string][], related: string[], o: O = {},
+): ToolInput =>
+  defineTool({
+    id, slug, name, category: id.split(".")[0] as Cat, template: o.template ?? "custom", icon, popularity, summary, tags, aliases, verbs: [],
+    input: { kind: o.template === "file-transform" ? "form" : "none" },
+    output: { kind: o.template === "file-transform" ? "file" : "view" },
+    presets: [], faq, related, seoTitle: o.seoTitle, howTo: o.howTo, addedAt: "2026-12-14",
+    description: o.description ?? (o.stores
+      ? `${summary} It runs in your browser; anything you save stays in this browser's local storage on your device and is never uploaded.`
+      : undefined),
+  });
+
+const PRINT = ["Choose the options.", "Select the button to build the pages.", "Print them, or choose “Save as PDF” in the print dialog."];
+const SAVED: [string, string] = ["Where is my data kept?", "Only in this browser's local storage on your device. It is never uploaded. Clearing site data or using a private window removes it."];
+
+export const everydayTools: ToolInput[] = [
+  tool("productivity.stopwatch", "online-stopwatch", "Online Stopwatch with Laps", "TimerReset", 64,
+    "A precise stopwatch with lap and split times, fastest/slowest laps and CSV copy.",
+    ["stopwatch", "laps", "timer", "split"], ["stopwatch online", "lap timer", "stop watch"],
+    [["Does it keep time if I switch tabs?", "Yes. It measures from the clock rather than counting ticks, so background tabs don't make it drift."], ["Are there keyboard shortcuts?", "Space starts and pauses, L records a lap and R resets when paused."]],
+    ["productivity.countdown-timers", "productivity.pomodoro"], { howTo: ["Press Start (or Space).", "Press Lap to record split times.", "Pause, then copy the laps or reset."] }),
+  tool("productivity.pomodoro", "pomodoro-timer", "Pomodoro Focus Timer", "AlarmClock", 66,
+    "A Pomodoro timer with focus and break cycles, a gentle chime and settings that stay on your device.",
+    ["pomodoro", "focus", "study timer", "productivity"], ["pomodoro timer", "focus timer", "study timer 25 minutes", "tomato timer"],
+    [["What is the Pomodoro technique?", "Work for 25 minutes, take a 5-minute break, and after four rounds take a longer break. You can change every length."], SAVED],
+    ["productivity.stopwatch", "productivity.countdown-timers"], { howTo: ["Adjust the focus and break lengths if you like.", "Press Start and work until the chime.", "Take the break; the next phase follows automatically if you turn that on."], stores: true }),
+  tool("productivity.countdown-timers", "countdown-timer", "Countdown Timers (Several at Once)", "Timer", 62,
+    "Run as many named countdown timers as you need, with an alarm, quick presets and progress bars.",
+    ["countdown", "timer", "alarm", "kitchen timer"], ["countdown timer", "online timer", "5 minute timer", "multiple timers", "kitchen timer"],
+    [["Will the alarm sound if the tab is in the background?", "Usually yes on computers. Some phones pause sound in background tabs, so keep the page open."], SAVED],
+    ["productivity.stopwatch", "productivity.pomodoro"], { howTo: ["Name the timer and set hours, minutes and seconds (or use a quick preset).", "Start it; add more timers whenever you like.", "Pause, reset or delete each timer on its card."], stores: true }),
+  tool("productivity.notepad", "online-notepad", "Online Notepad (Autosave)", "NotebookPen", 60,
+    "A clean notepad that saves as you type, keeps several notes and downloads them as .txt or .md.",
+    ["notepad", "notes", "autosave", "text editor"], ["online notepad", "notepad online", "quick notes", "write notes online"],
+    [SAVED, ["Can I keep more than one note?", "Yes, up to 100. Use “New note” and switch between them in the list."]],
+    ["productivity.checklist", "text.word-counter"], { howTo: ["Type or paste your text; it saves automatically.", "Use “New note” to start another.", "Copy or download a note as .txt or .md."], stores: true }),
+  tool("productivity.checklist", "checklist-maker", "Checklist & To-Do List Maker", "ListTodo", 58,
+    "Make checklists and to-do lists with ticks, reordering, ready-made starters, printing and copy as text.",
+    ["checklist", "to-do", "todo list", "packing list"], ["to do list", "checklist maker", "packing list", "printable checklist"],
+    [SAVED, ["Can I paste a list?", "Yes. Paste several lines into the add box and each line becomes an item; bullets and numbers are removed."]],
+    ["productivity.notepad", "productivity.habit-tracker"], { howTo: ["Name the list and add items (or start from a template).", "Tick items as you finish them.", "Print, copy as text, or clear finished items."], stores: true }),
+  tool("productivity.habit-tracker", "habit-tracker", "Habit Tracker", "CalendarCheck", 52,
+    "Track daily habits with a tick grid, streaks, best streak and 30-day completion, stored on your device.",
+    ["habit", "streak", "tracker", "routine"], ["habit tracker online", "daily habit tracker", "streak tracker"],
+    [SAVED, ["How is a streak counted?", "Consecutive days ticked, ending today, or yesterday if today isn't ticked yet."]],
+    ["productivity.checklist"], { howTo: ["Add the habits you want to build.", "Tick each day you did them.", "Watch your streaks; export a CSV backup now and then."], stores: true }),
+  tool("productivity.printable-paper", "printable-paper", "Printable Lined, Graph & Dot Paper", "Grid3x3", 44,
+    "Print lined, graph, dot-grid, isometric, handwriting, music staff or Cornell note paper at exact sizes.",
+    ["graph paper", "lined paper", "dot grid", "printable"], ["printable graph paper", "lined paper pdf", "dot grid paper", "handwriting paper", "music staff paper"],
+    [["Why are my squares the wrong size?", "Print at 100% (actual size), not “fit to page”, so the millimetre spacing is exact."], ["Can I save it as a PDF?", "Yes. Choose “Save as PDF” as the printer."]],
+    ["date-time.printable-calendar"], { template: "file-transform", howTo: PRINT }),
+  tool("date-time.world-clock", "world-clock", "World Clock", "Earth", 56,
+    "Live clocks for cities around the world with day or night, UTC offset and the difference from your time.",
+    ["world clock", "time zones", "current time", "cities"], ["world time", "time in new york", "current time around the world", "time zone clock"],
+    [["Is daylight saving handled?", "Yes. Times come from your browser's time-zone database, which includes daylight saving rules."], SAVED],
+    ["date-time.time-zone"], { howTo: ["See your local time and a few major cities.", "Add any city or time zone from the list.", "Remove cities you don't need; your choice is remembered."], stores: true }),
+  tool("date-time.printable-calendar", "printable-calendar", "Printable Calendar Maker", "CalendarDays", 54,
+    "Make a printable monthly or yearly calendar with your own marked dates, week numbers and colours.",
+    ["calendar", "printable", "monthly", "yearly", "planner"], ["printable calendar 2026", "monthly calendar pdf", "yearly calendar", "calendar maker"],
+    [["Can I add holidays and birthdays?", "Yes. List dates as YYYY-MM-DD or MM-DD (every year), followed by a label."], ["What size does it print?", "A4, US Letter, A5 or Legal, portrait or landscape."]],
+    ["date-time.ics-event-generator", "productivity.printable-paper"], { template: "file-transform", howTo: PRINT }),
+  tool("date-time.ics-event-generator", "ics-calendar-event-generator", "Calendar Event (.ics) Generator", "CalendarPlus", 40,
+    "Create an .ics calendar event with time, location, reminder and repeats that opens in any calendar app.",
+    ["ics", "calendar invite", "event", "ical"], ["create ics file", "add to calendar link", "calendar invite file", "ical generator"],
+    [["Which apps can open it?", "Google Calendar, Outlook, Apple Calendar, Thunderbird and most others."], ["Which time zone is used?", "The time you enter is your local time; the file stores it in UTC so it shows correctly everywhere."]],
+    ["date-time.printable-calendar"], { template: "file-transform", howTo: ["Enter the title, date and time.", "Add a location, reminder or repeat if needed.", "Download the .ics file and open it in your calendar."] }),
+  tool("education.typing-test", "typing-speed-test", "Typing Speed Test (WPM)", "TextCursorInput", 66,
+    "Test your typing speed in words per minute and accuracy with easy, medium and hard passages.",
+    ["typing", "wpm", "speed", "keyboard practice"], ["typing test", "wpm test", "typing speed test online", "check typing speed"],
+    [["How is WPM calculated?", "Five correct characters count as one word, divided by the minutes elapsed. Raw speed counts every character typed."], ["Is my best score saved?", "Yes, on this device only."]],
+    ["education.maths-drill"], { howTo: ["Choose a difficulty and duration.", "Click the passage and start typing; the timer starts with your first key.", "See your WPM and accuracy when time runs out."], stores: true }),
+  tool("education.flashcards", "flashcard-maker", "Flashcard Maker & Study Mode", "BookOpen", 58,
+    "Paste questions and answers, then study with flip cards, ‘knew it / again’ and shuffle. Deck saved locally.",
+    ["flashcards", "study", "revision", "quiz"], ["online flashcards", "flashcard maker", "make flashcards", "study cards"],
+    [["How do I import from a spreadsheet?", "Copy two columns (front and back) from Excel or Google Sheets and paste them; tabs separate the sides."], SAVED],
+    ["education.maths-drill", "education.typing-test"], { howTo: ["Open “Edit deck” and add one card per line (front, back).", "Study: flip each card, then choose “I knew it” or “Again”.", "Cards you know drop out until the deck is done."], stores: true }),
+  tool("education.maths-drill", "maths-practice", "Mental Maths & Times Tables Practice", "Sigma", 54,
+    "Timed practice for addition, subtraction, multiplication, division and times tables, with mistakes to review.",
+    ["maths practice", "times tables", "mental maths", "arithmetic"], ["times tables practice", "math drills", "multiplication practice", "mental math test"],
+    [["Are the questions suitable for children?", "Yes. Pick small numbers or specific tables; division always has a whole-number answer."], ["Is the best score saved?", "Yes, per setting, on this device only."]],
+    ["education.flashcards"], { howTo: ["Choose operations, number range or tables, and time.", "Answer each question and press Enter.", "Review your mistakes when time is up."], stores: true }),
+  tool("fun.decision-wheel", "spin-the-wheel", "Spin the Wheel (Decision Maker)", "RotateCw", 60,
+    "Type your options and spin a colourful wheel to pick one fairly, with an option to remove the winner.",
+    ["wheel", "spinner", "random picker", "decision"], ["spin the wheel", "wheel of names", "random wheel", "decision wheel", "wheel spinner"],
+    [["Is it really random?", "Yes. The winner is picked with your browser's cryptographic random generator; every option has the same chance."], ["Does it work without animation?", "If your device asks for reduced motion, the result appears instantly."]],
+    ["fun.random-picker"], { howTo: ["Type the options, one per line.", "Press Spin.", "Read the winner, or turn on “remove the winner” for draws."], stores: true }),
+];
