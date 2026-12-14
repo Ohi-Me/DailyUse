@@ -60,3 +60,26 @@ export const dataDevTools: ToolInput[] = [
     ["sitemap", "seo", "xml", "google"], ["sitemap xml generator", "create sitemap", "sitemap maker"],
     ["How many URLs can a sitemap hold?", "Up to 50,000 URLs and 50 MB; split bigger sites into several sitemaps."], ["web-seo.robots-txt", "web-seo.meta-tags"]),
 ];
+
+export const webSeoTools: ToolInput[] = [
+  tool("web-seo.serp-preview", "serp-preview-tool", "Google SERP Snippet Preview", "text-analyze", undefined, "ScanLine", 46,
+    "Preview how your title and meta description look in Google results, with pixel-width checks.",
+    ["serp", "google", "title tag", "meta description"], ["google snippet preview", "serp simulator", "title tag length checker", "meta description length"],
+    ["Why pixels and not characters?", "Google cuts titles by width (about 600 px), so wide letters like W and M use up the space faster than i or l."], ["web-seo.meta-tags", "web-seo.keyword-density"]),
+  tool("web-seo.keyword-density", "keyword-density-checker", "Keyword Density Checker", "text-analyze", undefined, "ChartBar", 44,
+    "Find the most used words and 2–3 word phrases in your page text and the density of a focus keyword.",
+    ["keyword density", "seo", "phrases", "content"], ["keyword density tool", "keyword frequency", "seo keyword checker"],
+    ["What density is ideal?", "There's no magic number. Use the keyword naturally; well above 2–3% tends to read as stuffing."], ["web-seo.serp-preview", "text.word-frequency"]),
+  tool("web-seo.hreflang-generator", "hreflang-tag-generator", "Hreflang Tag Generator", "generator", undefined, "Languages", 30,
+    "Generate hreflang link tags or sitemap entries for every language version of a page, with x-default.",
+    ["hreflang", "multilingual", "international seo", "language"], ["hreflang generator", "hreflang tags", "multilingual seo tags"],
+    ["Does every page need all the tags?", "Yes. Each language version must list all versions, including itself, or search engines may ignore them."], ["web-seo.sitemap-generator"]),
+  tool("web-seo.redirect-generator", "redirect-generator", "301 Redirect Generator (.htaccess, Nginx)", "generator", undefined, "Link2", 38,
+    "Turn a list of old and new URLs into redirect rules for Apache, Nginx, Netlify or Vercel.",
+    ["301 redirect", "htaccess", "nginx", "redirects"], ["htaccess redirect generator", "301 redirect generator", "nginx redirect", "bulk redirects"],
+    ["301 or 302?", "301 for pages that moved for good, so rankings move with them; 302 only for short-term moves."], ["web-seo.sitemap-generator"]),
+  tool("web-seo.email-signature", "email-signature-generator", "Email Signature Generator", "generator", undefined, "Mail", 46,
+    "Create a clean HTML email signature with your name, role, contacts and brand colour for Gmail or Outlook.",
+    ["email signature", "gmail", "outlook", "html"], ["email signature maker", "gmail signature generator", "outlook signature"],
+    ["Will it work in Gmail?", "Yes. It uses simple tables and inline styles that Gmail, Outlook and Apple Mail display reliably."], ["web-seo.meta-tags"]),
+];

@@ -70,3 +70,18 @@ describe("table engine", () => {
     expect(s.xml).toContain("<loc>https://ex.com/q?a=1&amp;b=2</loc>");
   });
 });
+
+import { keywordDensity, redirectRules, textWidth } from "@/tool-ui/configs/text-5";
+describe("web and SEO helpers", () => {
+  it("estimates widths and keyword density", () => {
+    expect(textWidth("WWW", 20)).toBeGreaterThan(textWidth("iii", 20));
+    const k = keywordDensity("Free tools. Free PDF tools! The free tools.", 2, true);
+    expect(k.rows[0]).toEqual(["free tools", 2]);
+    expect(keywordDensity("a b a", 1, false).rows[0]).toEqual(["a", 2]);
+  });
+  it("writes redirect rules", () => {
+    expect(redirectRules("/old /new", "apache", "301").out).toBe("RewriteEngine On\nRewriteRule ^old$ /new [R=301,L]");
+    expect(redirectRules("https://x.com/a.html -> /a", "nginx", "302").out).toContain("location = /a.html {\n    return 302 /a;");
+    expect(JSON.parse(redirectRules("/a /b", "vercel", "301").out).redirects[0]).toEqual({ source: "/a", destination: "/b", permanent: true });
+  });
+});

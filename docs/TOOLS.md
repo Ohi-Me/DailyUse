@@ -1,6 +1,6 @@
 # DailyUse tools
 
-**504 tools** in 23 categories. Every tool runs in the browser; nothing is uploaded.
+**509 tools** in 23 categories. Every tool runs in the browser; nothing is uploaded.
 Each tool lives at `/<slug>` and each category at `/<category-slug>`.
 
 _Generated from the registry by `tests/unit/tools-md.test.ts`; don't edit by hand._
@@ -28,7 +28,7 @@ _Generated from the registry by `tests/unit/tools-md.test.ts`; don't edit by han
 | [Productivity](#productivity) | 7 | `/productivity` |
 | [Education & Learning](#education-learning) | 12 | `/education` |
 | [Business & Career](#business-career) | 12 | `/business` |
-| [Web, SEO & Social](#web-seo-social) | 6 | `/web-seo` |
+| [Web, SEO & Social](#web-seo-social) | 11 | `/web-seo` |
 | [Language & Unicode](#language-unicode) | 6 | `/language` |
 | [Random & Fun](#random-fun) | 5 | `/fun` |
 | [Files & Archives](#files-archives) | 15 | `/files` |
@@ -844,10 +844,15 @@ Invoices, quotes, resumes and signatures. (12 tools)
 
 ## Web, SEO & Social
 
-Meta tags, robots.txt, sitemaps and social sizes. (6 tools)
+Meta tags, robots.txt, sitemaps and social sizes. (11 tools)
 
 | Tool | Slug | What it does |
 | --- | --- | --- |
+| 301 Redirect Generator (.htaccess, Nginx) | `redirect-generator` | Turn a list of old and new URLs into redirect rules for Apache, Nginx, Netlify or Vercel. |
+| Email Signature Generator | `email-signature-generator` | Create a clean HTML email signature with your name, role, contacts and brand colour for Gmail or Outlook. |
+| Google SERP Snippet Preview | `serp-preview-tool` | Preview how your title and meta description look in Google results, with pixel-width checks. |
+| Hreflang Tag Generator | `hreflang-tag-generator` | Generate hreflang link tags or sitemap entries for every language version of a page, with x-default. |
+| Keyword Density Checker | `keyword-density-checker` | Find the most used words and 2–3 word phrases in your page text and the density of a focus keyword. |
 | Meta Tag Generator | `meta-tag-generator` | Generate title, description, canonical, robots and theme-colour tags for your page, with length checks. |
 | Open Graph Tag Generator | `open-graph-generator` | Create Open Graph and X card tags so links show a title, description and image when shared. |
 | Robots.txt Generator | `robots-txt-generator` | Build a robots.txt that allows or blocks crawlers, hides private paths, lists your sitemap and can block AI crawlers. |
