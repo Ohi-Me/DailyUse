@@ -37,6 +37,7 @@ export const categoryInputs: CategoryInput[] = [
       "Convert and clean up documents: Word, Markdown, HTML, eBooks and presentations, processed in your browser.",
     icon: "FileType",
     hue: 250,
+    groups: ["Convert", "Create", "Extract"],
     order: 3,
   },
   {
@@ -48,6 +49,7 @@ export const categoryInputs: CategoryInput[] = [
       "Work with tables and data files. Convert between CSV, Excel and JSON, clean and merge sheets, and turn statements into spreadsheets.",
     icon: "Table2",
     hue: 155,
+    groups: ["Convert"],
     order: 4,
   },
   {

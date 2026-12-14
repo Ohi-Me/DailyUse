@@ -17,6 +17,8 @@ import type { FileOut, FileToolResult } from "./file-types";
 function printHtml(html: string) {
   const frame = document.createElement("iframe");
   frame.setAttribute("aria-hidden", "true");
+  // No allow-scripts: a pasted or uploaded HTML file must never run code in this origin. allow-modals permits print().
+  frame.setAttribute("sandbox", "allow-same-origin allow-modals");
   frame.style.cssText = "position:fixed;right:0;bottom:0;width:0;height:0;border:0";
   frame.srcdoc = html;
   frame.onload = () => {
@@ -185,6 +187,15 @@ export default function FileTool({ toolId, params = {} }: ToolProps) {
                 ))}
               </ul>
             </div>
+          )}
+
+          {result.printHtml && (
+            <iframe
+              title="Document preview"
+              sandbox=""
+              srcDoc={result.printHtml}
+              className="h-[28rem] w-full rounded-xl border bg-white"
+            />
           )}
 
           {result.printHtml && (

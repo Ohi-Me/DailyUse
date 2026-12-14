@@ -10,6 +10,7 @@ import { medicalTools } from "./tools/medical";
 import { identifierTools } from "./tools/identifiers";
 import { pdfFileTools } from "./tools/pdf-tools";
 import { imageFileTools } from "./tools/image-files";
+import { documentFileTools } from "./tools/document-files";
 import { converterTools } from "./tools/converters";
 import { developerTools } from "./tools/developer";
 import { imageBatchTools } from "./tools/image-tools";
@@ -43,6 +44,7 @@ const toolInputs = [
   ...identifierTools,
   ...pdfFileTools,
   ...imageFileTools,
+  ...documentFileTools,
   ...textBatch,
   ...textTools2,
   ...imageBatchTools,
