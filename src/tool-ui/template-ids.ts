@@ -107,6 +107,7 @@ export const TEMPLATE_TOOL_IDS = {
     "qr-barcode.email-qr",
   ],
   file: [
+    "image.convert-to-png", "image.convert-to-jpg", "image.convert-to-bmp", "image.svg-to-png", "image.favicon-generator", "image.to-base64", "image.crop", "image.add-border", "image.round-corners", "image.circle-crop", "image.add-text", "image.meme-generator", "image.pixelate", "image.blur", "image.sharpen", "image.invert-colors", "image.adjust", "image.fill-background", "image.make-square", "image.combine", "image.collage", "image.split-grid", "image.color-palette", "image.info",
     "pdf.to-images", "pdf.to-long-image", "pdf.to-text", "pdf.word-count", "pdf.compare", "pdf.compress", "pdf.grayscale", "pdf.dark-mode", "pdf.scan-effect", "pdf.remove-blank-pages", "pdf.extract-images",
     "pdf.split", "pdf.extract-pages", "pdf.delete-pages", "pdf.reorder-pages", "pdf.reverse", "pdf.rotate", "pdf.insert-blank-pages", "pdf.alternate-mix", "pdf.n-up", "pdf.booklet", "pdf.crop", "pdf.resize-pages", "pdf.add-margins", "pdf.split-in-half", "pdf.page-numbers", "pdf.watermark", "pdf.header-footer", "pdf.bates-numbering", "pdf.add-image", "pdf.flatten", "pdf.edit-metadata", "pdf.remove-hidden-data", "pdf.images-to-pdf", "pdf.info",
   ],
