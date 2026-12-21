@@ -5,6 +5,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { isAbortError } from "@/engines/types";
 import { downloadBlob, formatBytes } from "@/lib/files";
+import { printHtml } from "../parts/live";
 import { FILE_CONFIGS } from "../configs/files";
 import { CopyButton, ErrorNote } from "../parts/controls";
 import { describeError } from "../parts/errors";
@@ -12,24 +13,6 @@ import { FieldsForm, useFieldValues } from "../parts/fields";
 import { Dropzone, FileList, type PickedFile } from "../parts/files";
 import type { ToolProps } from "../params";
 import type { FileOut, FileToolResult } from "./file-types";
-
-/** Opens the browser's print dialog for an HTML document, where "Save as PDF" keeps real, selectable text. */
-function printHtml(html: string) {
-  const frame = document.createElement("iframe");
-  frame.setAttribute("aria-hidden", "true");
-  // No allow-scripts: a pasted or uploaded HTML file must never run code in this origin. allow-modals permits print().
-  frame.setAttribute("sandbox", "allow-same-origin allow-modals");
-  frame.style.cssText = "position:fixed;right:0;bottom:0;width:0;height:0;border:0";
-  frame.srcdoc = html;
-  frame.onload = () => {
-    const w = frame.contentWindow;
-    if (!w) return;
-    w.focus();
-    w.print();
-    setTimeout(() => frame.remove(), 60_000);
-  };
-  document.body.appendChild(frame);
-}
 
 async function zipAll(files: FileOut[]) {
   const { zipSync } = await import("fflate");

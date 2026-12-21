@@ -121,3 +121,21 @@ export function useKey(handler: (e: KeyboardEvent) => void) {
     return () => window.removeEventListener("keydown", on);
   }, []);
 }
+
+/** Opens the browser's print dialog for an HTML document, where "Save as PDF" keeps real, selectable text. */
+export function printHtml(html: string) {
+  const frame = document.createElement("iframe");
+  frame.setAttribute("aria-hidden", "true");
+  // No allow-scripts: a pasted or uploaded HTML file must never run code in this origin. allow-modals permits print().
+  frame.setAttribute("sandbox", "allow-same-origin allow-modals");
+  frame.style.cssText = "position:fixed;right:0;bottom:0;width:0;height:0;border:0";
+  frame.srcdoc = html;
+  frame.onload = () => {
+    const w = frame.contentWindow;
+    if (!w) return;
+    w.focus();
+    w.print();
+    setTimeout(() => frame.remove(), 60_000);
+  };
+  document.body.appendChild(frame);
+}

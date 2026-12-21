@@ -1,6 +1,6 @@
 # DailyUse tools
 
-**553 tools** in 23 categories. Every tool runs in the browser; nothing is uploaded.
+**574 tools** in 24 categories. Every tool runs in the browser; nothing is uploaded.
 Each tool lives at `/<slug>` and each category at `/<category-slug>`.
 
 _Generated from the registry by `tests/unit/tools-md.test.ts`; don't edit by hand._
@@ -17,21 +17,22 @@ _Generated from the registry by `tests/unit/tools-md.test.ts`; don't edit by han
 | [Developer](#developer) | 36 | `/developer` |
 | [Security & Privacy](#security-privacy) | 9 | `/security` |
 | [Calculators](#calculators) | 143 | `/calculators` |
-| [Finance & Money](#finance-money) | 36 | `/finance` |
+| [Finance & Money](#finance-money) | 38 | `/finance` |
 | [Health & Fitness](#health-fitness) | 30 | `/health` |
-| [Date & Time](#date-time) | 15 | `/date-time` |
+| [Date & Time](#date-time) | 16 | `/date-time` |
 | [Unit Converters](#unit-converters) | 24 | `/converters` |
 | [QR & Barcode](#qr-barcode) | 6 | `/qr-barcode` |
 | [Color & Design](#color-design) | 13 | `/color-design` |
 | [Audio](#audio) | 14 | `/audio` |
 | [Video](#video) | 11 | `/video` |
 | [Productivity](#productivity) | 7 | `/productivity` |
-| [Education & Learning](#education-learning) | 15 | `/education` |
-| [Business & Career](#business-career) | 12 | `/business` |
+| [Education & Learning](#education-learning) | 16 | `/education` |
+| [Business & Career](#business-career) | 21 | `/business` |
 | [Web, SEO & Social](#web-seo-social) | 12 | `/web-seo` |
 | [Language & Unicode](#language-unicode) | 6 | `/language` |
 | [Random & Fun](#random-fun) | 13 | `/fun` |
 | [Files & Archives](#files-archives) | 15 | `/files` |
+| [AI & Prompts](#ai-prompts) | 8 | `/ai-tools` |
 
 ## PDF
 
@@ -571,7 +572,7 @@ Everyday, maths and business calculators with clear workings. (143 tools)
 
 ## Finance & Money
 
-Loans, EMI, savings, tax and salary calculators. (36 tools)
+Loans, EMI, savings, tax and salary calculators. (38 tools)
 
 ### Loans
 
@@ -608,6 +609,7 @@ Loans, EMI, savings, tax and salary calculators. (36 tools)
 
 | Tool | Slug | What it does |
 | --- | --- | --- |
+| Depreciation Calculator (SLM & WDV) | `depreciation-calculator` | Straight-line or written-down-value depreciation with a year-by-year schedule, rate and closing book value. |
 | GST Calculator | `gst-calculator` | Add or remove GST at any rate, with the CGST and SGST or IGST split. |
 | HRA Exemption Calculator | `hra-exemption-calculator` | How much of your house rent allowance is tax-free under section 10(13A), and how much is taxable. |
 | Income Tax Calculator (Old vs New) | `income-tax-calculator` | Compare income tax under the old and new regimes for FY 2025-26 and see which saves more. |
@@ -625,6 +627,7 @@ Loans, EMI, savings, tax and salary calculators. (36 tools)
 | Hourly to Salary Converter | `hourly-to-salary-calculator` | Convert pay between hourly, daily, weekly, monthly and yearly, with your own hours and paid weeks. |
 | Net Worth Calculator | `net-worth-calculator` | Total your assets and loans to see your net worth, debt-to-asset ratio and liquid assets. |
 | NPS Calculator | `nps-calculator` | National Pension System corpus, lump sum and monthly pension from your contributions and annuity choice. |
+| NPV, IRR & Payback Calculator | `npv-irr-calculator` | Net present value, internal rate of return, payback and discounted payback for any series of cash flows. |
 | Retirement Calculator | `retirement-calculator` | The corpus you need to retire and the monthly SIP to get there, with inflation before and after retirement. |
 | Subscription Cost Calculator | `subscription-cost-calculator` | Add up streaming, apps, gym and other subscriptions to see what they really cost per month, year and five years. |
 | SWP Calculator | `swp-calculator` | Systematic withdrawal plan: monthly withdrawals from a corpus, the balance left and how long it lasts. |
@@ -668,7 +671,7 @@ BMI, calories, sleep and fitness calculators. (30 tools)
 
 ## Date & Time
 
-Age, date differences, time zones and timers. (15 tools)
+Age, date differences, time zones and timers. (16 tools)
 
 | Tool | Slug | What it does |
 | --- | --- | --- |
@@ -680,6 +683,7 @@ Age, date differences, time zones and timers. (15 tools)
 | Decimal Hours Converter | `decimal-hours-converter` | Convert hours and minutes to decimal hours and back, for timesheets and billing. |
 | Hours Worked & Timesheet | `hours-worked-calculator` | Total hours from a list of shifts with breaks, including night shifts, and the pay at an hourly rate. |
 | Leap Year Checker | `leap-year-checker` | Whether a year is a leap year and why, with the previous and next leap years. |
+| Notice Period & Last Working Day Calculator | `notice-period-calculator` | Your last working day from the resignation date and notice period, with leave adjustment and an approximate buyout. |
 | Printable Calendar Maker | `printable-calendar` | Make a printable monthly or yearly calendar with your own marked dates, week numbers and colours. |
 | Time Duration Calculator | `time-duration-calculator` | Hours and minutes between two clock times, including past midnight, in decimal hours too. |
 | Time Zone Converter | `time-zone-converter` | Convert a time between India, the US, the UK, the Gulf and other zones, with daylight saving. |
@@ -838,7 +842,7 @@ Notes, lists, planners and focus timers. (7 tools)
 
 ## Education & Learning
 
-Maths practice, flashcards, grades and citations. (15 tools)
+Maths practice, flashcards, grades and citations. (16 tools)
 
 | Tool | Slug | What it does |
 | --- | --- | --- |
@@ -852,6 +856,7 @@ Maths practice, flashcards, grades and citations. (15 tools)
 | Grouped Data Mean, Median & Mode | `grouped-data-mean-median-mode` | Mean, median, mode and standard deviation of a frequency table with class intervals, with the full working. |
 | Marks Percentage Calculator | `marks-percentage-calculator` | Overall percentage from marks in each subject, for board exams, semesters and entrance tests. |
 | Mental Maths & Times Tables Practice | `maths-practice` | Timed practice for addition, subtraction, multiplication, division and times tables, with mistakes to review. |
+| Percentile to Rank Calculator (JEE, NEET, CAT) | `percentile-to-rank-calculator` | Estimate your rank from a percentile (or percentile from rank) for JEE Main, NEET, CAT, GATE or any exam. |
 | Periodic Table of Elements (Searchable) | `periodic-table` | All 118 elements with atomic mass, group, period, type and state; search, filter and sort. |
 | SGPA & CGPA Calculator (10-point) | `sgpa-cgpa-calculator` | SGPA from subject grades and credits, and CGPA from semester SGPAs, on the Indian 10-point CBCS scale. |
 | Typing Speed Test (WPM) | `typing-speed-test` | Test your typing speed in words per minute and accuracy with easy, medium and hard passages. |
@@ -860,7 +865,7 @@ Maths practice, flashcards, grades and citations. (15 tools)
 
 ## Business & Career
 
-Invoices, quotes, resumes and signatures. (12 tools)
+Invoices, quotes, resumes and signatures. (21 tools)
 
 | Tool | Slug | What it does |
 | --- | --- | --- |
@@ -868,13 +873,22 @@ Invoices, quotes, resumes and signatures. (12 tools)
 | Ad Metrics Calculator (CPM, CPC, CTR, CPA, ROAS) | `cpm-cpc-ctr-calculator` | Work out CPM, CTR, CPC, conversion rate, CPA and ROAS from your ad spend, views, clicks and sales. |
 | Break-Even Calculator | `break-even-calculator` | Units and sales you need to cover fixed costs, contribution margin and profit at your expected sales. |
 | Churn & Retention Rate Calculator | `churn-rate-calculator` | Customer churn and retention rates, net growth, average lifetime and the revenue lost. |
+| Credit Note Generator | `credit-note-generator` | Issue a credit note for returns, overbilling or discounts after an invoice, with tax reversed at the same rates. |
 | Customer Lifetime Value (LTV) Calculator | `customer-lifetime-value-calculator` | Lifetime value of a customer from order value, frequency, margin and retention, with LTV:CAC and payback time. |
+| Delivery Challan & Packing Slip | `delivery-challan-generator` | Make a delivery challan or packing slip listing items and quantities without prices, with consignor and consignee. |
 | EOQ & Reorder Point Calculator | `eoq-reorder-point-calculator` | Economic order quantity and reorder point for stock: how much to order and when. |
+| Financial Ratio Analysis Calculator | `ratio-analysis-calculator` | Liquidity, solvency, profitability and efficiency ratios from a balance sheet and P&L, with rules of thumb. |
 | Freelance Hourly Rate Calculator | `freelance-rate-calculator` | The hourly and day rate you need as a freelancer, from target income, costs, tax, time off and billable hours. |
+| Invoice Generator (GST, VAT, UPI QR) | `invoice-generator` | Make professional invoices with GST (CGST/SGST or IGST) or VAT, discounts, a UPI pay QR, logo and PDF download. |
 | Markup & Selling Price Calculator | `markup-calculator` | Selling price from cost with a markup or target margin, plus price with GST/VAT and the difference between the two. |
 | Meeting Cost Calculator | `meeting-cost-calculator` | What a meeting really costs in salary time, per minute and per year if it repeats. |
 | Net Promoter Score (NPS) Calculator | `net-promoter-score-calculator` | Calculate your Net Promoter Score from promoters, passives and detractors, with the breakdown. |
+| Payment Receipt Maker | `receipt-generator` | Make a payment or rent receipt with the amount received in words, payment mode, balance left and a signature line. |
 | Profit Margin Calculator | `profit-margin-calculator` | Profit, margin and markup from cost and selling price, or the price needed for a target margin. |
+| Proforma Invoice Generator | `proforma-invoice-generator` | Send a proforma invoice for advance payment, customs or approval, with the same totals and tax as a real invoice. |
+| Purchase Order (PO) Generator | `purchase-order-generator` | Raise a purchase order to a vendor with items, quantities, agreed rates, tax and a delivery date. |
+| Quotation & Estimate Maker | `quotation-generator` | Create quotations and estimates with line items, discounts, tax, validity date and your terms, ready as a PDF. |
+| Salary Hike Calculator (% and Real Hike) | `salary-hike-calculator` | New salary from a hike %, or the hike % from a new offer, with the monthly increase and the real hike after inflation. |
 | Startup Runway Calculator | `startup-runway-calculator` | How many months your cash lasts with your spending, revenue and growth, month by month. |
 
 ## Web, SEO & Social
@@ -962,3 +976,18 @@ ZIP, file type checks, hex view and batch rename. (15 tools)
 | Join Files | `join-files` | Join split parts (.001, .002 …) or any files back into one file, in order. |
 | Split File | `split-file` | Cut a large file into smaller numbered parts for email or upload limits. |
 | Text Encoding Converter (to UTF-8) | `text-encoding-converter` | Fix garbled characters by converting text files and subtitles from old encodings to UTF-8. |
+
+## AI & Prompts
+
+Prompt builders, token counters and AI text cleaners. (8 tools)
+
+| Tool | Slug | What it does |
+| --- | --- | --- |
+| AI Custom Instructions Generator | `ai-custom-instructions-generator` | Write custom instructions (a system prompt) so your AI assistant always answers at your level, language and region. |
+| AI Image Prompt Generator | `ai-image-prompt-generator` | Build detailed text-to-image prompts with style, lighting, camera, mood, colours, aspect ratio and a negative prompt. |
+| AI JSON Output Prompt & Schema Builder | `ai-json-output-prompt` | List the fields you want and get a prompt that makes an AI return clean JSON, plus a matching JSON Schema. |
+| AI Prompt Builder (Templates for Any Task) | `ai-prompt-builder` | Turn a rough request into a clear, structured prompt with role, context, format, length, language and rules. |
+| AI Prompt Library for Students, Jobs & Work | `ai-prompt-library` | Ready-to-use AI prompts for school, college, UPSC, CA, job hunting, teaching, coding, business and more. |
+| AI Text Chunker (Split by Tokens) | `ai-text-chunker` | Split long notes, chapters or transcripts into token-sized parts with overlap and “Part X of N” chat instructions. |
+| AI Text Cleaner (Remove Markdown, ** and —) | `ai-text-cleaner` | Clean AI answers for email, Word or WhatsApp: remove **, ##, em dashes, emoji, citation marks and hidden characters. |
+| AI Token Counter & Cost Estimator | `ai-token-counter` | Estimate tokens, words and context-window use for any prompt or document, and what it will cost per call. |

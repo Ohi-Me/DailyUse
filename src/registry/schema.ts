@@ -30,6 +30,7 @@ export const CATEGORY_IDS = [
   "language",
   "fun",
   "files",
+  "ai",
 ] as const;
 
 export const categoryIdSchema = z.enum(CATEGORY_IDS);

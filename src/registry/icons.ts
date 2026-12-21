@@ -194,6 +194,19 @@ export const ICON_NAMES = [
   "Wrench",
   "Cable",
 
+  "ReceiptText",
+  "FileSignature",
+  "ClipboardList",
+  "FileClock",
+  "FileMinus",
+  "Truck",
+  "Wand2",
+  "Library",
+  "UserCog",
+  "ImagePlus",
+  "Trophy",
+  "TrendingDown",
+  "LineChart",
 ] as const;
 
 export type IconName = (typeof ICON_NAMES)[number];

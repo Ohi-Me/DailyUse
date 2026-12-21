@@ -2,7 +2,7 @@ import type { CategoryDef } from "./schema";
 
 type CategoryInput = Omit<CategoryDef, "groups"> & { groups?: string[] };
 
-/** The 23 top-level categories (plan §6.1). A category page is only published once it has a live tool. */
+/** The 24 top-level categories (plan §6.1). A category page is only published once it has a live tool. */
 export const categoryInputs: CategoryInput[] = [
   {
     id: "pdf",
@@ -260,5 +260,15 @@ export const categoryInputs: CategoryInput[] = [
     hue: 40,
     groups: ["Archives", "Inspect", "Convert"],
     order: 23,
+  },
+  {
+    id: "ai",
+    slug: "ai-tools",
+    name: "AI & Prompts",
+    summary: "Prompt builders, token counters and AI text cleaners.",
+    description: "Tools for using AI assistants well: build better prompts, browse ready prompts for students, jobs and work, count tokens and cost, clean AI answers and split long text. Nothing is sent to any AI service.",
+    icon: "Sparkles",
+    hue: 280,
+    order: 24,
   },
 ];

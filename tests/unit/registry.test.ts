@@ -4,7 +4,7 @@ import { CATEGORY_IDS, toolDefSchema, type ToolDef } from "@/registry/schema";
 import { validateRegistry } from "@/registry/validate";
 
 describe("registry", () => {
-  it("defines all 23 categories exactly once", () => {
+  it("defines all 24 categories exactly once", () => {
     expect(allCategories.map((c) => c.id).sort()).toEqual([...CATEGORY_IDS].sort());
   });
 

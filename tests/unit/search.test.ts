@@ -157,6 +157,14 @@ const GOLDEN: [query: string, slug: string][] = [
   ["strong password", "password-generator"],
   ["random password generator", "password-generator"],
   ["pasword generator", "password-generator"],
+  ["gst invoice", "invoice-generator"],
+  ["quotation format", "quotation-generator"],
+  ["rent receipt", "receipt-generator"],
+  ["delivery challan", "delivery-challan-generator"],
+  ["chatgpt prompts for students", "ai-prompt-library"],
+  ["remove markdown from chatgpt", "ai-text-cleaner"],
+  ["token counter", "ai-token-counter"],
+  ["prompt generator", "ai-prompt-builder"],
 ];
 
 describe("golden search queries", () => {

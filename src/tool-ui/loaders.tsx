@@ -45,6 +45,13 @@ export const TOOL_UIS: Record<string, ComponentType<ToolProps>> = {
   "education.flashcards": dynamic(() => import("./tools/flashcards"), { loading: Loading }),
   "education.maths-drill": dynamic(() => import("./tools/maths-drill"), { loading: Loading }),
   "fun.decision-wheel": dynamic(() => import("./tools/decision-wheel"), { loading: Loading }),
+  "business.invoice-generator": dynamic(() => import("./tools/business-document"), { loading: Loading }),
+  "business.quotation-generator": dynamic(() => import("./tools/business-document"), { loading: Loading }),
+  "business.receipt-generator": dynamic(() => import("./tools/business-document"), { loading: Loading }),
+  "business.purchase-order-generator": dynamic(() => import("./tools/business-document"), { loading: Loading }),
+  "business.proforma-invoice-generator": dynamic(() => import("./tools/business-document"), { loading: Loading }),
+  "business.credit-note-generator": dynamic(() => import("./tools/business-document"), { loading: Loading }),
+  "business.delivery-challan-generator": dynamic(() => import("./tools/business-document"), { loading: Loading }),
   ...Object.fromEntries(
     (Object.keys(TEMPLATE_TOOL_IDS) as TemplateKind[]).flatMap((kind) => TEMPLATE_TOOL_IDS[kind].map((id) => [id, TEMPLATES[kind]])),
   ),
