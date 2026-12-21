@@ -479,3 +479,208 @@ export const TEXT_CONFIGS_N4: Record<string, TextConfig> = {
     run: (text, v) => { const r = convertDigits(text, v.to ?? "western"); return { output: r.out, stats: [{ label: "Digits converted", value: r.changed }], note: "Only the digits change; words, punctuation and ₹ signs stay as they are. Useful for forms and spreadsheets that need 0–9." }; },
   },
 };
+
+/* Batch N6 (2026-12-22): developer generators. */
+const b64url = (bytes: Uint8Array) => { let s = ""; for (const b of bytes) s += String.fromCharCode(b); return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); };
+const utf8 = (s: string) => new TextEncoder().encode(s);
+
+/** Signs a JWT with HMAC (HS256/384/512) using WebCrypto. */
+export async function signJwt(payload: Record<string, unknown>, secret: string, alg: "HS256" | "HS384" | "HS512" = "HS256"): Promise<string> {
+  const head = b64url(utf8(JSON.stringify({ alg, typ: "JWT" }))), body = b64url(utf8(JSON.stringify(payload)));
+  const key = await crypto.subtle.importKey("raw", utf8(secret), { name: "HMAC", hash: `SHA-${alg.slice(2)}` }, false, ["sign"]);
+  const sig = new Uint8Array(await crypto.subtle.sign("HMAC", key, utf8(`${head}.${body}`)));
+  return `${head}.${body}.${b64url(sig)}`;
+}
+
+type JType = { kind: "string" | "integer" | "number" | "boolean" | "null" | "any" } | { kind: "array"; of: JType } | { kind: "object"; name: string; fields: [string, JType, boolean][] };
+const pascal = (s: string) => (s.replace(/[^A-Za-z0-9]+(.)?/g, (_, c: string | undefined) => (c ? c.toUpperCase() : "")).replace(/^[a-z]/, (c) => c.toUpperCase()) || "Field").replace(/^(\d)/, "_$1");
+const snake = (s: string) => s.replace(/([a-z0-9])([A-Z])/g, "$1_$2").replace(/[^A-Za-z0-9]+/g, "_").replace(/^_|_$/g, "").toLowerCase().replace(/^(\d)/, "_$1") || "field";
+
+/** Infers a type tree from sample JSON; arrays of objects merge their keys (keys missing in some items become optional). */
+export function inferJson(value: unknown, name = "Root"): JType {
+  if (value === null) return { kind: "null" };
+  if (Array.isArray(value)) {
+    if (!value.length) return { kind: "array", of: { kind: "any" } };
+    const objs = value.filter((x) => x && typeof x === "object" && !Array.isArray(x)) as Record<string, unknown>[];
+    if (objs.length === value.length) {
+      const keys = [...new Set(objs.flatMap(Object.keys))];
+      const merged: Record<string, unknown> = {};
+      for (const k of keys) merged[k] = objs.find((o) => o[k] !== null && o[k] !== undefined)?.[k] ?? null;
+      const t = inferJson(merged, name) as Extract<JType, { kind: "object" }>;
+      t.fields = t.fields.map(([k, ft]) => [k, ft, objs.every((o) => k in o && o[k] !== null)]);
+      return { kind: "array", of: t };
+    }
+    const kinds = value.map((x) => inferJson(x, name).kind);
+    const first = inferJson(value[0], name);
+    return { kind: "array", of: kinds.every((k) => k === first.kind) ? first : kinds.every((k) => k === "integer" || k === "number") ? { kind: "number" } : { kind: "any" } };
+  }
+  if (typeof value === "object") return { kind: "object", name: pascal(name), fields: Object.entries(value as Record<string, unknown>).map(([k, v]) => [k, inferJson(v, k.endsWith("s") && Array.isArray(v) ? k.slice(0, -1) : k), v !== null]) };
+  if (typeof value === "string") return { kind: "string" };
+  if (typeof value === "number") return { kind: Number.isInteger(value) ? "integer" : "number" };
+  if (typeof value === "boolean") return { kind: "boolean" };
+  return { kind: "any" };
+}
+
+function collect(t: JType, out: Extract<JType, { kind: "object" }>[] = []): Extract<JType, { kind: "object" }>[] {
+  if (t.kind === "array") collect(t.of, out);
+  if (t.kind === "object") {
+    let n = t.name, i = 2;
+    while (out.some((o) => o.name === n && o !== t)) n = `${t.name}${i++}`;
+    t.name = n;
+    if (!out.includes(t)) out.push(t);
+    t.fields.forEach(([, ft]) => collect(ft, out));
+  }
+  return out;
+}
+
+/** Turns sample JSON into Go structs, Python dataclasses, Pydantic models or C# classes. */
+export function jsonToCode(json: string, lang: "go" | "dataclass" | "pydantic" | "csharp", root = "Root"): string {
+  let t = inferJson(JSON.parse(json), root);
+  if (t.kind === "array") t = t.of;
+  if (t.kind !== "object") throw new Error("The JSON needs an object (or an array of objects) at the top.");
+  const classes = collect(t);
+  const ty = (x: JType, opt: boolean): string => {
+    switch (lang) {
+      case "go": { const b = x.kind === "string" ? "string" : x.kind === "integer" ? "int64" : x.kind === "number" ? "float64" : x.kind === "boolean" ? "bool" : x.kind === "array" ? `[]${ty(x.of, false)}` : x.kind === "object" ? x.name : "interface{}"; return opt && x.kind === "object" ? `*${b}` : b; }
+      case "csharp": { const b = x.kind === "string" ? "string" : x.kind === "integer" ? "long" : x.kind === "number" ? "double" : x.kind === "boolean" ? "bool" : x.kind === "array" ? `List<${ty(x.of, false)}>` : x.kind === "object" ? x.name : "object"; return opt ? `${b}?` : b; }
+      default: { const b = x.kind === "string" ? "str" : x.kind === "integer" ? "int" : x.kind === "number" ? "float" : x.kind === "boolean" ? "bool" : x.kind === "array" ? `list[${ty(x.of, false)}]` : x.kind === "object" ? x.name : "Any"; return opt ? `Optional[${b}]` : b; }
+    }
+  };
+  const ordered = [...classes].reverse();
+  if (lang === "go") return ordered.map((c) => `type ${c.name} struct {\n${c.fields.map(([k, ft, req]) => `\t${pascal(k)} ${ty(ft, !req)} \`json:"${k}${req ? "" : ",omitempty"}"\``).join("\n")}\n}`).join("\n\n");
+  if (lang === "csharp") return `using System.Collections.Generic;\nusing System.Text.Json.Serialization;\n\n${ordered.map((c) => `public class ${c.name}\n{\n${c.fields.map(([k, ft, req]) => `    [JsonPropertyName("${k}")]\n    public ${ty(ft, !req)} ${pascal(k)} { get; set; }`).join("\n\n")}\n}`).join("\n\n")}`;
+  const header = lang === "pydantic" ? "from typing import Any, Optional\n\nfrom pydantic import BaseModel, Field\n" : "from dataclasses import dataclass\nfrom typing import Any, Optional\n";
+  return `${header}\n${ordered.map((c) => {
+    const fields = [...c.fields].sort((a, b) => Number(b[2]) - Number(a[2]));
+    const line = ([k, ft, req]: [string, JType, boolean]) => {
+      const n = snake(k), alias = n !== k;
+      if (lang === "pydantic") return `    ${n}: ${ty(ft, !req)}${alias ? ` = Field(${req ? "" : "None, "}alias="${k}")` : req ? "" : " = None"}`;
+      return `    ${n}: ${ty(ft, !req)}${req ? "" : " = None"}`;
+    };
+    return `${lang === "pydantic" ? `class ${c.name}(BaseModel)` : `@dataclass\nclass ${c.name}`}:\n${fields.length ? fields.map(line).join("\n") : "    pass"}`;
+  }).join("\n\n\n")}\n`;
+}
+
+/** JSON Schema (draft 2020-12) inferred from sample JSON. */
+export function jsonSchema(json: string, title = "Root"): Record<string, unknown> {
+  const conv = (x: JType): Record<string, unknown> => {
+    if (x.kind === "array") return { type: "array", items: conv(x.of) };
+    if (x.kind === "object") return { type: "object", properties: Object.fromEntries(x.fields.map(([k, ft]) => [k, conv(ft)])), required: x.fields.filter(([, , r]) => r).map(([k]) => k), additionalProperties: false };
+    if (x.kind === "any") return {};
+    return { type: x.kind };
+  };
+  return { $schema: "https://json-schema.org/draft/2020-12/schema", title, ...conv(inferJson(JSON.parse(json), title)) };
+}
+
+/** Safe SVG clean-up: comments, metadata, editor data, XML prolog, whitespace and long decimals. */
+export function optimizeSvg(svg: string, o: { decimals: number; removeTitle: boolean }): string {
+  const round = (s: string) => s.replace(/-?\d*\.\d+(?:e-?\d+)?/gi, (n) => String(Number(Number(n).toFixed(o.decimals))));
+  let s = svg.replace(/<\?xml[\s\S]*?\?>/g, "").replace(/<!DOCTYPE[\s\S]*?>/gi, "").replace(/<!--[\s\S]*?-->/g, "")
+    .replace(/<metadata[\s\S]*?<\/metadata>/gi, "").replace(/<(sodipodi|inkscape):[^>]*?(\/>|>[\s\S]*?<\/\1:[^>]*>)/gi, "")
+    .replace(/\s+(?:inkscape|sodipodi|sketch|serif|data-name)(?::[\w-]+)?="[^"]*"/gi, "").replace(/\s+xmlns:(?:inkscape|sodipodi|sketch|serif|dc|cc|rdf)="[^"]*"/gi, "");
+  if (o.removeTitle) s = s.replace(/<title>[\s\S]*?<\/title>/gi, "").replace(/<desc>[\s\S]*?<\/desc>/gi, "");
+  if (!/xlink:/.test(s.replace(/xmlns:xlink="[^"]*"/, ""))) s = s.replace(/\s+xmlns:xlink="[^"]*"/, "");
+  s = s.replace(/\s(d|points|transform|viewBox|x|y|x1|x2|y1|y2|cx|cy|r|rx|ry|width|height|stroke-width|offset)="([^"]*)"/g, (_, a: string, val: string) => ` ${a}="${round(val).replace(/\s+/g, " ").replace(/ ?([A-Za-z]) ?/g, "$1").replace(/ ,|, /g, ",").trim()}"`);
+  return s.replace(/>\s+</g, "><").replace(/\s{2,}/g, " ").replace(/<g>\s*<\/g>/g, "").trim();
+}
+
+/** Conservative HTML minifier: keeps <pre>, <textarea>, <script> and <style> bodies as they are. */
+export function minifyHtml(html: string, o: { comments: boolean }): string {
+  const keep: string[] = [];
+  let s = html.replace(/<(pre|textarea|script|style)\b[\s\S]*?<\/\1>/gi, (m) => `\u0000${keep.push(m) - 1}\u0000`);
+  if (o.comments) s = s.replace(/<!--(?!\[if)[\s\S]*?-->/g, "");
+  s = s.replace(/\s+/g, " ").replace(/>\s+</g, "><").replace(/>\s+\u0000/g, ">\u0000").replace(/\u0000\s+</g, "\u0000<").replace(/\s+(\/?>)/g, "$1").trim();
+  return s.replace(/\u0000(\d+)\u0000/g, (_, i: string) => keep[+i]);
+}
+
+/** Parses ISO, RFC 2822, Unix seconds/milliseconds and DD/MM/YYYY strings. */
+export function parseAnyDate(input: string, dayFirst = true): Date | null {
+  const s = input.trim();
+  if (!s) return null;
+  if (/^-?\d{9,11}$/.test(s)) return new Date(Number(s) * 1000);
+  if (/^-?\d{12,14}$/.test(s)) return new Date(Number(s));
+  const m = s.match(/^(\d{1,2})[/.-](\d{1,2})[/.-](\d{4})(?:[ T](\d{1,2}):(\d{2})(?::(\d{2}))?)?$/);
+  if (m) { const [d, mo] = dayFirst ? [+m[1], +m[2]] : [+m[2], +m[1]]; return new Date(+m[3], mo - 1, d, +(m[4] ?? 0), +(m[5] ?? 0), +(m[6] ?? 0)); }
+  const d = new Date(s);
+  return Number.isNaN(d.getTime()) ? null : d;
+}
+
+export const TEXT_CONFIGS_N6: Record<string, TextConfig> = {
+  "developer.jwt-generator": {
+    input: { label: "Payload (JSON)", placeholder: '{"sub": "123", "name": "Asha"}', sample: '{\n  "sub": "user_123",\n  "name": "Asha Verma",\n  "role": "admin"\n}', mono: true },
+    fields: [textF("secret", "Secret key", "change-this-secret", "your-256-bit-secret", "full"), select("alg", "Algorithm", [["HS256", "HS256"], ["HS384", "HS384"], ["HS512", "HS512"]]), toggle("iat", "Add issued-at (iat)", "true"), numF("exp", "Expires in (minutes, 0 = never)", "60", 0, 5256000)],
+    outputLabel: "Signed JWT",
+    run: async (text, v) => {
+      let payload: Record<string, unknown>;
+      try { const p = JSON.parse(text || "{}"); if (!p || typeof p !== "object" || Array.isArray(p)) throw new Error(); payload = p; } catch { return { error: "The payload must be a JSON object, like {\"sub\": \"123\"}." }; }
+      const now = Math.floor(Date.now() / 1000), exp = Number(v.exp) || 0;
+      if (v.iat !== "false") payload.iat = now;
+      if (exp > 0) payload.exp = now + exp * 60;
+      if (!v.secret) return { error: "Enter a secret key." };
+      const token = await signJwt(payload, v.secret, (v.alg as "HS256") || "HS256");
+      return { output: token, stats: [{ label: "Length", value: token.length }, ...(exp > 0 ? [{ label: "Expires", value: new Date((now + exp * 60) * 1000).toLocaleString() }] : [])], note: "Signed in your browser; the secret never leaves this page. Use a long random secret (32+ characters) for real systems, and never put passwords in a JWT payload — anyone can decode it." };
+    },
+  },
+  "developer.json-to-code": {
+    input: { label: "Sample JSON", placeholder: "Paste a JSON object or array…", sample: '{\n  "id": 42,\n  "name": "Asha",\n  "email": "asha@example.com",\n  "isActive": true,\n  "score": 87.5,\n  "address": { "city": "Pune", "pin": "411001" },\n  "orders": [ { "orderId": "A1", "total": 499 }, { "orderId": "A2", "total": 1299, "coupon": "NEW10" } ]\n}', mono: true },
+    fields: [seg("lang", "Language", [["go", "Go"], ["pydantic", "Pydantic"], ["dataclass", "Python dataclass"], ["csharp", "C#"]]), textF("root", "Root type name", "User")],
+    outputLabel: "Code",
+    mono: true,
+    run: (text, v) => {
+      try { const out = jsonToCode(text, (v.lang as "go") || "go", v.root || "Root"); return { output: out, extension: v.lang === "go" ? "go" : v.lang === "csharp" ? "cs" : "py", note: "Types are guessed from the sample: fields missing or null in some items become optional. Check numbers that could be decimals." }; }
+      catch (e) { return { error: e instanceof SyntaxError ? `Not valid JSON: ${e.message}` : (e as Error).message }; }
+    },
+  },
+  "developer.json-schema-generator": {
+    input: { label: "Sample JSON", placeholder: "Paste sample JSON…", sample: '{\n  "id": 7,\n  "title": "Notebook",\n  "price": 59.5,\n  "tags": ["paper", "a5"],\n  "stock": { "warehouse": "BLR", "qty": 120 }\n}', mono: true },
+    fields: [textF("title", "Schema title", "Product"), toggle("strict", "No extra properties (additionalProperties: false)", "true")],
+    outputLabel: "JSON Schema",
+    mono: true,
+    run: (text, v) => {
+      try {
+        let s = JSON.stringify(jsonSchema(text, v.title || "Root"), null, 2);
+        if (v.strict === "false") s = s.replace(/,\n\s*"additionalProperties": false/g, "");
+        return { output: s, extension: "json", note: "Draft 2020-12. Every key in the sample is marked required; remove the ones that are optional, and add formats (email, date-time) or limits as needed." };
+      } catch (e) { return { error: `Not valid JSON: ${(e as Error).message}` }; }
+    },
+  },
+  "developer.svg-optimizer": {
+    input: { label: "SVG code", placeholder: "<svg …>…</svg>", sample: '<?xml version="1.0" encoding="UTF-8"?>\n<!-- Generator: Design App 1.0 -->\n<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="24.000000" height="24.000000" viewBox="0 0 24 24" inkscape:version="1.2">\n  <metadata><rdf:RDF/></metadata>\n  <title>Check icon</title>\n  <g>\n    <path d="M 4.2500001 12.4999999 L 9.1234567 17.3333333 L 19.7500000 6.6666667" stroke="#000" stroke-width="2.0000" fill="none"/>\n  </g>\n</svg>', mono: true },
+    fields: [numF("dec", "Decimal places", "2", 0, 6), toggle("title", "Remove <title> and <desc>")],
+    outputLabel: "Optimised SVG",
+    mono: true,
+    run: (text, v) => {
+      if (!/<svg[\s>]/i.test(text)) return { error: "Paste SVG markup that contains an <svg> element." };
+      const out = optimizeSvg(text, { decimals: Math.max(0, Math.min(6, Number(v.dec) || 2)), removeTitle: v.title === "true" });
+      const before = new Blob([text]).size, after = new Blob([out]).size;
+      return { output: out, extension: "svg", stats: [{ label: "Before", value: `${before} B` }, { label: "After", value: `${after} B` }, { label: "Saved", value: `${before ? Math.round((1 - after / before) * 100) : 0}%` }], note: "Safe clean-up only (comments, editor metadata, prolog, whitespace, long decimals). Keep 2+ decimals for small icons; check the result in the preview of SVG to PNG." };
+    },
+  },
+  "developer.html-minifier": {
+    input: { label: "HTML", placeholder: "Paste HTML…", sample: "<!DOCTYPE html>\n<html>\n  <head>\n    <!-- page title -->\n    <title>  Hello  </title>\n    <style>\n      body { margin: 0; }\n    </style>\n  </head>\n  <body>\n    <h1>  Welcome   to the site </h1>\n    <pre>  keep   this\n  spacing</pre>\n  </body>\n</html>", mono: true },
+    fields: [toggle("comments", "Remove comments", "true")],
+    outputLabel: "Minified HTML",
+    mono: true,
+    run: (text, v) => { const out = minifyHtml(text, { comments: v.comments !== "false" }); const b = new Blob([text]).size, a = new Blob([out]).size; return { output: out, extension: "html", stats: [{ label: "Before", value: `${b} B` }, { label: "After", value: `${a} B` }, { label: "Saved", value: `${b ? Math.round((1 - a / b) * 100) : 0}%` }], note: "Whitespace between tags is removed and runs of spaces collapse to one; <pre>, <textarea>, <script> and <style> stay untouched. Use the CSS minifier for stylesheets." }; },
+  },
+  "date-time.date-format-converter": {
+    input: { label: "Dates or timestamps (one per line)", placeholder: "2026-12-22T10:30:00+05:30\n1766379000\n22/12/2026", sample: "2026-12-22T10:30:00+05:30\n1766379000\n22/12/2026 18:45\nTue, 22 Dec 2026 05:00:00 GMT" },
+    fields: [seg("order", "Slash dates are", [["dmy", "Day first (22/12)"], ["mdy", "Month first (12/22)"]])],
+    outputLabel: "Formats",
+    run: (text, v) => {
+      const lines = text.split(/\r?\n/).filter((l) => l.trim());
+      const pad = (n: number) => String(n).padStart(2, "0");
+      const rows: string[][] = [];
+      const blocks = lines.map((l) => {
+        const d = parseAnyDate(l, v.order !== "mdy");
+        if (!d) return `${l}\n  → not recognised`;
+        const off = -d.getTimezoneOffset(), sign = off >= 0 ? "+" : "-", oh = pad(Math.floor(Math.abs(off) / 60)), om = pad(Math.abs(off) % 60);
+        const local = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}${sign}${oh}:${om}`;
+        const f: [string, string][] = [["ISO 8601 (UTC)", d.toISOString()], ["ISO 8601 (local)", local], ["RFC 2822", d.toUTCString()], ["Unix seconds", String(Math.floor(d.getTime() / 1000))], ["Unix milliseconds", String(d.getTime())], ["DD/MM/YYYY", `${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()}`], ["MM/DD/YYYY", `${pad(d.getMonth() + 1)}/${pad(d.getDate())}/${d.getFullYear()}`], ["Readable", d.toLocaleString("en-IN", { dateStyle: "full", timeStyle: "short" })], ["SQL DATETIME", local.slice(0, 19).replace("T", " ")]];
+        f.forEach(([k, val]) => rows.push([l, k, val]));
+        return `${l}\n${f.map(([k, val]) => `  ${k.padEnd(18)} ${val}`).join("\n")}`;
+      });
+      return { output: blocks.join("\n\n"), table: rows.length ? { head: ["Input", "Format", "Value"], rows } : undefined, note: `Local times use this device's time zone (${Intl.DateTimeFormat().resolvedOptions().timeZone}). 10-digit numbers are read as Unix seconds, 13-digit as milliseconds.` };
+    },
+  },
+};

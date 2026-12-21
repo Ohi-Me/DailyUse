@@ -547,3 +547,98 @@ export const n5CustomTools: ToolInput[] = [
     howTo: ["Tap the keys or type an expression.", "Press = or Enter; the answer is also previewed as you type.", "Use Ans for the last answer; tap a history line to reuse it."],
   }),
 ];
+
+/** Batch N6 (2026-12-22): career money, insurance, health planning (CALC_CONFIGS_N6) and developer generators (TEXT_CONFIGS_N6). */
+export const n6Tools: ToolInput[] = [
+  calc({
+    id: "finance.leave-encashment", slug: "leave-encashment-calculator", name: "Leave Encashment Calculator (with Tax)", icon: "CalendarCheck", popularity: 44,
+    summary: "Leave encashment from basic + DA and leave days, and how much is tax-free at retirement or resignation (10(10AA)).",
+    tags: ["leave encashment", "earned leave", "salary", "retirement", "tax exemption"], aliases: ["leave encashment calculator", "earned leave encashment", "leave encashment tax exemption", "el encashment formula"],
+    faq: [["Is leave encashment taxable?", "While in service, fully. At retirement or resignation, government employees pay no tax; others get an exemption up to ₹25 lakh in their lifetime."]],
+    related: ["finance.gratuity", "finance.salary", "finance.income-tax"],
+  }),
+  calc({
+    id: "finance.advance-tax", slug: "advance-tax-calculator", name: "Advance Tax Due Dates & Instalments", icon: "CalendarClock", popularity: 40,
+    summary: "How much advance tax to pay by 15 June, September, December and March, after TDS, including the 44AD single instalment.",
+    tags: ["advance tax", "income tax", "freelancer", "234c", "due dates", "itr"], aliases: ["advance tax calculator", "advance tax due dates", "advance tax installments", "advance tax for freelancers", "44ad advance tax"],
+    faq: [["Who must pay advance tax?", "Anyone whose tax after TDS is ₹10,000 or more in a year, except resident senior citizens without business income."]],
+    related: ["finance.income-tax", "finance.capital-gains-tax", "business.freelance-rate"],
+  }),
+  calc({
+    id: "finance.sip-delay-cost", slug: "cost-of-delay-sip-calculator", name: "Cost of Delaying Your SIP", icon: "Hourglass", popularity: 38,
+    summary: "See how much a few years' delay in starting a SIP costs at the goal, and the bigger SIP you'd need to catch up.",
+    tags: ["sip", "cost of delay", "mutual fund", "compounding", "start early"], aliases: ["cost of delay calculator", "sip delay calculator", "start sip early benefit", "power of compounding calculator"],
+    faq: [["Why does a short delay cost so much?", "The earliest instalments compound the longest, so losing them removes the biggest part of the final corpus."]],
+    related: ["finance.sip", "finance.lumpsum", "finance.goal-sip"],
+  }),
+  calc({
+    id: "finance.term-insurance-cover", slug: "term-insurance-calculator", name: "Term Insurance Cover Calculator", icon: "Umbrella", popularity: 46,
+    summary: "How much life cover you need: income your family would lose, plus loans and goals, minus savings (human life value).",
+    tags: ["term insurance", "life cover", "human life value", "insurance", "family"], aliases: ["term insurance calculator", "how much life insurance do i need", "life cover calculator", "hlv calculator", "term plan cover amount"],
+    faq: [["Is 10× income enough?", "It's a rough start. Loans, children's goals and your age can push the real need to 15× or more."]],
+    related: ["finance.emergency-fund", "finance.retirement", "finance.net-worth"],
+  }),
+  calc({
+    id: "health.weight-loss-date", slug: "weight-loss-date-calculator", name: "Weight Loss Goal Date Calculator", icon: "TrendingDown", popularity: 48,
+    summary: "When you'll reach your goal weight at a safe weekly pace, the daily calorie deficit needed and monthly checkpoints.",
+    tags: ["weight loss", "goal weight", "calorie deficit", "diet", "fitness"], aliases: ["weight loss calculator", "when will i reach my goal weight", "weight loss date", "how long to lose 10 kg", "calorie deficit calculator"],
+    faq: [["How fast is safe?", "About 0.5–1 kg a week for most adults. Faster loss tends to cost muscle and come back."]],
+    related: ["health.calories", "health.bmi", "health.protein-intake"],
+  }),
+  calc({
+    id: "health.intermittent-fasting", slug: "intermittent-fasting-calculator", name: "Intermittent Fasting Timer & Window", icon: "Timer", popularity: 42,
+    summary: "Your fasting end time and eating window for 16:8, 18:6, 20:4, 14:10 or OMAD from when you last ate.",
+    tags: ["intermittent fasting", "16:8", "fasting window", "omad", "diet"], aliases: ["16 8 fasting calculator", "intermittent fasting schedule", "fasting window calculator", "when to break my fast", "omad calculator"],
+    faq: [["Can I drink water while fasting?", "Yes — water, black coffee and plain tea don't break a fast."]],
+    related: ["health.calories", "health.weight-loss-date", "health.water-intake"],
+  }),
+  calc({
+    id: "health.protein-intake", slug: "protein-intake-calculator", name: "Protein Intake Calculator (Veg & Non-Veg)", icon: "Dumbbell", popularity: 50,
+    summary: "Grams of protein you need daily and per meal for your weight and goal, with Indian veg, egg and non-veg food amounts.",
+    tags: ["protein", "diet", "vegetarian protein", "gym", "nutrition"], aliases: ["protein calculator", "how much protein do i need", "daily protein intake", "protein for vegetarians", "protein per kg"],
+    faq: [["Can vegetarians get enough protein?", "Yes: paneer, soya, dal, curd, milk and tofu across the day reach most targets."]],
+    related: ["health.macros", "health.calories", "health.weight-loss-date"],
+  }),
+  text({
+    id: "developer.jwt-generator", slug: "jwt-generator", name: "JWT Generator (HS256 Signer)", icon: "KeySquare", popularity: 44,
+    summary: "Create and sign a JSON Web Token with HS256, HS384 or HS512, with issued-at and expiry, in your browser.",
+    tags: ["jwt", "json web token", "hs256", "auth", "token", "sign"], aliases: ["jwt generator", "create jwt token", "jwt encoder", "sign jwt online", "hs256 jwt generator"],
+    faq: [["Is my secret safe?", "Signing happens with your browser's built-in crypto; nothing is sent anywhere."]],
+    related: ["developer.jwt-decoder", "security.hmac-generator", "security.random-string-generator"],
+  }),
+  text({
+    id: "developer.json-to-code", slug: "json-to-go-python-classes", name: "JSON to Go, Pydantic, Python & C# Classes", icon: "Braces", popularity: 40,
+    summary: "Generate Go structs, Pydantic models, Python dataclasses or C# classes from sample JSON, with nested types.",
+    tags: ["json to go", "pydantic", "dataclass", "c#", "code generator", "json"], aliases: ["json to go struct", "json to pydantic", "json to python class", "json to c# class", "json to dataclass"],
+    faq: [["How are optional fields found?", "In arrays of objects, a key missing or null in some items becomes optional."]],
+    related: ["developer.json-to-typescript", "developer.json-schema-generator", "developer.json-formatter"],
+  }),
+  text({
+    id: "developer.json-schema-generator", slug: "json-schema-generator", name: "JSON Schema Generator", icon: "FileJson", popularity: 36,
+    summary: "Infer a JSON Schema (draft 2020-12) from sample JSON, with types, nested objects, arrays and required keys.",
+    tags: ["json schema", "validation", "api", "openapi", "json"], aliases: ["json schema generator", "generate json schema from json", "json to json schema", "json schema from example"],
+    faq: [["Which draft is used?", "Draft 2020-12, which current validators such as Ajv support."]],
+    related: ["developer.json-to-code", "developer.json-formatter", "ai.json-output-prompt"],
+  }),
+  text({
+    id: "developer.svg-optimizer", slug: "svg-optimizer", name: "SVG Optimizer & Minifier", icon: "Shapes", popularity: 38,
+    summary: "Shrink SVG code: remove editor metadata, comments and whitespace and round long decimals, with bytes saved.",
+    tags: ["svg", "optimize", "minify", "icons", "web performance"], aliases: ["svg optimizer", "svg minifier", "compress svg", "clean svg code", "reduce svg size"],
+    faq: [["Will it change how the SVG looks?", "It only removes non-drawing data and rounds numbers; keep 2–3 decimals for small icons."]],
+    related: ["image.svg-to-png", "developer.css-minifier", "developer.html-minifier"],
+  }),
+  text({
+    id: "developer.html-minifier", slug: "html-minifier", name: "HTML Minifier", icon: "Minimize2", popularity: 32,
+    summary: "Minify HTML by removing comments and extra whitespace while keeping pre, textarea, script and style intact.",
+    tags: ["html", "minify", "compress", "web performance"], aliases: ["html minifier", "minify html online", "compress html", "html compressor"],
+    faq: [["Is it safe for inline scripts?", "Yes: script and style blocks are left exactly as they are."]],
+    related: ["developer.css-minifier", "developer.svg-optimizer", "developer.html-entities"],
+  }),
+  text({
+    id: "date-time.date-format-converter", slug: "date-format-converter", name: "Date Format Converter (ISO 8601, Unix, RFC)", icon: "CalendarRange", popularity: 38,
+    summary: "Convert dates between ISO 8601, RFC 2822, Unix seconds or milliseconds, DD/MM/YYYY, US format and SQL DATETIME.",
+    tags: ["iso 8601", "date format", "unix time", "rfc 2822", "timestamp"], aliases: ["iso 8601 converter", "date format converter", "convert date format", "iso date to normal date", "timestamp to date"],
+    faq: [["Which time zone is used?", "Local formats use your device's time zone; the UTC line shows the same moment in UTC."]],
+    related: ["developer.unix-timestamp", "date-time.time-zone", "date-time.date-difference"],
+  }),
+];

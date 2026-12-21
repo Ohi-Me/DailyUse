@@ -4,9 +4,10 @@ import {
   passphrase, rangeToCidrs, redact, repeatedPhrases, requestSnippets, revisionDates, revisionIcs, smartQuotes, stripHtml, studyPlan, visualizeWhitespace,
 } from "@/engines/text/gaps";
 import { asciiArt, borderColor, chromaKey, duotone, posterize, vignette } from "@/engines/image/pixels";
-import { convertDigits, listConvert } from "@/tool-ui/configs/text-10";
+import { convertDigits, jsonSchema, jsonToCode, listConvert, minifyHtml, optimizeSvg, parseAnyDate, signJwt } from "@/tool-ui/configs/text-10";
 import { calcEvaluate } from "@/engines/calc/expr";
 import { formatResult } from "@/tool-ui/tools/scientific-calculator";
+import { leaveEncashment, lifeCover } from "@/tool-ui/configs/gap-calcs";
 import { ageOn, amortise, bpCategory, combinedTime, commission, examScore, gateScore, parseFlows, payment, pregnancyGain, rentVsBuy, upscWindow, xirr } from "@/tool-ui/configs/gap-calcs";
 
 describe("query strings and requests", () => {
@@ -217,5 +218,46 @@ describe("scientific calculator", () => {
     expect(formatResult(1 / 3)).toBe("0.333333333333");
     expect(formatResult(2 ** 70)).toMatch(/e\+21$/);
     expect(formatResult(Infinity)).toBe("∞");
+  });
+});
+
+describe("batch N6", () => {
+  it("computes leave encashment exemptions", () => {
+    const base = { salary: 60000, days: 300, divisor: 30, retirement: true, govt: false, years: 20, avg10: 60000, limit: 2500000 };
+    expect(leaveEncashment(base).amount).toBe(600000);
+    expect(leaveEncashment(base).exempt).toBe(600000);
+    expect(leaveEncashment({ ...base, years: 5 }).exempt).toBe(300000);
+    expect(leaveEncashment({ ...base, retirement: false }).exempt).toBe(0);
+  });
+  it("values life cover", () => {
+    const r = lifeCover({ income: 100, ownShare: 0, years: 1, growth: 0, ret: 0, liabilities: 50, assets: 20, existing: 10 });
+    expect(r.pv).toBe(100);
+    expect(r.need).toBe(120);
+  });
+  it("signs a JWT that matches the RFC 7515 style HS256 output", async () => {
+    const t = await signJwt({ sub: "1234567890", name: "John Doe", iat: 1516239022 }, "your-256-bit-secret");
+    expect(t).toBe("eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c");
+  });
+  it("generates code and schema from JSON", () => {
+    const j = '{"userId": 1, "tags": ["a"], "items": [{"sku": "x", "qty": 2}, {"sku": "y"}]}';
+    const go = jsonToCode(j, "go", "Order");
+    expect(go).toContain("type Order struct");
+    expect(go).toContain("UserId int64 `json:\"userId\"`");
+    expect(go).toContain("Qty int64 `json:\"qty,omitempty\"`");
+    expect(jsonToCode(j, "pydantic", "Order")).toContain('user_id: int = Field(alias="userId")');
+    const sc = jsonSchema(j) as { properties: Record<string, { type: string; items?: { required?: string[] } }> };
+    expect(sc.properties.tags.type).toBe("array");
+    expect(sc.properties.items.items?.required).toEqual(["sku"]);
+  });
+  it("cleans SVG and HTML", () => {
+    const svg = optimizeSvg('<?xml version="1.0"?><!-- c --><svg xmlns="http://www.w3.org/2000/svg" inkscape:version="1"><path d="M 1.23456 2.5 L 3 4"/></svg>', { decimals: 2, removeTitle: false });
+    expect(svg).toBe('<svg xmlns="http://www.w3.org/2000/svg"><path d="M1.23 2.5L3 4"/></svg>');
+    expect(minifyHtml("<div>\n  <!-- x -->\n  <p> Hi  there </p>\n<pre>a  b</pre></div>", { comments: true })).toBe("<div><p> Hi there </p><pre>a  b</pre></div>");
+  });
+  it("parses many date formats", () => {
+    expect(parseAnyDate("1766379000")!.getTime()).toBe(1766379000000);
+    expect(parseAnyDate("22/12/2026")!.getDate()).toBe(22);
+    expect(parseAnyDate("12/22/2026", false)!.getMonth()).toBe(11);
+    expect(parseAnyDate("nope")).toBeNull();
   });
 });

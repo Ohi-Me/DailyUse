@@ -1,6 +1,6 @@
 # DailyUse tools
 
-**642 tools** in 24 categories. Every tool runs in the browser; nothing is uploaded.
+**655 tools** in 24 categories. Every tool runs in the browser; nothing is uploaded.
 Each tool lives at `/<slug>` and each category at `/<category-slug>`.
 
 _Generated from the registry by `tests/unit/tools-md.test.ts`; don't edit by hand._
@@ -14,12 +14,12 @@ _Generated from the registry by `tests/unit/tools-md.test.ts`; don't edit by han
 | [Documents](#documents) | 17 | `/document` |
 | [Data & Spreadsheets](#data-spreadsheets) | 12 | `/data` |
 | [Text & Writing](#text-writing) | 43 | `/text` |
-| [Developer](#developer) | 46 | `/developer` |
+| [Developer](#developer) | 51 | `/developer` |
 | [Security & Privacy](#security-privacy) | 11 | `/security` |
 | [Calculators](#calculators) | 146 | `/calculators` |
-| [Finance & Money](#finance-money) | 48 | `/finance` |
-| [Health & Fitness](#health-fitness) | 37 | `/health` |
-| [Date & Time](#date-time) | 16 | `/date-time` |
+| [Finance & Money](#finance-money) | 52 | `/finance` |
+| [Health & Fitness](#health-fitness) | 40 | `/health` |
+| [Date & Time](#date-time) | 17 | `/date-time` |
 | [Unit Converters](#unit-converters) | 25 | `/converters` |
 | [QR & Barcode](#qr-barcode) | 6 | `/qr-barcode` |
 | [Color & Design](#color-design) | 18 | `/color-design` |
@@ -303,7 +303,7 @@ Count, clean, compare and change the case of text. (43 tools)
 
 ## Developer
 
-Format, validate, encode and convert code and data. (46 tools)
+Format, validate, encode and convert code and data. (51 tools)
 
 ### Format
 
@@ -370,10 +370,15 @@ Format, validate, encode and convert code and data. (46 tools)
 | Git Branch Name Generator | `git-branch-name-generator` | Turn task or ticket titles into clean branch names like feature/PROJ-12-add-dark-mode, with the git command. |
 | Git Commands Cheat Sheet (Searchable) | `git-cheat-sheet` | Searchable list of everyday and rescue git commands: branches, remotes, undo, stash, rebase and more, explained simply. |
 | GitHub Raw Link Converter & URL Parser | `github-raw-url-converter` | Turn a GitHub file link into its raw, jsDelivr CDN and download links, and get the owner, repo, branch and path. |
+| HTML Minifier | `html-minifier` | Minify HTML by removing comments and extra whitespace while keeping pre, textarea, script and style intact. |
 | HTTP Headers Reference | `http-headers-reference` | What every common HTTP request and response header does: caching, CORS, cookies, security and more. |
 | IP Range to CIDR Converter | `ip-range-to-cidr` | Convert an IPv4 start–end range into the fewest CIDR blocks, or CIDR blocks back into address ranges. |
 | IPv6 Address Expander, Compressor & Calculator | `ipv6-calculator` | Expand or compress an IPv6 address, see its type, reverse DNS name, binary form and the size of its prefix. |
+| JSON Schema Generator | `json-schema-generator` | Infer a JSON Schema (draft 2020-12) from sample JSON, with types, nested objects, arrays and required keys. |
+| JSON to Go, Pydantic, Python & C# Classes | `json-to-go-python-classes` | Generate Go structs, Pydantic models, Python dataclasses or C# classes from sample JSON, with nested types. |
+| JWT Generator (HS256 Signer) | `jwt-generator` | Create and sign a JSON Web Token with HS256, HS384 or HS512, with issued-at and expiry, in your browser. |
 | Mock Data Generator (JSON, CSV, SQL) | `mock-data-generator` | Generate fake test data with names, emails, cities, numbers and dates as JSON, CSV or SQL INSERT statements. |
+| SVG Optimizer & Minifier | `svg-optimizer` | Shrink SVG code: remove editor metadata, comments and whitespace and round long decimals, with bytes saved. |
 | URL Query String Parser & Builder | `query-string-parser` | Split a URL's query string into decoded parameters, edit or remove them, and rebuild the URL correctly encoded. |
 
 ## Security & Privacy
@@ -618,7 +623,7 @@ Everyday, maths and business calculators with clear workings. (146 tools)
 
 ## Finance & Money
 
-Loans, EMI, savings, tax and salary calculators. (48 tools)
+Loans, EMI, savings, tax and salary calculators. (52 tools)
 
 ### Loans
 
@@ -682,20 +687,24 @@ Loans, EMI, savings, tax and salary calculators. (48 tools)
 
 | Tool | Slug | What it does |
 | --- | --- | --- |
+| Advance Tax Due Dates & Instalments | `advance-tax-calculator` | How much advance tax to pay by 15 June, September, December and March, after TDS, including the 44AD single instalment. |
 | Capital Gains Tax Calculator (India) | `capital-gains-tax-calculator` | LTCG or STCG tax on shares, mutual funds, gold or property with the July 2024 rates, the ₹1.25 lakh exemption and cess. |
+| Cost of Delaying Your SIP | `cost-of-delay-sip-calculator` | See how much a few years' delay in starting a SIP costs at the goal, and the bigger SIP you'd need to catch up. |
 | EV vs Petrol Cost Calculator | `ev-vs-petrol-calculator` | Running cost of an electric vs petrol car or scooter per km and per year, and how fast the EV's higher price pays back. |
 | Gold Jewellery Price Calculator | `gold-jewellery-price-calculator` | Price of gold jewellery from weight, karat and today's rate, with making charges (% or per gram), stones and 3% GST. |
 | Kisan Vikas Patra (KVP) Calculator | `kisan-vikas-patra-calculator` | When your Kisan Vikas Patra doubles: the maturity amount, term in months and maturity date at the current rate. |
+| Leave Encashment Calculator (with Tax) | `leave-encashment-calculator` | Leave encashment from basic + DA and leave days, and how much is tax-free at retirement or resignation (10(10AA)). |
 | Lumpsum Investment Calculator | `lumpsum-calculator` | Future value of a one-time mutual fund or FD investment, the gain, and what it's worth in today's money after inflation. |
 | Mortgage Calculator (Taxes & Extra Payments) | `mortgage-calculator` | Monthly mortgage payment with property tax, insurance and maintenance, plus how much extra payments save. |
 | Post Office Monthly Income Scheme Calculator | `post-office-monthly-income-scheme-calculator` | Monthly income and total interest from a Post Office MIS deposit (single or joint account) over its 5-year term. |
 | Rent vs Buy a Home Calculator | `rent-vs-buy-calculator` | Rent or buy? Compare your wealth after N years with EMI, down payment, rent rise, home price growth and returns. |
 | Senior Citizen Savings Scheme (SCSS) Calculator | `scss-calculator` | Quarterly interest, yearly income and maturity for a Senior Citizens' Savings Scheme deposit, with payout dates. |
+| Term Insurance Cover Calculator | `term-insurance-calculator` | How much life cover you need: income your family would lose, plus loans and goals, minus savings (human life value). |
 | XIRR Calculator (SIP & Irregular Investments) | `xirr-calculator` | Real annual return (XIRR) of dated investments and withdrawals like SIPs, top-ups and redemptions, as in Excel. |
 
 ## Health & Fitness
 
-BMI, calories, sleep and fitness calculators. (37 tools)
+BMI, calories, sleep and fitness calculators. (40 tools)
 
 | Tool | Slug | What it does |
 | --- | --- | --- |
@@ -718,6 +727,7 @@ BMI, calories, sleep and fitness calculators. (37 tools)
 | HbA1c ↔ Average Glucose Converter | `hba1c-calculator` | Convert HbA1c between % and mmol/mol and to estimated average glucose (eAG). |
 | Heart Rate Zone Calculator | `heart-rate-zone-calculator` | Your maximum heart rate and five training zones, with the Karvonen method if you know your resting rate. |
 | Ideal Weight Calculator | `ideal-weight-calculator` | Ideal body weight for your height from four classic formulas and the healthy BMI range. |
+| Intermittent Fasting Timer & Window | `intermittent-fasting-calculator` | Your fasting end time and eating window for 16:8, 18:6, 20:4, 14:10 or OMAD from when you last ate. |
 | IV Drip Rate Calculator | `iv-drip-rate-calculator` | Drops per minute and mL per hour for a prescribed volume, time and giving-set drop factor. |
 | Lab Value Unit Converter (mg/dL ↔ mmol/L) | `lab-unit-converter` | Convert glucose, cholesterol, creatinine, calcium, vitamin D and other lab results between US and SI units. |
 | LDL Cholesterol Calculator | `ldl-cholesterol-calculator` | LDL by the Friedewald and NIH (Sampson) equations, plus non-HDL cholesterol, in mg/dL or mmol/L. |
@@ -729,6 +739,7 @@ BMI, calories, sleep and fitness calculators. (37 tools)
 | Period Tracker (Private, No Sign-Up) | `period-tracker` | Log periods and symptoms; see your average cycle, next period, fertile window and a calendar. Stays on your device. |
 | Pregnancy Due Date Calculator | `pregnancy-due-date-calculator` | Estimated due date, current week of pregnancy and trimester from your last period. |
 | Pregnancy Weight Gain Calculator | `pregnancy-weight-gain-calculator` | Healthy weight gain for your week of pregnancy from your pre-pregnancy BMI (IOM guidelines), for one baby or twins. |
+| Protein Intake Calculator (Veg & Non-Veg) | `protein-intake-calculator` | Grams of protein you need daily and per meal for your weight and goal, with Indian veg, egg and non-veg food amounts. |
 | QTc Calculator | `qtc-calculator` | Corrected QT interval by the Bazett, Fridericia, Framingham and Hodges formulas. |
 | Quit Smoking Savings Calculator | `quit-smoking-calculator` | How much money you save by quitting smoking per month and year, invested over 10–20 years, and since your quit date. |
 | Running Pace Calculator | `pace-calculator` | Pace per km and mile and speed from distance and time, with predicted 5K, 10K, half and full marathon times. |
@@ -736,10 +747,11 @@ BMI, calories, sleep and fitness calculators. (37 tools)
 | Steps to Km & Calories Calculator | `steps-to-calories-calculator` | Turn your step count into distance, time and calories burned from your height, weight and walking pace. |
 | Waist-to-Hip Ratio Calculator | `waist-to-hip-ratio-calculator` | Your waist-to-hip ratio and what it means for heart and diabetes risk under the WHO cut-offs. |
 | Water Intake Calculator | `water-intake-calculator` | How much water to drink a day for your weight, exercise and climate, in litres and glasses. |
+| Weight Loss Goal Date Calculator | `weight-loss-date-calculator` | When you'll reach your goal weight at a safe weekly pace, the daily calorie deficit needed and monthly checkpoints. |
 
 ## Date & Time
 
-Age, date differences, time zones and timers. (16 tools)
+Age, date differences, time zones and timers. (17 tools)
 
 | Tool | Slug | What it does |
 | --- | --- | --- |
@@ -747,6 +759,7 @@ Age, date differences, time zones and timers. (16 tools)
 | Age Calculator | `age-calculator` | Exact age in years, months and days, total days lived and days to your next birthday. |
 | Calendar Event (.ics) Generator | `ics-calendar-event-generator` | Create an .ics calendar event with time, location, reminder and repeats that opens in any calendar app. |
 | Date Difference Calculator | `date-difference-calculator` | Days, weeks, months and years between two dates, plus working days. |
+| Date Format Converter (ISO 8601, Unix, RFC) | `date-format-converter` | Convert dates between ISO 8601, RFC 2822, Unix seconds or milliseconds, DD/MM/YYYY, US format and SQL DATETIME. |
 | Day of the Week Finder | `day-of-week-calculator` | What day of the week any date falls on, past or future, with its day of the year and week number. |
 | Decimal Hours Converter | `decimal-hours-converter` | Convert hours and minutes to decimal hours and back, for timesheets and billing. |
 | Hours Worked & Timesheet | `hours-worked-calculator` | Total hours from a list of shifts with breaks, including night shifts, and the pay at an hourly rate. |

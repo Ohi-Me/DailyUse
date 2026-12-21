@@ -772,3 +772,135 @@ export const CALC_CONFIGS_N3: Record<string, CalcConfig> = {
     },
   },
 };
+
+/* Batch N6 (2026-12-22): career money, insurance, health planning. */
+/** Leave encashment amount and the tax-exempt part (sec 10(10AA)) for a given salary and leave balance. */
+export function leaveEncashment(o: { salary: number; days: number; divisor: number; retirement: boolean; govt: boolean; years: number; avg10: number; limit: number }) {
+  const amount = (o.salary / o.divisor) * o.days;
+  if (!o.retirement) return { amount, exempt: 0, rule: "Encashment while in service is fully taxable as salary." };
+  if (o.govt) return { amount, exempt: amount, rule: "Central and state government employees: fully exempt at retirement." };
+  const eligibleDays = Math.min(o.days, 30 * Math.floor(o.years));
+  const exempt = Math.max(0, Math.min(amount, 10 * o.avg10, (eligibleDays * o.avg10) / 30, o.limit));
+  return { amount, exempt, rule: "Exempt: the least of the amount received, 10 months' average salary, leave earned (30 days a year of service) × average salary, and the ₹25 lakh limit." };
+}
+
+/** Human-life-value cover: present value of the income the family would lose, plus debts, minus assets and existing cover. */
+export function lifeCover(o: { income: number; ownShare: number; years: number; growth: number; ret: number; liabilities: number; assets: number; existing: number }) {
+  const g = o.growth / 100, r = o.ret / 100, yearly = o.income * (1 - o.ownShare / 100);
+  let pv = 0;
+  for (let t = 0; t < o.years; t++) pv += (yearly * (1 + g) ** t) / (1 + r) ** (t + 1);
+  return { pv, need: Math.max(0, pv + o.liabilities - o.assets - o.existing) };
+}
+
+const sipFv = (m: number, ratePa: number, months: number) => { const i = (1 + ratePa / 100) ** (1 / 12) - 1; return i === 0 ? m * months : m * (((1 + i) ** months - 1) / i) * (1 + i); };
+
+export const CALC_CONFIGS_N6: Record<string, CalcConfig> = {
+  "finance.leave-encashment": {
+    money: true,
+    fields: [numF("salary", "Monthly basic + DA", "60000", { min: 0 }), numF("days", "Earned leave days to encash", "120", { min: 0 }), select("div", "Days in a month for the rate", [["30", "30 days (most companies)"], ["26", "26 working days"]]), toggle("ret", "At retirement or resignation", "true"), seg("emp", "Employer", [["private", "Private / PSU"], ["govt", "Central / state government"]]), numF("years", "Years of service", "20", { min: 0, show: (v) => v.ret !== "false" && v.emp !== "govt" }), numF("avg", "Average monthly salary, last 10 months", "60000", { min: 0, show: (v) => v.ret !== "false" && v.emp !== "govt" }), numF("limit", "Lifetime exemption limit", "2500000", { min: 0, show: (v) => v.ret !== "false" && v.emp !== "govt" })],
+    compute: (v) => {
+      const o = { salary: num(v.salary), days: num(v.days), divisor: num(v.div) || 30, retirement: v.ret !== "false", govt: v.emp === "govt", years: num(v.years) || 0, avg10: num(v.avg) || num(v.salary), limit: num(v.limit) || 2500000 };
+      if (!(o.salary > 0) || !(o.days >= 0)) return null;
+      const r = leaveEncashment(o);
+      return {
+        stats: [money("Leave encashment", r.amount, true), money("Tax-free part", r.exempt, false, "good"), money("Taxable part", r.amount - r.exempt, false, r.amount - r.exempt > 0 ? "warn" : "good"), money("Pay per leave day", o.salary / o.divisor)],
+        note: `${r.rule} Formula: (basic + DA) ÷ ${o.divisor} × leave days. Check your company's leave policy for the divisor and the leave cap.`,
+      };
+    },
+  },
+  "finance.advance-tax": {
+    money: true,
+    fields: [numF("tax", "Estimated tax for the year (with cess)", "180000", { min: 0 }), numF("tds", "TDS / TCS already deducted", "40000", { min: 0 }), numF("fy", "Financial year starting in", String(new Date().getMonth() >= 3 ? new Date().getFullYear() : new Date().getFullYear() - 1), { min: 2000, max: 2100 }), toggle("presumptive", "Presumptive income (44AD / 44ADA)")],
+    compute: (v) => {
+      const due = num(v.tax) - (num(v.tds) || 0), fy = Math.round(num(v.fy));
+      if (!Number.isFinite(due) || !fy) return null;
+      if (due < 10000) return { stats: [txt("Advance tax needed?", "No — under ₹10,000 after TDS", true, "good"), money("Tax still payable", Math.max(0, due))], note: "Advance tax applies only when the tax left after TDS is ₹10,000 or more in the year. Senior citizens (60+) without business income are exempt." };
+      const steps: [string, number][] = flag(v.presumptive) ? [[`15 Mar ${fy + 1}`, 100]] : [[`15 Jun ${fy}`, 15], [`15 Sep ${fy}`, 45], [`15 Dec ${fy}`, 75], [`15 Mar ${fy + 1}`, 100]];
+      const rows = steps.map(([d, p], i) => [d, `${p}%`, (due * p) / 100, (due * (p - (i ? steps[i - 1][1] : 0))) / 100]);
+      return {
+        stats: [money("Advance tax to pay", due, true), txt("Next instalments", steps.map(([d, p]) => `${d}: ${p}%`).join(" · "))],
+        table: { caption: `Advance tax schedule, FY ${fy}-${String((fy + 1) % 100).padStart(2, "0")}`, head: ["Due by", "Cumulative %", "Paid by then", "This instalment"], rows, fmt: ["text", "text", "money", "money"] },
+        note: "Paying less than these shares costs 1% simple interest a month on the shortfall (sec 234C), and under 90% by 31 March adds interest under 234B. Pay online with challan ITNS 280.",
+      };
+    },
+  },
+  "finance.sip-delay-cost": {
+    money: true,
+    fields: [numF("sip", "Monthly SIP", "10000", { min: 0 }), numF("r", "Expected return", "12", { suffix: "% a year", step: "any" }), numF("years", "Years until the goal", "25", { min: 1, max: 60 }), numF("delay", "Delay before starting", "5", { suffix: "years", min: 0, max: 59 })],
+    compute: (v) => {
+      const [m, r, y, d] = [num(v.sip), num(v.r), Math.round(num(v.years)), Math.round(num(v.delay) || 0)];
+      if (!(m > 0) || !(y > 0) || !Number.isFinite(r)) return null;
+      if (d >= y) return { error: "The delay must be shorter than the time to the goal." };
+      const now = sipFv(m, r, y * 12), later = sipFv(m, r, (y - d) * 12), need = (m * now) / later;
+      return {
+        stats: [money("Cost of waiting", now - later, true, "bad"), money("Corpus if you start now", now, false, "good"), money(`Corpus if you start in ${d} years`, later), money("SIP needed later for the same corpus", need, false, "warn"), pctS("Corpus lost to the delay", ((now - later) / now) * 100)],
+        split: [{ label: "If delayed", value: later }, { label: "Lost by waiting", value: now - later }],
+        note: `Starting ${d} years late cuts only ${d * 12} instalments (₹${Math.round(m * d * 12).toLocaleString("en-IN")} of your own money) but loses the compounding those early years would have earned.`,
+      };
+    },
+  },
+  "finance.term-insurance-cover": {
+    money: true,
+    fields: [numF("income", "Your yearly income", "1200000", { min: 0 }), numF("age", "Your age", "32", { min: 18, max: 70 }), numF("retire", "Retirement age", "60", { min: 30, max: 80 }), numF("own", "Share of income you spend on yourself", "25", { suffix: "%", min: 0, max: 90 }), numF("growth", "Yearly income growth", "6", { suffix: "%", step: "any" }), numF("ret", "Return on the payout", "7", { suffix: "%", step: "any" }), numF("debt", "Loans outstanding", "2500000", { min: 0 }), numF("goals", "Future goals to fund (education, marriage)", "2000000", { min: 0 }), numF("assets", "Savings and investments", "800000", { min: 0 }), numF("existing", "Existing life cover", "0", { min: 0 })],
+    compute: (v) => {
+      const years = Math.max(0, Math.round(num(v.retire) - num(v.age)));
+      const o = { income: num(v.income), ownShare: num(v.own) || 0, years, growth: num(v.growth) || 0, ret: num(v.ret) || 0, liabilities: (num(v.debt) || 0) + (num(v.goals) || 0), assets: num(v.assets) || 0, existing: num(v.existing) || 0 };
+      if (!(o.income > 0) || !(years > 0)) return null;
+      const r = lifeCover(o);
+      const round = (x: number) => Math.ceil(x / 500000) * 500000;
+      return {
+        stats: [money("Suggested term cover", round(r.need), true), money("Income replacement (present value)", r.pv), money("Plus loans and goals", o.liabilities), money("Minus savings and existing cover", o.assets + o.existing), txt("Rule of thumb (10–15× income)", `₹${(o.income * 10).toLocaleString("en-IN")} – ₹${(o.income * 15).toLocaleString("en-IN")}`), nstat("Years of income to replace", years, false, "years")],
+        note: "Human-life-value method: what your family would lose (your income minus your own expenses, growing each year until retirement), valued today, plus debts and goals, minus what you already have. Choose a term that lasts until retirement. Not financial advice.",
+      };
+    },
+  },
+  "health.weight-loss-date": {
+    fields: [numF("now", "Current weight", "82", { suffix: "kg", step: "any", min: 20 }), numF("goal", "Goal weight", "72", { suffix: "kg", step: "any", min: 20 }), select("pace", "Pace", [["0.25", "Gentle: 0.25 kg a week"], ["0.5", "Steady: 0.5 kg a week"], ["0.75", "Fast: 0.75 kg a week"], ["1", "Very fast: 1 kg a week"]], "0.5"), dateF("start", "Start date", "today")],
+    compute: (v) => {
+      const [w, g, pace] = [num(v.now), num(v.goal), num(v.pace) || 0.5];
+      if (!(w > 0) || !(g > 0)) return null;
+      const diff = w - g, gain = diff < 0, weeks = Math.abs(diff) / pace, start = ymd(v.start) ?? todayU();
+      const end = addDaysU(start, Math.round(weeks * 7)), daily = (pace * 7700) / 7;
+      const rows = Array.from({ length: Math.min(52, Math.ceil(weeks / 4)) }, (_, i) => { const wk = (i + 1) * 4; return [`Week ${wk}`, fmtDate(addDaysU(start, wk * 7)), +(w + (gain ? 1 : -1) * Math.min(Math.abs(diff), wk * pace)).toFixed(1)]; });
+      return {
+        stats: [txt("Goal date", Math.abs(diff) < 0.05 ? "You're there" : fmtDate(end), true, "good"), txt("Time needed", `${Math.ceil(weeks)} weeks (about ${(weeks / 4.345).toFixed(1)} months)`), nstat(gain ? "Daily surplus" : "Daily calorie deficit", Math.round(daily), false, "kcal", pace >= 1 ? "warn" : undefined), nstat(gain ? "To gain" : "To lose", +Math.abs(diff).toFixed(1), false, "kg")],
+        table: rows.length ? { caption: "Checkpoints", head: ["When", "Date", "Expected weight (kg)"], rows } : undefined,
+        note: "Uses about 7,700 kcal per kg of body fat. 0.5–1% of your weight a week is a safe pace for most adults; real progress is uneven (water weight moves first). Pregnant, under-18 or with a medical condition: ask a doctor first.",
+      };
+    },
+  },
+  "health.intermittent-fasting": {
+    fields: [select("plan", "Plan", [["16", "16:8 (16 h fast, 8 h eating)"], ["14", "14:10 (beginner)"], ["18", "18:6"], ["20", "20:4"], ["23", "OMAD 23:1 (one meal a day)"], ["12", "12:12 (gentle)"]]), { id: "last", label: "Last meal finished at", kind: "time", default: "20:00" } as FieldDef],
+    compute: (v) => {
+      const fast = num(v.plan) || 16, m = (v.last ?? "").match(/^(\d{1,2}):(\d{2})/);
+      if (!m) return null;
+      const t0 = +m[1] * 60 + +m[2], end = (t0 + fast * 60) % 1440, eatEnd = (end + (24 - fast) * 60) % 1440;
+      const hm = (x: number) => { const h = Math.floor(x / 60) % 24, mm = x % 60; return `${((h + 11) % 12) + 1}:${String(mm).padStart(2, "0")} ${h < 12 ? "am" : "pm"}`; };
+      const nextDay = t0 + fast * 60 >= 1440;
+      const rows = [0, 4, 8, 12, 16, 18, 20, 23].filter((h) => h <= fast).map((h) => [`${h} h`, hm((t0 + h * 60) % 1440), h === 0 ? "Fast starts" : h === 4 ? "Blood sugar settles" : h === 8 ? "Liver glycogen running low" : h === 12 ? "Fat burning rises (ketosis may begin)" : h === 16 ? "Typical 16:8 finish" : h === 18 ? "Deeper ketosis for many people" : h === 20 ? "Long fast" : "OMAD meal time"]);
+      return {
+        stats: [txt("Break your fast at", `${hm(end)}${nextDay ? " (next day)" : ""}`, true, "good"), txt("Eating window", `${hm(end)} – ${hm(eatEnd)}`), nstat("Fasting hours", fast, false, "h"), nstat("Eating hours", 24 - fast, false, "h")],
+        table: { caption: "Your fast, hour by hour (typical, varies by person)", head: ["Hours fasted", "Clock time", "What's happening"], rows },
+        note: "Water, black coffee and plain tea are fine while fasting. Not for pregnant or breastfeeding women, people with diabetes on medication, eating disorders or under 18 without a doctor's advice.",
+      };
+    },
+  },
+  "health.protein-intake": {
+    fields: [numF("w", "Body weight", "65", { suffix: "kg", step: "any", min: 20 }), select("goal", "Goal / activity", [["0.8", "Mostly sitting (0.8 g/kg)"], ["1.0", "Active / older adult (1.0 g/kg)"], ["1.4", "Losing fat, keeping muscle (1.4 g/kg)"], ["1.8", "Building muscle (1.8 g/kg)"], ["2.2", "Serious strength training (2.2 g/kg)"]], "1.0"), toggle("preg", "Pregnant or breastfeeding (+25 g)"), seg("diet", "Diet", [["veg", "Vegetarian"], ["egg", "Eggetarian"], ["nonveg", "Non-vegetarian"]]), numF("meals", "Meals a day", "3", { min: 1, max: 8 })],
+    compute: (v) => {
+      const w = num(v.w), perKg = num(v.goal) || 1, meals = Math.max(1, Math.round(num(v.meals) || 3));
+      if (!(w > 0)) return null;
+      const total = w * perKg + (flag(v.preg) ? 25 : 0);
+      const foods: [string, string, number, string][] = [
+        ["Paneer", "100 g", 18, "veg"], ["Soya chunks (dry)", "50 g", 26, "veg"], ["Dal / rajma / chana (cooked)", "1 katori (150 g)", 9, "veg"], ["Greek yoghurt / hung curd", "200 g", 18, "veg"], ["Curd", "200 g", 7, "veg"], ["Milk", "250 ml", 8, "veg"], ["Tofu (firm)", "100 g", 12, "veg"], ["Peanuts", "30 g", 7, "veg"], ["Sprouts (moong)", "1 cup", 7, "veg"],
+        ["Egg", "1 large", 6, "egg"], ["Egg whites", "4", 14, "egg"], ["Chicken breast (cooked)", "100 g", 31, "nonveg"], ["Fish (cooked)", "100 g", 22, "nonveg"],
+      ];
+      const ok = (t: string) => t === "veg" || (t === "egg" && v.diet !== "veg") || (t === "nonveg" && v.diet === "nonveg");
+      return {
+        stats: [nstat("Protein per day", Math.round(total), true, "g"), nstat("Per meal", Math.round(total / meals), false, "g"), nstat("Calories from protein", Math.round(total * 4), false, "kcal")],
+        table: { caption: "Protein in common foods (approximate)", head: ["Food", "Serving", "Protein (g)", "Servings to reach 25 g"], rows: foods.filter((f) => ok(f[3])).map((f) => [f[0], f[1], f[2], +(25 / f[2]).toFixed(1)]) },
+        note: "ICMR suggests about 0.8–1 g per kg for Indian adults; active people and those losing weight benefit from more. Spread it across meals. People with kidney disease should follow their doctor's advice.",
+      };
+    },
+  },
+};
