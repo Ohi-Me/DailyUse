@@ -207,6 +207,12 @@ export const ICON_NAMES = [
   "Trophy",
   "TrendingDown",
   "LineChart",
+  "GitBranch",
+  "GitCommitHorizontal",
+  "Quote",
+  "MousePointerClick",
+  "Network",
+  "FileUser",
 ] as const;
 
 export type IconName = (typeof ICON_NAMES)[number];

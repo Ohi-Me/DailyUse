@@ -55,7 +55,7 @@ export const numberTools: ToolInput[] = [
     category: "finance",
     group: "Loans",
     tags: ["emi", "loan", "home loan", "car loan", "personal loan", "interest", "amortization"],
-    aliases: ["loan emi calculator", "home loan emi", "car loan emi", "loan calculator", "amortization schedule", "mortgage calculator"],
+    aliases: ["loan emi calculator", "home loan emi", "car loan emi", "loan calculator", "amortization schedule", "mortgage emi"],
     verbs: ["calculate", "plan"],
     input: { kind: "form" },
     output: { kind: "value" },

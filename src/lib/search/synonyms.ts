@@ -41,7 +41,7 @@ export const SYNONYMS: Record<string, string[]> = {
   qrcode: ["qr"],
   installment: ["emi", "loan"],
   instalment: ["emi", "loan"],
-  mortgage: ["emi", "loan"],
+  mortgage: ["home loan", "amortization"],
   distance: ["length"],
   height: ["length"],
   words: ["word"],

@@ -52,6 +52,10 @@ export const TOOL_UIS: Record<string, ComponentType<ToolProps>> = {
   "business.proforma-invoice-generator": dynamic(() => import("./tools/business-document"), { loading: Loading }),
   "business.credit-note-generator": dynamic(() => import("./tools/business-document"), { loading: Loading }),
   "business.delivery-challan-generator": dynamic(() => import("./tools/business-document"), { loading: Loading }),
+  "education.upsc-answer-writing": dynamic(() => import("./tools/answer-writing"), { loading: Loading }),
+  "business.resume-builder": dynamic(() => import("./tools/resume-builder"), { loading: Loading }),
+  "business.cover-letter-builder": dynamic(() => import("./tools/cover-letter"), { loading: Loading }),
+  "health.period-tracker": dynamic(() => import("./tools/period-tracker"), { loading: Loading }),
   ...Object.fromEntries(
     (Object.keys(TEMPLATE_TOOL_IDS) as TemplateKind[]).flatMap((kind) => TEMPLATE_TOOL_IDS[kind].map((id) => [id, TEMPLATES[kind]])),
   ),

@@ -1,6 +1,6 @@
 # DailyUse tools
 
-**574 tools** in 24 categories. Every tool runs in the browser; nothing is uploaded.
+**607 tools** in 24 categories. Every tool runs in the browser; nothing is uploaded.
 Each tool lives at `/<slug>` and each category at `/<category-slug>`.
 
 _Generated from the registry by `tests/unit/tools-md.test.ts`; don't edit by hand._
@@ -13,21 +13,21 @@ _Generated from the registry by `tests/unit/tools-md.test.ts`; don't edit by han
 | [Image](#image) | 35 | `/image` |
 | [Documents](#documents) | 17 | `/document` |
 | [Data & Spreadsheets](#data-spreadsheets) | 12 | `/data` |
-| [Text & Writing](#text-writing) | 36 | `/text` |
-| [Developer](#developer) | 36 | `/developer` |
-| [Security & Privacy](#security-privacy) | 9 | `/security` |
-| [Calculators](#calculators) | 143 | `/calculators` |
-| [Finance & Money](#finance-money) | 38 | `/finance` |
-| [Health & Fitness](#health-fitness) | 30 | `/health` |
+| [Text & Writing](#text-writing) | 41 | `/text` |
+| [Developer](#developer) | 46 | `/developer` |
+| [Security & Privacy](#security-privacy) | 11 | `/security` |
+| [Calculators](#calculators) | 144 | `/calculators` |
+| [Finance & Money](#finance-money) | 39 | `/finance` |
+| [Health & Fitness](#health-fitness) | 31 | `/health` |
 | [Date & Time](#date-time) | 16 | `/date-time` |
-| [Unit Converters](#unit-converters) | 24 | `/converters` |
+| [Unit Converters](#unit-converters) | 25 | `/converters` |
 | [QR & Barcode](#qr-barcode) | 6 | `/qr-barcode` |
-| [Color & Design](#color-design) | 13 | `/color-design` |
+| [Color & Design](#color-design) | 18 | `/color-design` |
 | [Audio](#audio) | 14 | `/audio` |
 | [Video](#video) | 11 | `/video` |
 | [Productivity](#productivity) | 7 | `/productivity` |
-| [Education & Learning](#education-learning) | 16 | `/education` |
-| [Business & Career](#business-career) | 21 | `/business` |
+| [Education & Learning](#education-learning) | 19 | `/education` |
+| [Business & Career](#business-career) | 25 | `/business` |
 | [Web, SEO & Social](#web-seo-social) | 12 | `/web-seo` |
 | [Language & Unicode](#language-unicode) | 6 | `/language` |
 | [Random & Fun](#random-fun) | 13 | `/fun` |
@@ -227,7 +227,7 @@ CSV, Excel and JSON tables: convert, clean, merge and chart. (12 tools)
 
 ## Text & Writing
 
-Count, clean, compare and change the case of text. (36 tools)
+Count, clean, compare and change the case of text. (41 tools)
 
 ### Analyse
 
@@ -280,9 +280,19 @@ Count, clean, compare and change the case of text. (36 tools)
 | Remove Line Breaks | `remove-line-breaks` | Join broken lines into flowing text, keeping paragraphs if you want. Ideal for text copied from PDFs. |
 | Text Cleaner | `text-cleaner` | Remove extra spaces, blank lines, invisible characters and smart quotes from pasted text. |
 
+### Other
+
+| Tool | Slug | What it does |
+| --- | --- | --- |
+| Duplicate Word Finder (“the the”) | `duplicate-word-finder` | Catch accidental doubled words like “the the” or “and and”, with line numbers, and fix them in one click. |
+| Repeated Phrase Finder | `repeated-phrase-finder` | Find phrases of 2–8 words you repeat in an essay, article or script, sorted by how often they appear. |
+| Smart Quotes ⇄ Straight Quotes Converter | `smart-quotes-converter` | Turn straight quotes into curly “typographic” ones with apostrophes, dashes and ellipses, or back to plain. |
+| Strip HTML Tags (HTML to Plain Text) | `strip-html-tags` | Remove HTML tags, scripts and styles, decode entities like &amp;, and keep paragraphs and bullets as plain text. |
+| Whitespace Visualizer (Show Spaces & Tabs) | `show-invisible-whitespace` | Show spaces, tabs, line breaks, non-breaking and zero-width characters so you can spot what breaks your data. |
+
 ## Developer
 
-Format, validate, encode and convert code and data. (36 tools)
+Format, validate, encode and convert code and data. (46 tools)
 
 ### Format
 
@@ -344,10 +354,20 @@ Format, validate, encode and convert code and data. (36 tools)
 | Tool | Slug | What it does |
 | --- | --- | --- |
 | Case Converter | `case-converter` | Change text to UPPER, lower, Title, Sentence, camelCase and more. |
+| Conventional Commit Message Builder | `conventional-commit-generator` | Write a clean Conventional Commits message (feat, fix, scope, breaking change, closes #) and see the version bump. |
+| curl, fetch & axios Request Generator | `curl-command-generator` | Fill in a method, URL, headers and body to get ready-to-run curl, fetch, axios, Python requests and HTTPie code. |
+| Git Branch Name Generator | `git-branch-name-generator` | Turn task or ticket titles into clean branch names like feature/PROJ-12-add-dark-mode, with the git command. |
+| Git Commands Cheat Sheet (Searchable) | `git-cheat-sheet` | Searchable list of everyday and rescue git commands: branches, remotes, undo, stash, rebase and more, explained simply. |
+| GitHub Raw Link Converter & URL Parser | `github-raw-url-converter` | Turn a GitHub file link into its raw, jsDelivr CDN and download links, and get the owner, repo, branch and path. |
+| HTTP Headers Reference | `http-headers-reference` | What every common HTTP request and response header does: caching, CORS, cookies, security and more. |
+| IP Range to CIDR Converter | `ip-range-to-cidr` | Convert an IPv4 start–end range into the fewest CIDR blocks, or CIDR blocks back into address ranges. |
+| IPv6 Address Expander, Compressor & Calculator | `ipv6-calculator` | Expand or compress an IPv6 address, see its type, reverse DNS name, binary form and the size of its prefix. |
+| Mock Data Generator (JSON, CSV, SQL) | `mock-data-generator` | Generate fake test data with names, emails, cities, numbers and dates as JSON, CSV or SQL INSERT statements. |
+| URL Query String Parser & Builder | `query-string-parser` | Split a URL's query string into decoded parameters, edit or remove them, and rebuild the URL correctly encoded. |
 
 ## Security & Privacy
 
-Passwords, hashes, encryption and metadata removal. (9 tools)
+Passwords, hashes, encryption and metadata removal. (11 tools)
 
 ### Passwords
 
@@ -378,9 +398,16 @@ Passwords, hashes, encryption and metadata removal. (9 tools)
 | --- | --- | --- |
 | Text Encryption | `encrypt-text` | Encrypt and decrypt text with a password using AES-256-GCM, entirely in your browser. |
 
+### Other
+
+| Tool | Slug | What it does |
+| --- | --- | --- |
+| Passphrase Generator (Memorable Passwords) | `passphrase-generator` | Create strong, easy-to-type passphrases from random words, with the real strength in bits shown. |
+| Redact Personal Info from Text | `text-redactor` | Hide emails, phone numbers, card numbers, Aadhaar, PAN, IPs and chosen names in text before you share it. |
+
 ## Calculators
 
-Everyday, maths and business calculators with clear workings. (143 tools)
+Everyday, maths and business calculators with clear workings. (144 tools)
 
 ### Everyday
 
@@ -570,9 +597,15 @@ Everyday, maths and business calculators with clear workings. (143 tools)
 | PAN Format Checker | `pan-card-validator` | Check an Indian PAN's format and read the holder type and name initial it encodes. |
 | VIN Decoder & Check Digit | `vin-decoder` | Check a vehicle identification number's check digit and read its region, maker, model year and serial. |
 
+### Other
+
+| Tool | Slug | What it does |
+| --- | --- | --- |
+| Golden Ratio Calculator | `golden-ratio-calculator` | Split any length by the golden ratio (1.618) and get a golden scale for layouts, fonts and logos. |
+
 ## Finance & Money
 
-Loans, EMI, savings, tax and salary calculators. (38 tools)
+Loans, EMI, savings, tax and salary calculators. (39 tools)
 
 ### Loans
 
@@ -632,9 +665,15 @@ Loans, EMI, savings, tax and salary calculators. (38 tools)
 | Subscription Cost Calculator | `subscription-cost-calculator` | Add up streaming, apps, gym and other subscriptions to see what they really cost per month, year and five years. |
 | SWP Calculator | `swp-calculator` | Systematic withdrawal plan: monthly withdrawals from a corpus, the balance left and how long it lasts. |
 
+### Other
+
+| Tool | Slug | What it does |
+| --- | --- | --- |
+| Mortgage Calculator (Taxes & Extra Payments) | `mortgage-calculator` | Monthly mortgage payment with property tax, insurance and maintenance, plus how much extra payments save. |
+
 ## Health & Fitness
 
-BMI, calories, sleep and fitness calculators. (30 tools)
+BMI, calories, sleep and fitness calculators. (31 tools)
 
 | Tool | Slug | What it does |
 | --- | --- | --- |
@@ -662,6 +701,7 @@ BMI, calories, sleep and fitness calculators. (30 tools)
 | Mean Arterial Pressure (MAP) Calculator | `mean-arterial-pressure-calculator` | Mean arterial pressure and pulse pressure from systolic and diastolic blood pressure. |
 | One-Rep Max Calculator | `one-rep-max-calculator` | Estimate your one-rep max from a set of reps, with training loads at each percentage. |
 | Ovulation Calculator | `ovulation-calculator` | Your likely ovulation day, fertile window and next period for the next three cycles. |
+| Period Tracker (Private, No Sign-Up) | `period-tracker` | Log periods and symptoms; see your average cycle, next period, fertile window and a calendar. Stays on your device. |
 | Pregnancy Due Date Calculator | `pregnancy-due-date-calculator` | Estimated due date, current week of pregnancy and trimester from your last period. |
 | QTc Calculator | `qtc-calculator` | Corrected QT interval by the Bazett, Fridericia, Framingham and Hodges formulas. |
 | Running Pace Calculator | `pace-calculator` | Pace per km and mile and speed from distance and time, with predicted 5K, 10K, half and full marathon times. |
@@ -694,7 +734,7 @@ Age, date differences, time zones and timers. (16 tools)
 
 ## Unit Converters
 
-Length, weight, temperature, data size and more. (24 tools)
+Length, weight, temperature, data size and more. (25 tools)
 
 ### Common
 
@@ -735,6 +775,12 @@ Length, weight, temperature, data size and more. (24 tools)
 | --- | --- | --- |
 | Cups to Grams (Cooking Converter) | `cups-to-grams-converter` | Convert cups, tablespoons and teaspoons to grams and back for flour, sugar, rice, butter, ghee and more. |
 
+### Other
+
+| Tool | Slug | What it does |
+| --- | --- | --- |
+| PX to VW / VH Converter | `px-to-vw-converter` | Convert pixels to vw, vh, vmin and rem for any screen size, and see what a vw value is on common devices. |
+
 ## QR & Barcode
 
 Create and scan QR codes and barcodes. (6 tools)
@@ -750,7 +796,7 @@ Create and scan QR codes and barcodes. (6 tools)
 
 ## Color & Design
 
-Palettes, contrast checks, gradients and CSS helpers. (13 tools)
+Palettes, contrast checks, gradients and CSS helpers. (18 tools)
 
 | Tool | Slug | What it does |
 | --- | --- | --- |
@@ -760,11 +806,16 @@ Palettes, contrast checks, gradients and CSS helpers. (13 tools)
 | Color Mixer | `color-mixer` | Mix two colours in any proportion, see the steps between them and copy the CSS color-mix(). |
 | Color Palette Generator (Harmonies) | `color-palette-generator` | Build complementary, analogous, triadic, tetradic and monochromatic palettes from one colour, with CSS variables. |
 | Color Temperature (Kelvin) to RGB | `color-temperature-to-rgb` | Turn a colour temperature in kelvin into HEX, RGB and HSL, from candlelight to blue sky. |
+| CSS Background Pattern Generator | `css-background-pattern-generator` | Stripes, polka dots, grids, checkerboards, zigzags and graph paper made with pure CSS gradients. |
 | CSS Border Radius Generator | `border-radius-generator` | Set each corner's radius or make an organic blob shape, with a live preview and CSS. |
 | CSS Box Shadow Generator | `box-shadow-generator` | Design soft, layered or inset box shadows with a live preview and copy the CSS. |
+| CSS Button Generator | `css-button-generator` | Design solid, outline, soft, gradient, pill or neo-brutalist buttons with hover and focus states, and copy the CSS. |
 | CSS Gradient Generator | `css-gradient-generator` | Create linear, radial and conic CSS gradients with two or three colours and a live preview. |
+| CSS Text Shadow Generator | `text-shadow-generator` | Soft, neon glow, 3D, outline and long text shadows with a live preview and copy-ready CSS. |
 | Fluid Typography (CSS clamp) Generator | `css-clamp-generator` | Generate a CSS clamp() font size that scales smoothly between a phone and a desktop width. |
 | Glassmorphism CSS Generator | `glassmorphism-generator` | Create frosted-glass panels with backdrop blur, transparency and a subtle border, with a live preview. |
+| Neumorphism (Soft UI) CSS Generator | `neumorphism-generator` | Make soft-UI cards and buttons (flat, concave, convex or pressed) from one surface colour, with the CSS. |
+| Spacing Scale Generator (8pt Grid) | `spacing-scale-generator` | Build a 4px or 8px spacing scale as px, rem and CSS variables for consistent padding, gaps and margins. |
 | Tints & Shades Generator (50–950) | `tints-and-shades-generator` | Make a 50–950 colour scale from one colour, with contrast checks, CSS variables and a Tailwind theme block. |
 | Type Scale Generator | `type-scale-generator` | Build a modular type scale from a base size and ratio, with px, rem and CSS variables. |
 
@@ -842,7 +893,7 @@ Notes, lists, planners and focus timers. (7 tools)
 
 ## Education & Learning
 
-Maths practice, flashcards, grades and citations. (16 tools)
+Maths practice, flashcards, grades and citations. (19 tools)
 
 | Tool | Slug | What it does |
 | --- | --- | --- |
@@ -850,6 +901,7 @@ Maths practice, flashcards, grades and citations. (16 tools)
 | BibTeX to APA / MLA Reference List | `bibtex-to-apa` | Turn BibTeX entries from Google Scholar, Zotero or a .bib file into a formatted reference list. |
 | CGPA to Percentage Converter | `cgpa-to-percentage` | Convert CGPA to percentage and back, with the CBSE 9.5 rule or your university's multiplier. |
 | Citation Generator (APA, MLA, Chicago, Harvard) | `citation-generator` | References for articles, books, chapters and web pages in APA 7, MLA 9, Chicago, Harvard, IEEE and BibTeX. |
+| Exam Study Planner (Day-by-Day Timetable) | `study-planner` | Give your exam date and subjects to get a day-by-day study timetable with rest days, revision and mock tests. |
 | Flashcard Maker & Study Mode | `flashcard-maker` | Paste questions and answers, then study with flip cards, ‘knew it / again’ and shuffle. Deck saved locally. |
 | German Grade Converter (Bavarian formula) | `german-grade-calculator` | Convert a grade from any scale to the German 1.0–5.0 system using the modified Bavarian formula. |
 | GPA Calculator (4.0 scale) | `gpa-calculator` | Term and cumulative GPA on the US 4.0 scale from letter grades and credit hours. |
@@ -859,13 +911,15 @@ Maths practice, flashcards, grades and citations. (16 tools)
 | Percentile to Rank Calculator (JEE, NEET, CAT) | `percentile-to-rank-calculator` | Estimate your rank from a percentile (or percentile from rank) for JEE Main, NEET, CAT, GATE or any exam. |
 | Periodic Table of Elements (Searchable) | `periodic-table` | All 118 elements with atomic mass, group, period, type and state; search, filter and sort. |
 | SGPA & CGPA Calculator (10-point) | `sgpa-cgpa-calculator` | SGPA from subject grades and credits, and CGPA from semester SGPAs, on the Indian 10-point CBCS scale. |
+| Spaced Repetition Revision Scheduler | `spaced-repetition-revision-scheduler` | Plan revision of each topic at growing gaps (1, 3, 7, 14, 30 days) and add the reminders to your calendar. |
 | Typing Speed Test (WPM) | `typing-speed-test` | Test your typing speed in words per minute and accuracy with easy, medium and hard passages. |
 | UK Degree Classification Calculator | `uk-degree-classification-calculator` | Your weighted average and degree class (First, 2:1, 2:2, Third), and what you need in the final year for the next class. |
+| UPSC Answer Writing Practice (Timer) | `upsc-answer-writing-practice` | Write mains answers against the clock with a live 150/250-word limit, directive-word hints, key-term checks and history. |
 | Weighted Grade Calculator | `grade-calculator` | Your current weighted grade and the score you need on the final exam to reach your target. |
 
 ## Business & Career
 
-Invoices, quotes, resumes and signatures. (21 tools)
+Invoices, quotes, resumes and signatures. (25 tools)
 
 | Tool | Slug | What it does |
 | --- | --- | --- |
@@ -873,6 +927,7 @@ Invoices, quotes, resumes and signatures. (21 tools)
 | Ad Metrics Calculator (CPM, CPC, CTR, CPA, ROAS) | `cpm-cpc-ctr-calculator` | Work out CPM, CTR, CPC, conversion rate, CPA and ROAS from your ad spend, views, clicks and sales. |
 | Break-Even Calculator | `break-even-calculator` | Units and sales you need to cover fixed costs, contribution margin and profit at your expected sales. |
 | Churn & Retention Rate Calculator | `churn-rate-calculator` | Customer churn and retention rates, net growth, average lifetime and the revenue lost. |
+| Cover Letter Builder | `cover-letter-generator` | Answer a few questions for a tailored cover letter (fresher, experienced or career switch), then edit and print it. |
 | Credit Note Generator | `credit-note-generator` | Issue a credit note for returns, overbilling or discounts after an invoice, with tax reversed at the same rates. |
 | Customer Lifetime Value (LTV) Calculator | `customer-lifetime-value-calculator` | Lifetime value of a customer from order value, frequency, margin and retention, with LTV:CAC and payback time. |
 | Delivery Challan & Packing Slip | `delivery-challan-generator` | Make a delivery challan or packing slip listing items and quantities without prices, with consignor and consignee. |
@@ -880,6 +935,7 @@ Invoices, quotes, resumes and signatures. (21 tools)
 | Financial Ratio Analysis Calculator | `ratio-analysis-calculator` | Liquidity, solvency, profitability and efficiency ratios from a balance sheet and P&L, with rules of thumb. |
 | Freelance Hourly Rate Calculator | `freelance-rate-calculator` | The hourly and day rate you need as a freelancer, from target income, costs, tax, time off and billable hours. |
 | Invoice Generator (GST, VAT, UPI QR) | `invoice-generator` | Make professional invoices with GST (CGST/SGST or IGST) or VAT, discounts, a UPI pay QR, logo and PDF download. |
+| Job Offer Comparison Calculator | `job-offer-comparison-calculator` | Compare two job offers on fixed pay, variable, bonus, stock and commute costs, for year 1 and over 3 years. |
 | Markup & Selling Price Calculator | `markup-calculator` | Selling price from cost with a markup or target margin, plus price with GST/VAT and the difference between the two. |
 | Meeting Cost Calculator | `meeting-cost-calculator` | What a meeting really costs in salary time, per minute and per year if it repeats. |
 | Net Promoter Score (NPS) Calculator | `net-promoter-score-calculator` | Calculate your Net Promoter Score from promoters, passives and detractors, with the breakdown. |
@@ -888,7 +944,9 @@ Invoices, quotes, resumes and signatures. (21 tools)
 | Proforma Invoice Generator | `proforma-invoice-generator` | Send a proforma invoice for advance payment, customs or approval, with the same totals and tax as a real invoice. |
 | Purchase Order (PO) Generator | `purchase-order-generator` | Raise a purchase order to a vendor with items, quantities, agreed rates, tax and a delivery date. |
 | Quotation & Estimate Maker | `quotation-generator` | Create quotations and estimates with line items, discounts, tax, validity date and your terms, ready as a PDF. |
+| Resume Builder (ATS-Friendly, Print to PDF) | `resume-builder` | Build a clean one-column resume with a live preview, checks, job-post keyword match and print to PDF. No sign-up. |
 | Salary Hike Calculator (% and Real Hike) | `salary-hike-calculator` | New salary from a hike %, or the hike % from a new offer, with the monthly increase and the real hike after inflation. |
+| Sales Commission Calculator (Tiered) | `commission-calculator` | Commission on sales with flat or tiered (slab) rates, total pay with base salary, and progress to target. |
 | Startup Runway Calculator | `startup-runway-calculator` | How many months your cash lasts with your spending, revenue and growth, month by month. |
 
 ## Web, SEO & Social

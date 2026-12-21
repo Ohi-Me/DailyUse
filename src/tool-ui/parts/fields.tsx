@@ -17,7 +17,7 @@ interface Base {
   id: string;
   label: string;
   hint?: string;
-  /** "today" / "now" defaults are filled after mount, so server and client HTML match. */
+  /** "today" / "today+N" / "now" defaults are filled after mount, so server and client HTML match. */
   default?: string;
   show?: (v: Values) => boolean;
   /** Grid width: half (default) or a full row. */
@@ -43,6 +43,8 @@ function localDate(d = new Date()) {
 function dynamicDefault(value: string): string | undefined {
   const now = new Date();
   if (value === "today") return localDate(now);
+  const plus = value.match(/^today\+(\d+)$/);
+  if (plus) return localDate(new Date(now.getFullYear(), now.getMonth(), now.getDate() + Number(plus[1])));
   if (value === "now") return `${localDate(now)}T${pad(now.getHours())}:${pad(now.getMinutes())}`;
   return undefined;
 }
@@ -53,7 +55,7 @@ export function initialValues(fields: readonly FieldDef[], params: Readonly<Reco
     const d =
       f.default ??
       (f.kind === "toggle" ? "false" : f.kind === "select" || f.kind === "segmented" ? f.options[0].value : "");
-    v[f.id] = params[f.id] ?? (d === "today" || d === "now" ? "" : d);
+    v[f.id] = params[f.id] ?? (d === "today" || d === "now" || d.startsWith("today+") ? "" : d);
   }
   return v;
 }
