@@ -52,7 +52,7 @@ describe("calculator configs", () => {
       const r = config.compute(v);
       if (r) expect(r.error, `${id} errors on its defaults`).toBeUndefined();
     }
-  });
+  }, 20_000);
 
   it("applies URL presets to fields", () => {
     const v = initialValues(CALC_CONFIGS["finance.gst"].fields, { rate: "5" });

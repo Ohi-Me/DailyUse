@@ -13,7 +13,16 @@ const FUNCS: Record<string, (...a: number[]) => number> = {
   sinh: Math.sinh, cosh: Math.cosh, tanh: Math.tanh, sec: (x) => 1 / Math.cos(x), csc: (x) => 1 / Math.sin(x), cot: (x) => 1 / Math.tan(x),
   sqrt: Math.sqrt, cbrt: Math.cbrt, abs: Math.abs, exp: Math.exp, ln: Math.log, log: Math.log10, log10: Math.log10, log2: Math.log2,
   floor: Math.floor, ceil: Math.ceil, round: Math.round, sign: Math.sign, min: Math.min, max: Math.max, pow: Math.pow,
+  fact: (n) => factorial(n), ncr: (n, r) => factorial(n) / (factorial(r) * factorial(n - r)), npr: (n, r) => factorial(n) / factorial(n - r),
 };
+
+/** n! for whole numbers up to 170 (NaN otherwise). */
+function factorial(n: number): number {
+  if (!Number.isInteger(n) || n < 0 || n > 170) return NaN;
+  let r = 1;
+  for (let i = 2; i <= n; i++) r *= i;
+  return r;
+}
 const CONSTS: Record<string, number> = { pi: Math.PI, π: Math.PI, e: Math.E, tau: 2 * Math.PI };
 
 export class ExprError extends Error {}
@@ -229,4 +238,22 @@ export function plotSeriesSvg(series: Series[], xRange?: [number, number], yRang
   });
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}"><rect width="${w}" height="${h}" fill="#ffffff"/>${grid.join("")}${axes}${shapes.join("")}</svg>`;
   return { svg, y0, y1 };
+}
+
+/**
+ * Calculator-style evaluation: × ÷ − symbols, "50%" as 50/100, "5!" as fact(5), √ and ², and degree mode
+ * (trig arguments converted from degrees, inverse trig results returned in degrees). Throws ExprError.
+ */
+export function calcEvaluate(src: string, degrees = false, ans = 0): number {
+  let s = src.replace(/×/g, "*").replace(/÷/g, "/").replace(/−/g, "-").replace(/√/g, "sqrt").replace(/²/g, "^2").replace(/³/g, "^3")
+    .replace(/\bans\b/gi, `(${ans})`).replace(/\bnCr\b/g, "ncr").replace(/\bnPr\b/g, "npr");
+  s = s.replace(/(\d+(?:\.\d+)?|\))\s*%(?!\s*[\d(a-zA-Zπ])/g, "$1/100");
+  for (let k = 0; k < 5 && /!/.test(s); k++) s = s.replace(/(\d+(?:\.\d+)?)!/g, "fact($1)").replace(/(\([^()]*\))!/g, "fact$1");
+  if (/!/.test(s)) throw new ExprError("Put ! right after a number or a bracket, like 5! or (2+3)!.");
+  if (degrees) {
+    s = s.replace(/\b(sin|cos|tan|sec|csc|cot)\s*\(/g, "$1((pi/180)*").replace(/\b(asin|acos|atan)\s*\(/g, "(180/pi)*$1(");
+  }
+  const v = compile(s)(0);
+  if (Number.isNaN(v)) throw new ExprError("That isn't defined (for example a square root of a negative number).");
+  return Math.abs(v) < 1e-15 ? 0 : v;
 }

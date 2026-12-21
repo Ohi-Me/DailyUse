@@ -5,6 +5,8 @@ import {
 } from "@/engines/text/gaps";
 import { asciiArt, borderColor, chromaKey, duotone, posterize, vignette } from "@/engines/image/pixels";
 import { convertDigits, listConvert } from "@/tool-ui/configs/text-10";
+import { calcEvaluate } from "@/engines/calc/expr";
+import { formatResult } from "@/tool-ui/tools/scientific-calculator";
 import { ageOn, amortise, bpCategory, combinedTime, commission, examScore, gateScore, parseFlows, payment, pregnancyGain, rentVsBuy, upscWindow, xirr } from "@/tool-ui/configs/gap-calcs";
 
 describe("query strings and requests", () => {
@@ -194,5 +196,26 @@ describe("batch N4 filters and text helpers", () => {
     expect(listConvert("a\nO'Neil\na\n", o)).toBe("('a', 'O''Neil')");
     expect(listConvert("x\ny", { ...o, mode: "json" })).toBe('["x", "y"]');
     expect(listConvert("[\"a\", 'b' ,c]", { ...o, mode: "split" })).toBe("a\nb\nc");
+  });
+});
+
+describe("scientific calculator", () => {
+  it("evaluates calculator-style input", () => {
+    expect(calcEvaluate("2 × sin(30) + √(16)", true)).toBeCloseTo(5);
+    expect(calcEvaluate("sin(π/6)", false)).toBeCloseTo(0.5);
+    expect(calcEvaluate("asin(0.5)", true)).toBeCloseTo(30);
+    expect(calcEvaluate("200 × 15%")).toBeCloseTo(30);
+    expect(calcEvaluate("10 % 3")).toBe(1);
+    expect(calcEvaluate("5! + (2+1)!")).toBe(126);
+    expect(calcEvaluate("nCr(5,2) + nPr(5,2)")).toBe(30);
+    expect(calcEvaluate("Ans × 2", false, 21)).toBe(42);
+    expect(calcEvaluate("3²−2^3")).toBe(1);
+    expect(() => calcEvaluate("√(−4)")).toThrow();
+  });
+  it("formats results", () => {
+    expect(formatResult(0.1 + 0.2)).toBe("0.3");
+    expect(formatResult(1 / 3)).toBe("0.333333333333");
+    expect(formatResult(2 ** 70)).toMatch(/e\+21$/);
+    expect(formatResult(Infinity)).toBe("∞");
   });
 });

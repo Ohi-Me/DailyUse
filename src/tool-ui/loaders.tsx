@@ -53,6 +53,7 @@ export const TOOL_UIS: Record<string, ComponentType<ToolProps>> = {
   "business.credit-note-generator": dynamic(() => import("./tools/business-document"), { loading: Loading }),
   "business.delivery-challan-generator": dynamic(() => import("./tools/business-document"), { loading: Loading }),
   "education.upsc-answer-writing": dynamic(() => import("./tools/answer-writing"), { loading: Loading }),
+  "calculators.scientific": dynamic(() => import("./tools/scientific-calculator"), { loading: Loading }),
   "business.resume-builder": dynamic(() => import("./tools/resume-builder"), { loading: Loading }),
   "business.cover-letter-builder": dynamic(() => import("./tools/cover-letter"), { loading: Loading }),
   "health.period-tracker": dynamic(() => import("./tools/period-tracker"), { loading: Loading }),

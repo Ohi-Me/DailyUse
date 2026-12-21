@@ -535,3 +535,15 @@ export const n4TextTools: ToolInput[] = [
     related: ["language.number-to-words", "language.devanagari-transliteration", "language.unicode-normalizer"],
   }),
 ];
+
+/** Batch N5 (2026-12-22): bespoke calculator UIs. */
+export const n5CustomTools: ToolInput[] = [
+  custom({
+    id: "calculators.scientific", slug: "scientific-calculator", name: "Scientific Calculator", icon: "Calculator", popularity: 88,
+    summary: "Free online scientific calculator: trig in degrees or radians, logs, powers, roots, factorial, nCr/nPr, % and history.",
+    tags: ["scientific calculator", "calculator", "trigonometry", "log", "factorial", "maths"], aliases: ["calculator", "online calculator", "scientific calculator online", "casio calculator online", "sin cos tan calculator", "calculator with history", "fx calculator"],
+    faq: [["Degrees or radians?", "Use the DEG/RAD switch. In degrees, sin(30) = 0.5; in radians, sin(π/6) = 0.5."], ["How does % work?", "A number followed by % means it divided by 100, so 200 × 15% = 30. Use “mod” for remainders."], ["Can I type instead of tapping?", "Yes. Type any expression, such as 2^10 or log(1000), and press Enter."]],
+    related: ["calculators.percentage", "calculators.equation-solver", "calculators.graph-plotter", "calculators.scientific-notation"],
+    howTo: ["Tap the keys or type an expression.", "Press = or Enter; the answer is also previewed as you type.", "Use Ans for the last answer; tap a history line to reuse it."],
+  }),
+];

@@ -1,6 +1,6 @@
 # DailyUse tools
 
-**641 tools** in 24 categories. Every tool runs in the browser; nothing is uploaded.
+**642 tools** in 24 categories. Every tool runs in the browser; nothing is uploaded.
 Each tool lives at `/<slug>` and each category at `/<category-slug>`.
 
 _Generated from the registry by `tests/unit/tools-md.test.ts`; don't edit by hand._
@@ -16,7 +16,7 @@ _Generated from the registry by `tests/unit/tools-md.test.ts`; don't edit by han
 | [Text & Writing](#text-writing) | 43 | `/text` |
 | [Developer](#developer) | 46 | `/developer` |
 | [Security & Privacy](#security-privacy) | 11 | `/security` |
-| [Calculators](#calculators) | 145 | `/calculators` |
+| [Calculators](#calculators) | 146 | `/calculators` |
 | [Finance & Money](#finance-money) | 48 | `/finance` |
 | [Health & Fitness](#health-fitness) | 37 | `/health` |
 | [Date & Time](#date-time) | 16 | `/date-time` |
@@ -418,7 +418,7 @@ Passwords, hashes, encryption and metadata removal. (11 tools)
 
 ## Calculators
 
-Everyday, maths and business calculators with clear workings. (145 tools)
+Everyday, maths and business calculators with clear workings. (146 tools)
 
 ### Everyday
 
@@ -613,6 +613,7 @@ Everyday, maths and business calculators with clear workings. (145 tools)
 | Tool | Slug | What it does |
 | --- | --- | --- |
 | Golden Ratio Calculator | `golden-ratio-calculator` | Split any length by the golden ratio (1.618) and get a golden scale for layouts, fonts and logos. |
+| Scientific Calculator | `scientific-calculator` | Free online scientific calculator: trig in degrees or radians, logs, powers, roots, factorial, nCr/nPr, % and history. |
 | Time and Work / Pipes and Cisterns Calculator | `time-and-work-calculator` | How long workers or pipes take together (emptying pipes count as minus), each one's share and work done in a given time. |
 
 ## Finance & Money

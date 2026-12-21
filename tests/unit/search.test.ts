@@ -190,6 +190,8 @@ const GOLDEN: [query: string, slug: string][] = [
   ["rent vs buy", "rent-vs-buy-calculator"],
   ["10000 steps calories", "steps-to-calories-calculator"],
   ["lumpsum calculator", "lumpsum-calculator"],
+  ["scientific calculator", "scientific-calculator"],
+  ["calculator", "scientific-calculator"],
   ["photo to sketch", "photo-to-pencil-sketch"],
   ["remove white background", "remove-white-background"],
   ["duotone", "duotone-photo-effect"],
