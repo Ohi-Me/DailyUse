@@ -406,3 +406,76 @@ export const TEXT_CONFIGS_10: Record<string, TextConfig> = {
     },
   },
 };
+
+/* Batch N4 (2026-12-22): list and line helpers, Indian-language digits. Merged by ./text.ts. */
+const DIGIT_BASES: Record<string, [string, number]> = {
+  western: ["Western 0123456789", 0x30], devanagari: ["Devanagari (Hindi, Marathi, Nepali) ०१२", 0x966], bengali: ["Bengali / Assamese ০১২", 0x9e6], gurmukhi: ["Gurmukhi (Punjabi) ੦੧੨", 0xa66],
+  gujarati: ["Gujarati ૦૧૨", 0xae6], odia: ["Odia ୦୧୨", 0xb66], tamil: ["Tamil ௦௧௨", 0xbe6], telugu: ["Telugu ౦౧౨", 0xc66], kannada: ["Kannada ೦೧೨", 0xce6],
+  malayalam: ["Malayalam ൦൧൨", 0xd66], arabic: ["Arabic-Indic ٠١٢", 0x660], urdu: ["Urdu / Persian ۰۱۲", 0x6f0],
+};
+/** Rewrites every decimal digit (any of the scripts above) in the target script. */
+export function convertDigits(text: string, to: string): { out: string; changed: number } {
+  const base = (DIGIT_BASES[to] ?? DIGIT_BASES.western)[1];
+  const starts = Object.values(DIGIT_BASES).map(([, b]) => b);
+  let changed = 0;
+  const out = Array.from(text).map((ch) => {
+    const cp = ch.codePointAt(0)!;
+    const s = starts.find((b) => cp >= b && cp <= b + 9);
+    if (s === undefined) return ch;
+    const r = String.fromCodePoint(base + cp - s);
+    if (r !== ch) changed++;
+    return r;
+  }).join("");
+  return { out, changed };
+}
+
+/** Joins lines into a list: plain, quoted, SQL IN (...), JSON array; or splits a list back into lines. */
+export function listConvert(text: string, o: { mode: string; quote: string; sep: string; trim: boolean; unique: boolean; skipEmpty: boolean }): string {
+  if (o.mode === "split") {
+    return text.replace(/^\s*[[(]|[\])]\s*;?\s*$/g, "").split(o.sep === " " ? /\s+/ : /[,;|\t\r\n]+/).map((x) => (o.trim ? x.trim() : x)).map((x) => x.replace(/^(["'`])(.*)\1$/, "$2")).filter((x) => !o.skipEmpty || x.trim()).join("\n");
+  }
+  let items = text.split(/\r?\n/).map((x) => (o.trim ? x.trim() : x));
+  if (o.skipEmpty) items = items.filter((x) => x.trim());
+  if (o.unique) items = [...new Set(items)];
+  const q = o.mode === "json" ? '"' : o.mode === "sql" ? "'" : o.quote;
+  const esc = (x: string) => (q === '"' ? x.replace(/\\/g, "\\\\").replace(/"/g, '\\"') : q === "'" ? x.replace(/'/g, "''") : x);
+  const parts = items.map((x) => `${q}${esc(x)}${q}`);
+  if (o.mode === "json") return `[${parts.join(", ")}]`;
+  if (o.mode === "sql") return `(${parts.join(", ")})`;
+  return parts.join(o.sep === "\\n" ? "\n" : o.sep);
+}
+
+export const TEXT_CONFIGS_N4: Record<string, TextConfig> = {
+  "text.add-prefix-suffix": {
+    input: { label: "Lines", placeholder: "One item per line…", sample: "apple\nbanana\n\ncherry" },
+    fields: [textF("prefix", "Add before each line", "- ", "e.g. - or {n}. "), textF("suffix", "Add after each line", "", "e.g. , or ;"), toggle("skip", "Skip empty lines", "true"), numF("start", "Start {n} at", "1", -100000, 1000000)],
+    outputLabel: "Result",
+    run: (text, v) => {
+      let n = Number(v.start) || 1, count = 0;
+      const out = text.split(/\r?\n/).map((l) => {
+        if (v.skip !== "false" && !l.trim()) return l;
+        const r = `${(v.prefix ?? "").replace(/\{n\}/g, String(n))}${l}${(v.suffix ?? "").replace(/\{n\}/g, String(n))}`;
+        n++; count++;
+        return r;
+      }).join("\n");
+      return { output: out, stats: [{ label: "Lines changed", value: count }], note: "Use {n} in the prefix or suffix for a running number, e.g. “{n}. ” or “Q{n}: ”." };
+    },
+  },
+  "text.list-to-comma": {
+    input: { label: "List", placeholder: "One item per line, or a comma list to split…", sample: "Mumbai\nDelhi\nBengaluru\nDelhi\nChennai" },
+    fields: [select("mode", "Convert to", [["join", "Comma-separated (join lines)"], ["sql", "SQL IN ('a', 'b')"], ["json", "JSON array [\"a\", \"b\"]"], ["split", "Lines (split a list)"]]), select("quote", "Quote each item", [["", "No quotes"], ["\"", "Double \""], ["'", "Single '"], ["`", "Backtick `"]]), select("sep", "Separator", [[", ", "Comma + space"], [",", "Comma"], [";", "Semicolon"], [" | ", "Pipe"], ["\\t", "Tab"], ["\\n", "New line"], [" ", "Space"]]), toggle("trim", "Trim spaces", "true"), toggle("unique", "Remove duplicates"), toggle("skip", "Skip empty lines", "true")],
+    outputLabel: "Result",
+    run: (text, v) => {
+      const sep = v.sep === "\\t" ? "\t" : v.sep ?? ", ";
+      const out = listConvert(text, { mode: v.mode ?? "join", quote: v.quote ?? "", sep, trim: v.trim !== "false", unique: v.unique === "true", skipEmpty: v.skip !== "false" });
+      const n = v.mode === "split" ? out.split("\n").length : text.split(/\r?\n/).filter((x) => x.trim()).length;
+      return { output: out, stats: [{ label: "Items", value: n }] };
+    },
+  },
+  "language.indian-digits": {
+    input: { label: "Text with numbers", placeholder: "Paste text…", sample: "मूल्य: ₹१,२५० | ফোন: ৯৮৭৬৫ ৪৩২১০ | Total 2026" },
+    fields: [select("to", "Convert all digits to", Object.entries(DIGIT_BASES).map(([k, [l]]) => [k, l]))],
+    outputLabel: "Converted",
+    run: (text, v) => { const r = convertDigits(text, v.to ?? "western"); return { output: r.out, stats: [{ label: "Digits converted", value: r.changed }], note: "Only the digits change; words, punctuation and ₹ signs stay as they are. Useful for forms and spreadsheets that need 0–9." }; },
+  },
+};

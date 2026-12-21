@@ -180,6 +180,22 @@ const GOLDEN: [query: string, slug: string][] = [
   ["cv maker", "resume-builder"],
   ["cover letter", "cover-letter-generator"],
   ["period tracker", "period-tracker"],
+  ["jee main marks calculator", "negative-marking-calculator"],
+  ["upsc age limit", "upsc-age-limit-calculator"],
+  ["xirr", "xirr-calculator"],
+  ["ltcg calculator", "capital-gains-tax-calculator"],
+  ["gold jewellery price", "gold-jewellery-price-calculator"],
+  ["bp chart", "blood-pressure-chart"],
+  ["baby vaccination schedule", "baby-vaccination-schedule"],
+  ["rent vs buy", "rent-vs-buy-calculator"],
+  ["10000 steps calories", "steps-to-calories-calculator"],
+  ["lumpsum calculator", "lumpsum-calculator"],
+  ["photo to sketch", "photo-to-pencil-sketch"],
+  ["remove white background", "remove-white-background"],
+  ["duotone", "duotone-photo-effect"],
+  ["ascii art", "image-to-ascii-art"],
+  ["comma separated list", "list-to-comma-separated"],
+  ["hindi numbers to english", "hindi-numbers-converter"],
 ];
 
 describe("golden search queries", () => {

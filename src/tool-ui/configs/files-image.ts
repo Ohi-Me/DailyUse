@@ -493,3 +493,91 @@ export const FILE_CONFIGS_IMAGE: Record<string, FileToolConfig> = {
     },
   },
 };
+
+/** Batch N4 (2026-12-22): creative filters and plain-background removal. Merged by ./files.ts. */
+export const FILE_CONFIGS_IMAGE_FX: Record<string, FileToolConfig> = {
+  "image.duotone": filterTool("Apply duotone", "duotone", [fSelect("preset", "Preset", [["custom", "Custom colours"], ["#1e1b4b|#f472b6", "Indigo → pink"], ["#0f172a|#38bdf8", "Navy → sky"], ["#14532d|#fde047", "Forest → lemon"], ["#7c2d12|#fed7aa", "Rust → peach"], ["#000000|#ffffff", "Black → white"]], "#1e1b4b|#f472b6"), showIf(fColor("dark", "Shadows colour", "#1e1b4b"), (v) => v.preset === "custom"), showIf(fColor("light", "Highlights colour", "#f472b6"), (v) => v.preset === "custom")], async (d, _w, _h, v) => {
+    const { duotone } = await pix();
+    const [dark, light] = v.preset && v.preset !== "custom" ? v.preset.split("|") : [v.dark || "#1e1b4b", v.light || "#f472b6"];
+    duotone(d, dark, light);
+  }, "Two-colour poster look, as in Spotify-style artwork: dark parts take the first colour, bright parts the second."),
+  "image.posterize": filterTool("Posterize", "poster", [fNum("levels", "Colour levels per channel", "4", { min: 2, max: 16, step: 1 })], async (d, _w, _h, v) => {
+    const { posterize } = await pix();
+    posterize(d, num(v.levels) || 4);
+  }, "Fewer levels give flatter, bolder pop-art colours."),
+  "image.pencil-sketch": filterTool("Make sketch", "sketch", [fNum("detail", "Line softness", "2", { suffix: "% of width", min: 0.3, max: 6 }), fNum("dark", "Darkness", "100", { suffix: "%", min: 30, max: 200 })], async (d, w, h, v) => {
+    const [{ grayscale, invert, sketchBlend }, { boxBlur }] = await Promise.all([pix(), enc()]);
+    grayscale(d);
+    const neg = invert(new Uint8ClampedArray(d));
+    boxBlur(neg, w, h, Math.max(1, Math.round((w * (num(v.detail) || 2)) / 100)));
+    sketchBlend(d, neg, (num(v.dark) || 100) / 100);
+  }, "Turns a photo into a pencil drawing. Clear, well-lit photos give the best lines."),
+  "image.emboss": filterTool("Emboss", "emboss", [fNum("strength", "Strength", "100", { suffix: "%", min: 20, max: 400 })], async (d, w, h, v) => {
+    const { emboss } = await pix();
+    emboss(d, w, h, (num(v.strength) || 100) / 100);
+  }, "A grey stamped-metal relief of the picture's edges."),
+  "image.vignette": filterTool("Add vignette", "vignette", [fNum("amount", "Strength", "60", { suffix: "%", min: 0, max: 100 }), fNum("size", "Reach", "55", { suffix: "%", min: 5, max: 100 }), fColor("color", "Colour", "#000000")], async (d, w, h, v) => {
+    const { vignette } = await pix();
+    vignette(d, w, h, num(v.amount) || 0, num(v.size) || 55, v.color || "#000000");
+  }, "Darkens (or lightens, with a white colour) the corners to draw the eye to the centre."),
+  "image.film-grain": filterTool("Add grain", "grain", [fNum("amount", "Grain", "25", { min: 1, max: 100 }), fToggle("bw", "Also make it black and white")], async (d, _w, _h, v) => {
+    const { noise, grayscale } = await pix();
+    if (v.bw === "true") grayscale(d);
+    noise(d, num(v.amount) || 25, 7);
+  }, "Film-style noise for an analogue look; it also hides banding in smooth gradients."),
+  "image.halftone": {
+    accept: RASTER, multiple: true, perFile: true, action: "Make halftone", inputLabel: "Choose images",
+    fields: [fNum("cell", "Dot spacing", "1.2", { suffix: "% of width", min: 0.4, max: 6 }), fSeg("ink", "Dots", [["black", "Black"], ["color", "In colour"], ["custom", "Custom"]]), showIf(fColor("dot", "Dot colour", "#1d4ed8"), (v) => v.ink === "custom"), fColor("paper", "Paper colour", "#ffffff"), formatField("image/png")],
+    hint: "Comic-book and newspaper look: the picture is redrawn as dots, bigger where it is darker.",
+    run: async ([f], v) => {
+      const img = await load(f);
+      const w = img.naturalWidth, h = img.naturalHeight;
+      const src = canvas(w, h); src.ctx.drawImage(img, 0, 0);
+      const d = src.ctx.getImageData(0, 0, w, h).data;
+      const { c, ctx } = canvas(w, h, v.paper || "#ffffff");
+      const cell = Math.max(3, Math.round((w * (num(v.cell) || 1.2)) / 100));
+      for (let y = 0; y < h; y += cell) for (let x = 0; x < w; x += cell) {
+        let r = 0, g = 0, b = 0, n = 0;
+        for (let yy = y; yy < Math.min(h, y + cell); yy += 2) for (let xx = x; xx < Math.min(w, x + cell); xx += 2) { const i = (yy * w + xx) * 4; const a = d[i + 3] / 255; r += d[i] * a + 255 * (1 - a); g += d[i + 1] * a + 255 * (1 - a); b += d[i + 2] * a + 255 * (1 - a); n++; }
+        r /= n; g /= n; b /= n;
+        const dark = 1 - (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+        const rad = (cell / 2) * Math.sqrt(dark) * 1.25;
+        if (rad < 0.3) continue;
+        ctx.fillStyle = v.ink === "color" ? `rgb(${r | 0},${g | 0},${b | 0})` : v.ink === "custom" ? v.dot || "#1d4ed8" : "#000000";
+        ctx.beginPath(); ctx.arc(x + cell / 2, y + cell / 2, rad, 0, Math.PI * 2); ctx.fill();
+      }
+      return save(c, f, "halftone", outType(v, f));
+    },
+  },
+  "image.remove-background-color": {
+    accept: RASTER, multiple: true, perFile: true, action: "Remove background", inputLabel: "Choose images with a plain background",
+    fields: [fSeg("mode", "Background colour", [["auto", "Detect from the edges"], ["pick", "Choose"]]), showIf(fColor("key", "Colour to remove", "#00ff00"), (v) => v.mode === "pick"), fNum("tol", "Tolerance", "18", { suffix: "%", min: 1, max: 80 }), fNum("soft", "Edge softness", "8", { suffix: "%", min: 0, max: 40 }), fSelect("format", "Save as", [["image/png", "PNG"], ["image/webp", "WebP"]])],
+    hint: "For logos, signatures, product shots on white and green-screen photos. Busy photo backgrounds need an AI cut-out tool instead.",
+    run: async ([f], v) => {
+      const img = await load(f);
+      const { c, ctx } = canvas(img.naturalWidth, img.naturalHeight);
+      ctx.drawImage(img, 0, 0);
+      const data = ctx.getImageData(0, 0, c.width, c.height);
+      const { chromaKey, borderColor } = await pix();
+      const key = v.mode === "pick" ? v.key || "#00ff00" : borderColor(data.data, c.width, c.height);
+      const removed = chromaKey(data.data, key, num(v.tol) || 18, num(v.soft) || 0);
+      ctx.putImageData(data, 0, 0);
+      const r = await save(c, f, "no-bg", v.format === "image/webp" ? "image/webp" : "image/png");
+      return { ...r, stats: [...(r.stats ?? []), { label: "Colour removed", value: key }, { label: "Made transparent", value: `${Math.round((removed / (c.width * c.height)) * 100)}% of pixels` }] };
+    },
+  },
+  "image.ascii-art": {
+    accept: RASTER, multiple: false, action: "Make ASCII art", inputLabel: "Choose an image",
+    fields: [fNum("cols", "Width in characters", "100", { min: 20, max: 300, step: 1 }), fSelect("ramp", "Characters", [["standard", "Standard  @%#*+=-:."], ["detailed", "Detailed (70 characters)"], ["blocks", "Blocks █▓▒░"], ["simple", "Simple #+-."]]), fToggle("invert", "Invert (for dark backgrounds)")],
+    hint: "Copy the result into a code block or a monospaced font; it looks best with high-contrast pictures.",
+    run: async ([f], v) => {
+      const img = await load(f);
+      const scale = Math.min(1, 1200 / img.naturalWidth);
+      const { c, ctx } = canvas(img.naturalWidth * scale, img.naturalHeight * scale);
+      ctx.drawImage(img, 0, 0, c.width, c.height);
+      const { asciiArt, ASCII_RAMPS } = await pix();
+      const text = asciiArt(ctx.getImageData(0, 0, c.width, c.height).data, c.width, c.height, num(v.cols) || 100, ASCII_RAMPS[v.ramp ?? "standard"] ?? ASCII_RAMPS.standard, v.invert === "true");
+      return { text, textName: `${base(f)}-ascii.txt`, stats: [{ label: "Size", value: `${text.split("\n")[0].length} × ${text.split("\n").length} characters` }] };
+    },
+  },
+};

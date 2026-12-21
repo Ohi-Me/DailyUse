@@ -277,3 +277,261 @@ export const personalTools: ToolInput[] = [
     howTo: ["Press “My period started today”, or pick a past date and save it.", "Add the end date, flow and symptoms if you like.", "See the next period and fertile days on the calendar; back up your log now and then."],
   }),
 ];
+
+/** Batch N3 (2026-12-22): exam calculators, Indian savings schemes, investing, health, aptitude. Configs: CALC_CONFIGS_N3 in configs/gap-calcs.ts. */
+export const n3Tools: ToolInput[] = [
+  calc({
+    id: "education.exam-score", slug: "negative-marking-calculator", name: "Exam Score Calculator (Negative Marking)", icon: "Target", popularity: 66,
+    summary: "Score with negative marking for JEE, NEET, CUET, CAT, UPSC, SSC, bank exams or a custom scheme, plus when guessing pays.",
+    tags: ["jee main", "neet", "negative marking", "exam score", "cuet", "ssc", "upsc prelims", "answer key"], aliases: ["jee main marks calculator", "neet score calculator", "negative marking calculator", "answer key score calculator", "ssc cgl marks calculator", "cuet score calculator", "upsc prelims score calculator", "bank po score calculator"],
+    faq: [["Is it worth guessing?", "Only when your chance of being right beats the break-even shown. For JEE/NEET (+4/−1) that's 20%, so ruling out even one option makes a guess worth it; for UPSC (+2/−0.66) it's 25%."], ["Does it give my rank?", "No, ranks depend on everyone's scores. Use the percentile to rank tool once results are out."]],
+    related: ["education.percentile-to-rank", "education.marks-percentage", "education.study-planner"],
+  }),
+  calc({
+    id: "education.upsc-age-eligibility", slug: "upsc-age-limit-calculator", name: "UPSC Age Limit & Attempts Calculator", icon: "Landmark", popularity: 52,
+    summary: "Check UPSC CSE age eligibility on 1 August, attempts left and your last exam year for General, EWS, OBC, SC/ST or PwBD.",
+    tags: ["upsc", "civil services", "ias", "age limit", "attempts", "eligibility"], aliases: ["upsc age limit", "upsc age calculator", "ias age limit calculator", "upsc attempts left", "upsc eligibility calculator", "upsc last attempt age"],
+    faq: [["On which date is age counted?", "On 1 August of the exam year: you must be 21 and not past the upper limit (32 for General/EWS) on that day."], ["How many attempts do I get?", "Six for General/EWS, nine for OBC and PwBD, and unlimited for SC/ST until the age limit."]],
+    related: ["education.upsc-answer-writing", "date-time.age", "education.study-planner"],
+  }),
+  calc({
+    id: "education.ca-exam-result", slug: "ca-result-calculator", name: "CA Foundation & Inter Result Calculator", icon: "Award", popularity: 40,
+    summary: "Check pass, group result, shortfall and exemptions for CA Foundation and Intermediate from your marks (40% / 50% rule).",
+    tags: ["ca foundation", "ca inter", "icai", "chartered accountant", "exam result", "exemption"], aliases: ["ca inter result calculator", "ca foundation pass marks", "ca exemption calculator", "icai pass percentage", "ca group pass calculator"],
+    faq: [["What are the pass marks?", "At least 40 in every paper and 50% aggregate in the group. Foundation counts all four papers together."], ["When do I get an exemption?", "In Intermediate, a paper with 60 or more in a group you did not clear is exempted for later attempts."]],
+    related: ["education.marks-percentage", "education.exam-score", "business.ratio-analysis"],
+  }),
+  calc({
+    id: "education.gate-score", slug: "gate-score-calculator", name: "GATE Score Calculator", icon: "GraduationCap", popularity: 38,
+    summary: "Turn GATE marks into the GATE score (out of 1000) with the official formula, and check qualifying marks by category.",
+    tags: ["gate", "gate score", "mtech", "psu", "qualifying marks", "iit"], aliases: ["gate marks to score", "gate score formula", "gate score calculator", "gate qualifying marks", "gate normalised score"],
+    faq: [["Where do I find Mt and the qualifying marks?", "Both are published with the GATE result for each paper."], ["Why is my score 'not computed'?", "The formula only applies at or above the General qualifying mark; below it the score is under 350."]],
+    related: ["education.exam-score", "education.percentile-to-rank", "education.cgpa"],
+  }),
+  calc({
+    id: "education.cbse-best-five", slug: "cbse-best-of-five-calculator", name: "CBSE Best of Five Percentage Calculator", icon: "School", popularity: 54,
+    summary: "Class 10 or 12 percentage from your best five subjects (English + best four), plus best four and all subjects.",
+    tags: ["cbse", "class 12", "class 10", "board exam", "best of five", "percentage"], aliases: ["best of 5 percentage calculator", "cbse percentage calculator", "class 12 percentage calculator", "best five subjects percentage", "du best four calculator", "board marks percentage"],
+    faq: [["Does CBSE give a best-of-five percentage?", "No. CBSE shows marks only; colleges and scholarships decide which subjects count."], ["What is DU's best four?", "Delhi University uses one language plus the best three other subjects."]],
+    related: ["education.marks-percentage", "education.cgpa", "education.exam-score"],
+  }),
+  calc({
+    id: "finance.lumpsum", slug: "lumpsum-calculator", name: "Lumpsum Investment Calculator", icon: "PiggyBank", popularity: 60,
+    summary: "Future value of a one-time mutual fund or FD investment, the gain, and what it's worth in today's money after inflation.",
+    tags: ["lumpsum", "mutual fund", "one time investment", "returns", "compounding"], aliases: ["lumpsum calculator", "mutual fund lumpsum calculator", "one time investment calculator", "lump sum returns", "lumpsum vs sip"],
+    faq: [["Lumpsum or SIP?", "A lumpsum earns more if markets rise steadily after you invest; a SIP spreads the risk of investing at a high. Long-term returns are what matter most."]],
+    related: ["finance.sip", "finance.cagr", "finance.xirr"],
+  }),
+  calc({
+    id: "finance.xirr", slug: "xirr-calculator", name: "XIRR Calculator (SIP & Irregular Investments)", icon: "TrendingUp", popularity: 50,
+    summary: "Real annual return (XIRR) of dated investments and withdrawals like SIPs, top-ups and redemptions, as in Excel.",
+    tags: ["xirr", "returns", "sip returns", "mutual fund", "irr", "portfolio"], aliases: ["xirr calculator", "sip xirr calculator", "mutual fund xirr", "excel xirr online", "annualised return calculator"],
+    faq: [["Why XIRR and not CAGR?", "CAGR assumes one investment at the start. XIRR handles many investments at different dates, so it's the right figure for SIPs."], ["How do I enter amounts?", "Money you put in is negative, money you get back (or the current value) is positive."]],
+    related: ["finance.cagr", "finance.sip", "finance.npv-irr"],
+  }),
+  calc({
+    id: "finance.capital-gains-tax", slug: "capital-gains-tax-calculator", name: "Capital Gains Tax Calculator (India)", icon: "Receipt", popularity: 58,
+    summary: "LTCG or STCG tax on shares, mutual funds, gold or property with the July 2024 rates, the ₹1.25 lakh exemption and cess.",
+    tags: ["capital gains", "ltcg", "stcg", "mutual fund tax", "share tax", "income tax"], aliases: ["ltcg calculator", "stcg calculator", "capital gain tax on shares", "mutual fund tax calculator", "property capital gains tax india", "ltcg tax 12.5"],
+    faq: [["When is it long-term?", "Listed shares and equity funds after 12 months; gold, unlisted shares and property after 24 months. Debt funds bought from April 2023 are always taxed at your slab."], ["Is the ₹1.25 lakh exemption per sale?", "No, it's per financial year across all your equity long-term gains."]],
+    related: ["finance.income-tax", "finance.stock-average", "finance.cagr"],
+  }),
+  calc({
+    id: "finance.scss", slug: "scss-calculator", name: "Senior Citizen Savings Scheme (SCSS) Calculator", icon: "Landmark", popularity: 44,
+    summary: "Quarterly interest, yearly income and maturity for a Senior Citizens' Savings Scheme deposit, with payout dates.",
+    tags: ["scss", "senior citizen", "post office", "retirement income", "quarterly interest"], aliases: ["scss calculator", "senior citizen savings scheme calculator", "scss interest calculator", "post office scss"],
+    faq: [["Who can open SCSS?", "Anyone 60 or older, and retired defence or civilian employees from 55 under conditions. The limit is ₹30 lakh per person."]],
+    related: ["finance.post-office-mis", "finance.fd", "finance.retirement"],
+  }),
+  calc({
+    id: "finance.post-office-mis", slug: "post-office-monthly-income-scheme-calculator", name: "Post Office Monthly Income Scheme Calculator", icon: "Mail", popularity: 46,
+    summary: "Monthly income and total interest from a Post Office MIS deposit (single or joint account) over its 5-year term.",
+    tags: ["pomis", "post office", "monthly income", "mis", "small savings"], aliases: ["post office mis calculator", "pomis calculator", "post office monthly income scheme", "mis interest calculator"],
+    faq: [["What are the limits?", "₹9 lakh for a single account and ₹15 lakh for a joint account."]],
+    related: ["finance.scss", "finance.rd", "finance.nsc"],
+  }),
+  calc({
+    id: "finance.kvp", slug: "kisan-vikas-patra-calculator", name: "Kisan Vikas Patra (KVP) Calculator", icon: "Banknote", popularity: 32,
+    summary: "When your Kisan Vikas Patra doubles: the maturity amount, term in months and maturity date at the current rate.",
+    tags: ["kvp", "kisan vikas patra", "post office", "double money", "small savings"], aliases: ["kvp calculator", "kisan vikas patra calculator", "kvp maturity", "post office double money scheme"],
+    faq: [["How long does KVP take to double?", "It depends on the rate when you invest: at 7.5% compounded yearly it's 115 months."]],
+    related: ["finance.nsc", "finance.post-office-mis", "finance.rule-of-72"],
+  }),
+  calc({
+    id: "finance.gold-jewellery-price", slug: "gold-jewellery-price-calculator", name: "Gold Jewellery Price Calculator", icon: "Coins", popularity: 56,
+    summary: "Price of gold jewellery from weight, karat and today's rate, with making charges (% or per gram), stones and 3% GST.",
+    tags: ["gold", "jewellery", "making charges", "22 carat", "gold rate", "gst"], aliases: ["gold price calculator", "gold jewellery price calculator", "making charges calculator", "22k gold price calculator", "gold rate calculator with gst"],
+    faq: [["Do I get making charges back when I sell?", "Usually not. Buyers pay you for the gold content only, often after a small deduction."], ["How much GST is on jewellery?", "3% on the value of gold plus making charges."]],
+    related: ["converters.gold-weight", "calculators.percentage", "finance.cagr"],
+  }),
+  calc({
+    id: "business.partnership-profit-share", slug: "partnership-profit-sharing-calculator", name: "Partnership Profit Sharing Calculator", icon: "Users", popularity: 34,
+    summary: "Split profit or loss between partners by capital × months, with the simplest ratio — for business and aptitude exams.",
+    tags: ["partnership", "profit sharing", "ratio", "aptitude", "business"], aliases: ["profit sharing ratio calculator", "partnership calculator", "partnership aptitude", "capital ratio calculator"],
+    faq: [["What if partners joined at different times?", "Enter the months each one's money was in the business; the share is capital × months."]],
+    related: ["calculators.ratio", "business.profit-margin", "calculators.time-and-work"],
+  }),
+  calc({
+    id: "health.pregnancy-weight-gain", slug: "pregnancy-weight-gain-calculator", name: "Pregnancy Weight Gain Calculator", icon: "Baby", popularity: 46,
+    summary: "Healthy weight gain for your week of pregnancy from your pre-pregnancy BMI (IOM guidelines), for one baby or twins.",
+    tags: ["pregnancy", "weight gain", "bmi", "trimester", "women's health"], aliases: ["pregnancy weight gain chart", "how much weight to gain in pregnancy", "pregnancy weight calculator", "weight gain week by week pregnancy"],
+    faq: [["How much should I gain?", "With a normal BMI, 11.5–16 kg in total; less if you started overweight, more if underweight or carrying twins."]],
+    related: ["health.due-date", "health.bmi", "health.period-tracker"],
+  }),
+  calc({
+    id: "health.child-height-predictor", slug: "child-height-predictor", name: "Child Height Predictor", icon: "Ruler", popularity: 44,
+    summary: "Estimate your child's adult height from both parents' heights (mid-parental method), in cm and feet, with a range.",
+    tags: ["child height", "height prediction", "growth", "parenting", "kids"], aliases: ["how tall will my child be", "child height calculator", "adult height predictor", "baby height predictor", "mid parental height"],
+    faq: [["How accurate is it?", "Most children end up within about 8.5 cm of the estimate."]],
+    related: ["health.bmi", "health.ideal-weight", "health.baby-vaccination-schedule"],
+  }),
+  calc({
+    id: "health.steps-to-calories", slug: "steps-to-calories-calculator", name: "Steps to Km & Calories Calculator", icon: "Footprints", popularity: 54,
+    summary: "Turn your step count into distance, time and calories burned from your height, weight and walking pace.",
+    tags: ["steps", "walking", "calories", "10000 steps", "km", "fitness"], aliases: ["steps to km", "steps to calories", "10000 steps calories", "how many km is 10000 steps", "walking calories calculator"],
+    faq: [["How far is 10,000 steps?", "About 6.5–8 km depending on your height and stride."]],
+    related: ["health.calories-burned", "health.pace", "health.bmi"],
+  }),
+  calc({
+    id: "health.blood-pressure", slug: "blood-pressure-chart", name: "Blood Pressure Checker (BP Chart)", icon: "HeartPulse", popularity: 58,
+    summary: "See what your BP reading means (normal, elevated, stage 1 or 2, crisis), with pulse pressure and mean arterial pressure.",
+    tags: ["blood pressure", "bp", "hypertension", "systolic", "diastolic", "health"], aliases: ["bp chart", "blood pressure chart", "is my blood pressure normal", "bp normal range", "hypertension stages", "120/80"],
+    faq: [["What is normal BP?", "Below 120/80 mmHg. From 130/80 (US) or 140/90 (India, Europe) it's called high blood pressure."], ["Is one high reading a problem?", "Not by itself: measure on several days, rested and seated."]],
+    related: ["health.mean-arterial-pressure", "health.bmi", "health.heart-rate-zones"],
+  }),
+  calc({
+    id: "health.baby-vaccination-schedule", slug: "baby-vaccination-schedule", name: "Baby Vaccination Schedule (India)", icon: "CalendarCheck", popularity: 52,
+    summary: "Your baby's vaccination due dates on India's national immunisation schedule (UIP) from the birth date, and what's next.",
+    tags: ["vaccination", "immunisation", "baby", "parenting", "uip", "vaccine chart"], aliases: ["vaccination chart for babies", "baby vaccine schedule india", "immunization schedule calculator", "vaccine due date calculator", "uip schedule"],
+    faq: [["Are optional vaccines included?", "No, only the free national (UIP) schedule. Your paediatrician may add IAP-recommended vaccines."]],
+    related: ["health.due-date", "health.child-height-predictor", "date-time.age"],
+  }),
+  calc({
+    id: "health.quit-smoking-savings", slug: "quit-smoking-calculator", name: "Quit Smoking Savings Calculator", icon: "Flame", popularity: 34,
+    summary: "How much money you save by quitting smoking per month and year, invested over 10–20 years, and since your quit date.",
+    tags: ["quit smoking", "cigarettes", "savings", "health", "tobacco"], aliases: ["quit smoking savings", "cigarette cost calculator", "smoking money calculator", "how much do i spend on cigarettes"],
+    faq: [["Where can I get help to quit?", "India's free national tobacco quitline is 1800-11-2356."]],
+    related: ["finance.sip", "finance.savings-goal", "health.bmi"],
+  }),
+  calc({
+    id: "calculators.time-and-work", slug: "time-and-work-calculator", name: "Time and Work / Pipes and Cisterns Calculator", icon: "Hourglass", popularity: 40,
+    summary: "How long workers or pipes take together (emptying pipes count as minus), each one's share and work done in a given time.",
+    tags: ["time and work", "pipes and cisterns", "aptitude", "ssc", "bank exam", "quant"], aliases: ["time and work calculator", "pipes and cisterns calculator", "work together calculator", "aptitude time and work", "a and b together"],
+    faq: [["What's the formula?", "Add the rates: together time = 1 ÷ (1/a + 1/b + …). An emptying pipe subtracts its rate."]],
+    related: ["business.partnership-profit-share", "calculators.ratio", "calculators.speed-distance-time"],
+  }),
+  calc({
+    id: "finance.rent-vs-buy", slug: "rent-vs-buy-calculator", name: "Rent vs Buy a Home Calculator", icon: "House", popularity: 52,
+    summary: "Rent or buy? Compare your wealth after N years with EMI, down payment, rent rise, home price growth and returns.",
+    tags: ["rent vs buy", "home loan", "real estate", "renting", "property"], aliases: ["rent or buy calculator", "buy vs rent house india", "should i buy a house", "rent vs own calculator"],
+    faq: [["Why can renting win?", "If rent is low compared with the home's price and you invest the difference, the investment can grow faster than the home's value."]],
+    related: ["finance.mortgage", "finance.emi", "finance.loan-affordability"],
+  }),
+  calc({
+    id: "finance.ev-vs-petrol", slug: "ev-vs-petrol-calculator", name: "EV vs Petrol Cost Calculator", icon: "BatteryCharging", popularity: 46,
+    summary: "Running cost of an electric vs petrol car or scooter per km and per year, and how fast the EV's higher price pays back.",
+    tags: ["ev", "electric vehicle", "petrol", "running cost", "car", "scooter"], aliases: ["ev vs petrol cost", "electric car savings calculator", "ev running cost calculator", "ev vs petrol scooter", "ev payback calculator"],
+    faq: [["What efficiency should I enter?", "Electric cars usually do 6–8 km per kWh, scooters 25–35."]],
+    related: ["calculators.fuel-cost", "finance.emi", "calculators.appliance-energy"],
+  }),
+];
+
+/** Batch N4 (2026-12-22): creative image filters and plain-background removal. Configs: FILE_CONFIGS_IMAGE_FX in configs/files-image.ts. */
+const RASTER_IN = ["jpg", "jpeg", "png", "webp", "gif", "bmp", "avif"];
+const fx = (t: Base & { out?: string[]; text?: boolean; multiple?: boolean }): ToolInput =>
+  defineTool({
+    id: t.id, slug: t.slug, name: t.name, category: "image", group: "Edit", template: "file-transform", icon: t.icon, popularity: t.popularity, summary: t.summary,
+    tags: t.tags, aliases: t.aliases, verbs: [], input: { kind: "files", accept: RASTER_IN, multiple: t.multiple ?? true, maxSizeMB: 50 },
+    output: { kind: t.text ? "text" : "file", formats: t.out ?? ["png", "jpg", "webp"] }, presets: [], faq: t.faq, related: t.related, addedAt: "2026-12-22", howTo: t.howTo,
+  });
+
+export const imageFxTools: ToolInput[] = [
+  fx({
+    id: "image.duotone", slug: "duotone-photo-effect", name: "Duotone Photo Effect", icon: "Blend", popularity: 34,
+    summary: "Give photos a two-colour duotone look (shadows in one colour, highlights in another) with presets or your own colours.",
+    tags: ["duotone", "photo effect", "filter", "poster", "gradient map"], aliases: ["duotone generator", "duotone effect online", "two color photo effect", "gradient map photo"],
+    faq: [["Which colours work best?", "A very dark colour for shadows and a light, bright one for highlights, such as navy and sky blue."]],
+    related: ["image.black-and-white", "image.posterize", "image.adjust"],
+  }),
+  fx({
+    id: "image.posterize", slug: "posterize-image", name: "Posterize Image (Pop-Art Effect)", icon: "Palette", popularity: 26,
+    summary: "Reduce a photo to a few flat colour levels for a bold poster or pop-art look.",
+    tags: ["posterize", "pop art", "poster effect", "filter", "colour levels"], aliases: ["posterize photo", "pop art effect", "poster effect online", "reduce colors image"],
+    faq: [["How many levels should I use?", "3 to 5 levels give a strong poster look; 8 or more stays closer to the photo."]],
+    related: ["image.duotone", "image.halftone", "image.pixelate"],
+  }),
+  fx({
+    id: "image.pencil-sketch", slug: "photo-to-pencil-sketch", name: "Photo to Pencil Sketch", icon: "NotebookPen", popularity: 48,
+    summary: "Turn a photo into a pencil sketch drawing, with adjustable line softness and darkness. Works offline.",
+    tags: ["sketch", "pencil drawing", "photo to sketch", "drawing effect", "art"], aliases: ["photo to sketch", "image to pencil sketch", "pencil sketch maker", "convert photo to drawing", "sketch filter"],
+    faq: [["Which photos work best?", "Well-lit photos with clear edges, such as portraits against a plain background."]],
+    related: ["image.black-and-white", "image.emboss", "image.sharpen"],
+  }),
+  fx({
+    id: "image.emboss", slug: "emboss-image", name: "Emboss Image Effect", icon: "Stamp", popularity: 18,
+    summary: "Turn a picture into a grey embossed relief, like stamped metal or paper.",
+    tags: ["emboss", "relief", "filter", "effect", "edge"], aliases: ["emboss effect", "emboss photo online", "relief effect image"],
+    faq: [["Can I keep the colours?", "No, emboss works on brightness, so the result is grey. Apply duotone afterwards for a tinted look."]],
+    related: ["image.pencil-sketch", "image.sharpen", "image.duotone"],
+  }),
+  fx({
+    id: "image.vignette", slug: "add-vignette-to-photo", name: "Add Vignette to Photo", icon: "Focus", popularity: 22,
+    summary: "Darken or lighten the corners of photos to draw attention to the centre, with adjustable strength and reach.",
+    tags: ["vignette", "photo effect", "dark corners", "filter"], aliases: ["vignette effect", "add vignette online", "dark edges photo", "vignette filter"],
+    faq: [["Can it make white corners?", "Yes: set the colour to white for a soft, faded edge."]],
+    related: ["image.film-grain", "image.adjust", "image.blur"],
+  }),
+  fx({
+    id: "image.film-grain", slug: "add-film-grain", name: "Add Film Grain to Photo", icon: "Sparkles", popularity: 20,
+    summary: "Add analogue film grain (noise) to photos, optionally in black and white, for a vintage look.",
+    tags: ["film grain", "noise", "vintage", "analogue", "filter"], aliases: ["film grain effect", "add noise to image", "grainy photo effect", "vintage film filter"],
+    faq: [["Why add noise on purpose?", "Grain gives a film look and also hides colour banding in skies and gradients."]],
+    related: ["image.vignette", "image.black-and-white", "image.duotone"],
+  }),
+  fx({
+    id: "image.halftone", slug: "halftone-image", name: "Halftone Effect (Comic Dots)", icon: "Grid3x3", popularity: 24,
+    summary: "Redraw a picture as halftone dots, bigger where it's darker, in black, its own colours or a colour you pick.",
+    tags: ["halftone", "comic", "dots", "newspaper", "pop art", "filter"], aliases: ["halftone generator", "halftone effect online", "comic dot effect", "dot pattern image"],
+    faq: [["How do I get bigger dots?", "Raise the dot spacing; around 2% of the width gives a bold comic look."]],
+    related: ["image.posterize", "image.pixelate", "image.duotone"],
+  }),
+  fx({
+    id: "image.remove-background-color", slug: "remove-white-background", name: "Remove White or Plain Background", icon: "ImageOff", popularity: 62, out: ["png", "webp"],
+    summary: "Make a white, green-screen or other plain background transparent — for logos, signatures and product photos.",
+    tags: ["remove background", "transparent png", "white background", "signature", "logo", "chroma key", "green screen"], aliases: ["remove white background", "make background transparent", "transparent signature", "logo background remover", "green screen remover", "chroma key online", "remove background from signature"],
+    faq: [["Does it work on any photo?", "It removes one plain colour (white paper, a studio backdrop, a green screen). Busy photo backgrounds need an AI cut-out tool."], ["How do I get a clean signature?", "Sign on white paper, photograph it in good light, then raise the tolerance until the paper disappears."]],
+    related: ["image.fill-background", "pdf.add-image", "image.crop"],
+  }),
+  fx({
+    id: "image.ascii-art", slug: "image-to-ascii-art", name: "Image to ASCII Art", icon: "Type", popularity: 30, text: true, multiple: false, out: ["txt"],
+    summary: "Convert a picture into ASCII text art of any width, with standard, detailed or block characters.",
+    tags: ["ascii art", "text art", "image to text", "characters", "fun"], aliases: ["ascii art generator", "image to ascii", "photo to text art", "picture to ascii"],
+    faq: [["Why does it look stretched?", "Paste it where a monospaced font is used (a code block or Notepad). Characters are about twice as tall as wide; the tool allows for that."]],
+    related: ["text.fancy-text", "image.pixelate", "image.posterize"],
+  }),
+];
+
+/** Batch N4 text and language helpers. Configs: TEXT_CONFIGS_N4 in configs/text-10.ts. */
+export const n4TextTools: ToolInput[] = [
+  text({
+    id: "text.add-prefix-suffix", slug: "add-prefix-suffix-to-lines", name: "Add Prefix & Suffix to Each Line", icon: "ListOrdered", popularity: 40,
+    summary: "Add text before and after every line, with an optional running number {n} — for bullets, numbering, quotes or code.",
+    tags: ["prefix", "suffix", "lines", "bullet points", "numbering", "list"], aliases: ["add prefix to each line", "add suffix to lines", "add text to beginning of each line", "add bullet points to list", "number each line"],
+    faq: [["How do I number lines?", "Put {n} in the prefix, such as “{n}. ”, and choose where counting starts."]],
+    related: ["text.add-line-numbers", "text.list-to-comma", "text.find-replace"],
+  }),
+  text({
+    id: "text.list-to-comma", slug: "list-to-comma-separated", name: "List to Comma-Separated (and Back)", icon: "Rows3", popularity: 50,
+    summary: "Turn a column of lines into a comma list, quoted values, SQL IN (…) or a JSON array — or split a list back into lines.",
+    tags: ["comma separated", "csv", "list", "sql in", "json array", "join lines"], aliases: ["comma separator", "lines to comma separated", "convert column to comma list", "add quotes and commas", "sql in clause generator", "comma separated to list"],
+    faq: [["Can it remove duplicates?", "Yes, turn on “Remove duplicates”; the first copy of each item is kept."], ["How are quotes inside items handled?", "They are escaped: '' in SQL and \\\" in JSON."]],
+    related: ["text.add-prefix-suffix", "text.remove-duplicate-lines", "text.sort-lines"],
+  }),
+  text({
+    id: "language.indian-digits", slug: "hindi-numbers-converter", name: "Hindi & Indian Digits Converter (०१२ ↔ 012)", icon: "Languages", popularity: 36,
+    summary: "Convert digits between 0–9 and Hindi, Bengali, Gujarati, Punjabi, Tamil, Telugu, Kannada, Malayalam, Odia or Urdu.",
+    tags: ["hindi numbers", "devanagari digits", "indian languages", "numerals", "bengali numbers", "urdu numbers"], aliases: ["hindi numbers to english", "convert hindi digits", "devanagari numerals converter", "english to hindi numbers", "bengali digits converter", "marathi numbers"],
+    faq: [["Does it translate number words?", "No, it changes digits only (१२३ ↔ 123). Use Number to Words for amounts in words."]],
+    related: ["language.number-to-words", "language.devanagari-transliteration", "language.unicode-normalizer"],
+  }),
+];

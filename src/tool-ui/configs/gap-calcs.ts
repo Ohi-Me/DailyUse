@@ -241,3 +241,534 @@ export const CALC_CONFIGS_GAPS: Record<string, CalcConfig> = {
     },
   },
 };
+
+/* ------------------------------------------------------------------------------------------------
+ * Batch N3 (2026-12-22): exam calculators, Indian small-savings schemes, investing, health, aptitude.
+ * ---------------------------------------------------------------------------------------------- */
+const money = (label: string, value: number, big = false, tone?: CalcStat["tone"]): CalcStat => ({ label, value, fmt: "money", big, tone });
+const nstat = (label: string, value: number, big = false, unit?: string, tone?: CalcStat["tone"]): CalcStat => ({ label, value, fmt: "number", big, unit, tone });
+const pctS = (label: string, value: number, big = false, tone?: CalcStat["tone"]): CalcStat => ({ label, value, fmt: "percent", big, tone });
+const txt = (label: string, value: string, big = false, tone?: CalcStat["tone"]): CalcStat => ({ label, value, fmt: "text", big, tone });
+const dateF = (id: string, label: string, def = ""): FieldDef => ({ id, label, kind: "date", default: def });
+const ymd = (s: string | undefined): Date | null => {
+  const m = (s ?? "").match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  return m ? new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])) : null;
+};
+const fmtDate = (d: Date) => d.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+const addDaysU = (d: Date, n: number) => new Date(d.getTime() + n * 86400000);
+const addMonthsU = (d: Date, n: number) => { const x = new Date(d); x.setUTCMonth(x.getUTCMonth() + n); return x; };
+const todayU = () => { const t = new Date(); return new Date(Date.UTC(t.getFullYear(), t.getMonth(), t.getDate())); };
+const flag = (v: string | undefined) => v === "true";
+
+/** Age in years, months and days on a date. */
+export function ageOn(dob: Date, on: Date): { y: number; m: number; d: number } {
+  let y = on.getUTCFullYear() - dob.getUTCFullYear(), m = on.getUTCMonth() - dob.getUTCMonth(), d = on.getUTCDate() - dob.getUTCDate();
+  if (d < 0) { m -= 1; d += new Date(Date.UTC(on.getUTCFullYear(), on.getUTCMonth(), 0)).getUTCDate(); }
+  if (m < 0) { y -= 1; m += 12; }
+  return { y, m, d };
+}
+
+/** Marking schemes: marks per correct, marks lost per wrong, usual number of questions. */
+export const EXAM_SCHEMES: Record<string, { label: string; plus: number; minus: number; questions: number }> = {
+  jee: { label: "JEE Main (+4 / −1, 75 Q)", plus: 4, minus: 1, questions: 75 },
+  neet: { label: "NEET UG (+4 / −1, 180 Q)", plus: 4, minus: 1, questions: 180 },
+  cuet: { label: "CUET UG (+5 / −1, 50 Q per subject)", plus: 5, minus: 1, questions: 50 },
+  cat: { label: "CAT (+3 / −1 on MCQs, 66 Q)", plus: 3, minus: 1, questions: 66 },
+  upsc: { label: "UPSC Prelims GS (+2 / −⅓ of 2, 100 Q)", plus: 2, minus: 2 / 3, questions: 100 },
+  ssc: { label: "SSC CGL Tier 1 (+2 / −0.5, 100 Q)", plus: 2, minus: 0.5, questions: 100 },
+  bank: { label: "IBPS / SBI PO Prelims (+1 / −0.25, 100 Q)", plus: 1, minus: 0.25, questions: 100 },
+  gate1: { label: "GATE 1-mark MCQ (+1 / −⅓)", plus: 1, minus: 1 / 3, questions: 65 },
+  custom: { label: "Custom marking", plus: 1, minus: 0, questions: 100 },
+};
+
+/** Score with negative marking; breakEven = the certainty above which a guess gains marks on average. */
+export function examScore(correct: number, wrong: number, plus: number, minus: number) {
+  const attempted = correct + wrong;
+  return { score: correct * plus - wrong * minus, lost: wrong * minus, accuracy: attempted ? (correct / attempted) * 100 : 0, breakEven: minus > 0 ? minus / (plus + minus) : 0 };
+}
+
+/** UPSC CSE upper age limits and attempts by category. */
+export const UPSC_RULES: Record<string, { label: string; upper: number; attempts: number | null }> = {
+  gen: { label: "General / EWS", upper: 32, attempts: 6 },
+  obc: { label: "OBC (non-creamy layer)", upper: 35, attempts: 9 },
+  scst: { label: "SC / ST", upper: 37, attempts: null },
+};
+
+/** Exam years someone born on dob can sit UPSC CSE (age 21 up to, not reaching, upper+1 on 1 August). */
+export function upscWindow(dob: Date, upper: number): { first: number; last: number } {
+  const y = dob.getUTCFullYear(), md = (dob.getUTCMonth() + 1) * 100 + dob.getUTCDate();
+  return { first: md <= 801 ? y + 21 : y + 22, last: (md >= 802 ? y : y - 1) + upper };
+}
+
+/** GATE score: Sq + (St − Sq)(M − Mq)/(Mt − Mq), with Sq = 350, St = 900, capped at 1000. */
+export function gateScore(marks: number, qualifying: number, topMean: number): number | null {
+  if (marks < qualifying || topMean <= qualifying) return null;
+  return Math.min(1000, 350 + (550 * (marks - qualifying)) / (topMean - qualifying));
+}
+
+/** XIRR by bisection on the annualised rate (cash flows: negative = paid in). */
+export function xirr(flows: { date: Date; amount: number }[]): number | null {
+  if (flows.length < 2 || !flows.some((f) => f.amount < 0) || !flows.some((f) => f.amount > 0)) return null;
+  const t0 = Math.min(...flows.map((f) => f.date.getTime()));
+  const npvAt = (r: number) => flows.reduce((s, f) => s + f.amount / (1 + r) ** ((f.date.getTime() - t0) / (365 * 86400000)), 0);
+  let lo = -0.9999, hi = 10;
+  let flo = npvAt(lo);
+  if (flo * npvAt(hi) > 0) { hi = 100; if (flo * npvAt(hi) > 0) return null; }
+  for (let i = 0; i < 200; i++) {
+    const mid = (lo + hi) / 2, fm = npvAt(mid);
+    if (Math.abs(fm) < 1e-7) return mid;
+    if (flo * fm < 0) hi = mid; else { lo = mid; flo = fm; }
+  }
+  return (lo + hi) / 2;
+}
+
+/** Parses "2024-01-15, -10000" lines (also 15/01/2024 or 15-01-2024). */
+export function parseFlows(text: string): { date: Date; amount: number }[] {
+  return text.split(/\r?\n/).map((l) => l.trim()).filter(Boolean).map((l) => {
+    const m = l.match(/^(\d{4})-(\d{1,2})-(\d{1,2})|^(\d{1,2})[/.-](\d{1,2})[/.-](\d{4})/);
+    if (!m) return null;
+    const date = m[1] ? new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])) : new Date(Date.UTC(+m[6], +m[5] - 1, +m[4]));
+    const rest = l.slice(m[0].length).replace(/[,;\t₹$ ]/g, "");
+    const amount = Number(rest);
+    return rest && Number.isFinite(amount) ? { date, amount } : null;
+  }).filter((f): f is { date: Date; amount: number } => !!f);
+}
+
+/** India's Universal Immunization Programme schedule: [days after birth, age label, vaccines]. */
+export const UIP_SCHEDULE: [number, string, string][] = [
+  [0, "At birth", "BCG, OPV-0, Hepatitis B (birth dose)"],
+  [42, "6 weeks", "OPV-1, Pentavalent-1 (DPT, Hep B, Hib), Rotavirus-1, fIPV-1, PCV-1"],
+  [70, "10 weeks", "OPV-2, Pentavalent-2, Rotavirus-2"],
+  [98, "14 weeks", "OPV-3, Pentavalent-3, Rotavirus-3, fIPV-2, PCV-2"],
+  [274, "9 months", "MR-1 (measles-rubella), JE-1 (in JE districts), PCV booster, fIPV-3, Vitamin A (1st dose)"],
+  [487, "16–24 months", "MR-2, JE-2, DPT booster-1, OPV booster, Vitamin A (2nd dose; then every 6 months to 5 years)"],
+  [1826, "5–6 years", "DPT booster-2"],
+  [3652, "10 years", "Td (tetanus and adult diphtheria)"],
+  [5844, "16 years", "Td"],
+];
+
+/** Pregnancy weight gain guideline (IOM 2009) by pre-pregnancy BMI: total kg range and 2nd/3rd-trimester kg/week. */
+export function pregnancyGain(bmi: number, twins: boolean): { band: string; total: [number, number] | null; weekly: [number, number] } {
+  if (bmi < 18.5) return { band: "Underweight", total: twins ? null : [12.5, 18], weekly: [0.44, 0.58] };
+  if (bmi < 25) return { band: "Normal weight", total: twins ? [17, 25] : [11.5, 16], weekly: [0.35, 0.5] };
+  if (bmi < 30) return { band: "Overweight", total: twins ? [14, 23] : [7, 11.5], weekly: [0.23, 0.33] };
+  return { band: "Obese", total: twins ? [11, 19] : [5, 9], weekly: [0.17, 0.27] };
+}
+
+/** Blood pressure category (ACC/AHA 2017). */
+export function bpCategory(sys: number, dia: number): { label: string; tone: CalcStat["tone"]; advice: string } {
+  if (sys > 180 || dia > 120) return { label: "Hypertensive crisis", tone: "bad", advice: "Very high. Re-check after 5 minutes; if it stays this high, or you have chest pain, breathlessness, weakness or vision changes, get emergency care now." };
+  if (sys >= 140 || dia >= 90) return { label: "High blood pressure – stage 2", tone: "bad", advice: "See a doctor soon; this level usually needs treatment as well as lifestyle changes." };
+  if (sys >= 130 || dia >= 80) return { label: "High blood pressure – stage 1", tone: "warn", advice: "Talk to a doctor; less salt, regular exercise, weight control and less alcohol help." };
+  if (sys >= 120) return { label: "Elevated", tone: "warn", advice: "Above normal. Lifestyle changes now can stop it rising." };
+  if (sys < 90 || dia < 60) return { label: "Low (below 90/60)", tone: "warn", advice: "Low readings are often fine if you feel well; see a doctor if you feel dizzy, faint or unusually tired." };
+  return { label: "Normal", tone: "good", advice: "Keep it up: re-check once or twice a year, or as your doctor advises." };
+}
+
+/** Combined time when workers/pipes act together (negative time = empties). */
+export function combinedTime(times: number[]): number | null {
+  const rate = times.reduce((s, t) => s + 1 / t, 0);
+  return rate > 0 ? 1 / rate : null;
+}
+
+/** Month-by-month rent-vs-buy simulation; wealth of each path after `years`. */
+export function rentVsBuy(o: { price: number; downPct: number; rate: number; tenure: number; rent: number; rentUp: number; appreciation: number; invest: number; maintPct: number; years: number; buyCostPct: number }) {
+  const down = (o.price * o.downPct) / 100, loan = o.price - down;
+  const emi = loan > 0 ? payment(loan, o.rate, o.tenure * 12) : 0;
+  const ri = (1 + o.invest / 100) ** (1 / 12) - 1, rl = o.rate / 1200;
+  let bal = loan, rent = o.rent, homeValue = o.price, renterPot = down + (o.price * o.buyCostPct) / 100, buyerPot = 0, rentPaid = 0;
+  for (let m = 1; m <= o.years * 12; m++) {
+    const owner = (bal > 0.005 ? emi : 0) + (homeValue * o.maintPct) / 1200;
+    if (bal > 0.005) { const i = bal * rl; bal = Math.max(0, bal - (emi - i)); }
+    renterPot = renterPot * (1 + ri) + Math.max(0, owner - rent);
+    buyerPot = buyerPot * (1 + ri) + Math.max(0, rent - owner);
+    rentPaid += rent;
+    if (m % 12 === 0) { rent *= 1 + o.rentUp / 100; homeValue *= 1 + o.appreciation / 100; }
+  }
+  return { emi, buyWealth: homeValue - bal + buyerPot, rentWealth: renterPot, homeValue, balance: bal, rentPaid };
+}
+
+export const CALC_CONFIGS_N3: Record<string, CalcConfig> = {
+  "education.exam-score": {
+    fields: [
+      select("exam", "Exam", Object.entries(EXAM_SCHEMES).map(([k, s]) => [k, s.label])),
+      numF("correct", "Correct answers", "52", { min: 0 }), numF("wrong", "Wrong answers", "14", { min: 0 }),
+      numF("total", "Total questions (optional)", "", { min: 0, hint: "Leave empty to use the exam's usual number." }),
+      numF("plus", "Marks per correct", "1", { step: "any", show: (v) => v.exam === "custom" }),
+      numF("minus", "Marks cut per wrong", "0.25", { step: "any", min: 0, show: (v) => v.exam === "custom" }),
+    ],
+    compute: (v) => {
+      const s = EXAM_SCHEMES[v.exam ?? "jee"] ?? EXAM_SCHEMES.jee;
+      const plus = v.exam === "custom" ? num(v.plus) : s.plus, minus = v.exam === "custom" ? Math.max(0, num(v.minus) || 0) : s.minus;
+      const total = num(v.total) > 0 ? num(v.total) : s.questions;
+      const [c, w] = [Math.max(0, num(v.correct) || 0), Math.max(0, num(v.wrong) || 0)];
+      if (!Number.isFinite(plus) || plus <= 0) return null;
+      if (c + w > total) return { error: `Correct + wrong (${c + w}) is more than the ${total} questions.` };
+      const r = examScore(c, w, plus, minus), max = total * plus;
+      const opts = minus > 0 ? Math.ceil(1 / r.breakEven - 1e-9) : 0;
+      return {
+        stats: [nstat("Your score", +r.score.toFixed(2), true, `/ ${max}`), pctS("Score %", (r.score / max) * 100), nstat("Marks lost to negatives", +r.lost.toFixed(2), false, undefined, r.lost > 0 ? "warn" : undefined), pctS("Accuracy", r.accuracy, false, r.accuracy >= 80 ? "good" : r.accuracy < 60 ? "warn" : undefined), nstat("Unattempted", total - c - w), nstat("Score with no wrong answers", c * plus)],
+        note: minus > 0 ? `A guess gains marks on average only if you are more than ${(r.breakEven * 100).toFixed(0)}% sure. ${opts > 4 ? "Even a blind guess among 4 options gains slightly on average, but each wrong answer still costs marks." : `With 4 options, guess only once you can rule out at least ${5 - opts} of them.`}` : "No negative marking: attempt every question.",
+      };
+    },
+  },
+  "education.upsc-age-eligibility": {
+    fields: [dateF("dob", "Date of birth", "2000-05-10"), numF("year", "Exam year", String(new Date().getFullYear() + 1), { min: 1990, max: 2100 }), select("cat", "Category", Object.entries(UPSC_RULES).map(([k, r]) => [k, r.label])), toggle("pwbd", "Person with benchmark disability (PwBD)"), numF("used", "Attempts already used", "0", { min: 0 })],
+    compute: (v) => {
+      const dob = ymd(v.dob), year = Math.round(num(v.year));
+      if (!dob || !year) return null;
+      const rule = UPSC_RULES[v.cat ?? "gen"] ?? UPSC_RULES.gen;
+      const pw = flag(v.pwbd), upper = rule.upper + (pw ? 10 : 0);
+      const attempts = rule.attempts === null ? null : pw ? Math.max(rule.attempts, 9) : rule.attempts;
+      const age = ageOn(dob, new Date(Date.UTC(year, 7, 1)));
+      const win = upscWindow(dob, upper);
+      const used = Math.max(0, Math.round(num(v.used) || 0));
+      const left = attempts === null ? null : Math.max(0, attempts - used);
+      const ageOk = year >= win.first && year <= win.last;
+      const ok = ageOk && (left === null || left > 0);
+      const rows: (string | number)[][] = [];
+      for (let y = Math.max(win.first, year - 2); y <= win.last && rows.length < 20; y++) {
+        const a = ageOn(dob, new Date(Date.UTC(y, 7, 1)));
+        rows.push([y, `${a.y} y ${a.m} m`, y < year ? "past" : y === year ? "this exam" : "eligible by age"]);
+      }
+      return {
+        stats: [txt("Eligible for this exam?", ok ? "Yes" : "No", true, ok ? "good" : "bad"), txt("Age on 1 August", `${age.y} y ${age.m} m ${age.d} d`), nstat("Upper age limit", upper, false, "years"), txt("Last exam year by age", String(win.last)), txt("Attempts left", left === null ? "No limit (until the age limit)" : `${left} of ${attempts}`, false, left === 0 ? "bad" : undefined), nstat("Exam years left by age", Math.max(0, win.last - Math.max(year, win.first) + 1))],
+        table: rows.length ? { caption: "Your age on 1 August of each exam year", head: ["Exam year", "Age", "Status"], rows } : undefined,
+        note: `${!ageOk ? (year < win.first ? `You must be 21 on 1 August; your first eligible year is ${win.first}. ` : `You have crossed the upper age limit; the last eligible year was ${win.last}. `) : ""}Limits used: minimum 21; maximum 32 (General/EWS), 35 (OBC), 37 (SC/ST), +10 years for PwBD; attempts 6 (General/EWS), 9 (OBC and PwBD), unlimited for SC/ST. Ex-servicemen relaxations are not included. Always confirm with the latest UPSC notification.`,
+      };
+    },
+  },
+  "education.ca-exam-result": {
+    fields: [
+      seg("level", "Level", [["foundation", "Foundation (4 papers)"], ["inter", "Intermediate (6 papers)"]]),
+      ...[1, 2, 3, 4, 5, 6].map((i) => numF(`p${i}`, `Paper ${i}`, ["62", "48", "41", "55", "38", "66"][i - 1], { min: 0, max: 100, suffix: "/100", show: i > 4 ? (v) => v.level === "inter" : undefined })),
+    ],
+    compute: (v) => {
+      const inter = v.level === "inter", n = inter ? 6 : 4;
+      const marks = Array.from({ length: n }, (_, i) => num(v[`p${i + 1}`]));
+      if (marks.some((m) => !Number.isFinite(m) || m < 0 || m > 100)) return null;
+      const groups = inter ? [[0, 1, 2], [3, 4, 5]] : [[0, 1, 2, 3]];
+      const rows: (string | number)[][] = [];
+      const results = groups.map((g, gi) => {
+        const tot = g.reduce((s, i) => s + marks[i], 0), need = g.length * 50;
+        const pass = g.every((i) => marks[i] >= 40) && tot >= need;
+        g.forEach((i) => rows.push([inter ? `Group ${gi + 1}` : "All", `Paper ${i + 1}`, marks[i], marks[i] >= 40 ? (pass ? "pass" : "40+, group not cleared") : `below 40 (needs ${40 - marks[i]} more)`, !pass && inter && marks[i] >= 60 ? "exemption (60+)" : ""]));
+        return { pass, tot, need, gi };
+      });
+      const allPass = results.every((r) => r.pass), total = marks.reduce((a, b) => a + b, 0);
+      const passedOne = results.find((r) => r.pass);
+      return {
+        stats: [txt("Result", allPass ? (total >= n * 70 ? "Pass with distinction" : "Pass") : inter && passedOne ? `Passed group ${passedOne.gi + 1} only` : "Not passed", true, allPass ? "good" : "bad"), nstat("Aggregate", total, false, `/ ${n * 100}`), pctS("Aggregate %", total / n), ...results.map((r) => txt(inter ? `Group ${r.gi + 1} aggregate` : "Aggregate needed", `${r.tot} of ${r.need} needed${r.pass ? " ✓" : r.tot < r.need ? ` (short by ${r.need - r.tot})` : " (a paper is below 40)"}`, false, r.pass ? "good" : "warn"))],
+        table: { caption: "Paper by paper", head: ["Group", "Paper", "Marks", "Status", "Exemption"], rows },
+        note: "Rules used (ICAI): at least 40 in each paper and 50% aggregate in the group (Foundation: all four papers together). In Intermediate, a paper with 60+ in a group not cleared earns an exemption. Distinction: 70% aggregate when passing in one sitting. Check the current ICAI scheme.",
+      };
+    },
+  },
+  "education.gate-score": {
+    fields: [numF("marks", "Your marks (out of 100)", "48", { min: 0, max: 100, step: "any" }), numF("q", "Qualifying marks (General)", "28", { min: 0, max: 100, step: "any", hint: "From the GATE result notice for your paper." }), numF("mt", "Mean of top 0.1% (Mt)", "82", { min: 0, max: 100, step: "any", hint: "Average marks of the top 0.1% of candidates (or the top 10)." }), select("cat", "Category", [["gen", "General"], ["obc", "OBC-NCL / EWS (90% of General)"], ["sc", "SC / ST / PwD (⅔ of General)"]])],
+    compute: (v) => {
+      const [m, q, mt] = [num(v.marks), num(v.q), num(v.mt)];
+      if (![m, q, mt].every(Number.isFinite)) return null;
+      if (mt <= q) return { error: "Mt must be higher than the qualifying marks." };
+      const qc = v.cat === "obc" ? q * 0.9 : v.cat === "sc" ? (q * 2) / 3 : q;
+      const s = gateScore(Math.max(m, 0), q, mt);
+      const qualified = m >= qc;
+      return {
+        stats: [txt("GATE score", s === null ? (qualified ? "Below 350 (under the General cut-off)" : "Not qualified") : String(Math.round(s)), true, s !== null ? "good" : qualified ? undefined : "bad"), txt("Qualified?", qualified ? "Yes" : "No", false, qualified ? "good" : "bad"), nstat("Qualifying marks for your category", +qc.toFixed(2)), nstat("Marks above qualifying", +(m - qc).toFixed(2))],
+        note: "Formula: score = 350 + 550 × (M − Mq) / (Mt − Mq), where Mq is the General qualifying mark, Mt the mean of the top 0.1% and M your (normalised, for multi-session papers) marks; capped at 1000.",
+      };
+    },
+  },
+  "education.cbse-best-five": {
+    fields: [numF("eng", "English (or your language)", "84", { min: 0 }), ...[2, 3, 4, 5, 6].map((i) => numF(`s${i}`, `Subject ${i}${i === 6 ? " (optional 6th)" : ""}`, ["91", "78", "88", "95", "72"][i - 2], { min: 0 })), numF("outOf", "Each subject is out of", "100", { min: 1 })],
+    compute: (v) => {
+      const out = num(v.outOf) || 100, eng = num(v.eng);
+      const subj = [2, 3, 4, 5, 6].map((i) => ((v[`s${i}`] ?? "").trim() === "" ? NaN : num(v[`s${i}`]))).filter(Number.isFinite);
+      if (!Number.isFinite(eng)) return null;
+      if (subj.length < 4) return { error: "Enter marks for at least five subjects (English + four)." };
+      if ([eng, ...subj].some((x) => x < 0 || x > out)) return { error: `Marks must be between 0 and ${out}.` };
+      const sorted = [...subj].sort((a, b) => b - a), sum = (a: number[]) => a.reduce((x, y) => x + y, 0);
+      const best5 = ((eng + sum(sorted.slice(0, 4))) / (5 * out)) * 100;
+      const anyBest5 = (sum([eng, ...subj].sort((a, b) => b - a).slice(0, 5)) / (5 * out)) * 100;
+      const all = (sum([eng, ...subj]) / ((subj.length + 1) * out)) * 100;
+      const best4 = ((eng + sum(sorted.slice(0, 3))) / (4 * out)) * 100;
+      return {
+        stats: [pctS("Best five (English + best 4)", best5, true), pctS("Best five of any subjects", anyBest5), pctS("All subjects", all), pctS("Best four (language + best 3)", best4), txt("Left out of the best five", subj.length > 4 ? String(sorted[4]) : "none")],
+        note: "CBSE does not declare an aggregate; each college or scholarship sets its rule. Many use English + best four; Delhi University uses one language + best three (best of four). Check the admission notice.",
+      };
+    },
+  },
+  "finance.lumpsum": {
+    money: true,
+    fields: [numF("p", "One-time investment", "100000", { min: 0 }), numF("r", "Expected return (per year)", "12", { suffix: "%", step: "any" }), numF("y", "Years", "10", { min: 1, max: 60 }), numF("inf", "Inflation (optional)", "6", { suffix: "%", step: "any", min: 0 })],
+    compute: (v) => {
+      const [p, r, y, inf] = [num(v.p), num(v.r), Math.round(num(v.y)), num(v.inf) || 0];
+      if (!(p > 0) || !(y > 0) || !Number.isFinite(r)) return null;
+      const fv = p * (1 + r / 100) ** y, real = fv / (1 + inf / 100) ** y;
+      const rows = Array.from({ length: y }, (_, i) => { const val = p * (1 + r / 100) ** (i + 1); return [i + 1, val - p, val]; });
+      return {
+        stats: [money(`Value after ${y} years`, fv, true), money("Gain", fv - p, false, "good"), money("Worth in today's money", real), nstat("Money multiplied by", +(fv / p).toFixed(2), false, "×")],
+        split: [{ label: "Invested", value: p }, { label: "Returns", value: fv - p }],
+        table: { caption: "Year by year", head: ["Year", "Gain so far", "Value"], rows, fmt: ["int", "money", "money"] },
+      };
+    },
+  },
+  "finance.xirr": {
+    money: true,
+    fields: [area("flows", "Cash flows: date, amount (money you put in is negative)", "2022-01-10, -50000\n2022-07-10, -25000\n2023-01-10, -25000\n2023-09-05, -10000"), dateF("vdate", "Valuation date (optional)", "today"), numF("value", "Current value (optional)", "140000", { min: 0, hint: "Added as a final positive flow on the valuation date." })],
+    compute: (v) => {
+      const flows = parseFlows(v.flows ?? "");
+      const vd = ymd(v.vdate) ?? todayU(), val = num(v.value);
+      if (vd && val > 0) flows.push({ date: vd, amount: val });
+      if (flows.length < 2) return null;
+      const r = xirr(flows);
+      if (r === null) return { error: "Need at least one negative (investment) and one positive (value or withdrawal) amount." };
+      const invested = -flows.filter((f) => f.amount < 0).reduce((s, f) => s + f.amount, 0), got = flows.filter((f) => f.amount > 0).reduce((s, f) => s + f.amount, 0);
+      return {
+        stats: [pctS("XIRR (annualised)", r * 100, true, r >= 0 ? "good" : "bad"), money("Total invested", invested), money("Total value / withdrawn", got), money("Gain", got - invested, false, got >= invested ? "good" : "bad"), pctS("Absolute return", invested ? ((got - invested) / invested) * 100 : 0)],
+        table: { caption: "Cash flows used", head: ["Date", "Amount"], rows: [...flows].sort((a, b) => a.date.getTime() - b.date.getTime()).map((f) => [fmtDate(f.date), f.amount]), fmt: ["text", "money"] },
+        note: "XIRR is the yearly rate that makes all dated cash flows balance — the right return figure for SIPs and irregular investments (Excel's XIRR gives the same). One flow per line; dates as YYYY-MM-DD or DD/MM/YYYY.",
+      };
+    },
+  },
+  "finance.capital-gains-tax": {
+    money: true,
+    fields: [
+      select("asset", "Asset", [["equity", "Listed shares / equity mutual funds"], ["debt", "Debt mutual funds (bought from 1 Apr 2023)"], ["gold", "Gold, gold ETF/fund, unlisted shares"], ["property", "Land or building"]]),
+      dateF("buy", "Bought on", "2023-03-15"), dateF("sell", "Sold on", "today"),
+      numF("cost", "Purchase cost", "300000", { min: 0 }), numF("sale", "Sale value", "520000", { min: 0 }),
+      numF("used", "LTCG exemption already used this year", "0", { min: 0, show: (v) => (v.asset ?? "equity") === "equity" }),
+      numF("slab", "Your income-tax slab rate", "30", { suffix: "%", min: 0, max: 42 }),
+    ],
+    compute: (v) => {
+      const b = ymd(v.buy), s = ymd(v.sell), cost = num(v.cost), sale = num(v.sale), slab = num(v.slab) || 0;
+      if (!b || !s || !(cost >= 0) || !(sale >= 0)) return null;
+      if (s < b) return { error: "The sale date is before the purchase date." };
+      const h = ageOn(b, s), heldMonths = h.y * 12 + h.m + (h.d > 0 ? 0.5 : 0);
+      const gain = sale - cost, a = v.asset ?? "equity", ltLimit = a === "equity" ? 12 : 24;
+      const long = a !== "debt" && heldMonths > ltLimit;
+      let taxable = Math.max(0, gain), rate: number, label: string;
+      if (a === "debt") { rate = slab; label = "Taxed at your slab rate (no long-term benefit)"; }
+      else if (long) { rate = 12.5; label = "Long-term capital gain (LTCG) at 12.5%"; if (a === "equity") taxable = Math.max(0, gain - Math.max(0, 125000 - (num(v.used) || 0))); }
+      else { rate = a === "equity" ? 20 : slab; label = a === "equity" ? "Short-term capital gain (STCG) at 20%" : "Short-term gain at your slab rate"; }
+      const tax = (taxable * rate) / 100, cess = tax * 0.04;
+      return {
+        stats: [money("Tax payable (with 4% cess)", tax + cess, true, gain > 0 ? "warn" : "good"), money("Capital gain", gain, false, gain >= 0 ? "good" : "bad"), txt("Type", gain <= 0 ? "Capital loss (can be set off or carried forward 8 years)" : label), txt("Holding period", `${h.y} y ${h.m} m ${h.d} d${a === "debt" ? "" : ` (long-term after ${ltLimit} months)`}`), money("Taxable gain", gain > 0 ? taxable : 0), money("Net in hand after tax", sale - tax - cess)],
+        note: "Rates for sales on or after 23 July 2024: equity LTCG 12.5% above ₹1.25 lakh a year, STCG 20%; other assets LTCG 12.5% without indexation (individuals selling land or buildings bought before 23 Jul 2024 may pick 20% with indexation instead). Surcharge, STT and pre-2018 grandfathering are not included. Not tax advice.",
+      };
+    },
+  },
+  "finance.scss": {
+    money: true,
+    fields: [numF("p", "Deposit", "1500000", { min: 1000, max: 3000000, hint: "₹1,000 to ₹30 lakh, in multiples of ₹1,000." }), numF("r", "Interest rate", "8.2", { suffix: "%", step: "any" }), dateF("start", "Deposit date", "today")],
+    compute: (v) => {
+      const [p, r] = [num(v.p), num(v.r)];
+      if (!(p > 0) || !(r > 0)) return null;
+      if (p > 3000000) return { error: "SCSS allows at most ₹30 lakh per person." };
+      const q = (p * r) / 400, st = ymd(v.start);
+      const rows = st ? Array.from({ length: 20 }, (_, i) => [i + 1, fmtDate(addMonthsU(st, (i + 1) * 3)), q]) : [];
+      return {
+        stats: [money("Interest every quarter", q, true), money("Per month (average)", q / 3), money("Per year", q * 4), money("Total interest in 5 years", q * 20, false, "good"), money("Deposit returned at maturity", p), txt("Maturity", st ? fmtDate(addMonthsU(st, 60)) : "after 5 years")],
+        table: rows.length ? { caption: "Interest payouts (approximate dates)", head: ["#", "Date", "Interest"], rows, fmt: ["int", "text", "money"] } : undefined,
+        note: "Senior Citizens' Savings Scheme: age 60+ (55+ for some retirees), 5-year term extendable by 3 years, interest paid quarterly and taxable; the deposit qualifies for 80C. The rate on your deposit date stays fixed for the term.",
+      };
+    },
+  },
+  "finance.post-office-mis": {
+    money: true,
+    fields: [seg("acc", "Account", [["single", "Single (max ₹9 lakh)"], ["joint", "Joint (max ₹15 lakh)"]]), numF("p", "Deposit", "900000", { min: 1000 }), numF("r", "Interest rate", "7.4", { suffix: "%", step: "any" })],
+    compute: (v) => {
+      const [p, r] = [num(v.p), num(v.r)], max = v.acc === "joint" ? 1500000 : 900000;
+      if (!(p > 0) || !(r > 0)) return null;
+      if (p > max) return { error: `The limit is ₹${max.toLocaleString("en-IN")} for a ${v.acc === "joint" ? "joint" : "single"} account.` };
+      const m = (p * r) / 1200;
+      return {
+        stats: [money("Monthly income", m, true), money("Per year", m * 12), money("Total interest in 5 years", m * 60, false, "good"), money("Deposit returned at maturity", p)],
+        note: "Post Office Monthly Income Scheme: 5-year term, interest paid every month (taxable, no 80C). Closing after 1 year costs 2% of the deposit, after 3 years 1%. The government sets the rate every quarter.",
+      };
+    },
+  },
+  "finance.kvp": {
+    money: true,
+    fields: [numF("p", "Investment", "100000", { min: 1000 }), numF("r", "Interest rate (compounded yearly)", "7.5", { suffix: "%", step: "any" }), dateF("start", "Investment date", "today")],
+    compute: (v) => {
+      const [p, r] = [num(v.p), num(v.r)];
+      if (!(p > 0) || !(r > 0)) return null;
+      const months = Math.ceil((12 * Math.log(2)) / Math.log(1 + r / 100) - 1e-6);
+      const st = ymd(v.start);
+      return {
+        stats: [money("Maturity amount", p * 2, true), txt("Doubles in", `${Math.floor(months / 12)} years ${months % 12} months (${months} months)`), txt("Maturity date", st ? fmtDate(addMonthsU(st, months)) : "—"), money("Interest earned", p, false, "good")],
+        note: "Kisan Vikas Patra doubles your money; the term depends on the rate when you invest (7.5% → 115 months). Interest is taxable and there is no 80C benefit. Encashment is allowed after 2½ years.",
+      };
+    },
+  },
+  "finance.gold-jewellery-price": {
+    money: true,
+    fields: [numF("w", "Weight", "10", { suffix: "g", step: "any", min: 0 }), select("k", "Purity", [["22", "22 karat (91.6%)"], ["24", "24 karat (99.9%)"], ["18", "18 karat (75%)"], ["14", "14 karat (58.5%)"]]), numF("rate", "Today's 24K rate per gram", "7800", { min: 0 }), numF("direct", "Or: jeweller's rate per gram for this purity", "", { min: 0, hint: "Fill this if the shop quotes a 22K rate; it overrides the 24K rate." }), seg("mtype", "Making charges", [["pct", "% of gold value"], ["gram", "₹ per gram"]]), numF("making", "Making charge", "12", { step: "any", min: 0 }), numF("stones", "Stones / other charges", "0", { min: 0 }), numF("gst", "GST", "3", { suffix: "%", step: "any", min: 0 })],
+    compute: (v) => {
+      const w = num(v.w), k = num(v.k), purity = k === 24 ? 0.999 : k === 22 ? 0.916 : k === 18 ? 0.75 : 0.585;
+      const direct = num(v.direct), perGram = direct > 0 ? direct : (num(v.rate) * purity) / 0.999;
+      if (!(w > 0) || !(perGram > 0)) return null;
+      const gold = w * perGram;
+      const making = v.mtype === "gram" ? w * (num(v.making) || 0) : (gold * (num(v.making) || 0)) / 100;
+      const stones = num(v.stones) || 0, sub = gold + making + stones, gst = (sub * (num(v.gst) || 0)) / 100;
+      return {
+        stats: [money("Final price", sub + gst, true), money("Gold value", gold), money("Making charges", making), money("GST", gst), money("Rate used per gram", perGram), money("Effective price per gram", (sub + gst) / w)],
+        split: [{ label: "Gold", value: gold }, { label: "Making", value: making }, { label: "Stones/other", value: stones }, { label: "GST", value: gst }],
+        note: "When you sell or exchange, you usually get only the gold value (often minus a small deduction), not the making charges or GST. Insist on a BIS hallmark (HUID) and a bill showing weight, purity, rate and making charges separately.",
+      };
+    },
+  },
+  "business.partnership-profit-share": {
+    money: true,
+    fields: [numF("profit", "Profit (or loss) to share", "240000", { step: "any" }), area("partners", "Partners: name, capital, months invested", "Asha, 200000, 12\nRavi, 150000, 12\nMeena, 100000, 8"), toggle("equalTime", "Ignore months (share by capital only)")],
+    compute: (v) => {
+      const profit = num(v.profit);
+      const ps = (v.partners ?? "").split(/\r?\n/).map((l) => l.split(/[,;\t]/).map((x) => x.trim())).filter((a) => a[0]).map((a) => ({ name: a[0], cap: num((a[1] ?? "").replace(/[₹\s]/g, "")), months: a[2] ? num(a[2]) : 12 }));
+      if (!Number.isFinite(profit) || !ps.length) return null;
+      if (ps.some((p) => !(p.cap > 0) || !(p.months > 0))) return { error: "Each line needs a name, a capital amount and (optionally) months." };
+      const eq = flag(v.equalTime), w = ps.map((p) => p.cap * (eq ? 1 : p.months)), tot = w.reduce((a, b) => a + b, 0);
+      const gcd = (a: number, b: number): number => (b === 0 ? a : gcd(b, a % b));
+      const ints = w.map((x) => Math.round(x)), d = ints.reduce((a, b) => gcd(a, b));
+      return {
+        stats: [txt("Ratio", ints.map((x) => x / d).join(" : "), true), ...ps.map((p, i) => money(p.name, (profit * w[i]) / tot))],
+        table: { caption: "Shares", head: ["Partner", "Capital", "Months", "Weight", "Share %", "Share"], rows: ps.map((p, i) => [p.name, p.cap, eq ? "—" : p.months, w[i], +((w[i] / tot) * 100).toFixed(2), (profit * w[i]) / tot]), fmt: ["text", "money", "text", "money", "percent", "money"] },
+        note: "Profit is shared in the ratio of capital × time (months), as in aptitude exams and when no partnership deed says otherwise. In a real firm the deed's ratio, partner salaries and interest on capital come first.",
+      };
+    },
+  },
+  "health.pregnancy-weight-gain": {
+    fields: [numF("pre", "Weight before pregnancy", "58", { suffix: "kg", step: "any", min: 25 }), numF("h", "Height", "160", { suffix: "cm", step: "any", min: 100 }), numF("week", "Week of pregnancy", "24", { min: 1, max: 42 }), numF("now", "Weight now (optional)", "64", { suffix: "kg", step: "any", min: 0 }), toggle("twins", "Expecting twins")],
+    compute: (v) => {
+      const [pre, h, wk, now] = [num(v.pre), num(v.h), Math.round(num(v.week)), num(v.now)];
+      if (!(pre > 0) || !(h > 0) || !(wk >= 1)) return null;
+      const bmi = pre / (h / 100) ** 2, g = pregnancyGain(bmi, flag(v.twins));
+      let lo = wk <= 13 ? (0.5 * wk) / 13 : 0.5 + (wk - 13) * g.weekly[0], hi = wk <= 13 ? (2 * wk) / 13 : 2 + (wk - 13) * g.weekly[1];
+      if (g.total) { lo = Math.min(lo, g.total[0]); hi = Math.min(hi, g.total[1]); }
+      const gained = now > 0 ? now - pre : NaN;
+      const within = Number.isFinite(gained) && gained >= lo && gained <= hi;
+      const status = !Number.isFinite(gained) ? "" : gained < lo ? "Below the suggested range" : gained > hi ? "Above the suggested range" : "Within the suggested range";
+      return {
+        stats: [txt("Suggested total gain", g.total ? `${g.total[0]}–${g.total[1]} kg` : "No guideline (ask your doctor)", true), txt("Pre-pregnancy BMI", `${bmi.toFixed(1)} (${g.band})`), txt(`Suggested gain by week ${wk}`, `${lo.toFixed(1)}–${hi.toFixed(1)} kg`), ...(Number.isFinite(gained) ? [nstat("You have gained", +gained.toFixed(1), false, "kg", within ? "good" : "warn"), txt("Status", status, false, within ? "good" : "warn")] : []), txt("Pace after week 13", `${g.weekly[0]}–${g.weekly[1]} kg per week`)],
+        note: "Guidelines from the US Institute of Medicine (2009), also used in India: about 0.5–2 kg in the first trimester, then a steady weekly gain. Every pregnancy is different; follow your doctor's advice.",
+      };
+    },
+  },
+  "health.child-height-predictor": {
+    fields: [seg("sex", "Child", [["boy", "Boy"], ["girl", "Girl"]]), numF("f", "Father's height", "172", { suffix: "cm", step: "any", min: 100, max: 230 }), numF("m", "Mother's height", "158", { suffix: "cm", step: "any", min: 100, max: 230 })],
+    compute: (v) => {
+      const [f, m] = [num(v.f), num(v.m)];
+      if (!(f > 0) || !(m > 0)) return null;
+      const t = (f + m + (v.sex === "girl" ? -13 : 13)) / 2;
+      const ft = (cm: number) => { const inch = Math.round(cm / 2.54); return `${Math.floor(inch / 12)}′ ${inch % 12}″`; };
+      return {
+        stats: [nstat("Predicted adult height", +t.toFixed(1), true, "cm"), txt("In feet", ft(t)), txt("Likely range (±8.5 cm)", `${Math.round(t - 8.5)}–${Math.round(t + 8.5)} cm (${ft(t - 8.5)} – ${ft(t + 8.5)})`)],
+        note: "Mid-parental height method: the parents' average height plus 6.5 cm for boys or minus 6.5 cm for girls. Most children end up within about 8.5 cm of it. Nutrition, sleep, activity and health also matter; a paediatrician can track growth on a chart.",
+      };
+    },
+  },
+  "health.steps-to-calories": {
+    fields: [numF("steps", "Steps", "10000", { min: 0 }), numF("h", "Height", "165", { suffix: "cm", min: 100 }), numF("w", "Weight", "65", { suffix: "kg", step: "any", min: 20 }), seg("sex", "Sex", [["f", "Female"], ["m", "Male"]]), select("pace", "Pace", [["slow", "Slow (3.2 km/h)"], ["moderate", "Normal (4.8 km/h)"], ["brisk", "Brisk (5.6 km/h)"], ["fast", "Very brisk (6.4 km/h)"], ["run", "Jogging (8 km/h)"]], "moderate")],
+    compute: (v) => {
+      const [steps, h, w] = [num(v.steps), num(v.h), num(v.w)];
+      if (!(steps > 0) || !(h > 0) || !(w > 0)) return null;
+      const P: Record<string, [number, number]> = { slow: [3.2, 2.8], moderate: [4.8, 3.5], brisk: [5.6, 4.3], fast: [6.4, 5], run: [8, 8.3] };
+      const [kmh, met] = P[v.pace ?? "moderate"] ?? P.moderate;
+      const stride = (h * (v.pace === "run" ? 0.65 : v.sex === "m" ? 0.415 : 0.413)) / 100;
+      const km = (steps * stride) / 1000, hours = km / kmh, kcal = met * w * hours;
+      const mins = Math.round(hours * 60);
+      return {
+        stats: [nstat("Distance", +km.toFixed(2), true, "km"), nstat("Calories burned (approx.)", Math.round(kcal), false, "kcal"), txt("Time", `${Math.floor(mins / 60)} h ${mins % 60} min`), nstat("Steps per km", Math.round(1000 / stride)), nstat("Stride length", Math.round(stride * 100), false, "cm")],
+        note: "Stride estimated from height (about 41% of height when walking, 65% when jogging); calories = MET × weight × time (ACSM compendium values). Fitness trackers measure your real stride and heart rate, so their numbers differ.",
+      };
+    },
+  },
+  "health.blood-pressure": {
+    fields: [numF("sys", "Systolic (top number)", "128", { suffix: "mmHg", min: 50, max: 300 }), numF("dia", "Diastolic (bottom number)", "84", { suffix: "mmHg", min: 30, max: 200 }), numF("pulse", "Pulse (optional)", "", { suffix: "bpm", min: 0 })],
+    compute: (v) => {
+      const [s, d, p] = [num(v.sys), num(v.dia), num(v.pulse)];
+      if (!(s > 0) || !(d > 0)) return null;
+      if (d >= s) return { error: "The diastolic (bottom) number should be lower than the systolic (top) number." };
+      const c = bpCategory(s, d);
+      return {
+        stats: [txt("Category", c.label, true, c.tone), txt("Reading", `${s}/${d} mmHg`), nstat("Pulse pressure", s - d, false, "mmHg", s - d > 60 ? "warn" : undefined), nstat("Mean arterial pressure", Math.round(d + (s - d) / 3), false, "mmHg"), ...(p > 0 ? [nstat("Pulse", p, false, "bpm", p < 50 || p > 100 ? "warn" : undefined)] : [])],
+        table: { caption: "Categories (ACC/AHA 2017)", head: ["Category", "Systolic", "", "Diastolic"], rows: [["Normal", "below 120", "and", "below 80"], ["Elevated", "120–129", "and", "below 80"], ["Stage 1 high", "130–139", "or", "80–89"], ["Stage 2 high", "140 or more", "or", "90 or more"], ["Crisis", "over 180", "and/or", "over 120"]] },
+        note: `${c.advice} One reading is not a diagnosis: measure seated after 5 minutes' rest, arm at heart level, on several days. Indian and European guidelines use 140/90 as the threshold for hypertension.`,
+      };
+    },
+  },
+  "health.baby-vaccination-schedule": {
+    fields: [dateF("dob", "Baby's date of birth", "today")],
+    compute: (v) => {
+      const dob = ymd(v.dob);
+      if (!dob) return null;
+      const t = todayU().getTime();
+      const items = UIP_SCHEDULE.map(([days, age, vac]) => ({ due: addDaysU(dob, days), age, vac }));
+      const rows = items.map(({ due, age, vac }) => { const diff = Math.round((due.getTime() - t) / 86400000); return [age, fmtDate(due), vac, diff < -28 ? "past (check the card)" : diff < 0 ? "due now / overdue" : diff === 0 ? "today" : `in ${diff} days`]; });
+      const next = items.find((x) => x.due.getTime() >= t - 28 * 86400000);
+      return {
+        stats: next ? [txt("Next due", `${next.age}: ${fmtDate(next.due)}`, true), txt("Vaccines", next.vac)] : [txt("Next due", "Schedule complete", true, "good")],
+        table: { caption: "Vaccination dates (India's Universal Immunization Programme)", head: ["Age", "Due date", "Vaccines", "Status"], rows },
+        note: "Based on the national schedule (UIP); dates are the earliest due dates. Private paediatricians often add IAP-recommended vaccines (influenza, typhoid, hepatitis A, varicella, MMR). Keep the vaccination card and confirm dates with your doctor or ASHA/ANM worker.",
+      };
+    },
+  },
+  "health.quit-smoking-savings": {
+    money: true,
+    fields: [numF("perDay", "Cigarettes per day", "10", { min: 0, step: "any" }), numF("price", "Price per cigarette", "18", { min: 0, step: "any" }), dateF("quit", "Quit date (optional)", ""), numF("r", "If you invest the savings at", "10", { suffix: "% a year", step: "any", min: 0 })],
+    compute: (v) => {
+      const [n, price, r] = [num(v.perDay), num(v.price), num(v.r) || 0];
+      if (!(n > 0) || !(price > 0)) return null;
+      const day = n * price, month = (day * 365) / 12, i = (1 + r / 100) ** (1 / 12) - 1;
+      const fv = (m: number) => (i === 0 ? month * m : month * (((1 + i) ** m - 1) / i));
+      const q = ymd(v.quit), days = q ? Math.max(0, Math.floor((todayU().getTime() - q.getTime()) / 86400000)) : 0;
+      return {
+        stats: [money("Saved per year", day * 365, true, "good"), money("Per month", month), money("In 10 years, invested", fv(120), false, "good"), money("In 20 years, invested", fv(240)), ...(q ? [nstat("Days smoke-free", days, false, "days", "good"), money("Saved so far", day * days, false, "good"), nstat("Cigarettes not smoked", Math.round(n * days))] : [])],
+        note: "Health gains start fast: within a day carbon monoxide in the blood falls; after a year the extra risk of heart disease is about half. Free help in India: the national quitline 1800-11-2356.",
+      };
+    },
+  },
+  "calculators.time-and-work": {
+    fields: [area("times", "Time each takes alone (one per line; minus for a pipe that empties)", "12\n15\n-20"), seg("unit", "Unit", [["days", "days"], ["hours", "hours"]]), numF("after", "Work done after (optional)", "4", { min: 0, step: "any" })],
+    compute: (v) => {
+      const ts = (v.times ?? "").split(/[\n,]/).map((x) => x.trim()).filter(Boolean).map(num).filter((x) => Number.isFinite(x) && x !== 0);
+      if (!ts.length) return null;
+      const u = v.unit === "hours" ? "hours" : "days", one = u.slice(0, -1);
+      const t = combinedTime(ts), rate = ts.reduce((s, x) => s + 1 / x, 0), after = num(v.after);
+      const fr = (x: number) => { for (let d = 1; d <= 5000; d++) { const n = x * d; if (Math.abs(n - Math.round(n)) < 1e-9) return `${Math.round(n)}/${d}`; } return x.toFixed(4); };
+      return {
+        stats: [t === null ? txt("Together", "Never finishes (emptying is faster)", true, "bad") : nstat("Together, it takes", +t.toFixed(3), true, u), txt(`Work per ${one} together`, fr(rate)), ...(after > 0 ? [pctS(`Done after ${after} ${u}`, Math.min(100, Math.max(0, rate * after * 100)))] : [])],
+        table: { caption: "Each one's part", head: ["Worker / pipe", `Alone (${u})`, `Work per ${one}`, "Share of the work"], rows: ts.map((x, i) => [x < 0 ? `#${i + 1} (empties)` : `#${i + 1}`, Math.abs(x), fr(1 / Math.abs(x)), t === null || x < 0 ? "—" : `${((1 / x / ts.filter((y) => y > 0).reduce((s, y) => s + 1 / y, 0)) * 100).toFixed(1)}%`]) },
+        note: "Add the rates (1 ÷ time): together time = 1 ÷ (1/a + 1/b + …), and an emptying pipe subtracts its rate. Works for time-and-work and pipes-and-cisterns questions in SSC, bank and CAT exams.",
+      };
+    },
+  },
+  "finance.rent-vs-buy": {
+    money: true,
+    fields: [numF("price", "Home price", "8000000", { min: 0 }), numF("down", "Down payment", "20", { suffix: "%", min: 0, max: 100 }), numF("rate", "Home loan rate", "8.5", { suffix: "%", step: "any" }), numF("tenure", "Loan tenure", "20", { suffix: "years", min: 1, max: 40 }), numF("buyCost", "Stamp duty, registration etc.", "7", { suffix: "% of price", step: "any", min: 0 }), numF("maint", "Maintenance & property tax", "0.5", { suffix: "% of value/yr", step: "any", min: 0 }), numF("rent", "Rent for a similar home", "25000", { suffix: "/month", min: 0 }), numF("rentUp", "Rent increase", "5", { suffix: "%/yr", step: "any" }), numF("app", "Home price growth", "5", { suffix: "%/yr", step: "any" }), numF("inv", "Return on invested savings", "10", { suffix: "%/yr", step: "any" }), numF("years", "Compare over", "15", { suffix: "years", min: 1, max: 40 })],
+    compute: (v) => {
+      const o = { price: num(v.price), downPct: num(v.down), rate: num(v.rate), tenure: num(v.tenure), rent: num(v.rent), rentUp: num(v.rentUp) || 0, appreciation: num(v.app) || 0, invest: num(v.inv) || 0, maintPct: num(v.maint) || 0, years: Math.round(num(v.years)), buyCostPct: num(v.buyCost) || 0 };
+      if (!(o.price > 0) || !(o.rent >= 0) || !(o.years > 0) || !(o.tenure > 0) || !Number.isFinite(o.rate) || !(o.downPct >= 0)) return null;
+      const r = rentVsBuy(o), buyBetter = r.buyWealth > r.rentWealth;
+      return {
+        stats: [txt(`Better after ${o.years} years`, buyBetter ? "Buying" : "Renting and investing", true, "good"), money("Wealth if you buy", r.buyWealth), money("Wealth if you rent", r.rentWealth), money("Difference", Math.abs(r.buyWealth - r.rentWealth)), money("Home loan EMI", r.emi), money("Home value then", r.homeValue), money("Loan still due", r.balance), money("Rent paid over the period", r.rentPaid)],
+        note: "Buying = home value minus the loan left, plus savings invested in months when rent would cost more than owning. Renting = the down payment and buying costs invested, plus the monthly difference whenever owning costs more than rent. Tax benefits (24b, 80C, HRA) and moving costs are not included.",
+      };
+    },
+  },
+  "finance.ev-vs-petrol": {
+    money: true,
+    fields: [numF("km", "Distance per month", "1200", { suffix: "km", min: 0 }), numF("petrol", "Petrol price", "104", { suffix: "/litre", step: "any" }), numF("mileage", "Petrol vehicle mileage", "15", { suffix: "km/l", step: "any", min: 1 }), numF("kwh", "Electricity cost", "8", { suffix: "/kWh", step: "any", hint: "Home ~₹6–10; public fast charging ~₹18–25." }), numF("eff", "EV efficiency", "7", { suffix: "km/kWh", step: "any", min: 1, hint: "Cars ~6–8, scooters ~25–35." }), numF("premium", "Extra price of the EV", "300000", { min: 0 }), numF("mp", "Petrol servicing per year", "12000", { min: 0 }), numF("me", "EV servicing per year", "5000", { min: 0 })],
+    compute: (v) => {
+      const [km, pp, mil, kwh, eff, prem, mp, me] = [num(v.km), num(v.petrol), num(v.mileage), num(v.kwh), num(v.eff), num(v.premium) || 0, num(v.mp) || 0, num(v.me) || 0];
+      if (!(km > 0) || !(pp > 0) || !(mil > 0) || !(kwh >= 0) || !(eff > 0)) return null;
+      const pY = (km * 12 * pp) / mil + mp, eY = (km * 12 * kwh) / eff + me, save = pY - eY;
+      const be = save > 0 ? prem / save : Infinity;
+      return {
+        stats: [money("Saved per year with the EV", save, true, save > 0 ? "good" : "bad"), txt("Extra price recovered in", Number.isFinite(be) ? `${Math.floor(be)} y ${Math.round((be % 1) * 12)} m` : "Never at these numbers"), money("Petrol: running cost per year", pY), money("EV: running cost per year", eY), money("Petrol cost per km", pp / mil), money("EV cost per km", kwh / eff), money("Net saving over 8 years", save * 8 - prem)],
+        split: [{ label: "EV running cost/yr", value: eY }, { label: "Saved vs petrol", value: Math.max(0, save) }],
+        note: "Battery replacement, insurance, resale value and road-tax differences are not included; many states waive road tax and registration fees on EVs.",
+      };
+    },
+  },
+};

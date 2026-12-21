@@ -1,6 +1,6 @@
 # DailyUse tools
 
-**607 tools** in 24 categories. Every tool runs in the browser; nothing is uploaded.
+**641 tools** in 24 categories. Every tool runs in the browser; nothing is uploaded.
 Each tool lives at `/<slug>` and each category at `/<category-slug>`.
 
 _Generated from the registry by `tests/unit/tools-md.test.ts`; don't edit by hand._
@@ -10,15 +10,15 @@ _Generated from the registry by `tests/unit/tools-md.test.ts`; don't edit by han
 | Category | Tools | Page |
 | --- | ---: | --- |
 | [PDF](#pdf) | 36 | `/pdf` |
-| [Image](#image) | 35 | `/image` |
+| [Image](#image) | 44 | `/image` |
 | [Documents](#documents) | 17 | `/document` |
 | [Data & Spreadsheets](#data-spreadsheets) | 12 | `/data` |
-| [Text & Writing](#text-writing) | 41 | `/text` |
+| [Text & Writing](#text-writing) | 43 | `/text` |
 | [Developer](#developer) | 46 | `/developer` |
 | [Security & Privacy](#security-privacy) | 11 | `/security` |
-| [Calculators](#calculators) | 144 | `/calculators` |
-| [Finance & Money](#finance-money) | 39 | `/finance` |
-| [Health & Fitness](#health-fitness) | 31 | `/health` |
+| [Calculators](#calculators) | 145 | `/calculators` |
+| [Finance & Money](#finance-money) | 48 | `/finance` |
+| [Health & Fitness](#health-fitness) | 37 | `/health` |
 | [Date & Time](#date-time) | 16 | `/date-time` |
 | [Unit Converters](#unit-converters) | 25 | `/converters` |
 | [QR & Barcode](#qr-barcode) | 6 | `/qr-barcode` |
@@ -26,10 +26,10 @@ _Generated from the registry by `tests/unit/tools-md.test.ts`; don't edit by han
 | [Audio](#audio) | 14 | `/audio` |
 | [Video](#video) | 11 | `/video` |
 | [Productivity](#productivity) | 7 | `/productivity` |
-| [Education & Learning](#education-learning) | 19 | `/education` |
-| [Business & Career](#business-career) | 25 | `/business` |
+| [Education & Learning](#education-learning) | 24 | `/education` |
+| [Business & Career](#business-career) | 26 | `/business` |
 | [Web, SEO & Social](#web-seo-social) | 12 | `/web-seo` |
-| [Language & Unicode](#language-unicode) | 6 | `/language` |
+| [Language & Unicode](#language-unicode) | 7 | `/language` |
 | [Random & Fun](#random-fun) | 13 | `/fun` |
 | [Files & Archives](#files-archives) | 15 | `/files` |
 | [AI & Prompts](#ai-prompts) | 8 | `/ai-tools` |
@@ -101,7 +101,7 @@ Merge, split, compress, convert and secure PDFs on your device. (36 tools)
 
 ## Image
 
-Compress, resize, convert and edit photos without uploading them. (35 tools)
+Compress, resize, convert and edit photos without uploading them. (44 tools)
 
 ### Optimise
 
@@ -139,20 +139,29 @@ Compress, resize, convert and edit photos without uploading them. (35 tools)
 | Tool | Slug | What it does |
 | --- | --- | --- |
 | Add Border to Image | `add-border-to-image` | Add a coloured border or frame around photos, sized as a share of the image width. |
+| Add Film Grain to Photo | `add-film-grain` | Add analogue film grain (noise) to photos, optionally in black and white, for a vintage look. |
 | Add Text or Watermark to Image | `add-text-to-image` | Add a copyright line or watermark text to photos, in a corner, centred or tiled, in bulk. |
+| Add Vignette to Photo | `add-vignette-to-photo` | Darken or lighten the corners of photos to draw attention to the centre, with adjustable strength and reach. |
 | Black & White Photo | `black-and-white-image` | Turn photos black and white or sepia, in bulk. |
 | Blur Image | `blur-image` | Blur whole photos smoothly, for backgrounds, wallpapers and soft effects. |
 | Brightness, Contrast & Saturation | `adjust-image-brightness-contrast` | Brighten dark photos and adjust contrast and colour saturation, in bulk. |
 | Circle Crop (Profile Picture) | `circle-crop-image` | Crop photos into a circle with a transparent background, ready for profile pictures. |
 | Combine Images | `combine-images` | Join two or more images side by side or top to bottom into one picture. |
+| Duotone Photo Effect | `duotone-photo-effect` | Give photos a two-colour duotone look (shadows in one colour, highlights in another) with presets or your own colours. |
+| Emboss Image Effect | `emboss-image` | Turn a picture into a grey embossed relief, like stamped metal or paper. |
 | Fill Transparent Background | `fill-transparent-background` | Replace transparent areas of PNG images with white or any colour, and save as JPG, PNG or WebP. |
+| Halftone Effect (Comic Dots) | `halftone-image` | Redraw a picture as halftone dots, bigger where it's darker, in black, its own colours or a colour you pick. |
 | Image Colour Palette Extractor | `image-color-palette` | Pull the main colours from a photo as HEX, RGB and CSS variables, with a swatch image. |
 | Image Info & Dimensions | `image-info` | See an image's real format, pixel size, megapixels, aspect ratio, transparency and print size. |
+| Image to ASCII Art | `image-to-ascii-art` | Convert a picture into ASCII text art of any width, with standard, detailed or block characters. |
 | Invert Image Colours | `invert-image-colors` | Invert the colours of images to make negatives or high-contrast versions. |
 | Meme Generator | `meme-generator` | Add classic bold top and bottom captions to any picture to make a meme. |
 | Photo Collage Maker | `photo-collage-maker` | Arrange photos into a neat grid collage with your choice of columns, tile shape, gaps and background. |
+| Photo to Pencil Sketch | `photo-to-pencil-sketch` | Turn a photo into a pencil sketch drawing, with adjustable line softness and darkness. Works offline. |
 | Pixelate Image | `pixelate-image` | Turn photos into chunky pixel blocks for a retro look or to hide detail. |
+| Posterize Image (Pop-Art Effect) | `posterize-image` | Reduce a photo to a few flat colour levels for a bold poster or pop-art look. |
 | Remove EXIF Data | `remove-exif-data` | Strip GPS location, camera details and other metadata from photos before sharing. |
+| Remove White or Plain Background | `remove-white-background` | Make a white, green-screen or other plain background transparent — for logos, signatures and product photos. |
 | Rotate & Flip Image | `rotate-image` | Rotate images by 90° steps or mirror them horizontally or vertically. |
 | Round Image Corners | `round-image-corners` | Give images rounded corners with transparent edges, for app icons, cards and slides. |
 | Sharpen Image | `sharpen-image` | Sharpen slightly soft or blurry photos with an adjustable unsharp mask. |
@@ -227,7 +236,7 @@ CSV, Excel and JSON tables: convert, clean, merge and chart. (12 tools)
 
 ## Text & Writing
 
-Count, clean, compare and change the case of text. (41 tools)
+Count, clean, compare and change the case of text. (43 tools)
 
 ### Analyse
 
@@ -284,7 +293,9 @@ Count, clean, compare and change the case of text. (41 tools)
 
 | Tool | Slug | What it does |
 | --- | --- | --- |
+| Add Prefix & Suffix to Each Line | `add-prefix-suffix-to-lines` | Add text before and after every line, with an optional running number {n} — for bullets, numbering, quotes or code. |
 | Duplicate Word Finder (“the the”) | `duplicate-word-finder` | Catch accidental doubled words like “the the” or “and and”, with line numbers, and fix them in one click. |
+| List to Comma-Separated (and Back) | `list-to-comma-separated` | Turn a column of lines into a comma list, quoted values, SQL IN (…) or a JSON array — or split a list back into lines. |
 | Repeated Phrase Finder | `repeated-phrase-finder` | Find phrases of 2–8 words you repeat in an essay, article or script, sorted by how often they appear. |
 | Smart Quotes ⇄ Straight Quotes Converter | `smart-quotes-converter` | Turn straight quotes into curly “typographic” ones with apostrophes, dashes and ellipses, or back to plain. |
 | Strip HTML Tags (HTML to Plain Text) | `strip-html-tags` | Remove HTML tags, scripts and styles, decode entities like &amp;, and keep paragraphs and bullets as plain text. |
@@ -407,7 +418,7 @@ Passwords, hashes, encryption and metadata removal. (11 tools)
 
 ## Calculators
 
-Everyday, maths and business calculators with clear workings. (144 tools)
+Everyday, maths and business calculators with clear workings. (145 tools)
 
 ### Everyday
 
@@ -602,10 +613,11 @@ Everyday, maths and business calculators with clear workings. (144 tools)
 | Tool | Slug | What it does |
 | --- | --- | --- |
 | Golden Ratio Calculator | `golden-ratio-calculator` | Split any length by the golden ratio (1.618) and get a golden scale for layouts, fonts and logos. |
+| Time and Work / Pipes and Cisterns Calculator | `time-and-work-calculator` | How long workers or pipes take together (emptying pipes count as minus), each one's share and work done in a given time. |
 
 ## Finance & Money
 
-Loans, EMI, savings, tax and salary calculators. (39 tools)
+Loans, EMI, savings, tax and salary calculators. (48 tools)
 
 ### Loans
 
@@ -669,22 +681,34 @@ Loans, EMI, savings, tax and salary calculators. (39 tools)
 
 | Tool | Slug | What it does |
 | --- | --- | --- |
+| Capital Gains Tax Calculator (India) | `capital-gains-tax-calculator` | LTCG or STCG tax on shares, mutual funds, gold or property with the July 2024 rates, the ₹1.25 lakh exemption and cess. |
+| EV vs Petrol Cost Calculator | `ev-vs-petrol-calculator` | Running cost of an electric vs petrol car or scooter per km and per year, and how fast the EV's higher price pays back. |
+| Gold Jewellery Price Calculator | `gold-jewellery-price-calculator` | Price of gold jewellery from weight, karat and today's rate, with making charges (% or per gram), stones and 3% GST. |
+| Kisan Vikas Patra (KVP) Calculator | `kisan-vikas-patra-calculator` | When your Kisan Vikas Patra doubles: the maturity amount, term in months and maturity date at the current rate. |
+| Lumpsum Investment Calculator | `lumpsum-calculator` | Future value of a one-time mutual fund or FD investment, the gain, and what it's worth in today's money after inflation. |
 | Mortgage Calculator (Taxes & Extra Payments) | `mortgage-calculator` | Monthly mortgage payment with property tax, insurance and maintenance, plus how much extra payments save. |
+| Post Office Monthly Income Scheme Calculator | `post-office-monthly-income-scheme-calculator` | Monthly income and total interest from a Post Office MIS deposit (single or joint account) over its 5-year term. |
+| Rent vs Buy a Home Calculator | `rent-vs-buy-calculator` | Rent or buy? Compare your wealth after N years with EMI, down payment, rent rise, home price growth and returns. |
+| Senior Citizen Savings Scheme (SCSS) Calculator | `scss-calculator` | Quarterly interest, yearly income and maturity for a Senior Citizens' Savings Scheme deposit, with payout dates. |
+| XIRR Calculator (SIP & Irregular Investments) | `xirr-calculator` | Real annual return (XIRR) of dated investments and withdrawals like SIPs, top-ups and redemptions, as in Excel. |
 
 ## Health & Fitness
 
-BMI, calories, sleep and fitness calculators. (31 tools)
+BMI, calories, sleep and fitness calculators. (37 tools)
 
 | Tool | Slug | What it does |
 | --- | --- | --- |
 | Anion Gap Calculator | `anion-gap-calculator` | Serum anion gap with optional potassium and the albumin-corrected gap. |
 | APGAR Score Calculator | `apgar-score-calculator` | Newborn APGAR score from appearance, pulse, grimace, activity and respiration. |
+| Baby Vaccination Schedule (India) | `baby-vaccination-schedule` | Your baby's vaccination due dates on India's national immunisation schedule (UIP) from the birth date, and what's next. |
+| Blood Pressure Checker (BP Chart) | `blood-pressure-chart` | See what your BP reading means (normal, elevated, stage 1 or 2, crisis), with pulse pressure and mean arterial pressure. |
 | BMI Calculator | `bmi-calculator` | Body mass index in kg/cm or lb/ft, with WHO or South Asian cut-offs and your healthy weight range. |
 | Body Fat Calculator | `body-fat-calculator` | Estimate body fat percentage from a tape measure using the US Navy method. |
 | Body Surface Area (BSA) Calculator | `body-surface-area-calculator` | Body surface area by the Mosteller, Du Bois and Haycock formulas from height and weight. |
 | Calorie Calculator (BMR & TDEE) | `calorie-calculator` | Daily calories to maintain, lose or gain weight, from your BMR and activity level. |
 | Calories Burned Calculator | `calories-burned-calculator` | Calories burned walking, running, cycling, swimming, yoga, cricket and more, from MET values. |
 | CHA₂DS₂-VASc Score Calculator | `cha2ds2-vasc-calculator` | Stroke risk score for atrial fibrillation from age, sex and medical history, point by point. |
+| Child Height Predictor | `child-height-predictor` | Estimate your child's adult height from both parents' heights (mid-parental method), in cm and feet, with a range. |
 | Corrected Calcium Calculator | `corrected-calcium-calculator` | Total calcium corrected for low albumin (Payne formula), in mg/dL and mmol/L. |
 | Corrected Sodium for Glucose | `corrected-sodium-calculator` | Sodium corrected for high blood glucose with the Katz (1.6) and Hillier (2.4) factors. |
 | Creatinine Clearance (Cockcroft–Gault) | `creatinine-clearance-calculator` | Creatinine clearance by Cockcroft–Gault using actual or ideal body weight. |
@@ -703,9 +727,12 @@ BMI, calories, sleep and fitness calculators. (31 tools)
 | Ovulation Calculator | `ovulation-calculator` | Your likely ovulation day, fertile window and next period for the next three cycles. |
 | Period Tracker (Private, No Sign-Up) | `period-tracker` | Log periods and symptoms; see your average cycle, next period, fertile window and a calendar. Stays on your device. |
 | Pregnancy Due Date Calculator | `pregnancy-due-date-calculator` | Estimated due date, current week of pregnancy and trimester from your last period. |
+| Pregnancy Weight Gain Calculator | `pregnancy-weight-gain-calculator` | Healthy weight gain for your week of pregnancy from your pre-pregnancy BMI (IOM guidelines), for one baby or twins. |
 | QTc Calculator | `qtc-calculator` | Corrected QT interval by the Bazett, Fridericia, Framingham and Hodges formulas. |
+| Quit Smoking Savings Calculator | `quit-smoking-calculator` | How much money you save by quitting smoking per month and year, invested over 10–20 years, and since your quit date. |
 | Running Pace Calculator | `pace-calculator` | Pace per km and mile and speed from distance and time, with predicted 5K, 10K, half and full marathon times. |
 | Sleep Cycle Calculator | `sleep-calculator` | The best times to go to bed or wake up so you wake between 90-minute sleep cycles. |
+| Steps to Km & Calories Calculator | `steps-to-calories-calculator` | Turn your step count into distance, time and calories burned from your height, weight and walking pace. |
 | Waist-to-Hip Ratio Calculator | `waist-to-hip-ratio-calculator` | Your waist-to-hip ratio and what it means for heart and diabetes risk under the WHO cut-offs. |
 | Water Intake Calculator | `water-intake-calculator` | How much water to drink a day for your weight, exercise and climate, in litres and glasses. |
 
@@ -893,16 +920,20 @@ Notes, lists, planners and focus timers. (7 tools)
 
 ## Education & Learning
 
-Maths practice, flashcards, grades and citations. (19 tools)
+Maths practice, flashcards, grades and citations. (24 tools)
 
 | Tool | Slug | What it does |
 | --- | --- | --- |
 | Attendance Calculator | `attendance-calculator` | Your attendance percentage, classes needed to reach 75%, or classes you can still miss. |
 | BibTeX to APA / MLA Reference List | `bibtex-to-apa` | Turn BibTeX entries from Google Scholar, Zotero or a .bib file into a formatted reference list. |
+| CA Foundation & Inter Result Calculator | `ca-result-calculator` | Check pass, group result, shortfall and exemptions for CA Foundation and Intermediate from your marks (40% / 50% rule). |
+| CBSE Best of Five Percentage Calculator | `cbse-best-of-five-calculator` | Class 10 or 12 percentage from your best five subjects (English + best four), plus best four and all subjects. |
 | CGPA to Percentage Converter | `cgpa-to-percentage` | Convert CGPA to percentage and back, with the CBSE 9.5 rule or your university's multiplier. |
 | Citation Generator (APA, MLA, Chicago, Harvard) | `citation-generator` | References for articles, books, chapters and web pages in APA 7, MLA 9, Chicago, Harvard, IEEE and BibTeX. |
+| Exam Score Calculator (Negative Marking) | `negative-marking-calculator` | Score with negative marking for JEE, NEET, CUET, CAT, UPSC, SSC, bank exams or a custom scheme, plus when guessing pays. |
 | Exam Study Planner (Day-by-Day Timetable) | `study-planner` | Give your exam date and subjects to get a day-by-day study timetable with rest days, revision and mock tests. |
 | Flashcard Maker & Study Mode | `flashcard-maker` | Paste questions and answers, then study with flip cards, ‘knew it / again’ and shuffle. Deck saved locally. |
+| GATE Score Calculator | `gate-score-calculator` | Turn GATE marks into the GATE score (out of 1000) with the official formula, and check qualifying marks by category. |
 | German Grade Converter (Bavarian formula) | `german-grade-calculator` | Convert a grade from any scale to the German 1.0–5.0 system using the modified Bavarian formula. |
 | GPA Calculator (4.0 scale) | `gpa-calculator` | Term and cumulative GPA on the US 4.0 scale from letter grades and credit hours. |
 | Grouped Data Mean, Median & Mode | `grouped-data-mean-median-mode` | Mean, median, mode and standard deviation of a frequency table with class intervals, with the full working. |
@@ -914,12 +945,13 @@ Maths practice, flashcards, grades and citations. (19 tools)
 | Spaced Repetition Revision Scheduler | `spaced-repetition-revision-scheduler` | Plan revision of each topic at growing gaps (1, 3, 7, 14, 30 days) and add the reminders to your calendar. |
 | Typing Speed Test (WPM) | `typing-speed-test` | Test your typing speed in words per minute and accuracy with easy, medium and hard passages. |
 | UK Degree Classification Calculator | `uk-degree-classification-calculator` | Your weighted average and degree class (First, 2:1, 2:2, Third), and what you need in the final year for the next class. |
+| UPSC Age Limit & Attempts Calculator | `upsc-age-limit-calculator` | Check UPSC CSE age eligibility on 1 August, attempts left and your last exam year for General, EWS, OBC, SC/ST or PwBD. |
 | UPSC Answer Writing Practice (Timer) | `upsc-answer-writing-practice` | Write mains answers against the clock with a live 150/250-word limit, directive-word hints, key-term checks and history. |
 | Weighted Grade Calculator | `grade-calculator` | Your current weighted grade and the score you need on the final exam to reach your target. |
 
 ## Business & Career
 
-Invoices, quotes, resumes and signatures. (25 tools)
+Invoices, quotes, resumes and signatures. (26 tools)
 
 | Tool | Slug | What it does |
 | --- | --- | --- |
@@ -939,6 +971,7 @@ Invoices, quotes, resumes and signatures. (25 tools)
 | Markup & Selling Price Calculator | `markup-calculator` | Selling price from cost with a markup or target margin, plus price with GST/VAT and the difference between the two. |
 | Meeting Cost Calculator | `meeting-cost-calculator` | What a meeting really costs in salary time, per minute and per year if it repeats. |
 | Net Promoter Score (NPS) Calculator | `net-promoter-score-calculator` | Calculate your Net Promoter Score from promoters, passives and detractors, with the breakdown. |
+| Partnership Profit Sharing Calculator | `partnership-profit-sharing-calculator` | Split profit or loss between partners by capital × months, with the simplest ratio — for business and aptitude exams. |
 | Payment Receipt Maker | `receipt-generator` | Make a payment or rent receipt with the amount received in words, payment mode, balance left and a signature line. |
 | Profit Margin Calculator | `profit-margin-calculator` | Profit, margin and markup from cost and selling price, or the price needed for a target margin. |
 | Proforma Invoice Generator | `proforma-invoice-generator` | Send a proforma invoice for advance payment, customs or approval, with the same totals and tax as a real invoice. |
@@ -970,11 +1003,12 @@ Meta tags, robots.txt, sitemaps and social sizes. (12 tools)
 
 ## Language & Unicode
 
-Unicode, scripts, Morse, Braille and numerals. (6 tools)
+Unicode, scripts, Morse, Braille and numerals. (7 tools)
 
 | Tool | Slug | What it does |
 | --- | --- | --- |
 | Braille Translator | `braille-translator` | Turn English text into Grade 1 Braille using Unicode Braille characters, with capital and number signs. |
+| Hindi & Indian Digits Converter (०१२ ↔ 012) | `hindi-numbers-converter` | Convert digits between 0–9 and Hindi, Bengali, Gujarati, Punjabi, Tamil, Telugu, Kannada, Malayalam, Odia or Urdu. |
 | Hindi to English Letters (Transliteration) | `hindi-to-english-transliteration` | Write Hindi, Marathi, Nepali or Sanskrit Devanagari text in Roman letters, easy or scholarly spelling. |
 | NATO Phonetic Alphabet | `nato-phonetic-alphabet` | Spell out names, codes and booking references with the NATO alphabet (Alfa, Bravo, Charlie…), or read them back. |
 | Number to Words | `number-to-words` | Write numbers in words in the Indian (lakh, crore) or international system, or as a cheque amount in rupees or dollars. |

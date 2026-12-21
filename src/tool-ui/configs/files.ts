@@ -1,7 +1,7 @@
 import type { FileToolConfig } from "../templates/file-types";
 import { FILE_CONFIGS_PDF } from "./files-pdf";
 import { FILE_CONFIGS_PDFJS } from "./files-pdfjs";
-import { FILE_CONFIGS_IMAGE } from "./files-image";
+import { FILE_CONFIGS_IMAGE, FILE_CONFIGS_IMAGE_FX } from "./files-image";
 import { FILE_CONFIGS_DOCUMENT } from "./files-document";
 import { FILE_CONFIGS_FILES } from "./files-files";
 import { FILE_CONFIGS_MEDIA } from "./files-media";
@@ -12,6 +12,7 @@ export const FILE_CONFIGS: Record<string, FileToolConfig> = {
   ...FILE_CONFIGS_PDF,
   ...FILE_CONFIGS_PDFJS,
   ...FILE_CONFIGS_IMAGE,
+  ...FILE_CONFIGS_IMAGE_FX,
   ...FILE_CONFIGS_DOCUMENT,
   ...FILE_CONFIGS_FILES,
   ...FILE_CONFIGS_MEDIA,

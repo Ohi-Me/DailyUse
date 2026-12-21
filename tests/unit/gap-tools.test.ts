@@ -3,7 +3,9 @@ import {
   branchName, buildQuery, cidrRange, compressIpv6, conventionalCommit, doubledWords, expandIpv6, parseGithubUrl, parseQuery, parseSubjects,
   passphrase, rangeToCidrs, redact, repeatedPhrases, requestSnippets, revisionDates, revisionIcs, smartQuotes, stripHtml, studyPlan, visualizeWhitespace,
 } from "@/engines/text/gaps";
-import { amortise, commission, payment } from "@/tool-ui/configs/gap-calcs";
+import { asciiArt, borderColor, chromaKey, duotone, posterize, vignette } from "@/engines/image/pixels";
+import { convertDigits, listConvert } from "@/tool-ui/configs/text-10";
+import { ageOn, amortise, bpCategory, combinedTime, commission, examScore, gateScore, parseFlows, payment, pregnancyGain, rentVsBuy, upscWindow, xirr } from "@/tool-ui/configs/gap-calcs";
 
 describe("query strings and requests", () => {
   it("parses and rebuilds", () => {
@@ -113,5 +115,84 @@ describe("money calculators", () => {
   it("computes tiered commission", () => {
     expect(commission(750000, "0-200000: 3\n200000-500000: 5\n500000+: 8", true).total).toBe(6000 + 15000 + 20000);
     expect(commission(750000, "0-200000: 3\n500000+: 8", false).total).toBe(60000);
+  });
+});
+
+describe("batch N3 calculators", () => {
+  it("scores negative marking and the guess break-even", () => {
+    const r = examScore(52, 14, 4, 1);
+    expect(r.score).toBe(194);
+    expect(r.breakEven).toBeCloseTo(0.2);
+    expect(examScore(60, 30, 2, 2 / 3).score).toBeCloseTo(100);
+  });
+  it("finds the UPSC age window on 1 August", () => {
+    const d = (s: string) => new Date(`${s}T00:00:00Z`);
+    expect(upscWindow(d("1993-08-02"), 32).last).toBe(2025);
+    expect(upscWindow(d("1993-08-01"), 32).last).toBe(2024);
+    expect(upscWindow(d("2004-08-01"), 32).first).toBe(2025);
+    expect(upscWindow(d("2004-08-02"), 32).first).toBe(2026);
+    expect(ageOn(d("2000-05-10"), d("2026-08-01"))).toEqual({ y: 26, m: 2, d: 22 });
+  });
+  it("computes the GATE score", () => {
+    expect(gateScore(28, 28, 82)).toBe(350);
+    expect(gateScore(82, 28, 82)).toBe(900);
+    expect(gateScore(20, 28, 82)).toBeNull();
+  });
+  it("solves XIRR like Excel", () => {
+    const f = parseFlows("2023-01-01, -10000\n01/01/2024, 11000");
+    expect(f).toHaveLength(2);
+    expect(xirr(f)!).toBeCloseTo(0.1, 3);
+    expect(xirr([{ date: new Date(0), amount: -5 }])).toBeNull();
+  });
+  it("classifies blood pressure", () => {
+    expect(bpCategory(118, 76).label).toBe("Normal");
+    expect(bpCategory(128, 84).label).toContain("stage 1");
+    expect(bpCategory(145, 85).label).toContain("stage 2");
+    expect(bpCategory(190, 100).label).toContain("crisis");
+  });
+  it("gives pregnancy gain bands and combined work time", () => {
+    expect(pregnancyGain(22, false).total).toEqual([11.5, 16]);
+    expect(pregnancyGain(17, true).total).toBeNull();
+    expect(combinedTime([12, 15, -20])).toBeCloseTo(10);
+    expect(combinedTime([10, -5])).toBeNull();
+  });
+  it("simulates rent vs buy", () => {
+    const r = rentVsBuy({ price: 1e6, downPct: 100, rate: 8, tenure: 10, rent: 0, rentUp: 0, appreciation: 0, invest: 0, maintPct: 0, years: 1, buyCostPct: 0 });
+    expect(r.emi).toBe(0);
+    expect(r.buyWealth).toBeCloseTo(1e6);
+    expect(r.rentWealth).toBeCloseTo(1e6);
+  });
+});
+
+describe("batch N4 filters and text helpers", () => {
+  const px = (...rgba: number[]) => new Uint8ClampedArray(rgba);
+  it("maps duotone and posterize", () => {
+    expect([...duotone(px(0, 0, 0, 255, 255, 255, 255, 255), "#102030", "#f0e0d0")]).toEqual([16, 32, 48, 255, 240, 224, 208, 255]);
+    expect([...posterize(px(100, 200, 30, 255), 2)].slice(0, 3)).toEqual([0, 255, 0]);
+  });
+  it("keys out a plain background", () => {
+    const d = px(255, 255, 255, 255, 250, 250, 250, 255, 10, 10, 10, 255);
+    expect(borderColor(d, 3, 1)).toMatch(/^#f/);
+    expect(chromaKey(d, "#ffffff", 5, 0)).toBe(2);
+    expect(d[3]).toBe(0);
+    expect(d[11]).toBe(255);
+  });
+  it("leaves the centre alone in a vignette and draws ASCII", () => {
+    const d = new Uint8ClampedArray(9 * 4).fill(200);
+    vignette(d, 3, 3, 100, 50);
+    expect(d[4 * 4]).toBe(200);
+    expect(d[0]).toBeLessThan(200);
+    const img = new Uint8ClampedArray(20 * 20 * 4);
+    for (let i = 0; i < img.length; i += 4) { const x = (i / 4) % 20; img[i] = img[i + 1] = img[i + 2] = x < 10 ? 0 : 255; img[i + 3] = 255; }
+    const art = asciiArt(img, 20, 20, 10, "@ ");
+    expect(art.split("\n")[0]).toBe("@@@@@");
+  });
+  it("converts digits and lists", () => {
+    expect(convertDigits("₹१,२५० and ৯৮", "western")).toEqual({ out: "₹1,250 and 98", changed: 6 });
+    expect(convertDigits("2026", "devanagari").out).toBe("२०२६");
+    const o = { mode: "sql", quote: "", sep: ", ", trim: true, unique: true, skipEmpty: true };
+    expect(listConvert("a\nO'Neil\na\n", o)).toBe("('a', 'O''Neil')");
+    expect(listConvert("x\ny", { ...o, mode: "json" })).toBe('["x", "y"]');
+    expect(listConvert("[\"a\", 'b' ,c]", { ...o, mode: "split" })).toBe("a\nb\nc");
   });
 });

@@ -20,7 +20,7 @@ import { businessTools, calculusTools, graphingTools, householdTools } from "./t
 import { designTools } from "./tools/design-tools";
 import { businessDocTools, careerCommerceTools } from "./tools/business-docs";
 import { aiTools } from "./tools/ai-tools";
-import { gapTools, personalTools } from "./tools/gap-tools";
+import { gapTools, imageFxTools, n3Tools, n4TextTools, personalTools } from "./tools/gap-tools";
 import { converterTools } from "./tools/converters";
 import { developerTools } from "./tools/developer";
 import { imageBatchTools } from "./tools/image-tools";
@@ -72,6 +72,9 @@ const toolInputs = [
   ...careerCommerceTools,
   ...gapTools,
   ...personalTools,
+  ...n3Tools,
+  ...imageFxTools,
+  ...n4TextTools,
   ...graphingTools,
   ...calculusTools,
   ...designTools,
