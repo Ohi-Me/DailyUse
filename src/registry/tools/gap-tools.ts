@@ -766,6 +766,154 @@ export const n8Tools: ToolInput[] = [
   }),
 ];
 
+/** Batch N11 (2026-12-22): housing, seller, fitness, home and date calculators (CALC_CONFIGS_N11 in gap-calcs-2.ts). */
+export const n11Tools: ToolInput[] = [
+  calc({
+    id: "finance.rental-yield", slug: "rental-yield-calculator", name: "Rental Yield Calculator", icon: "Percent", popularity: 38,
+    summary: "Gross and net rental yield of a flat, house or shop after empty months, society charges, tax and repairs.",
+    tags: ["rent", "property", "real estate", "investment", "yield"], aliases: ["rental yield calculator", "rental income calculator", "property return calculator", "roi on rental property"],
+    faq: [["What is a good rental yield in India?", "Homes often give 2–4% a year; commercial property usually gives more."]], related: ["finance.rent-vs-buy", "finance.home-buying-cost", "finance.roi"],
+  }),
+  calc({
+    id: "finance.home-buying-cost", slug: "home-buying-cost-calculator", name: "Home Buying Cost Calculator (Stamp Duty)", icon: "House", popularity: 44,
+    summary: "The full cost of buying a home: stamp duty, registration, GST, brokerage and interiors, and the cash you need ready.",
+    tags: ["home", "property", "stamp duty", "registration", "gst", "down payment"], aliases: ["stamp duty calculator", "home buying cost", "property registration charges calculator", "flat purchase total cost", "down payment calculator"],
+    faq: [["What is the stamp duty in my state?", "It is mostly 3–8% and changes with state and buyer. Enter your state's current rate."]], related: ["finance.mortgage", "finance.emi", "finance.rent-vs-buy"],
+  }),
+  calc({
+    id: "finance.education-loan", slug: "education-loan-calculator", name: "Education Loan EMI Calculator", icon: "GraduationCap", popularity: 48,
+    summary: "Education loan EMI after the course and grace period, total interest, and what you save by paying interest early.",
+    tags: ["education loan", "student loan", "emi", "moratorium", "study abroad"], aliases: ["education loan calculator", "student loan calculator", "education loan emi", "moratorium interest calculator"],
+    faq: [["When do EMIs start?", "Usually 6 to 12 months after the course ends. Interest builds up in the meantime."]], related: ["finance.emi", "finance.child-education-cost", "finance.loan-prepayment"],
+  }),
+  calc({
+    id: "finance.child-education-cost", slug: "child-education-cost-calculator", name: "Child Education Planning Calculator", icon: "Baby", popularity: 40,
+    summary: "What a degree may cost when your child grows up, and the monthly SIP needed to pay for it.",
+    tags: ["child", "education", "sip", "parents", "inflation", "goal"], aliases: ["child education calculator", "child plan calculator", "sip for child education", "future cost of education"],
+    faq: [["How fast do education costs rise?", "Many planners use 8–10% a year for private colleges in India."]], related: ["finance.goal-sip", "finance.sukanya", "finance.education-loan"],
+  }),
+  calc({
+    id: "finance.credit-utilization", slug: "credit-utilization-calculator", name: "Credit Utilization Calculator", icon: "Gauge", popularity: 36,
+    summary: "Your credit card utilisation ratio, how it is rated, and how much to pay before the bill to get under 30%.",
+    tags: ["credit score", "cibil", "credit card", "utilisation"], aliases: ["credit utilization ratio", "cibil score utilization", "credit card limit usage", "how much credit limit to use"],
+    faq: [["Does paying in full fix it?", "The bill-date balance is what's usually reported, so pay part of it before the bill is made."]], related: ["finance.credit-card", "finance.no-cost-emi", "finance.debt-payoff"],
+  }),
+  calc({
+    id: "finance.car-ownership-cost", slug: "car-ownership-cost-calculator", name: "Car Ownership Cost Calculator", icon: "Car", popularity: 40,
+    summary: "The real monthly and per-km cost of a car with loss in value, fuel, insurance and service, compared with cabs.",
+    tags: ["car", "vehicle", "fuel", "depreciation", "cab"], aliases: ["cost of owning a car", "car cost per km", "car vs cab calculator", "should i buy a car"],
+    faq: [["What costs the most?", "Usually the fall in the car's value, then fuel."]], related: ["finance.ev-vs-petrol", "calculators.fuel-cost", "finance.emi"],
+  }),
+  calc({
+    id: "business.online-seller-profit", slug: "online-seller-profit-calculator", name: "Online Seller Profit Calculator", icon: "Store", popularity: 44,
+    summary: "Real profit per order on Amazon, Flipkart, Meesho or your own shop after GST, commission, shipping and returns.",
+    tags: ["ecommerce", "amazon", "flipkart", "meesho", "seller", "profit"], aliases: ["amazon seller profit calculator", "flipkart profit calculator", "meesho profit calculator", "ecommerce profit calculator"],
+    faq: [["Why do returns matter so much?", "Each return costs shipping and packing with no sale, which can wipe out the profit of several orders."]], related: ["business.profit-margin", "business.markup", "finance.gst"],
+  }),
+  calc({
+    id: "business.reorder-point", slug: "reorder-point-calculator", name: "Reorder Point & Safety Stock Calculator", icon: "PackageCheck", popularity: 34,
+    summary: "When to order again and how much safety stock to keep, from daily sales, delivery time and current stock.",
+    tags: ["inventory", "stock", "shop", "warehouse", "retail"], aliases: ["reorder point calculator", "safety stock calculator", "reorder level formula", "inventory calculator"],
+    faq: [["What is lead time?", "The number of days between placing an order and receiving the goods."]], related: ["business.eoq", "business.online-seller-profit", "business.profit-margin"],
+  }),
+  calc({
+    id: "business.engagement-rate", slug: "engagement-rate-calculator", name: "Engagement Rate Calculator (Instagram)", icon: "Activity", popularity: 42,
+    summary: "Instagram or social media engagement rate from followers, likes, comments, shares and saves, with a simple rating.",
+    tags: ["instagram", "influencer", "social media", "engagement", "creator"], aliases: ["engagement rate calculator", "instagram engagement rate", "influencer engagement calculator"],
+    faq: [["What is a good engagement rate?", "Around 1–3% is average on Instagram; above that is strong."]], related: ["business.youtube-earnings", "business.ad-metrics", "text.hashtag-formatter"],
+  }),
+  calc({
+    id: "health.race-time-predictor", slug: "race-time-predictor", name: "Race Time Predictor (5K to Marathon)", icon: "Medal", popularity: 34,
+    summary: "Predict your 10K, half marathon and marathon times and pace from one recent run, using Riegel's formula.",
+    tags: ["running", "marathon", "5k", "10k", "pace"], aliases: ["race time predictor", "marathon time predictor", "half marathon predictor", "5k to 10k time"],
+    faq: [["How accurate is it?", "Good for nearby distances. For a marathon it assumes full marathon training."]], related: ["health.pace", "health.vo2-max", "health.heart-rate-zones"],
+  }),
+  calc({
+    id: "health.vo2-max", slug: "vo2-max-calculator", name: "VO₂ Max Calculator", icon: "Heart", popularity: 34,
+    summary: "Estimate your VO₂ max from a 12-minute run (Cooper test) or from your age and resting heart rate.",
+    tags: ["vo2 max", "fitness", "running", "cardio", "cooper test"], aliases: ["vo2 max calculator", "vo2max", "cooper test calculator", "cardio fitness"],
+    faq: [["Which method is better?", "The 12-minute run. The heart-rate method is only a rough guess."]], related: ["health.heart-rate-zones", "health.race-time-predictor", "health.pace"],
+  }),
+  calc({
+    id: "health.medicine-refill", slug: "medicine-refill-calculator", name: "Medicine Refill Date Calculator", icon: "Pill", popularity: 36,
+    summary: "The day your tablets run out, when to buy more, and how many strips you need for the next month.",
+    tags: ["medicine", "tablets", "refill", "parents", "pharmacy"], aliases: ["medicine calculator", "how many days will tablets last", "pill refill calculator", "how many strips to buy"],
+    faq: [["Can I use it for my parents' medicines?", "Yes. Check each medicine separately and note the earliest date."]], related: ["date-time.add-days", "date-time.ics-event-generator", "productivity.checklist"],
+  }),
+  calc({
+    id: "calculators.plaster", slug: "plaster-calculator", name: "Plaster Calculator (Cement & Sand)", icon: "PaintRoller", popularity: 36,
+    summary: "Cement bags and sand for wall or ceiling plaster by area, thickness and mix ratio, with wastage.",
+    tags: ["plaster", "cement", "sand", "construction", "wall"], aliases: ["plaster calculator", "cement for plastering", "plastering cost material", "wall plaster cement bags"],
+    faq: [["Which mix should I use?", "1 : 6 or 1 : 5 inside and 1 : 4 outside are common. Ask your engineer."]], related: ["calculators.bricks", "calculators.concrete-mix", "calculators.paint"],
+  }),
+  calc({
+    id: "calculators.wallpaper", slug: "wallpaper-calculator", name: "Wallpaper Calculator", icon: "Wallpaper", popularity: 30,
+    summary: "How many wallpaper rolls to buy from wall width, height, roll size and pattern repeat, and what they cost.",
+    tags: ["wallpaper", "home decor", "walls", "interior", "rolls"], aliases: ["wallpaper calculator", "how many rolls of wallpaper", "wallpaper roll calculator"],
+    faq: [["Why does the pattern matter?", "Strips must line up, so a large repeat wastes part of each roll."]], related: ["calculators.paint", "calculators.tiles", "calculators.curtain-fabric"],
+  }),
+  calc({
+    id: "calculators.potting-soil", slug: "potting-soil-calculator", name: "Potting Soil Calculator", icon: "Sprout", popularity: 32,
+    summary: "Litres and bags of potting mix for round pots, boxes and grow bags, with a cocopeat and compost recipe.",
+    tags: ["garden", "plants", "pots", "soil", "terrace garden"], aliases: ["potting soil calculator", "how much soil for 12 inch pot", "grow bag soil calculator", "potting mix calculator"],
+    faq: [["How much soil does a 12-inch pot need?", "About 14 litres for a pot that is also 12 inches tall."]], related: ["calculators.volume", "converters.volume", "calculators.rainwater-harvesting"],
+  }),
+  calc({
+    id: "calculators.rainwater-harvesting", slug: "rainwater-harvesting-calculator", name: "Rainwater Harvesting Calculator", icon: "CloudRain", popularity: 32,
+    summary: "Litres of rainwater your roof can collect in a year, and how many days of household water that covers.",
+    tags: ["rainwater", "water", "roof", "environment", "home"], aliases: ["rainwater harvesting calculator", "roof rainwater calculator", "rain water collection litres"],
+    faq: [["How is it worked out?", "Roof area in m² × rainfall in mm × the share that runs off gives litres."]], related: ["calculators.water-tank", "calculators.area", "calculators.solar"],
+  }),
+  calc({
+    id: "calculators.ev-charging", slug: "ev-charging-calculator", name: "EV Charging Time & Cost Calculator", icon: "PlugZap", popularity: 42,
+    summary: "Time, units and cost to charge an electric car or scooter at home or at a fast charger, and the range you gain.",
+    tags: ["ev", "electric car", "charging", "scooter", "electricity"], aliases: ["ev charging calculator", "ev charging cost", "ev charging time calculator", "electric car charging cost at home"],
+    faq: [["Why does fast charging slow down?", "Cars cut the power above about 80% to protect the battery."]], related: ["finance.ev-vs-petrol", "calculators.electricity-bill", "calculators.appliance-energy"],
+  }),
+  calc({
+    id: "calculators.power-bank", slug: "power-bank-calculator", name: "Power Bank Calculator (Charges & Flights)", icon: "BatteryCharging", popularity: 38,
+    summary: "How many times a power bank really charges your phone, its watt-hours, and whether flights usually allow it.",
+    tags: ["power bank", "mah", "battery", "phone", "flight"], aliases: ["power bank calculator", "mah to wh", "how many times can 10000mah charge", "power bank allowed in flight"],
+    faq: [["Is a 20,000 mAh power bank allowed on a flight?", "It is about 74 Wh, under the usual 100 Wh limit, in cabin baggage only."]], related: ["calculators.inverter-backup", "calculators.ev-charging", "calculators.ohms-law"],
+  }),
+  calc({
+    id: "calculators.photo-print-size", slug: "photo-print-size-calculator", name: "Photo Print Size Calculator (Pixels to DPI)", icon: "Image", popularity: 38,
+    summary: "The largest sharp print from a photo's pixels, and whether 4 × 6, A4, A3 or poster size will look good.",
+    tags: ["photo", "print", "dpi", "pixels", "a4", "poster"], aliases: ["photo print size calculator", "pixels to inches", "dpi calculator", "image size for a4 print", "megapixels to print size"],
+    faq: [["How many pixels do I need for A4?", "About 3508 × 2480 for 300 DPI; half of that is still fine from a distance."]], related: ["image.resize", "calculators.screen-ppi", "calculators.aspect-ratio"],
+  }),
+  calc({
+    id: "calculators.tyre-size", slug: "tyre-size-calculator", name: "Tyre Size Comparison Calculator", icon: "CircleDot", popularity: 36,
+    summary: "Compare two tyre sizes: diameter, speedometer error and ground clearance, with a check for the 3% limit.",
+    tags: ["tyre", "tire", "car", "wheel", "upsize"], aliases: ["tyre size calculator", "tire size comparison", "tyre upsize calculator", "tire size calculator"],
+    faq: [["What does 185/65 R15 mean?", "185 mm wide, sidewall 65% of the width, for a 15-inch wheel."]], related: ["calculators.speed-distance-time", "converters.speed", "finance.car-ownership-cost"],
+  }),
+  calc({
+    id: "date-time.retirement-date", slug: "retirement-date-calculator", name: "Retirement Date Calculator", icon: "CalendarCheck", popularity: 44,
+    summary: "Your retirement date from your date of birth, with the end-of-month government rule, and the time left.",
+    tags: ["retirement", "government job", "superannuation", "date of birth", "pension"], aliases: ["retirement date calculator", "date of retirement calculator", "superannuation date", "when will i retire"],
+    faq: [["What if I was born on the 1st?", "Under the central government rule you retire on the last day of the month before."]], related: ["finance.retirement", "finance.gratuity", "date-time.age"],
+  }),
+  calc({
+    id: "date-time.milestones", slug: "day-milestone-calculator", name: "1000 Days & Milestone Date Calculator", icon: "PartyPopper", popularity: 34,
+    summary: "Find the 100th, 1,000th or 10,000th day after a birth, wedding or start date, and the next one to celebrate.",
+    tags: ["milestone", "birthday", "anniversary", "baby", "streak"], aliases: ["1000 days calculator", "10000 days old", "days since", "100 days from date of birth", "how many days old am i"],
+    faq: [["When am I 10,000 days old?", "A little after you turn 27. Enter your birth date to see the exact day."]], related: ["date-time.age", "date-time.date-difference", "date-time.age-difference"],
+  }),
+  calc({
+    id: "date-time.sunrise-sunset", slug: "sunrise-sunset-calculator", name: "Sunrise and Sunset Time Calculator", icon: "Sunrise", popularity: 46,
+    summary: "Sunrise, sunset, day length and golden hour for Indian cities or any place by latitude and longitude, on any date.",
+    tags: ["sunrise", "sunset", "golden hour", "photography", "day length"], aliases: ["sunrise time", "sunset time", "sunrise and sunset time today", "golden hour calculator", "day length calculator"],
+    faq: [["Does it need my location?", "No. Pick a city or type the coordinates; everything is worked out on your device."]], related: ["date-time.moon-phase", "date-time.time-zone", "calculators.solar"],
+  }),
+  calc({
+    id: "date-time.moon-phase", slug: "moon-phase-calculator", name: "Moon Phase Calculator", icon: "MoonStar", popularity: 38,
+    summary: "The moon's phase and how much is lit on any date, with the next full moon (Purnima) and new moon (Amavasya).",
+    tags: ["moon", "full moon", "purnima", "amavasya", "astronomy"], aliases: ["moon phase", "moon phase today", "next full moon", "purnima date", "amavasya date"],
+    faq: [["Can I use it for fasting dates?", "Use a panchang for that. This uses the average cycle and can be off by up to a day."]], related: ["date-time.sunrise-sunset", "date-time.day-of-week", "date-time.printable-calendar"],
+  }),
+];
+
 /** Batch N10 (2026-12-22): letters, language lists, exam tables and office cheat sheets (TEXT_CONFIGS_N10 in text-12.ts). */
 export const n10Tools: ToolInput[] = [
   text({

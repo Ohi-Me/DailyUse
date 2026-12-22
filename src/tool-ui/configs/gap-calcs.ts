@@ -5,14 +5,14 @@ import { num, type FieldDef } from "../parts/fields";
 import type { CalcConfig, CalcStat } from "../templates/calc-types";
 
 type NumberField = Extract<FieldDef, { kind: "number" }>;
-const numF = (id: string, label: string, def: string, extra: Partial<Omit<NumberField, "id" | "label" | "kind">> = {}): FieldDef => ({ id, label, kind: "number", default: def, ...extra });
+export const numF = (id: string, label: string, def: string, extra: Partial<Omit<NumberField, "id" | "label" | "kind">> = {}): FieldDef => ({ id, label, kind: "number", default: def, ...extra });
 const color = (id: string, label: string, def: string): FieldDef => ({ id, label, kind: "color", default: def });
-const toggle = (id: string, label: string, def = "false"): FieldDef => ({ id, label, kind: "toggle", default: def });
+export const toggle = (id: string, label: string, def = "false"): FieldDef => ({ id, label, kind: "toggle", default: def });
 const area = (id: string, label: string, def: string): FieldDef => ({ id, label, kind: "textarea", default: def, rows: 4, width: "full", mono: true });
-const select = (id: string, label: string, options: [string, string][], def?: string): FieldDef => ({
+export const select = (id: string, label: string, options: [string, string][], def?: string): FieldDef => ({
   id, label, kind: "select", default: def ?? options[0][0], options: options.map(([value, l]) => ({ value, label: l })),
 });
-const seg = (id: string, label: string, options: [string, string][], def?: string): FieldDef => ({
+export const seg = (id: string, label: string, options: [string, string][], def?: string): FieldDef => ({
   id, label, kind: "segmented", default: def ?? options[0][0], options: options.map(([value, l]) => ({ value, label: l })),
 });
 const code = (label: string, value: string): CalcStat => ({ label, value, copy: true });
@@ -245,20 +245,20 @@ export const CALC_CONFIGS_GAPS: Record<string, CalcConfig> = {
 /* ------------------------------------------------------------------------------------------------
  * Batch N3 (2026-12-22): exam calculators, Indian small-savings schemes, investing, health, aptitude.
  * ---------------------------------------------------------------------------------------------- */
-const money = (label: string, value: number, big = false, tone?: CalcStat["tone"]): CalcStat => ({ label, value, fmt: "money", big, tone });
-const nstat = (label: string, value: number, big = false, unit?: string, tone?: CalcStat["tone"]): CalcStat => ({ label, value, fmt: "number", big, unit, tone });
-const pctS = (label: string, value: number, big = false, tone?: CalcStat["tone"]): CalcStat => ({ label, value, fmt: "percent", big, tone });
-const txt = (label: string, value: string, big = false, tone?: CalcStat["tone"]): CalcStat => ({ label, value, fmt: "text", big, tone });
-const dateF = (id: string, label: string, def = ""): FieldDef => ({ id, label, kind: "date", default: def });
-const ymd = (s: string | undefined): Date | null => {
+export const money = (label: string, value: number, big = false, tone?: CalcStat["tone"]): CalcStat => ({ label, value, fmt: "money", big, tone });
+export const nstat = (label: string, value: number, big = false, unit?: string, tone?: CalcStat["tone"]): CalcStat => ({ label, value, fmt: "number", big, unit, tone });
+export const pctS = (label: string, value: number, big = false, tone?: CalcStat["tone"]): CalcStat => ({ label, value, fmt: "percent", big, tone });
+export const txt = (label: string, value: string, big = false, tone?: CalcStat["tone"]): CalcStat => ({ label, value, fmt: "text", big, tone });
+export const dateF = (id: string, label: string, def = ""): FieldDef => ({ id, label, kind: "date", default: def });
+export const ymd = (s: string | undefined): Date | null => {
   const m = (s ?? "").match(/^(\d{4})-(\d{2})-(\d{2})$/);
   return m ? new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])) : null;
 };
-const fmtDate = (d: Date) => d.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
-const addDaysU = (d: Date, n: number) => new Date(d.getTime() + n * 86400000);
-const addMonthsU = (d: Date, n: number) => { const x = new Date(d); x.setUTCMonth(x.getUTCMonth() + n); return x; };
-const todayU = () => { const t = new Date(); return new Date(Date.UTC(t.getFullYear(), t.getMonth(), t.getDate())); };
-const flag = (v: string | undefined) => v === "true";
+export const fmtDate = (d: Date) => d.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+export const addDaysU = (d: Date, n: number) => new Date(d.getTime() + n * 86400000);
+export const addMonthsU = (d: Date, n: number) => { const x = new Date(d); x.setUTCMonth(x.getUTCMonth() + n); return x; };
+export const todayU = () => { const t = new Date(); return new Date(Date.UTC(t.getFullYear(), t.getMonth(), t.getDate())); };
+export const flag = (v: string | undefined) => v === "true";
 
 /** Age in years, months and days on a date. */
 export function ageOn(dob: Date, on: Date): { y: number; m: number; d: number } {
@@ -792,7 +792,7 @@ export function lifeCover(o: { income: number; ownShare: number; years: number; 
   return { pv, need: Math.max(0, pv + o.liabilities - o.assets - o.existing) };
 }
 
-const sipFv = (m: number, ratePa: number, months: number) => { const i = (1 + ratePa / 100) ** (1 / 12) - 1; return i === 0 ? m * months : m * (((1 + i) ** months - 1) / i) * (1 + i); };
+export const sipFv = (m: number, ratePa: number, months: number) => { const i = (1 + ratePa / 100) ** (1 / 12) - 1; return i === 0 ? m * months : m * (((1 + i) ** months - 1) / i) * (1 + i); };
 
 export const CALC_CONFIGS_N6: Record<string, CalcConfig> = {
   "finance.leave-encashment": {
@@ -906,12 +906,12 @@ export const CALC_CONFIGS_N6: Record<string, CalcConfig> = {
 };
 
 /* Batch N9 (2026-12-22): home, money, creator, sleep and study calculators. */
-const clock = (min: number) => { const x = ((Math.round(min) % 1440) + 1440) % 1440, h = Math.floor(x / 60); return `${((h + 11) % 12) + 1}:${String(x % 60).padStart(2, "0")} ${h < 12 ? "am" : "pm"}`; };
+export const clock = (min: number) => { const x = ((Math.round(min) % 1440) + 1440) % 1440, h = Math.floor(x / 60); return `${((h + 11) % 12) + 1}:${String(x % 60).padStart(2, "0")} ${h < 12 ? "am" : "pm"}`; };
 const minutesOf = (s: string | undefined) => { const m = (s ?? "").match(/^(\d{1,2}):(\d{2})/); return m ? +m[1] * 60 + +m[2] : NaN; };
 const timeF = (id: string, label: string, def: string): FieldDef => ({ id, label, kind: "time", default: def });
-const pos = (...xs: number[]) => xs.every((x) => Number.isFinite(x) && x > 0);
-const r1 = (x: number) => Math.round(x * 10) / 10;
-const r2 = (x: number) => Math.round(x * 100) / 100;
+export const pos = (...xs: number[]) => xs.every((x) => Number.isFinite(x) && x > 0);
+export const r1 = (x: number) => Math.round(x * 10) / 10;
+export const r2 = (x: number) => Math.round(x * 100) / 100;
 
 /** Yearly rate (percent) at which `months` payments of `pay` repay `amount`. */
 export function impliedRate(amount: number, pay: number, months: number): number {

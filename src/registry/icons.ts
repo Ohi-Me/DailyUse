@@ -224,6 +224,19 @@ export const ICON_NAMES = [
   "Utensils",
   "LogOut",
   "Map",
+  "Store",
+  "PackageCheck",
+  "Medal",
+  "Pill",
+  "PaintRoller",
+  "Wallpaper",
+  "Sprout",
+  "CloudRain",
+  "PlugZap",
+  "CircleDot",
+  "PartyPopper",
+  "Sunrise",
+  "MoonStar",
 ] as const;
 
 export type IconName = (typeof ICON_NAMES)[number];

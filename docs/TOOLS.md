@@ -1,6 +1,6 @@
 # DailyUse tools
 
-**712 tools** in 24 categories. Every tool runs in the browser; nothing is uploaded.
+**736 tools** in 24 categories. Every tool runs in the browser; nothing is uploaded.
 Each tool lives at `/<slug>` and each category at `/<category-slug>`.
 
 _Generated from the registry by `tests/unit/tools-md.test.ts`; don't edit by hand._
@@ -16,10 +16,10 @@ _Generated from the registry by `tests/unit/tools-md.test.ts`; don't edit by han
 | [Text & Writing](#text-writing) | 45 | `/text` |
 | [Developer](#developer) | 61 | `/developer` |
 | [Security & Privacy](#security-privacy) | 11 | `/security` |
-| [Calculators](#calculators) | 156 | `/calculators` |
-| [Finance & Money](#finance-money) | 55 | `/finance` |
-| [Health & Fitness](#health-fitness) | 42 | `/health` |
-| [Date & Time](#date-time) | 18 | `/date-time` |
+| [Calculators](#calculators) | 164 | `/calculators` |
+| [Finance & Money](#finance-money) | 61 | `/finance` |
+| [Health & Fitness](#health-fitness) | 45 | `/health` |
+| [Date & Time](#date-time) | 22 | `/date-time` |
 | [Unit Converters](#unit-converters) | 25 | `/converters` |
 | [QR & Barcode](#qr-barcode) | 6 | `/qr-barcode` |
 | [Color & Design](#color-design) | 18 | `/color-design` |
@@ -27,7 +27,7 @@ _Generated from the registry by `tests/unit/tools-md.test.ts`; don't edit by han
 | [Video](#video) | 11 | `/video` |
 | [Productivity](#productivity) | 8 | `/productivity` |
 | [Education & Learning](#education-learning) | 37 | `/education` |
-| [Business & Career](#business-career) | 31 | `/business` |
+| [Business & Career](#business-career) | 34 | `/business` |
 | [Web, SEO & Social](#web-seo-social) | 12 | `/web-seo` |
 | [Language & Unicode](#language-unicode) | 16 | `/language` |
 | [Random & Fun](#random-fun) | 13 | `/fun` |
@@ -441,7 +441,7 @@ Passwords, hashes, encryption and metadata removal. (11 tools)
 
 ## Calculators
 
-Everyday, maths and business calculators with clear workings. (156 tools)
+Everyday, maths and business calculators with clear workings. (164 tools)
 
 ### Everyday
 
@@ -638,20 +638,28 @@ Everyday, maths and business calculators with clear workings. (156 tools)
 | Brick Calculator for Walls | `brick-calculator` | Bricks or blocks, cement bags and sand for a wall, after doors, windows and wastage, for common Indian brick sizes. |
 | CCTV Storage Calculator | `cctv-storage-calculator` | Hard disk size for CCTV recording from cameras, resolution, H.264 or H.265, frame rate and days to keep. |
 | Curtain Fabric Calculator | `curtain-fabric-calculator` | Metres of fabric to buy for curtains from rod width, length, fullness, fabric width, hems and pattern repeat. |
+| EV Charging Time & Cost Calculator | `ev-charging-calculator` | Time, units and cost to charge an electric car or scooter at home or at a fast charger, and the range you gain. |
 | Gas Cylinder Duration Calculator | `lpg-gas-cylinder-calculator` | How many days your LPG cylinder will last from your daily cooking time, with the likely empty date and cost per day. |
 | Golden Ratio Calculator | `golden-ratio-calculator` | Split any length by the golden ratio (1.618) and get a golden scale for layouts, fonts and logos. |
 | Mobile Data Usage Calculator | `mobile-data-usage-calculator` | Estimate how many GB a day you need for video, reels, music and calls, and whether your data plan is enough. |
 | Party Food Quantity Calculator (Indian) | `party-food-calculator` | How much rice, dal, paneer, chicken, rotis, sweets and water to buy for your guests, veg or non-veg. |
+| Photo Print Size Calculator (Pixels to DPI) | `photo-print-size-calculator` | The largest sharp print from a photo's pixels, and whether 4 × 6, A4, A3 or poster size will look good. |
+| Plaster Calculator (Cement & Sand) | `plaster-calculator` | Cement bags and sand for wall or ceiling plaster by area, thickness and mix ratio, with wastage. |
+| Potting Soil Calculator | `potting-soil-calculator` | Litres and bags of potting mix for round pots, boxes and grow bags, with a cocopeat and compost recipe. |
+| Power Bank Calculator (Charges & Flights) | `power-bank-calculator` | How many times a power bank really charges your phone, its watt-hours, and whether flights usually allow it. |
+| Rainwater Harvesting Calculator | `rainwater-harvesting-calculator` | Litres of rainwater your roof can collect in a year, and how many days of household water that covers. |
 | Scientific Calculator | `scientific-calculator` | Free online scientific calculator: trig in degrees or radians, logs, powers, roots, factorial, nCr/nPr, % and history. |
 | Staircase Calculator | `staircase-calculator` | Number of steps, exact step height, floor length and slope for a straight staircase, with a comfort check. |
 | Time and Work / Pipes and Cisterns Calculator | `time-and-work-calculator` | How long workers or pipes take together (emptying pipes count as minus), each one's share and work done in a given time. |
 | TV Size & Viewing Distance Calculator | `tv-viewing-distance-calculator` | How far to sit from a 43, 55 or 65-inch TV, or which TV size suits your sofa distance, for HD, 4K and 8K. |
+| Tyre Size Comparison Calculator | `tyre-size-calculator` | Compare two tyre sizes: diameter, speedometer error and ground clearance, with a check for the 3% limit. |
 | Video File Size Calculator | `video-file-size-calculator` | Work out a video's size from its length and bitrate, the upload time, and the bitrate that fits a size limit. |
+| Wallpaper Calculator | `wallpaper-calculator` | How many wallpaper rolls to buy from wall width, height, roll size and pattern repeat, and what they cost. |
 | Water Tank Capacity Calculator (Litres) | `water-tank-capacity-calculator` | Litres in a rectangular, round or lying tank from feet, inches, cm or metres, and how many days it lasts your family. |
 
 ## Finance & Money
 
-Loans, EMI, savings, tax and salary calculators. (55 tools)
+Loans, EMI, savings, tax and salary calculators. (61 tools)
 
 ### Loans
 
@@ -717,9 +725,14 @@ Loans, EMI, savings, tax and salary calculators. (55 tools)
 | --- | --- | --- |
 | Advance Tax Due Dates & Instalments | `advance-tax-calculator` | How much advance tax to pay by 15 June, September, December and March, after TDS, including the 44AD single instalment. |
 | Capital Gains Tax Calculator (India) | `capital-gains-tax-calculator` | LTCG or STCG tax on shares, mutual funds, gold or property with the July 2024 rates, the ₹1.25 lakh exemption and cess. |
+| Car Ownership Cost Calculator | `car-ownership-cost-calculator` | The real monthly and per-km cost of a car with loss in value, fuel, insurance and service, compared with cabs. |
+| Child Education Planning Calculator | `child-education-cost-calculator` | What a degree may cost when your child grows up, and the monthly SIP needed to pay for it. |
 | Cost of Delaying Your SIP | `cost-of-delay-sip-calculator` | See how much a few years' delay in starting a SIP costs at the goal, and the bigger SIP you'd need to catch up. |
+| Credit Utilization Calculator | `credit-utilization-calculator` | Your credit card utilisation ratio, how it is rated, and how much to pay before the bill to get under 30%. |
+| Education Loan EMI Calculator | `education-loan-calculator` | Education loan EMI after the course and grace period, total interest, and what you save by paying interest early. |
 | EV vs Petrol Cost Calculator | `ev-vs-petrol-calculator` | Running cost of an electric vs petrol car or scooter per km and per year, and how fast the EV's higher price pays back. |
 | Gold Jewellery Price Calculator | `gold-jewellery-price-calculator` | Price of gold jewellery from weight, karat and today's rate, with making charges (% or per gram), stones and 3% GST. |
+| Home Buying Cost Calculator (Stamp Duty) | `home-buying-cost-calculator` | The full cost of buying a home: stamp duty, registration, GST, brokerage and interiors, and the cash you need ready. |
 | Kisan Vikas Patra (KVP) Calculator | `kisan-vikas-patra-calculator` | When your Kisan Vikas Patra doubles: the maturity amount, term in months and maturity date at the current rate. |
 | Leave Encashment Calculator (with Tax) | `leave-encashment-calculator` | Leave encashment from basic + DA and leave days, and how much is tax-free at retirement or resignation (10(10AA)). |
 | Loan Balance Transfer Calculator | `home-loan-balance-transfer-calculator` | Check whether moving your home loan to a lower rate saves money after fees, and how soon the costs are recovered. |
@@ -729,13 +742,14 @@ Loans, EMI, savings, tax and salary calculators. (55 tools)
 | Post Office Monthly Income Scheme Calculator | `post-office-monthly-income-scheme-calculator` | Monthly income and total interest from a Post Office MIS deposit (single or joint account) over its 5-year term. |
 | Price in Hours of Work Calculator | `price-in-work-hours-calculator` | Turn a price into hours and days of your work, using your take-home pay and real working hours, before you buy. |
 | Rent vs Buy a Home Calculator | `rent-vs-buy-calculator` | Rent or buy? Compare your wealth after N years with EMI, down payment, rent rise, home price growth and returns. |
+| Rental Yield Calculator | `rental-yield-calculator` | Gross and net rental yield of a flat, house or shop after empty months, society charges, tax and repairs. |
 | Senior Citizen Savings Scheme (SCSS) Calculator | `scss-calculator` | Quarterly interest, yearly income and maturity for a Senior Citizens' Savings Scheme deposit, with payout dates. |
 | Term Insurance Cover Calculator | `term-insurance-calculator` | How much life cover you need: income your family would lose, plus loans and goals, minus savings (human life value). |
 | XIRR Calculator (SIP & Irregular Investments) | `xirr-calculator` | Real annual return (XIRR) of dated investments and withdrawals like SIPs, top-ups and redemptions, as in Excel. |
 
 ## Health & Fitness
 
-BMI, calories, sleep and fitness calculators. (42 tools)
+BMI, calories, sleep and fitness calculators. (45 tools)
 
 | Tool | Slug | What it does |
 | --- | --- | --- |
@@ -766,6 +780,7 @@ BMI, calories, sleep and fitness calculators. (42 tools)
 | Lean Body Mass Calculator | `lean-body-mass-calculator` | Lean body mass from height and weight by the Boer, James and Hume formulas, with implied body fat. |
 | Macro Calculator | `macro-calculator` | Daily grams of protein, carbs and fat for your calorie target and diet style, per day and per meal. |
 | Mean Arterial Pressure (MAP) Calculator | `mean-arterial-pressure-calculator` | Mean arterial pressure and pulse pressure from systolic and diastolic blood pressure. |
+| Medicine Refill Date Calculator | `medicine-refill-calculator` | The day your tablets run out, when to buy more, and how many strips you need for the next month. |
 | One-Rep Max Calculator | `one-rep-max-calculator` | Estimate your one-rep max from a set of reps, with training loads at each percentage. |
 | Ovulation Calculator | `ovulation-calculator` | Your likely ovulation day, fertile window and next period for the next three cycles. |
 | Period Tracker (Private, No Sign-Up) | `period-tracker` | Log periods and symptoms; see your average cycle, next period, fertile window and a calendar. Stays on your device. |
@@ -774,20 +789,23 @@ BMI, calories, sleep and fitness calculators. (42 tools)
 | Protein Intake Calculator (Veg & Non-Veg) | `protein-intake-calculator` | Grams of protein you need daily and per meal for your weight and goal, with Indian veg, egg and non-veg food amounts. |
 | QTc Calculator | `qtc-calculator` | Corrected QT interval by the Bazett, Fridericia, Framingham and Hodges formulas. |
 | Quit Smoking Savings Calculator | `quit-smoking-calculator` | How much money you save by quitting smoking per month and year, invested over 10–20 years, and since your quit date. |
+| Race Time Predictor (5K to Marathon) | `race-time-predictor` | Predict your 10K, half marathon and marathon times and pace from one recent run, using Riegel's formula. |
 | Running Pace Calculator | `pace-calculator` | Pace per km and mile and speed from distance and time, with predicted 5K, 10K, half and full marathon times. |
 | Sleep Cycle Calculator | `sleep-calculator` | The best times to go to bed or wake up so you wake between 90-minute sleep cycles. |
 | Sleep Debt Calculator | `sleep-debt-calculator` | Add up the sleep you missed this week, your nightly average and how many nights it takes to catch up. |
 | Steps to Km & Calories Calculator | `steps-to-calories-calculator` | Turn your step count into distance, time and calories burned from your height, weight and walking pace. |
+| VO₂ Max Calculator | `vo2-max-calculator` | Estimate your VO₂ max from a 12-minute run (Cooper test) or from your age and resting heart rate. |
 | Waist-to-Hip Ratio Calculator | `waist-to-hip-ratio-calculator` | Your waist-to-hip ratio and what it means for heart and diabetes risk under the WHO cut-offs. |
 | Water Intake Calculator | `water-intake-calculator` | How much water to drink a day for your weight, exercise and climate, in litres and glasses. |
 | Weight Loss Goal Date Calculator | `weight-loss-date-calculator` | When you'll reach your goal weight at a safe weekly pace, the daily calorie deficit needed and monthly checkpoints. |
 
 ## Date & Time
 
-Age, date differences, time zones and timers. (18 tools)
+Age, date differences, time zones and timers. (22 tools)
 
 | Tool | Slug | What it does |
 | --- | --- | --- |
+| 1000 Days & Milestone Date Calculator | `day-milestone-calculator` | Find the 100th, 1,000th or 10,000th day after a birth, wedding or start date, and the next one to celebrate. |
 | Add or Subtract Days | `add-days-to-date` | Add or subtract days, weeks, months, years or working days from any date. |
 | Age Calculator | `age-calculator` | Exact age in years, months and days, total days lived and days to your next birthday. |
 | Age Difference Calculator | `age-difference-calculator` | The exact age gap between two people in years, months and days, and the day one was twice the other's age. |
@@ -798,8 +816,11 @@ Age, date differences, time zones and timers. (18 tools)
 | Decimal Hours Converter | `decimal-hours-converter` | Convert hours and minutes to decimal hours and back, for timesheets and billing. |
 | Hours Worked & Timesheet | `hours-worked-calculator` | Total hours from a list of shifts with breaks, including night shifts, and the pay at an hourly rate. |
 | Leap Year Checker | `leap-year-checker` | Whether a year is a leap year and why, with the previous and next leap years. |
+| Moon Phase Calculator | `moon-phase-calculator` | The moon's phase and how much is lit on any date, with the next full moon (Purnima) and new moon (Amavasya). |
 | Notice Period & Last Working Day Calculator | `notice-period-calculator` | Your last working day from the resignation date and notice period, with leave adjustment and an approximate buyout. |
 | Printable Calendar Maker | `printable-calendar` | Make a printable monthly or yearly calendar with your own marked dates, week numbers and colours. |
+| Retirement Date Calculator | `retirement-date-calculator` | Your retirement date from your date of birth, with the end-of-month government rule, and the time left. |
+| Sunrise and Sunset Time Calculator | `sunrise-sunset-calculator` | Sunrise, sunset, day length and golden hour for Indian cities or any place by latitude and longitude, on any date. |
 | Time Duration Calculator | `time-duration-calculator` | Hours and minutes between two clock times, including past midnight, in decimal hours too. |
 | Time Zone Converter | `time-zone-converter` | Convert a time between India, the US, the UK, the Gulf and other zones, with daylight saving. |
 | Unix Timestamp Converter | `unix-timestamp-converter` | Convert Unix epoch seconds or milliseconds to a readable date, and a date back to a timestamp. |
@@ -1013,7 +1034,7 @@ Maths practice, flashcards, grades and citations. (37 tools)
 
 ## Business & Career
 
-Invoices, quotes, resumes and signatures. (31 tools)
+Invoices, quotes, resumes and signatures. (34 tools)
 
 | Tool | Slug | What it does |
 | --- | --- | --- |
@@ -1025,6 +1046,7 @@ Invoices, quotes, resumes and signatures. (31 tools)
 | Credit Note Generator | `credit-note-generator` | Issue a credit note for returns, overbilling or discounts after an invoice, with tax reversed at the same rates. |
 | Customer Lifetime Value (LTV) Calculator | `customer-lifetime-value-calculator` | Lifetime value of a customer from order value, frequency, margin and retention, with LTV:CAC and payback time. |
 | Delivery Challan & Packing Slip | `delivery-challan-generator` | Make a delivery challan or packing slip listing items and quantities without prices, with consignor and consignee. |
+| Engagement Rate Calculator (Instagram) | `engagement-rate-calculator` | Instagram or social media engagement rate from followers, likes, comments, shares and saves, with a simple rating. |
 | EOQ & Reorder Point Calculator | `eoq-reorder-point-calculator` | Economic order quantity and reorder point for stock: how much to order and when. |
 | Financial Ratio Analysis Calculator | `ratio-analysis-calculator` | Liquidity, solvency, profitability and efficiency ratios from a balance sheet and P&L, with rules of thumb. |
 | Formal Email Templates | `formal-email-templates` | Ready formal emails for job follow-ups, interview thanks, payment reminders, documents, meetings and apologies. |
@@ -1035,6 +1057,7 @@ Invoices, quotes, resumes and signatures. (31 tools)
 | Markup & Selling Price Calculator | `markup-calculator` | Selling price from cost with a markup or target margin, plus price with GST/VAT and the difference between the two. |
 | Meeting Cost Calculator | `meeting-cost-calculator` | What a meeting really costs in salary time, per minute and per year if it repeats. |
 | Net Promoter Score (NPS) Calculator | `net-promoter-score-calculator` | Calculate your Net Promoter Score from promoters, passives and detractors, with the breakdown. |
+| Online Seller Profit Calculator | `online-seller-profit-calculator` | Real profit per order on Amazon, Flipkart, Meesho or your own shop after GST, commission, shipping and returns. |
 | Overtime Pay Calculator | `overtime-calculator` | Overtime pay from monthly basic + DA, 26 or 30 days, daily hours and a double or 1.5× overtime rate. |
 | Partnership Profit Sharing Calculator | `partnership-profit-sharing-calculator` | Split profit or loss between partners by capital × months, with the simplest ratio — for business and aptitude exams. |
 | Payment Receipt Maker | `receipt-generator` | Make a payment or rent receipt with the amount received in words, payment mode, balance left and a signature line. |
@@ -1042,6 +1065,7 @@ Invoices, quotes, resumes and signatures. (31 tools)
 | Proforma Invoice Generator | `proforma-invoice-generator` | Send a proforma invoice for advance payment, customs or approval, with the same totals and tax as a real invoice. |
 | Purchase Order (PO) Generator | `purchase-order-generator` | Raise a purchase order to a vendor with items, quantities, agreed rates, tax and a delivery date. |
 | Quotation & Estimate Maker | `quotation-generator` | Create quotations and estimates with line items, discounts, tax, validity date and your terms, ready as a PDF. |
+| Reorder Point & Safety Stock Calculator | `reorder-point-calculator` | When to order again and how much safety stock to keep, from daily sales, delivery time and current stock. |
 | Resignation Letter Generator | `resignation-letter-generator` | Create a polite resignation letter with your last working day worked out from the notice period, ready to copy. |
 | Resume Builder (ATS-Friendly, Print to PDF) | `resume-builder` | Build a clean one-column resume with a live preview, checks, job-post keyword match and print to PDF. No sign-up. |
 | Salary Hike Calculator (% and Real Hike) | `salary-hike-calculator` | New salary from a hike %, or the hike % from a new offer, with the monthly increase and the real hike after inflation. |

@@ -20,7 +20,7 @@ import { businessTools, calculusTools, graphingTools, householdTools } from "./t
 import { designTools } from "./tools/design-tools";
 import { businessDocTools, careerCommerceTools } from "./tools/business-docs";
 import { aiTools } from "./tools/ai-tools";
-import { gapTools, imageFxTools, n3Tools, n4TextTools, n5CustomTools, n6Tools, n7Tools, n8Tools, n9Tools, n10Tools, personalTools } from "./tools/gap-tools";
+import { gapTools, imageFxTools, n3Tools, n4TextTools, n5CustomTools, n6Tools, n7Tools, n8Tools, n9Tools, n10Tools, n11Tools, personalTools } from "./tools/gap-tools";
 import { converterTools } from "./tools/converters";
 import { developerTools } from "./tools/developer";
 import { imageBatchTools } from "./tools/image-tools";
@@ -81,6 +81,7 @@ const toolInputs = [
   ...n8Tools,
   ...n9Tools,
   ...n10Tools,
+  ...n11Tools,
   ...graphingTools,
   ...calculusTools,
   ...designTools,

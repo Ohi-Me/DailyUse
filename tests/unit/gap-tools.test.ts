@@ -2,6 +2,7 @@ import { highlight } from "@/engines/text/highlight";
 import { buildPeriods, resizeCells, subjectCounts, timetableCsv, timetableHtml } from "@/engines/text/timetable";
 import { buildCron, romanToDevanagari, sshRsa, TEXT_CONFIGS_N7 } from "@/tool-ui/configs/text-11";
 import { HINDI_NUMBERS, leaveLetter, resignationLetter, romajiToKana, TEXT_CONFIGS_N10 } from "@/tool-ui/configs/text-12";
+import { CALC_CONFIGS_N11, moonPhase, sunTimes, tyreDiameter } from "@/tool-ui/configs/gap-calcs-2";
 import { describe, expect, it } from "vitest";
 import {
   branchName, buildQuery, cidrRange, compressIpv6, conventionalCommit, doubledWords, expandIpv6, parseGithubUrl, parseQuery, parseSubjects,
@@ -413,5 +414,46 @@ describe("batch N10", () => {
     expect((await run("text.palindrome-anagram", "listen", {}, "Silent")).stats![1].value).toBe("Yes");
     expect((await run("text.acronym-generator", "State Bank of India", { small: "skip", dots: "" })).output).toBe("SBI");
     expect((await run("text.acronym-generator", "State Bank of India", { small: "keep", dots: "." })).output).toBe("S.B.O.I.");
+  });
+});
+
+describe("batch N11", () => {
+  const D = (s: string) => new Date(`${s}T00:00:00Z`);
+  const stat = (id: string, v: Record<string, string>, label: RegExp) => CALC_CONFIGS_N11[id].compute(v)!.stats!.find((s) => label.test(s.label))!.value;
+  it("matches published sunrise and sunset times within 3 minutes", () => {
+    const near = (got: number | null, h: number, m: number) => expect(Math.abs(got! - (h * 60 + m)), `${got} vs ${h}:${m}`).toBeLessThanOrEqual(3);
+    const london = sunTimes(D("2024-06-21"), 51.5074, -0.1278, 1);
+    near(london.rise, 4, 43); near(london.set, 21, 21);
+    const equator = sunTimes(D("2024-03-20"), 0, 0, 0);
+    expect(equator.set! - equator.rise!).toBeCloseTo(726.7, 0);
+    expect(sunTimes(D("2024-06-21"), 69.65, 18.96, 2).polar).toBe("day");
+    expect(sunTimes(D("2024-12-21"), 69.65, 18.96, 1).polar).toBe("night");
+  });
+  it("finds known full and new moons", () => {
+    expect(moonPhase(new Date("2024-04-08T18:21:00Z")).name).toBe("New moon"); // total solar eclipse
+    expect(moonPhase(new Date("2025-09-07T18:09:00Z")).name).toBe("Full moon"); // total lunar eclipse
+    expect(moonPhase(new Date("2025-09-07T18:09:00Z")).lit).toBeGreaterThan(0.98);
+  });
+  it("reads tyre sizes", () => {
+    expect(tyreDiameter("205/55 R16")).toBeCloseTo(631.9);
+    expect(tyreDiameter("205/55ZR16")).toBeCloseTo(631.9);
+    expect(tyreDiameter("big")).toBeNull();
+  });
+  it("applies the government retirement rule", () => {
+    const at = (dob: string) => stat("date-time.retirement-date", { dob, age: "60", rule: "month" }, /Retirement date/);
+    expect(at("1970-06-15")).toMatch(/30 Jun 2030/);
+    expect(at("1970-06-01")).toMatch(/31 May 2030/);
+    expect(at("1970-01-01")).toMatch(/31 Dec 2029/);
+  });
+  it("matches hand-worked values", () => {
+    expect(stat("finance.credit-utilization", { limit: "200000", used: "80000", goal: "30" }, /Pay before/)).toBe(20000);
+    expect(stat("finance.rental-yield", { price: "1000000", rent: "5000", vac: "0", cost: "10000" }, /Net/)).toBe(5);
+    expect(stat("finance.education-loan", { p: "100000", r: "12", course: "12", grace: "0", n: "12", pay: "false" }, /when EMIs start/)).toBeCloseTo(112000);
+    expect(stat("business.reorder-point", { sales: "10", lead: "5", max: "15", late: "8", stock: "200" }, /Reorder/)).toBe(120);
+    expect(stat("business.online-seller-profit", { sp: "118", gst: "18", cost: "50", com: "10", fix: "0", ship: "0", pack: "0", ret: "0", rship: "0" }, /Average/)).toBeCloseTo(38.2);
+    expect(stat("health.medicine-refill", { have: "30", dose: "1", times: "2", start: "2027-01-01", buf: "5", pack: "10", for: "30" }, /Last full/)).toMatch(/15 Jan 2027/);
+    expect(stat("calculators.rainwater-harvesting", { area: "100", rain: "1000", c: "0.85", use: "500" }, /collect/)).toBe(85000);
+    expect(stat("calculators.wallpaper", { per: "5.3", h: "2.4", rw: "53", rl: "10", rep: "0", price: "0" }, /Rolls/)).toBe(3);
+    expect(stat("health.race-time-predictor", { d: "5", h: "0", m: "20", s: "0" }, /10 km/)).toBe("41:42");
   });
 });
