@@ -222,6 +222,8 @@ export const ICON_NAMES = [
   "MonitorPlay",
   "Smartphone",
   "Utensils",
+  "LogOut",
+  "Map",
 ] as const;
 
 export type IconName = (typeof ICON_NAMES)[number];

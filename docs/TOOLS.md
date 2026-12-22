@@ -1,6 +1,6 @@
 # DailyUse tools
 
-**690 tools** in 24 categories. Every tool runs in the browser; nothing is uploaded.
+**712 tools** in 24 categories. Every tool runs in the browser; nothing is uploaded.
 Each tool lives at `/<slug>` and each category at `/<category-slug>`.
 
 _Generated from the registry by `tests/unit/tools-md.test.ts`; don't edit by hand._
@@ -12,9 +12,9 @@ _Generated from the registry by `tests/unit/tools-md.test.ts`; don't edit by han
 | [PDF](#pdf) | 36 | `/pdf` |
 | [Image](#image) | 44 | `/image` |
 | [Documents](#documents) | 17 | `/document` |
-| [Data & Spreadsheets](#data-spreadsheets) | 12 | `/data` |
-| [Text & Writing](#text-writing) | 43 | `/text` |
-| [Developer](#developer) | 60 | `/developer` |
+| [Data & Spreadsheets](#data-spreadsheets) | 13 | `/data` |
+| [Text & Writing](#text-writing) | 45 | `/text` |
+| [Developer](#developer) | 61 | `/developer` |
 | [Security & Privacy](#security-privacy) | 11 | `/security` |
 | [Calculators](#calculators) | 156 | `/calculators` |
 | [Finance & Money](#finance-money) | 55 | `/finance` |
@@ -25,11 +25,11 @@ _Generated from the registry by `tests/unit/tools-md.test.ts`; don't edit by han
 | [Color & Design](#color-design) | 18 | `/color-design` |
 | [Audio](#audio) | 14 | `/audio` |
 | [Video](#video) | 11 | `/video` |
-| [Productivity](#productivity) | 7 | `/productivity` |
-| [Education & Learning](#education-learning) | 30 | `/education` |
-| [Business & Career](#business-career) | 28 | `/business` |
+| [Productivity](#productivity) | 8 | `/productivity` |
+| [Education & Learning](#education-learning) | 37 | `/education` |
+| [Business & Career](#business-career) | 31 | `/business` |
 | [Web, SEO & Social](#web-seo-social) | 12 | `/web-seo` |
-| [Language & Unicode](#language-unicode) | 9 | `/language` |
+| [Language & Unicode](#language-unicode) | 16 | `/language` |
 | [Random & Fun](#random-fun) | 13 | `/fun` |
 | [Files & Archives](#files-archives) | 15 | `/files` |
 | [AI & Prompts](#ai-prompts) | 8 | `/ai-tools` |
@@ -205,7 +205,7 @@ Word, Markdown, HTML, eBooks and slides, converted locally. (17 tools)
 
 ## Data & Spreadsheets
 
-CSV, Excel and JSON tables: convert, clean, merge and chart. (12 tools)
+CSV, Excel and JSON tables: convert, clean, merge and chart. (13 tools)
 
 ### Convert
 
@@ -234,9 +234,15 @@ CSV, Excel and JSON tables: convert, clean, merge and chart. (12 tools)
 | --- | --- | --- |
 | CSV Profiler (Column Summary) | `csv-profiler` | See each column's type, empty cells, unique values, min, max, mean and most common values. |
 
+### Other
+
+| Tool | Slug | What it does |
+| --- | --- | --- |
+| Excel Formulas List with Examples | `excel-formulas-list` | Searchable Excel and Google Sheets formulas with examples: lookups, IF, SUMIFS, text, dates, EMI, FILTER and UNIQUE. |
+
 ## Text & Writing
 
-Count, clean, compare and change the case of text. (43 tools)
+Count, clean, compare and change the case of text. (45 tools)
 
 ### Analyse
 
@@ -293,9 +299,11 @@ Count, clean, compare and change the case of text. (43 tools)
 
 | Tool | Slug | What it does |
 | --- | --- | --- |
+| Acronym Generator | `acronym-generator` | Turn long names into acronyms, one per line, with or without small words and dots, such as UPSC or U.P.S.C. |
 | Add Prefix & Suffix to Each Line | `add-prefix-suffix-to-lines` | Add text before and after every line, with an optional running number {n} — for bullets, numbering, quotes or code. |
 | Duplicate Word Finder (“the the”) | `duplicate-word-finder` | Catch accidental doubled words like “the the” or “and and”, with line numbers, and fix them in one click. |
 | List to Comma-Separated (and Back) | `list-to-comma-separated` | Turn a column of lines into a comma list, quoted values, SQL IN (…) or a JSON array — or split a list back into lines. |
+| Palindrome & Anagram Checker | `palindrome-anagram-checker` | Check whether a word or sentence is a palindrome, and whether two texts are anagrams, ignoring spaces and case. |
 | Repeated Phrase Finder | `repeated-phrase-finder` | Find phrases of 2–8 words you repeat in an essay, article or script, sorted by how often they appear. |
 | Smart Quotes ⇄ Straight Quotes Converter | `smart-quotes-converter` | Turn straight quotes into curly “typographic” ones with apostrophes, dashes and ellipses, or back to plain. |
 | Strip HTML Tags (HTML to Plain Text) | `strip-html-tags` | Remove HTML tags, scripts and styles, decode entities like &amp;, and keep paragraphs and bullets as plain text. |
@@ -303,7 +311,7 @@ Count, clean, compare and change the case of text. (43 tools)
 
 ## Developer
 
-Format, validate, encode and convert code and data. (60 tools)
+Format, validate, encode and convert code and data. (61 tools)
 
 ### Format
 
@@ -384,6 +392,7 @@ Format, validate, encode and convert code and data. (60 tools)
 | JWT Generator (HS256 Signer) | `jwt-generator` | Create and sign a JSON Web Token with HS256, HS384 or HS512, with issued-at and expiry, in your browser. |
 | Linux Commands Cheat Sheet | `linux-commands-cheat-sheet` | Searchable Linux and bash commands for files, search, processes, disk, network, permissions and archives. |
 | Mock Data Generator (JSON, CSV, SQL) | `mock-data-generator` | Generate fake test data with names, emails, cities, numbers and dates as JSON, CSV or SQL INSERT statements. |
+| Python Cheat Sheet for Beginners | `python-cheat-sheet` | Searchable Python examples: lists, dictionaries, strings, loops, functions, files, JSON, errors and environments. |
 | Regex Cheat Sheet with Ready Patterns | `regex-cheat-sheet` | Regex syntax in plain words, plus ready patterns for email, Indian mobile, PIN code, PAN, IFSC, dates and colours. |
 | RSA & SSH Key Pair Generator | `rsa-key-generator` | Create a 2048, 3072 or 4096-bit RSA key pair in PEM and OpenSSH format, made in your browser and never uploaded. |
 | SQL Cheat Sheet (Searchable) | `sql-cheat-sheet` | Searchable SQL examples: filters, joins, GROUP BY, window functions, subqueries, inserts, tables and transactions. |
@@ -945,13 +954,14 @@ Trim, compress and convert video, and make GIFs. (11 tools)
 
 ## Productivity
 
-Notes, lists, planners and focus timers. (7 tools)
+Notes, lists, planners and focus timers. (8 tools)
 
 | Tool | Slug | What it does |
 | --- | --- | --- |
 | Checklist & To-Do List Maker | `checklist-maker` | Make checklists and to-do lists with ticks, reordering, ready-made starters, printing and copy as text. |
 | Countdown Timers (Several at Once) | `countdown-timer` | Run as many named countdown timers as you need, with an alarm, quick presets and progress bars. |
 | Habit Tracker | `habit-tracker` | Track daily habits with a tick grid, streaks, best streak and 30-day completion, stored on your device. |
+| Keyboard Shortcuts List | `keyboard-shortcuts` | Time-saving keyboard shortcuts for Windows, Mac, browsers, Excel and Word, searchable by key or task. |
 | Online Notepad (Autosave) | `online-notepad` | A clean notepad that saves as you type, keeps several notes and downloads them as .txt or .md. |
 | Online Stopwatch with Laps | `online-stopwatch` | A precise stopwatch with lap and split times, fastest/slowest laps and CSV copy. |
 | Pomodoro Focus Timer | `pomodoro-timer` | A Pomodoro timer with focus and break cycles, a gentle chime and settings that stay on your device. |
@@ -959,7 +969,7 @@ Notes, lists, planners and focus timers. (7 tools)
 
 ## Education & Learning
 
-Maths practice, flashcards, grades and citations. (30 tools)
+Maths practice, flashcards, grades and citations. (37 tools)
 
 | Tool | Slug | What it does |
 | --- | --- | --- |
@@ -969,6 +979,7 @@ Maths practice, flashcards, grades and citations. (30 tools)
 | CA Foundation & Inter Result Calculator | `ca-result-calculator` | Check pass, group result, shortfall and exemptions for CA Foundation and Intermediate from your marks (40% / 50% rule). |
 | CBSE Best of Five Percentage Calculator | `cbse-best-of-five-calculator` | Class 10 or 12 percentage from your best five subjects (English + best four), plus best four and all subjects. |
 | CGPA to Percentage Converter | `cgpa-to-percentage` | Convert CGPA to percentage and back, with the CBSE 9.5 rule or your university's multiplier. |
+| Chemical Formulas of Common Compounds | `chemical-formulas-list` | Common names, formulas and chemical names: baking soda, plaster of Paris, bleaching powder, vitriols and more. |
 | Citation Generator (APA, MLA, Chicago, Harvard) | `citation-generator` | References for articles, books, chapters and web pages in APA 7, MLA 9, Chicago, Harvard, IEEE and BibTeX. |
 | Class Timetable Maker (Printable) | `timetable-maker` | Make a weekly class timetable with periods and breaks, colour-coded subjects, and print or save it as PDF. |
 | Exam Score Calculator (Negative Marking) | `negative-marking-calculator` | Score with negative marking for JEE, NEET, CUET, CAT, UPSC, SSC, bank exams or a custom scheme, plus when guessing pays. |
@@ -977,16 +988,22 @@ Maths practice, flashcards, grades and citations. (30 tools)
 | GATE Score Calculator | `gate-score-calculator` | Turn GATE marks into the GATE score (out of 1000) with the official formula, and check qualifying marks by category. |
 | German Grade Converter (Bavarian formula) | `german-grade-calculator` | Convert a grade from any scale to the German 1.0–5.0 system using the modified Bavarian formula. |
 | GPA Calculator (4.0 scale) | `gpa-calculator` | Term and cumulative GPA on the US 4.0 scale from letter grades and credit hours. |
+| Greek Alphabet Chart (Maths & Science Uses) | `greek-alphabet` | All 24 Greek letters, capital and small, with names and how each is used in maths, physics and statistics. |
 | Grouped Data Mean, Median & Mode | `grouped-data-mean-median-mode` | Mean, median, mode and standard deviation of a frequency table with class intervals, with the full working. |
+| Important Articles of the Constitution | `important-articles-of-indian-constitution` | Important articles of the Indian Constitution for UPSC, PSC and SSC, searchable by number, topic or part. |
+| Indian States, UTs and Capitals | `indian-states-and-capitals` | All 28 states and 8 union territories of India with their capitals, including winter and summer capitals. |
 | Marks Percentage Calculator | `marks-percentage-calculator` | Overall percentage from marks in each subject, for board exams, semesters and entrance tests. |
 | Maths Formulas (Class 9–12, Searchable) | `maths-formulas` | Searchable maths formula sheet: algebra, trigonometry, mensuration, sequences, statistics, probability and calculus. |
 | Mental Maths & Times Tables Practice | `maths-practice` | Timed practice for addition, subtraction, multiplication, division and times tables, with mistakes to review. |
 | Multiplication Tables Generator | `multiplication-table` | Make times tables for any numbers from 1 to 1000 as a grid and as a list you can copy, download or print. |
 | Percentile to Rank Calculator (JEE, NEET, CAT) | `percentile-to-rank-calculator` | Estimate your rank from a percentile (or percentile from rank) for JEE Main, NEET, CAT, GATE or any exam. |
 | Periodic Table of Elements (Searchable) | `periodic-table` | All 118 elements with atomic mass, group, period, type and state; search, filter and sort. |
+| Physical Constants List | `physical-constants` | Speed of light, Planck, Avogadro, gas and other constants with SI values and units, searchable for quick revision. |
 | Physics Formulas (Class 11–12, Searchable) | `physics-formulas` | Searchable physics formula sheet: motion, forces, energy, heat, waves, electricity, optics and modern physics. |
 | SGPA & CGPA Calculator (10-point) | `sgpa-cgpa-calculator` | SGPA from subject grades and credits, and CGPA from semester SGPAs, on the Indian 10-point CBCS scale. |
+| SI Prefixes Table (Nano to Tera) | `si-prefixes` | Metric prefixes from quecto to quetta with powers of ten and examples, including the four added in 2022. |
 | Spaced Repetition Revision Scheduler | `spaced-repetition-revision-scheduler` | Plan revision of each topic at growing gaps (1, 3, 7, 14, 30 days) and add the reminders to your calendar. |
+| Squares, Cubes and Roots Table | `squares-and-cubes-table` | Squares, cubes, square roots and cube roots for any range, such as 1 to 30, in a table you can download. |
 | Trigonometry Table (0° to 360°) | `trigonometry-table` | Exact sin, cos, tan, cosec, sec and cot values for standard angles, or decimals for every degree from 0 to 90. |
 | Typing Speed Test (WPM) | `typing-speed-test` | Test your typing speed in words per minute and accuracy with easy, medium and hard passages. |
 | UK Degree Classification Calculator | `uk-degree-classification-calculator` | Your weighted average and degree class (First, 2:1, 2:2, Third), and what you need in the final year for the next class. |
@@ -996,7 +1013,7 @@ Maths practice, flashcards, grades and citations. (30 tools)
 
 ## Business & Career
 
-Invoices, quotes, resumes and signatures. (28 tools)
+Invoices, quotes, resumes and signatures. (31 tools)
 
 | Tool | Slug | What it does |
 | --- | --- | --- |
@@ -1010,9 +1027,11 @@ Invoices, quotes, resumes and signatures. (28 tools)
 | Delivery Challan & Packing Slip | `delivery-challan-generator` | Make a delivery challan or packing slip listing items and quantities without prices, with consignor and consignee. |
 | EOQ & Reorder Point Calculator | `eoq-reorder-point-calculator` | Economic order quantity and reorder point for stock: how much to order and when. |
 | Financial Ratio Analysis Calculator | `ratio-analysis-calculator` | Liquidity, solvency, profitability and efficiency ratios from a balance sheet and P&L, with rules of thumb. |
+| Formal Email Templates | `formal-email-templates` | Ready formal emails for job follow-ups, interview thanks, payment reminders, documents, meetings and apologies. |
 | Freelance Hourly Rate Calculator | `freelance-rate-calculator` | The hourly and day rate you need as a freelancer, from target income, costs, tax, time off and billable hours. |
 | Invoice Generator (GST, VAT, UPI QR) | `invoice-generator` | Make professional invoices with GST (CGST/SGST or IGST) or VAT, discounts, a UPI pay QR, logo and PDF download. |
 | Job Offer Comparison Calculator | `job-offer-comparison-calculator` | Compare two job offers on fixed pay, variable, bonus, stock and commute costs, for year 1 and over 3 years. |
+| Leave Application Generator | `leave-application-generator` | Write a leave application for office, school or college in seconds: pick the reason and dates, then copy or download it. |
 | Markup & Selling Price Calculator | `markup-calculator` | Selling price from cost with a markup or target margin, plus price with GST/VAT and the difference between the two. |
 | Meeting Cost Calculator | `meeting-cost-calculator` | What a meeting really costs in salary time, per minute and per year if it repeats. |
 | Net Promoter Score (NPS) Calculator | `net-promoter-score-calculator` | Calculate your Net Promoter Score from promoters, passives and detractors, with the breakdown. |
@@ -1023,6 +1042,7 @@ Invoices, quotes, resumes and signatures. (28 tools)
 | Proforma Invoice Generator | `proforma-invoice-generator` | Send a proforma invoice for advance payment, customs or approval, with the same totals and tax as a real invoice. |
 | Purchase Order (PO) Generator | `purchase-order-generator` | Raise a purchase order to a vendor with items, quantities, agreed rates, tax and a delivery date. |
 | Quotation & Estimate Maker | `quotation-generator` | Create quotations and estimates with line items, discounts, tax, validity date and your terms, ready as a PDF. |
+| Resignation Letter Generator | `resignation-letter-generator` | Create a polite resignation letter with your last working day worked out from the notice period, ready to copy. |
 | Resume Builder (ATS-Friendly, Print to PDF) | `resume-builder` | Build a clean one-column resume with a live preview, checks, job-post keyword match and print to PDF. No sign-up. |
 | Salary Hike Calculator (% and Real Hike) | `salary-hike-calculator` | New salary from a hike %, or the hike % from a new offer, with the monthly increase and the real hike after inflation. |
 | Sales Commission Calculator (Tiered) | `commission-calculator` | Commission on sales with flat or tiered (slab) rates, total pay with base salary, and progress to target. |
@@ -1050,18 +1070,25 @@ Meta tags, robots.txt, sitemaps and social sizes. (12 tools)
 
 ## Language & Unicode
 
-Unicode, scripts, Morse, Braille and numerals. (9 tools)
+Unicode, scripts, Morse, Braille and numerals. (16 tools)
 
 | Tool | Slug | What it does |
 | --- | --- | --- |
 | Braille Translator | `braille-translator` | Turn English text into Grade 1 Braille using Unicode Braille characters, with capital and number signs. |
+| Commonly Confused English Words | `commonly-confused-words` | Affect or effect, its or it's, lose or loose: the difference between similar words, with example sentences. |
+| English Idioms with Hindi Meanings | `english-idioms-with-hindi-meaning` | Common English idioms with plain meanings and matching Hindi expressions, searchable, for exams and conversation. |
+| English Tenses Chart (12 Tenses, with Hindi) | `english-tenses-chart` | All 12 English tenses with examples, structure, use and matching Hindi verb endings, in one searchable chart. |
 | Hindi & Indian Digits Converter (०१२ ↔ 012) | `hindi-numbers-converter` | Convert digits between 0–9 and Hindi, Bengali, Gujarati, Punjabi, Tamil, Telugu, Kannada, Malayalam, Odia or Urdu. |
+| Hindi Numbers 1 to 100 in Words | `hindi-numbers-1-to-100` | Hindi counting from 0 to 100 in digits and words, from एक to सौ, with search by number or word. |
 | Hindi to English Letters (Transliteration) | `hindi-to-english-transliteration` | Write Hindi, Marathi, Nepali or Sanskrit Devanagari text in Roman letters, easy or scholarly spelling. |
 | Hindi Typing (English to Hindi Letters) | `hindi-typing` | Type Hindi with an English keyboard: write namaste and get नमस्ते, with matras, half letters and conjuncts. |
 | Irregular Verbs List (V1 V2 V3, with Hindi) | `irregular-verbs-list` | Searchable list of common English irregular verbs: base, past and past participle forms with Hindi meanings. |
 | NATO Phonetic Alphabet | `nato-phonetic-alphabet` | Spell out names, codes and booking references with the NATO alphabet (Alfa, Bravo, Charlie…), or read them back. |
 | Number to Words | `number-to-words` | Write numbers in words in the Indian (lakh, crore) or international system, or as a cheque amount in rupees or dollars. |
+| One Word Substitution List | `one-word-substitution` | Important one-word substitutions for SSC, bank and UPSC exams by topic: people, study, fears, government and more. |
+| Romaji to Hiragana & Katakana Converter | `romaji-to-hiragana-katakana` | Type Japanese in English letters and get hiragana or katakana, with small っ, long vowels and combined sounds. |
 | Russian to Latin Transliteration | `russian-to-latin-transliteration` | Transliterate Russian Cyrillic into Latin letters using the ICAO table that Russian passports use. |
+| Travel Phrases in 5 Languages | `travel-phrases` | Hello, thank you, how much and other useful travel phrases in Spanish, French, German, Japanese and Hindi. |
 | Unicode Normalizer (NFC, NFD, NFKC, NFKD) | `unicode-normalizer` | Convert text to NFC, NFD, NFKC or NFKD and see exactly which characters changed. |
 
 ## Random & Fun

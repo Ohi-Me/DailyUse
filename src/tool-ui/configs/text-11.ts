@@ -66,9 +66,9 @@ const VERBS = (
 ).split(";").map((l) => l.split(" ").map((x) => x.replace(/_/g, " ")));
 
 /* ---------- searchable sheets: "Topic :: item :: meaning" per line ---------- */
-type Row3 = [string, string, string];
-const rowsOf = (text: string): Row3[] => text.trim().split("\n").map((l) => l.split(" :: ") as Row3);
-const sheet = (rows: Row3[], head: Row3, label: string, hint: string, note?: string): TextConfig => ({
+export type Row3 = [string, string, string];
+export const rowsOf = (text: string): Row3[] => text.trim().split("\n").map((l) => l.split(" :: ") as Row3);
+export const sheet = (rows: Row3[], head: Row3, label: string, hint: string, note?: string): TextConfig => ({
   input: null,
   fields: [textF("q", "Search", "", hint, "full")],
   run: (_t, v) => {

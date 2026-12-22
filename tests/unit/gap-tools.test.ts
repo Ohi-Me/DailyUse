@@ -1,6 +1,7 @@
 import { highlight } from "@/engines/text/highlight";
 import { buildPeriods, resizeCells, subjectCounts, timetableCsv, timetableHtml } from "@/engines/text/timetable";
 import { buildCron, romanToDevanagari, sshRsa, TEXT_CONFIGS_N7 } from "@/tool-ui/configs/text-11";
+import { HINDI_NUMBERS, leaveLetter, resignationLetter, romajiToKana, TEXT_CONFIGS_N10 } from "@/tool-ui/configs/text-12";
 import { describe, expect, it } from "vitest";
 import {
   branchName, buildQuery, cidrRange, compressIpv6, conventionalCommit, doubledWords, expandIpv6, parseGithubUrl, parseQuery, parseSubjects,
@@ -372,5 +373,45 @@ describe("batch N9", () => {
     expect(stat("calculators.staircase", { rise: "300", riser: "17", tread: "27" }, /risers/)).toBe(18);
     expect(stat("education.reading-planner", { pages: "300", speed: "30", mins: "60", start: "2027-01-01", by: "" }, /finish on/)).toMatch(/10 Jan 2027/);
     expect(stat("health.sleep-debt", { log: "7, 7, 9", need: "8" }, /debt/)).toBe("1 hour");
+  });
+});
+
+describe("batch N10", () => {
+  const run = async (id: string, text = "", v: Record<string, string> = {}, second = "") => TEXT_CONFIGS_N10[id].run(text, v, second);
+  it("has complete rows without repeats in every list", async () => {
+    for (const [id, c] of Object.entries(TEXT_CONFIGS_N10)) {
+      const rows = (await c.run("", {}, "")).table?.rows;
+      if (!rows) continue;
+      expect(rows.every((r) => r.length === rows[0].length && r.every((x) => x !== "" && x !== undefined)), id).toBe(true);
+      expect(new Set(rows.map((r) => r.join("|"))).size, id).toBe(rows.length);
+    }
+    const places = (await run("education.indian-states-capitals")).table!.rows;
+    expect([places.filter((r) => r[2] === "State").length, places.filter((r) => r[2] === "Union territory").length]).toEqual([28, 8]);
+    expect((await run("education.greek-alphabet")).table!.rows).toHaveLength(24);
+    expect((await run("education.si-prefixes")).table!.rows).toHaveLength(24);
+  });
+  it("counts to 100 in Hindi", () => {
+    expect(HINDI_NUMBERS).toHaveLength(101);
+    expect(new Set(HINDI_NUMBERS).size).toBe(101);
+    expect([10, 25, 50, 75, 89, 99, 100].map((n) => HINDI_NUMBERS[n])).toEqual(["दस", "पच्चीस", "पचास", "पचहत्तर", "नवासी", "निन्यानवे", "सौ"]);
+  });
+  it("writes kana", () => {
+    expect(romajiToKana("konnichiha")).toBe("こんにちは");
+    expect(romajiToKana("gakkou")).toBe("がっこう");
+    expect(romajiToKana("tōkyō")).toBe("とうきょう");
+    expect(romajiToKana("shin'you zasshi matcha")).toBe("しんよう ざっし まっちゃ");
+    expect(romajiToKana("ko-hi-", true)).toBe("コーヒー");
+  });
+  it("works out letter dates", async () => {
+    expect(leaveLetter({ where: "office", from: "2027-01-04", to: "2027-01-06", reason: "sick" })).toContain("from 4 January 2027 to 6 January 2027 (3 days)");
+    expect(leaveLetter({ where: "school", from: "2027-01-04", to: "2027-01-04" })).toContain("for this day");
+    expect(resignationLetter({ date: "2026-12-22", notice: "30" })).toContain("last working day will be 21 January 2027");
+    expect((await run("business.leave-application", "", { from: "2027-01-06", to: "2027-01-04" })).error).toBeTruthy();
+  });
+  it("checks palindromes, anagrams and acronyms", async () => {
+    expect((await run("text.palindrome-anagram", "A man, a plan, a canal: Panama")).stats![0].value).toBe("Yes");
+    expect((await run("text.palindrome-anagram", "listen", {}, "Silent")).stats![1].value).toBe("Yes");
+    expect((await run("text.acronym-generator", "State Bank of India", { small: "skip", dots: "" })).output).toBe("SBI");
+    expect((await run("text.acronym-generator", "State Bank of India", { small: "keep", dots: "." })).output).toBe("S.B.O.I.");
   });
 });
