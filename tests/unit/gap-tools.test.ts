@@ -3,6 +3,7 @@ import { buildPeriods, resizeCells, subjectCounts, timetableCsv, timetableHtml }
 import { buildCron, romanToDevanagari, sshRsa, TEXT_CONFIGS_N7 } from "@/tool-ui/configs/text-11";
 import { HINDI_NUMBERS, leaveLetter, resignationLetter, romajiToKana, TEXT_CONFIGS_N10 } from "@/tool-ui/configs/text-12";
 import { CALC_CONFIGS_N11, moonPhase, sunTimes, tyreDiameter } from "@/tool-ui/configs/gap-calcs-2";
+import { BLOOD_GROUPS, canGive, childGroups, TEXT_CONFIGS_N12, wishes } from "@/tool-ui/configs/text-13";
 import { describe, expect, it } from "vitest";
 import {
   branchName, buildQuery, cidrRange, compressIpv6, conventionalCommit, doubledWords, expandIpv6, parseGithubUrl, parseQuery, parseSubjects,
@@ -433,6 +434,8 @@ describe("batch N11", () => {
     expect(moonPhase(new Date("2024-04-08T18:21:00Z")).name).toBe("New moon"); // total solar eclipse
     expect(moonPhase(new Date("2025-09-07T18:09:00Z")).name).toBe("Full moon"); // total lunar eclipse
     expect(moonPhase(new Date("2025-09-07T18:09:00Z")).lit).toBeGreaterThan(0.98);
+    expect(moonPhase(new Date("2026-12-22T12:00:00Z")).name).toBe("Waxing gibbous"); // two days before the full moon
+    expect(moonPhase(new Date("2025-09-10T12:00:00Z")).name).toBe("Waning gibbous");
   });
   it("reads tyre sizes", () => {
     expect(tyreDiameter("205/55 R16")).toBeCloseTo(631.9);
@@ -455,5 +458,36 @@ describe("batch N11", () => {
     expect(stat("calculators.rainwater-harvesting", { area: "100", rain: "1000", c: "0.85", use: "500" }, /collect/)).toBe(85000);
     expect(stat("calculators.wallpaper", { per: "5.3", h: "2.4", rw: "53", rl: "10", rep: "0", price: "0" }, /Rolls/)).toBe(3);
     expect(stat("health.race-time-predictor", { d: "5", h: "0", m: "20", s: "0" }, /10 km/)).toBe("41:42");
+  });
+});
+
+describe("batch N12", () => {
+  it("has complete rows and unique first columns in every list", async () => {
+    for (const [id, c] of Object.entries(TEXT_CONFIGS_N12)) {
+      const rows = (await c.run("", {}, "")).table?.rows;
+      if (!rows) continue;
+      expect(rows.length, id).toBeGreaterThan(7);
+      expect(rows.filter((r) => r.length !== 3 || r.some((x) => !x)), id).toEqual([]);
+      expect(new Set(rows.map((r) => r[0])).size, id).toBe(rows.length);
+    }
+  });
+  it("matches the red cell compatibility chart", () => {
+    expect(BLOOD_GROUPS.filter((g) => canGive("O-", g))).toHaveLength(8);
+    expect(BLOOD_GROUPS.filter((g) => canGive(g, "AB+"))).toHaveLength(8);
+    expect(BLOOD_GROUPS.filter((g) => canGive(g, "O-"))).toEqual(["O-"]);
+    expect(BLOOD_GROUPS.filter((g) => canGive("A-", g))).toEqual(["A-", "A+", "AB-", "AB+"]);
+    expect(canGive("A+", "B+")).toBe(false);
+  });
+  it("works out a child's possible groups", () => {
+    expect(childGroups("O-", "O-")).toEqual(["O-"]);
+    expect(childGroups("AB-", "O-")).toEqual(["A-", "B-"]);
+    expect(childGroups("AB+", "AB+")).toEqual(["A-", "A+", "B-", "B+", "AB-", "AB+"]);
+    expect(childGroups("A+", "B+")).toHaveLength(8);
+  });
+  it("writes wishes with and without names", () => {
+    for (const o of ["birthday", "wedding", "anniversary", "exam", "job", "baby", "thanks", "recovery", "condolence", "festival"]) {
+      for (const w of [...wishes(o), ...wishes(o, "Asha", "Ravi")]) expect(w).not.toMatch(/[{}]|\s[,.!]|,[.!]/);
+    }
+    expect(wishes("birthday", "Asha", "Ravi")[0]).toMatch(/^Happy birthday, Asha!.*\n– Ravi$/);
   });
 });

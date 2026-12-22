@@ -1,6 +1,6 @@
 # DailyUse tools
 
-**736 tools** in 24 categories. Every tool runs in the browser; nothing is uploaded.
+**754 tools** in 24 categories. Every tool runs in the browser; nothing is uploaded.
 Each tool lives at `/<slug>` and each category at `/<category-slug>`.
 
 _Generated from the registry by `tests/unit/tools-md.test.ts`; don't edit by hand._
@@ -14,11 +14,11 @@ _Generated from the registry by `tests/unit/tools-md.test.ts`; don't edit by han
 | [Documents](#documents) | 17 | `/document` |
 | [Data & Spreadsheets](#data-spreadsheets) | 13 | `/data` |
 | [Text & Writing](#text-writing) | 45 | `/text` |
-| [Developer](#developer) | 61 | `/developer` |
+| [Developer](#developer) | 65 | `/developer` |
 | [Security & Privacy](#security-privacy) | 11 | `/security` |
 | [Calculators](#calculators) | 164 | `/calculators` |
 | [Finance & Money](#finance-money) | 61 | `/finance` |
-| [Health & Fitness](#health-fitness) | 45 | `/health` |
+| [Health & Fitness](#health-fitness) | 46 | `/health` |
 | [Date & Time](#date-time) | 22 | `/date-time` |
 | [Unit Converters](#unit-converters) | 25 | `/converters` |
 | [QR & Barcode](#qr-barcode) | 6 | `/qr-barcode` |
@@ -26,11 +26,11 @@ _Generated from the registry by `tests/unit/tools-md.test.ts`; don't edit by han
 | [Audio](#audio) | 14 | `/audio` |
 | [Video](#video) | 11 | `/video` |
 | [Productivity](#productivity) | 8 | `/productivity` |
-| [Education & Learning](#education-learning) | 37 | `/education` |
-| [Business & Career](#business-career) | 34 | `/business` |
+| [Education & Learning](#education-learning) | 41 | `/education` |
+| [Business & Career](#business-career) | 37 | `/business` |
 | [Web, SEO & Social](#web-seo-social) | 12 | `/web-seo` |
-| [Language & Unicode](#language-unicode) | 16 | `/language` |
-| [Random & Fun](#random-fun) | 13 | `/fun` |
+| [Language & Unicode](#language-unicode) | 21 | `/language` |
+| [Random & Fun](#random-fun) | 14 | `/fun` |
 | [Files & Archives](#files-archives) | 15 | `/files` |
 | [AI & Prompts](#ai-prompts) | 8 | `/ai-tools` |
 
@@ -311,7 +311,7 @@ Count, clean, compare and change the case of text. (45 tools)
 
 ## Developer
 
-Format, validate, encode and convert code and data. (61 tools)
+Format, validate, encode and convert code and data. (65 tools)
 
 ### Format
 
@@ -373,10 +373,12 @@ Format, validate, encode and convert code and data. (61 tools)
 | Tool | Slug | What it does |
 | --- | --- | --- |
 | ASCII Table (Decimal, Hex, Octal, Binary) | `ascii-table` | Full ASCII table of 128 characters with decimal, hex, octal and binary codes, searchable by letter or number. |
+| Big O Cheat Sheet (Time Complexity) | `big-o-cheat-sheet` | Time complexity of sorting, searching, trees, hash tables and graph algorithms, with space and stability notes. |
 | Case Converter | `case-converter` | Change text to UPPER, lower, Title, Sentence, camelCase and more. |
 | Code to Image Converter | `code-to-image` | Turn a code snippet into a clean PNG with syntax colours, line numbers and a backdrop, for posts and slides. |
 | Conventional Commit Message Builder | `conventional-commit-generator` | Write a clean Conventional Commits message (feat, fix, scope, breaking change, closes #) and see the version bump. |
 | Cron Expression Generator | `cron-expression-generator` | Build a cron schedule by choosing how often, the time and day, with lines for crontab, GitHub Actions and Kubernetes. |
+| CSS Cheat Sheet (Flexbox & Grid) | `css-cheat-sheet` | Copy-ready CSS for centring, Flexbox, Grid, responsive cards, dark mode, sticky headers and more, searchable. |
 | curl, fetch & axios Request Generator | `curl-command-generator` | Fill in a method, URL, headers and body to get ready-to-run curl, fetch, axios, Python requests and HTTPie code. |
 | Docker Commands Cheat Sheet | `docker-cheat-sheet` | Searchable Docker commands for images, containers, volumes, networks, Compose and clean-up, with Dockerfile basics. |
 | Git Branch Name Generator | `git-branch-name-generator` | Turn task or ticket titles into clean branch names like feature/PROJ-12-add-dark-mode, with the git command. |
@@ -386,6 +388,8 @@ Format, validate, encode and convert code and data. (61 tools)
 | HTTP Headers Reference | `http-headers-reference` | What every common HTTP request and response header does: caching, CORS, cookies, security and more. |
 | IP Range to CIDR Converter | `ip-range-to-cidr` | Convert an IPv4 start–end range into the fewest CIDR blocks, or CIDR blocks back into address ranges. |
 | IPv6 Address Expander, Compressor & Calculator | `ipv6-calculator` | Expand or compress an IPv6 address, see its type, reverse DNS name, binary form and the size of its prefix. |
+| Java Cheat Sheet | `java-cheat-sheet` | Searchable Java examples for BTech, BCA and MCA: input, strings, arrays, collections, classes, exceptions and streams. |
+| JavaScript Cheat Sheet | `javascript-cheat-sheet` | Searchable modern JavaScript examples: arrays, objects, strings, functions, async code, modules and the page. |
 | JavaScript Keycode Viewer | `javascript-keycode-viewer` | Press any key to see its event.key, event.code and keyCode, with a ready JavaScript condition to copy. |
 | JSON Schema Generator | `json-schema-generator` | Infer a JSON Schema (draft 2020-12) from sample JSON, with types, nested objects, arrays and required keys. |
 | JSON to Go, Pydantic, Python & C# Classes | `json-to-go-python-classes` | Generate Go structs, Pydantic models, Python dataclasses or C# classes from sample JSON, with nested types. |
@@ -749,13 +753,14 @@ Loans, EMI, savings, tax and salary calculators. (61 tools)
 
 ## Health & Fitness
 
-BMI, calories, sleep and fitness calculators. (45 tools)
+BMI, calories, sleep and fitness calculators. (46 tools)
 
 | Tool | Slug | What it does |
 | --- | --- | --- |
 | Anion Gap Calculator | `anion-gap-calculator` | Serum anion gap with optional potassium and the albumin-corrected gap. |
 | APGAR Score Calculator | `apgar-score-calculator` | Newborn APGAR score from appearance, pulse, grimace, activity and respiration. |
 | Baby Vaccination Schedule (India) | `baby-vaccination-schedule` | Your baby's vaccination due dates on India's national immunisation schedule (UIP) from the birth date, and what's next. |
+| Blood Group Compatibility & Child's Group | `blood-group-compatibility` | Who you can give blood to and receive it from, and which blood groups a child can have from the parents' groups. |
 | Blood Pressure Checker (BP Chart) | `blood-pressure-chart` | See what your BP reading means (normal, elevated, stage 1 or 2, crisis), with pulse pressure and mean arterial pressure. |
 | BMI Calculator | `bmi-calculator` | Body mass index in kg/cm or lb/ft, with WHO or South Asian cut-offs and your healthy weight range. |
 | Body Fat Calculator | `body-fat-calculator` | Estimate body fat percentage from a tape measure using the US Navy method. |
@@ -990,7 +995,7 @@ Notes, lists, planners and focus timers. (8 tools)
 
 ## Education & Learning
 
-Maths practice, flashcards, grades and citations. (37 tools)
+Maths practice, flashcards, grades and citations. (41 tools)
 
 | Tool | Slug | What it does |
 | --- | --- | --- |
@@ -1003,6 +1008,8 @@ Maths practice, flashcards, grades and citations. (37 tools)
 | Chemical Formulas of Common Compounds | `chemical-formulas-list` | Common names, formulas and chemical names: baking soda, plaster of Paris, bleaching powder, vitriols and more. |
 | Citation Generator (APA, MLA, Chicago, Harvard) | `citation-generator` | References for articles, books, chapters and web pages in APA 7, MLA 9, Chicago, Harvard, IEEE and BibTeX. |
 | Class Timetable Maker (Printable) | `timetable-maker` | Make a weekly class timetable with periods and breaks, colour-coded subjects, and print or save it as PDF. |
+| Computer Full Forms List | `computer-full-forms` | Full forms of CPU, RAM, URL, HTTP and other computer terms with simple meanings, for school, CCC, SSC and bank exams. |
+| Country Capitals and Currencies List | `country-capitals-and-currencies` | Capitals and currencies of 80+ countries often asked in exams and quizzes, searchable by country, city or currency. |
 | Exam Score Calculator (Negative Marking) | `negative-marking-calculator` | Score with negative marking for JEE, NEET, CUET, CAT, UPSC, SSC, bank exams or a custom scheme, plus when guessing pays. |
 | Exam Study Planner (Day-by-Day Timetable) | `study-planner` | Give your exam date and subjects to get a day-by-day study timetable with rest days, revision and mock tests. |
 | Flashcard Maker & Study Mode | `flashcard-maker` | Paste questions and answers, then study with flip cards, ‘knew it / again’ and shuffle. Deck saved locally. |
@@ -1012,6 +1019,7 @@ Maths practice, flashcards, grades and citations. (37 tools)
 | Greek Alphabet Chart (Maths & Science Uses) | `greek-alphabet` | All 24 Greek letters, capital and small, with names and how each is used in maths, physics and statistics. |
 | Grouped Data Mean, Median & Mode | `grouped-data-mean-median-mode` | Mean, median, mode and standard deviation of a frequency table with class intervals, with the full working. |
 | Important Articles of the Constitution | `important-articles-of-indian-constitution` | Important articles of the Indian Constitution for UPSC, PSC and SSC, searchable by number, topic or part. |
+| Important National & International Days | `important-days-list` | Important days in India and the world with dates and the reason behind each, searchable by month or topic. |
 | Indian States, UTs and Capitals | `indian-states-and-capitals` | All 28 states and 8 union territories of India with their capitals, including winter and summer capitals. |
 | Marks Percentage Calculator | `marks-percentage-calculator` | Overall percentage from marks in each subject, for board exams, semesters and entrance tests. |
 | Maths Formulas (Class 9–12, Searchable) | `maths-formulas` | Searchable maths formula sheet: algebra, trigonometry, mensuration, sequences, statistics, probability and calculus. |
@@ -1030,11 +1038,12 @@ Maths practice, flashcards, grades and citations. (37 tools)
 | UK Degree Classification Calculator | `uk-degree-classification-calculator` | Your weighted average and degree class (First, 2:1, 2:2, Third), and what you need in the final year for the next class. |
 | UPSC Age Limit & Attempts Calculator | `upsc-age-limit-calculator` | Check UPSC CSE age eligibility on 1 August, attempts left and your last exam year for General, EWS, OBC, SC/ST or PwBD. |
 | UPSC Answer Writing Practice (Timer) | `upsc-answer-writing-practice` | Write mains answers against the clock with a live 150/250-word limit, directive-word hints, key-term checks and history. |
+| Vitamins and Deficiency Diseases Chart | `vitamins-and-deficiency-diseases` | Vitamins and minerals with scientific names, deficiency diseases and food sources, for school, NEET and SSC. |
 | Weighted Grade Calculator | `grade-calculator` | Your current weighted grade and the score you need on the final exam to reach your target. |
 
 ## Business & Career
 
-Invoices, quotes, resumes and signatures. (34 tools)
+Invoices, quotes, resumes and signatures. (37 tools)
 
 | Tool | Slug | What it does |
 | --- | --- | --- |
@@ -1051,8 +1060,10 @@ Invoices, quotes, resumes and signatures. (34 tools)
 | Financial Ratio Analysis Calculator | `ratio-analysis-calculator` | Liquidity, solvency, profitability and efficiency ratios from a balance sheet and P&L, with rules of thumb. |
 | Formal Email Templates | `formal-email-templates` | Ready formal emails for job follow-ups, interview thanks, payment reminders, documents, meetings and apologies. |
 | Freelance Hourly Rate Calculator | `freelance-rate-calculator` | The hourly and day rate you need as a freelancer, from target income, costs, tax, time off and billable hours. |
+| HR Interview Questions and Answer Tips | `hr-interview-questions` | Common HR interview questions, what the interviewer wants to know, and how to answer each one, for freshers and others. |
 | Invoice Generator (GST, VAT, UPI QR) | `invoice-generator` | Make professional invoices with GST (CGST/SGST or IGST) or VAT, discounts, a UPI pay QR, logo and PDF download. |
 | Job Offer Comparison Calculator | `job-offer-comparison-calculator` | Compare two job offers on fixed pay, variable, bonus, stock and commute costs, for year 1 and over 3 years. |
+| Journal Entries List (Accounting) | `journal-entries-examples` | Debit and credit for common transactions, including GST, drawings, discount and depreciation, with the golden rules. |
 | Leave Application Generator | `leave-application-generator` | Write a leave application for office, school or college in seconds: pick the reason and dates, then copy or download it. |
 | Markup & Selling Price Calculator | `markup-calculator` | Selling price from cost with a markup or target margin, plus price with GST/VAT and the difference between the two. |
 | Meeting Cost Calculator | `meeting-cost-calculator` | What a meeting really costs in salary time, per minute and per year if it repeats. |
@@ -1067,6 +1078,7 @@ Invoices, quotes, resumes and signatures. (34 tools)
 | Quotation & Estimate Maker | `quotation-generator` | Create quotations and estimates with line items, discounts, tax, validity date and your terms, ready as a PDF. |
 | Reorder Point & Safety Stock Calculator | `reorder-point-calculator` | When to order again and how much safety stock to keep, from daily sales, delivery time and current stock. |
 | Resignation Letter Generator | `resignation-letter-generator` | Create a polite resignation letter with your last working day worked out from the notice period, ready to copy. |
+| Resume Action Verbs with Examples | `resume-action-verbs` | Strong action verbs for your resume grouped by skill, each with an example line that shows a real result. |
 | Resume Builder (ATS-Friendly, Print to PDF) | `resume-builder` | Build a clean one-column resume with a live preview, checks, job-post keyword match and print to PDF. No sign-up. |
 | Salary Hike Calculator (% and Real Hike) | `salary-hike-calculator` | New salary from a hike %, or the hike % from a new offer, with the monthly increase and the real hike after inflation. |
 | Sales Commission Calculator (Tiered) | `commission-calculator` | Commission on sales with flat or tiered (slab) rates, total pay with base salary, and progress to target. |
@@ -1094,7 +1106,7 @@ Meta tags, robots.txt, sitemaps and social sizes. (12 tools)
 
 ## Language & Unicode
 
-Unicode, scripts, Morse, Braille and numerals. (16 tools)
+Unicode, scripts, Morse, Braille and numerals. (21 tools)
 
 | Tool | Slug | What it does |
 | --- | --- | --- |
@@ -1103,21 +1115,26 @@ Unicode, scripts, Morse, Braille and numerals. (16 tools)
 | English Idioms with Hindi Meanings | `english-idioms-with-hindi-meaning` | Common English idioms with plain meanings and matching Hindi expressions, searchable, for exams and conversation. |
 | English Tenses Chart (12 Tenses, with Hindi) | `english-tenses-chart` | All 12 English tenses with examples, structure, use and matching Hindi verb endings, in one searchable chart. |
 | Hindi & Indian Digits Converter (०१२ ↔ 012) | `hindi-numbers-converter` | Convert digits between 0–9 and Hindi, Bengali, Gujarati, Punjabi, Tamil, Telugu, Kannada, Malayalam, Odia or Urdu. |
+| Hindi Muhavare with Meanings | `hindi-muhavare` | Popular Hindi idioms (मुहावरे) with their meanings in Hindi and English, searchable, for school and exams. |
 | Hindi Numbers 1 to 100 in Words | `hindi-numbers-1-to-100` | Hindi counting from 0 to 100 in digits and words, from एक to सौ, with search by number or word. |
 | Hindi to English Letters (Transliteration) | `hindi-to-english-transliteration` | Write Hindi, Marathi, Nepali or Sanskrit Devanagari text in Roman letters, easy or scholarly spelling. |
 | Hindi Typing (English to Hindi Letters) | `hindi-typing` | Type Hindi with an English keyboard: write namaste and get नमस्ते, with matras, half letters and conjuncts. |
 | Irregular Verbs List (V1 V2 V3, with Hindi) | `irregular-verbs-list` | Searchable list of common English irregular verbs: base, past and past participle forms with Hindi meanings. |
+| Linking Words for Essays (IELTS) | `linking-words-for-essays` | Linking words and connectors grouped by use, such as contrast, result and conclusion, with example sentences. |
 | NATO Phonetic Alphabet | `nato-phonetic-alphabet` | Spell out names, codes and booking references with the NATO alphabet (Alfa, Bravo, Charlie…), or read them back. |
 | Number to Words | `number-to-words` | Write numbers in words in the Indian (lakh, crore) or international system, or as a cheque amount in rupees or dollars. |
 | One Word Substitution List | `one-word-substitution` | Important one-word substitutions for SSC, bank and UPSC exams by topic: people, study, fears, government and more. |
+| Phrasal Verbs with Hindi Meanings | `phrasal-verbs-with-hindi-meaning` | Common English phrasal verbs such as give up, look after and put off, with meanings in English and Hindi and examples. |
 | Romaji to Hiragana & Katakana Converter | `romaji-to-hiragana-katakana` | Type Japanese in English letters and get hiragana or katakana, with small っ, long vowels and combined sounds. |
 | Russian to Latin Transliteration | `russian-to-latin-transliteration` | Transliterate Russian Cyrillic into Latin letters using the ICAO table that Russian passports use. |
+| Synonyms and Antonyms List | `synonyms-and-antonyms-list` | Exam vocabulary with two synonyms and two antonyms for each word, searchable, for SSC, bank and school tests. |
 | Travel Phrases in 5 Languages | `travel-phrases` | Hello, thank you, how much and other useful travel phrases in Spanish, French, German, Japanese and Hindi. |
 | Unicode Normalizer (NFC, NFD, NFKC, NFKD) | `unicode-normalizer` | Convert text to NFC, NFD, NFKC or NFKD and see exactly which characters changed. |
+| Vilom Shabd (Hindi Antonyms) List | `vilom-shabd` | Important Hindi opposite words (विलोम शब्द) with English meanings, searchable, for school and competitive exams. |
 
 ## Random & Fun
 
-Pickers, dice, wheels and random generators. (13 tools)
+Pickers, dice, wheels and random generators. (14 tools)
 
 | Tool | Slug | What it does |
 | --- | --- | --- |
@@ -1134,6 +1151,7 @@ Pickers, dice, wheels and random generators. (13 tools)
 | Round Robin Schedule Generator | `round-robin-generator` | Create a round-robin fixture list where every team plays every other, with rests for odd numbers and home/away. |
 | Secret Santa Generator | `secret-santa-generator` | Draw Secret Santa names so nobody gets themselves, with optional pairs (like couples) who shouldn't draw each other. |
 | Spin the Wheel (Decision Maker) | `spin-the-wheel` | Type your options and spin a colourful wheel to pick one fairly, with an option to remove the winner. |
+| Wishes & Greeting Message Generator | `wishes-message-generator` | Ready messages for birthdays, weddings, anniversaries, exams, new jobs, thanks and condolences, with names added. |
 
 ## Files & Archives
 

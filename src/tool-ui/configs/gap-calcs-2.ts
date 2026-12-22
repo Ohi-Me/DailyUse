@@ -24,7 +24,9 @@ const PHASES = ["New moon", "Waxing crescent", "First quarter", "Waxing gibbous"
 /** Mean moon phase: age in days, lit share and the phase name. */
 export function moonPhase(at: Date): { age: number; lit: number; name: string } {
   const age = ((((at.getTime() - NEW_MOON) / DAY) % SYNODIC) + SYNODIC) % SYNODIC;
-  return { age, lit: (1 - Math.cos((2 * Math.PI * age) / SYNODIC)) / 2, name: PHASES[Math.floor((age / SYNODIC) * 8 + 0.5) % 8] };
+  // The four main phases are moments, so they are named only within a day of the event.
+  const quarter = (age / SYNODIC) * 4, near = (Math.abs(quarter - Math.round(quarter)) * SYNODIC) / 4;
+  return { age, lit: (1 - Math.cos((2 * Math.PI * age) / SYNODIC)) / 2, name: PHASES[near < 1 ? (2 * Math.round(quarter)) % 8 : 2 * Math.floor(quarter) + 1] };
 }
 
 /** Tyre outer diameter in mm from a size such as 195/55 R16. */

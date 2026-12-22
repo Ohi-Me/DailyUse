@@ -766,6 +766,118 @@ export const n8Tools: ToolInput[] = [
   }),
 ];
 
+/** Batch N12 (2026-12-22): exam, commerce, coding and job lists, blood groups and wishes (TEXT_CONFIGS_N12 in text-13.ts). */
+export const n12Tools: ToolInput[] = [
+  text({
+    id: "health.blood-group", slug: "blood-group-compatibility", name: "Blood Group Compatibility & Child's Group", icon: "Droplet", popularity: 48, generator: true,
+    summary: "Who you can give blood to and receive it from, and which blood groups a child can have from the parents' groups.",
+    tags: ["blood group", "donation", "blood type", "parents", "child"], aliases: ["blood group compatibility", "blood type calculator", "child blood group calculator", "who can donate blood to whom", "universal donor"],
+    faq: [["Who is the universal donor?", "O− for red cells. AB+ can receive red cells from every group."]], related: ["health.child-height-predictor", "health.due-date", "health.lab-units"],
+  }),
+  text({
+    id: "fun.wishes", slug: "wishes-message-generator", name: "Wishes & Greeting Message Generator", icon: "PartyPopper", popularity: 42, generator: true,
+    summary: "Ready messages for birthdays, weddings, anniversaries, exams, new jobs, thanks and condolences, with names added.",
+    tags: ["birthday", "wedding", "message", "whatsapp", "greeting"], aliases: ["birthday wishes", "wedding wishes", "anniversary wishes", "get well soon message", "condolence message", "best of luck message"],
+    faq: [["Are the names saved?", "No. The message is made in your browser."]], related: ["text.fancy-text", "business.email-templates", "date-time.milestones"],
+  }),
+  text({
+    id: "education.world-capitals", slug: "country-capitals-and-currencies", name: "Country Capitals and Currencies List", icon: "Globe", popularity: 46, generator: true,
+    summary: "Capitals and currencies of 80+ countries often asked in exams and quizzes, searchable by country, city or currency.",
+    tags: ["gk", "countries", "capitals", "currency", "ssc", "quiz"], aliases: ["country capitals", "countries and capitals", "country currency list", "capital of australia", "world capitals"],
+    faq: [["What is the capital of Australia?", "Canberra, not Sydney."]], related: ["education.indian-states-capitals", "education.important-days", "education.flashcards"],
+  }),
+  text({
+    id: "education.vitamins", slug: "vitamins-and-deficiency-diseases", name: "Vitamins and Deficiency Diseases Chart", icon: "Apple", popularity: 42, generator: true,
+    summary: "Vitamins and minerals with scientific names, deficiency diseases and food sources, for school, NEET and SSC.",
+    tags: ["biology", "vitamins", "neet", "ssc", "nutrition"], aliases: ["vitamin deficiency diseases", "vitamins chart", "scientific names of vitamins", "scurvy is caused by"],
+    faq: [["Which vitamins dissolve in fat?", "A, D, E and K. The B group and C dissolve in water."]], related: ["education.chemical-formulas", "health.macros", "education.flashcards"],
+  }),
+  text({
+    id: "education.important-days", slug: "important-days-list", name: "Important National & International Days", icon: "CalendarCheck", popularity: 42, generator: true,
+    summary: "Important days in India and the world with dates and the reason behind each, searchable by month or topic.",
+    tags: ["gk", "days", "upsc", "ssc", "current affairs"], aliases: ["important days", "national and international days", "important dates list", "special days in india"],
+    faq: [["Why are some days missing?", "Only days with a fixed date are listed, so Mother's Day and similar ones are left out."]], related: ["education.world-capitals", "education.constitution-articles", "date-time.printable-calendar"],
+  }),
+  text({
+    id: "education.computer-full-forms", slug: "computer-full-forms", name: "Computer Full Forms List", icon: "ListChecks", popularity: 40, generator: true,
+    summary: "Full forms of CPU, RAM, URL, HTTP and other computer terms with simple meanings, for school, CCC, SSC and bank exams.",
+    tags: ["computer", "full form", "ccc", "bank exam", "abbreviations"], aliases: ["computer full forms", "full form of cpu", "full form of ram", "computer abbreviations"],
+    faq: [["What is the full form of URL?", "Uniform Resource Locator, the address of a page on the web."]], related: ["productivity.keyboard-shortcuts", "text.acronym-generator", "education.flashcards"],
+  }),
+  text({
+    id: "language.phrasal-verbs", slug: "phrasal-verbs-with-hindi-meaning", name: "Phrasal Verbs with Hindi Meanings", icon: "BookOpen", popularity: 42, generator: true,
+    summary: "Common English phrasal verbs such as give up, look after and put off, with meanings in English and Hindi and examples.",
+    tags: ["english", "phrasal verbs", "hindi", "spoken english", "vocabulary"], aliases: ["phrasal verbs", "phrasal verbs list", "give up meaning in hindi", "phrasal verbs with examples"],
+    faq: [["What is a phrasal verb?", "A verb with a small word like up or off that together have a new meaning."]], related: ["language.idioms", "language.english-tenses", "language.synonyms-antonyms"],
+  }),
+  text({
+    id: "language.synonyms-antonyms", slug: "synonyms-and-antonyms-list", name: "Synonyms and Antonyms List", icon: "BookOpen", popularity: 42, generator: true,
+    summary: "Exam vocabulary with two synonyms and two antonyms for each word, searchable, for SSC, bank and school tests.",
+    tags: ["vocabulary", "synonyms", "antonyms", "ssc", "english"], aliases: ["synonyms and antonyms", "opposite words", "similar words list", "antonyms list"],
+    faq: [["How can I remember them?", "Learn five a day and write one sentence for each."]], related: ["language.one-word-substitution", "language.confusing-words", "education.flashcards"],
+  }),
+  text({
+    id: "language.linking-words", slug: "linking-words-for-essays", name: "Linking Words for Essays (IELTS)", icon: "Link", popularity: 36, generator: true,
+    summary: "Linking words and connectors grouped by use, such as contrast, result and conclusion, with example sentences.",
+    tags: ["ielts", "essay", "writing", "connectors", "english"], aliases: ["linking words", "transition words", "connectors in english", "ielts linking words", "words to use instead of but"],
+    faq: [["How many should I use?", "Two or three in a paragraph. Too many sound forced."]], related: ["text.readability", "language.confusing-words", "language.synonyms-antonyms"],
+  }),
+  text({
+    id: "language.hindi-antonyms", slug: "vilom-shabd", name: "Vilom Shabd (Hindi Antonyms) List", icon: "Languages", popularity: 44, generator: true,
+    summary: "Important Hindi opposite words (विलोम शब्द) with English meanings, searchable, for school and competitive exams.",
+    tags: ["hindi", "vilom shabd", "antonyms", "grammar", "school"], aliases: ["vilom shabd", "विलोम शब्द", "hindi opposite words", "hindi antonyms"],
+    faq: [["विलोम शब्द क्या होते हैं?", "जो शब्द एक-दूसरे का उल्टा अर्थ बताते हैं, जैसे दिन और रात।"]], related: ["language.hindi-muhavare", "language.hindi-numbers", "language.hindi-typing"],
+  }),
+  text({
+    id: "language.hindi-muhavare", slug: "hindi-muhavare", name: "Hindi Muhavare with Meanings", icon: "Languages", popularity: 44, generator: true,
+    summary: "Popular Hindi idioms (मुहावरे) with their meanings in Hindi and English, searchable, for school and exams.",
+    tags: ["hindi", "muhavare", "idioms", "grammar", "school"], aliases: ["hindi muhavare", "मुहावरे", "muhavare aur unke arth", "hindi idioms"],
+    faq: [["मुहावरा क्या होता है?", "ऐसा वाक्यांश जिसका अर्थ शब्दों के सीधे अर्थ से अलग होता है।"]], related: ["language.idioms", "language.hindi-antonyms", "language.hindi-typing"],
+  }),
+  text({
+    id: "business.hr-interview-questions", slug: "hr-interview-questions", name: "HR Interview Questions and Answer Tips", icon: "Briefcase", popularity: 48, generator: true,
+    summary: "Common HR interview questions, what the interviewer wants to know, and how to answer each one, for freshers and others.",
+    tags: ["interview", "job", "fresher", "hr", "placement"], aliases: ["interview questions", "hr interview questions", "tell me about yourself", "interview questions for freshers", "what is your weakness"],
+    faq: [["How long should an answer be?", "One to two minutes. Use the STAR order for stories."]], related: ["business.resume-builder", "business.resume-action-verbs", "business.email-templates"],
+  }),
+  text({
+    id: "business.resume-action-verbs", slug: "resume-action-verbs", name: "Resume Action Verbs with Examples", icon: "Briefcase", popularity: 38, generator: true,
+    summary: "Strong action verbs for your resume grouped by skill, each with an example line that shows a real result.",
+    tags: ["resume", "cv", "job", "fresher", "writing"], aliases: ["resume action verbs", "action words for resume", "power words for cv", "resume words"],
+    faq: [["Why start with a verb?", "It shows what you did at once, and recruiters skim quickly."]], related: ["business.resume-builder", "business.cover-letter-builder", "business.hr-interview-questions"],
+  }),
+  text({
+    id: "business.journal-entries", slug: "journal-entries-examples", name: "Journal Entries List (Accounting)", icon: "Receipt", popularity: 44, generator: true,
+    summary: "Debit and credit for common transactions, including GST, drawings, discount and depreciation, with the golden rules.",
+    tags: ["accounting", "commerce", "ca", "bcom", "class 11", "tally"], aliases: ["journal entries", "journal entry examples", "debit and credit rules", "golden rules of accounting", "gst journal entry"],
+    faq: [["What are the golden rules?", "Debit the receiver, what comes in, and expenses; credit the giver, what goes out, and incomes."]], related: ["business.ratio-analysis", "finance.gst", "business.partnership-profit-share"],
+  }),
+  text({
+    id: "developer.javascript-cheat-sheet", slug: "javascript-cheat-sheet", name: "JavaScript Cheat Sheet", icon: "Braces", popularity: 46, generator: true,
+    summary: "Searchable modern JavaScript examples: arrays, objects, strings, functions, async code, modules and the page.",
+    tags: ["javascript", "programming", "web", "frontend", "interview"], aliases: ["javascript cheat sheet", "js cheat sheet", "javascript array methods", "javascript basics"],
+    faq: [["Does it cover TypeScript?", "The same code works in TypeScript, but types aren't covered."]], related: ["developer.css-cheat-sheet", "developer.python-cheat-sheet", "developer.regex-cheat-sheet"],
+  }),
+  text({
+    id: "developer.css-cheat-sheet", slug: "css-cheat-sheet", name: "CSS Cheat Sheet (Flexbox & Grid)", icon: "Palette", popularity: 44, generator: true,
+    summary: "Copy-ready CSS for centring, Flexbox, Grid, responsive cards, dark mode, sticky headers and more, searchable.",
+    tags: ["css", "flexbox", "grid", "web design", "frontend"], aliases: ["css cheat sheet", "flexbox cheat sheet", "css grid cheat sheet", "how to center a div"],
+    faq: [["How do I centre a div?", "Put display: grid and place-items: center on its parent."]], related: ["developer.javascript-cheat-sheet", "color-design.gradient-generator", "developer.html-minifier"],
+  }),
+  text({
+    id: "developer.java-cheat-sheet", slug: "java-cheat-sheet", name: "Java Cheat Sheet", icon: "Code", popularity: 42, generator: true,
+    summary: "Searchable Java examples for BTech, BCA and MCA: input, strings, arrays, collections, classes, exceptions and streams.",
+    tags: ["java", "programming", "btech", "mca", "interview"], aliases: ["java cheat sheet", "java syntax", "java collections cheat sheet", "java basics"],
+    faq: [["Which Java version is it for?", "Most lines work in Java 8. Newer ones say which version they need."]], related: ["developer.big-o", "developer.python-cheat-sheet", "developer.sql-cheat-sheet"],
+  }),
+  text({
+    id: "developer.big-o", slug: "big-o-cheat-sheet", name: "Big O Cheat Sheet (Time Complexity)", icon: "Timer", popularity: 42, generator: true,
+    summary: "Time complexity of sorting, searching, trees, hash tables and graph algorithms, with space and stability notes.",
+    tags: ["algorithms", "dsa", "time complexity", "btech", "interview"], aliases: ["big o cheat sheet", "time complexity chart", "sorting algorithms complexity", "big o notation"],
+    faq: [["Which is faster, O(n) or O(log n)?", "O(log n). For a million items that is about 20 steps instead of a million."]], related: ["developer.java-cheat-sheet", "developer.python-cheat-sheet", "education.maths-formulas"],
+  }),
+];
+
 /** Batch N11 (2026-12-22): housing, seller, fitness, home and date calculators (CALC_CONFIGS_N11 in gap-calcs-2.ts). */
 export const n11Tools: ToolInput[] = [
   calc({
