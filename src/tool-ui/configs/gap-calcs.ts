@@ -904,3 +904,233 @@ export const CALC_CONFIGS_N6: Record<string, CalcConfig> = {
     },
   },
 };
+
+/* Batch N9 (2026-12-22): home, money, creator, sleep and study calculators. */
+const clock = (min: number) => { const x = ((Math.round(min) % 1440) + 1440) % 1440, h = Math.floor(x / 60); return `${((h + 11) % 12) + 1}:${String(x % 60).padStart(2, "0")} ${h < 12 ? "am" : "pm"}`; };
+const minutesOf = (s: string | undefined) => { const m = (s ?? "").match(/^(\d{1,2}):(\d{2})/); return m ? +m[1] * 60 + +m[2] : NaN; };
+const timeF = (id: string, label: string, def: string): FieldDef => ({ id, label, kind: "time", default: def });
+const pos = (...xs: number[]) => xs.every((x) => Number.isFinite(x) && x > 0);
+const r1 = (x: number) => Math.round(x * 10) / 10;
+const r2 = (x: number) => Math.round(x * 100) / 100;
+
+/** Yearly rate (percent) at which `months` payments of `pay` repay `amount`. */
+export function impliedRate(amount: number, pay: number, months: number): number {
+  if (pay * months <= amount) return 0;
+  let lo = 0, hi = 1000;
+  for (let i = 0; i < 100; i++) { const mid = (lo + hi) / 2; if (payment(amount, mid, months) < pay) lo = mid; else hi = mid; }
+  return (lo + hi) / 2;
+}
+
+/** "No-cost" EMI: the EMIs add up to the price, but GST on the hidden interest, the fee and a lost discount still cost money. */
+export function noCostEmi(o: { price: number; discount: number; months: number; rate: number; fee: number }) {
+  const emi = o.price / o.months, i = o.rate / 1200;
+  const principal = i === 0 ? o.price : (emi * (1 - (1 + i) ** -o.months)) / i;
+  const interest = o.price - principal, gst = interest * 0.18, fee = o.fee * 1.18, cash = o.price - o.discount;
+  const extra = gst + fee + o.discount;
+  return { emi, interest, gst, fee, cash, total: o.price + gst + fee, extra, rate: impliedRate(cash - fee, emi + gst / o.months, o.months) };
+}
+
+/** Whole years, months and days between two dates (order doesn't matter). */
+export function dateGap(a: Date, b: Date): { y: number; m: number; d: number; days: number } {
+  const [s, e] = a <= b ? [a, b] : [b, a];
+  let months = (e.getUTCFullYear() - s.getUTCFullYear()) * 12 + e.getUTCMonth() - s.getUTCMonth();
+  // Clamp to the month's last day, so 31 Jan + 1 month is 28/29 Feb.
+  const plus = (n: number) => { const last = new Date(Date.UTC(s.getUTCFullYear(), s.getUTCMonth() + n + 1, 0)).getUTCDate(); return new Date(Date.UTC(s.getUTCFullYear(), s.getUTCMonth() + n, Math.min(s.getUTCDate(), last))); };
+  if (plus(months) > e) months--;
+  return { y: Math.floor(months / 12), m: months % 12, d: Math.round((+e - +plus(months)) / 86400000), days: Math.round((+e - +s) / 86400000) };
+}
+
+/** Bricks and mortar for a wall, sizes in cm with a 1 cm joint. */
+export function brickCount(o: { areaM2: number; thickCm: number; l: number; w: number; h: number; waste: number; sand: number }) {
+  const wall = (o.areaM2 * o.thickCm) / 100, each = ((o.l + 1) * (o.w + 1) * (o.h + 1)) / 1e6, net = wall / each;
+  const mortar = Math.max(0, wall - (net * o.l * o.w * o.h) / 1e6), dry = mortar * 1.33;
+  return { bricks: Math.ceil(net * (1 + o.waste / 100) - 1e-9), wall, mortar, cementBags: ((dry / (1 + o.sand)) * 1440) / 50, sandM3: (dry * o.sand) / (1 + o.sand) };
+}
+
+export const CALC_CONFIGS_N9: Record<string, CalcConfig> = {
+  "calculators.gas-cylinder": {
+    money: true,
+    fields: [select("size", "Cylinder", [["14.2", "14.2 kg (home)"], ["5", "5 kg (small)"], ["19", "19 kg (commercial)"]]), numF("hours", "Burner time a day (all burners added)", "2.5", { suffix: "hours", min: 0, step: "any" }), select("rate", "Flame", [["0.12", "Mostly low"], ["0.17", "Medium"], ["0.24", "Mostly high"]], "0.17"), numF("price", "Refill price", "900", { min: 0 }), dateF("start", "Started on", "today")],
+    compute: (v) => {
+      const [kg, h, rate, price] = [num(v.size), num(v.hours), num(v.rate), num(v.price) || 0];
+      if (!pos(kg, h, rate)) return null;
+      const days = kg / (h * rate);
+      return { stats: [nstat("Lasts about", Math.round(days), true, "days"), txt("Likely empty by", fmtDate(addDaysU(ymd(v.start) ?? todayU(), Math.round(days)))), money("Cost per day", price / days), nstat("Refills a year", r1(365 / days))], note: "An estimate: burners use roughly 0.12–0.24 kg of LPG an hour. A pressure cooker, lids and a clean blue flame make a cylinder last longer. Book the refill about a week before the date." };
+    },
+  },
+  "calculators.water-tank": {
+    fields: [seg("shape", "Shape", [["box", "Rectangular"], ["cyl", "Round (upright)"], ["lying", "Round (lying)"]]), select("unit", "Unit", [["0.3048", "Feet"], ["1", "Metres"], ["0.0254", "Inches"], ["0.01", "Centimetres"]]), numF("l", "Length", "5", { min: 0, step: "any", show: (v) => v.shape !== "cyl" }), numF("w", "Width", "4", { min: 0, step: "any", show: (v) => v.shape !== "cyl" && v.shape !== "lying" }), numF("d", "Diameter", "4", { min: 0, step: "any", show: (v) => v.shape === "cyl" || v.shape === "lying" }), numF("h", "Height", "4", { min: 0, step: "any", show: (v) => v.shape !== "lying" }), numF("people", "People at home", "4", { min: 1 }), numF("use", "Litres per person a day", "135", { min: 1 })],
+    compute: (v) => {
+      const u = num(v.unit) || 1, [l, w, d, h] = [num(v.l) * u, num(v.w) * u, num(v.d) * u, num(v.h) * u];
+      const m3 = v.shape === "cyl" ? (Math.PI * d * d * h) / 4 : v.shape === "lying" ? (Math.PI * d * d * l) / 4 : l * w * h;
+      if (!pos(m3)) return null;
+      const litres = m3 * 1000, need = num(v.people) * num(v.use);
+      return { stats: [nstat("Capacity", Math.round(litres), true, "litres"), nstat("US gallons", Math.round(litres / 3.785412)), nstat("Weight when full", Math.round(litres), false, "kg (water only)"), ...(pos(need) ? [nstat("Enough for", r1(litres / need), false, "days")] : [])], note: "Uses inside measurements filled to the brim; the usable amount is about 5–10% less. 135 litres a person a day is the common Indian planning figure." };
+    },
+  },
+  "calculators.bricks": {
+    fields: [numF("len", "Wall length", "4", { suffix: "m", min: 0, step: "any" }), numF("ht", "Wall height", "3", { suffix: "m", min: 0, step: "any" }), numF("open", "Doors and windows", "2", { suffix: "m²", min: 0, step: "any" }), select("thick", "Wall thickness", [["10", "Half brick, about 10 cm (4 inch)"], ["20", "One brick, about 20 cm (9 inch)"], ["30", "One and a half, about 30 cm"]], "20"), select("size", "Brick size", [["19x9x9", "19 × 9 × 9 cm (modular)"], ["23x11x7", "23 × 11 × 7 cm (traditional)"], ["39x19x19", "39 × 19 × 19 cm (concrete block)"]]), select("mix", "Mortar", [["6", "1 : 6"], ["4", "1 : 4"], ["5", "1 : 5"]]), numF("waste", "Wastage", "5", { suffix: "%", min: 0, max: 50 })],
+    compute: (v) => {
+      const area = num(v.len) * num(v.ht) - (num(v.open) || 0), [l, w, h] = (v.size || "19x9x9").split("x").map(Number);
+      if (!pos(num(v.len), num(v.ht))) return null;
+      if (area <= 0) return { error: "The doors and windows are larger than the wall." };
+      const r = brickCount({ areaM2: area, thickCm: num(v.thick) || 20, l, w, h, waste: num(v.waste) || 0, sand: num(v.mix) || 6 });
+      return { stats: [nstat("Bricks to buy", r.bricks, true), nstat("Cement", r1(r.cementBags), false, "bags of 50 kg"), nstat("Sand", r2(r.sandM3), false, "m³"), nstat("Wall area", r2(area), false, "m²"), nstat("Brickwork", r2(r.wall), false, "m³")], note: "Allows a 1 cm mortar joint and 33% extra dry mortar. Real use varies with the bricks and the mason, so confirm before a large order. Plaster is not included." };
+    },
+  },
+  "calculators.staircase": {
+    fields: [numF("rise", "Floor-to-floor height", "300", { suffix: "cm", min: 20, step: "any" }), numF("riser", "Preferred step height", "17", { suffix: "cm", min: 10, max: 25, step: "any" }), numF("tread", "Step depth", "27", { suffix: "cm", min: 15, max: 45, step: "any" })],
+    compute: (v) => {
+      const [H, r0, g] = [num(v.rise), num(v.riser), num(v.tread)];
+      if (!pos(H, r0, g)) return null;
+      const n = Math.max(1, Math.round(H / r0)), r = H / n, run = (n - 1) * g, comfort = 2 * r + g, ok = comfort >= 55 && comfort <= 70 && r <= 19;
+      return { stats: [nstat("Steps up (risers)", n, true), nstat("Height of each step", r1(r), false, "cm"), nstat("Treads", n - 1), nstat("Floor length needed", Math.round(run), false, "cm"), nstat("Slope", r1((Math.atan2(r, g) * 180) / Math.PI), false, "°"), txt("Comfort", ok ? "Comfortable" : r > 19 ? "Steep: lower the step height" : comfort < 55 ? "Shallow steps" : "Steps too deep", false, ok ? "good" : "warn")], note: "Comfort rule: twice the step height plus the depth should be about 55–70 cm. Straight flight, with the top floor acting as the last tread. Check your local building rules, and add a landing on long flights." };
+    },
+  },
+  "calculators.tv-distance": {
+    fields: [numF("size", "TV size", "55", { suffix: "inch", min: 10, max: 200, step: "any" }), select("res", "Resolution", [["2160", "4K"], ["1080", "Full HD"], ["720", "HD"], ["4320", "8K"]]), numF("dist", "Your sofa distance (optional)", "2.5", { suffix: "m", min: 0, step: "any" })],
+    compute: (v) => {
+      const s = num(v.size), rows = num(v.res) || 2160;
+      if (!pos(s)) return null;
+      const k = Math.sqrt(337), w = (s * 0.0254 * 16) / k, h = (s * 0.0254 * 9) / k, at = (deg: number) => w / 2 / Math.tan((deg * Math.PI) / 360);
+      const sharp = h / rows / Math.tan(Math.PI / 10800), d = num(v.dist), ideal = pos(d) ? (2 * d * Math.tan((30 * Math.PI) / 360) * k) / 16 / 0.0254 : 0;
+      return { stats: [txt("Sit about", `${at(40).toFixed(1)}–${at(30).toFixed(1)} m away`, true, "good"), nstat("Pixels blend beyond", r1(sharp), false, "m"), txt("Screen size", `${Math.round(w * 100)} × ${Math.round(h * 100)} cm`), ...(ideal ? [nstat("Suggested TV for your sofa", Math.round(ideal), false, "inch or larger")] : [])], note: "Based on a 30° view for everyday TV and 40° for films. Sit closer than the blending distance and you may notice pixels; much farther and extra resolution makes no visible difference." };
+    },
+  },
+  "calculators.curtain-fabric": {
+    fields: [numF("w", "Rod width", "180", { suffix: "cm", min: 1 }), numF("h", "Finished length", "210", { suffix: "cm", min: 1 }), select("full", "Fullness", [["2", "Standard (2×)"], ["1.5", "Light (1.5×)"], ["2.5", "Rich (2.5×)"]]), select("fab", "Fabric width", [["137", "54 inch (137 cm)"], ["112", "44 inch (112 cm)"], ["150", "59 inch (150 cm)"], ["280", "110 inch (280 cm)"]]), numF("hem", "Hem and heading per piece", "30", { suffix: "cm", min: 0 }), numF("rep", "Pattern repeat (0 = plain)", "0", { suffix: "cm", min: 0 }), numF("n", "Windows", "1", { min: 1 })],
+    compute: (v) => {
+      const [w, h, f, fab] = [num(v.w), num(v.h), num(v.full), num(v.fab)], n = Math.max(1, Math.round(num(v.n) || 1)), rep = num(v.rep) || 0;
+      if (!pos(w, h, f, fab)) return null;
+      const drops = Math.ceil((w * f) / fab), cut0 = h + (num(v.hem) || 0), cut = rep > 0 ? Math.ceil(cut0 / rep) * rep : cut0, m = (drops * cut * n) / 100;
+      return { stats: [nstat("Fabric to buy", Math.ceil(m * 10) / 10, true, "m"), nstat("Pieces per window", drops), nstat("Cut each piece", Math.round(cut), false, "cm"), nstat("In yards", r1(m / 0.9144))], note: "Pieces are joined side by side and split between the left and right curtain. Buy the same again for lining, and a little extra if the fabric may shrink." };
+    },
+  },
+  "calculators.party-food": {
+    fields: [numF("adults", "Adults", "30", { min: 0 }), numF("kids", "Children", "10", { min: 0 }), seg("type", "Food", [["veg", "Vegetarian"], ["mix", "Veg and non-veg"]]), select("app", "Appetite", [["1", "Normal"], ["0.85", "Light / many starters"], ["1.2", "Hearty"]])],
+    compute: (v) => {
+      const a = Math.max(0, num(v.adults) || 0), k = Math.max(0, num(v.kids) || 0), e = (a + k * 0.5) * (num(v.app) || 1);
+      if (!pos(e)) return null;
+      const kg = (g: number) => `${(Math.ceil((e * g) / 100) / 10).toFixed(1)} kg`, mix = v.type === "mix";
+      const rows = [["Rice (uncooked)", "80 g", kg(80)], ["Rotis / puris", "3 pieces", `${Math.ceil(e * 3)}`], ["Flour for rotis", "90 g", kg(90)], ["Dal (uncooked)", "35 g", kg(35)], ["Paneer", mix ? "50 g" : "80 g", kg(mix ? 50 : 80)], ...(mix ? [["Chicken or mutton (raw, with bone)", "175 g", kg(175)]] : []), ["Vegetables", "150 g", kg(150)], ["Curd / raita", "80 g", kg(80)], ["Salad", "50 g", kg(50)], ["Sweets", "2 pieces", `${Math.ceil(e * 2)}`], ["Drinking water", "1 litre", `${Math.ceil(a + k)} litres`]];
+      return { stats: [nstat("Full portions to cook", Math.ceil(e), true), nstat("Guests", a + k)], table: { caption: "Shopping list", head: ["Item", "Per portion", "Total"], rows }, note: "Typical amounts for one Indian lunch or dinner with several dishes; a child counts as half. Keep 5–10% extra, and cut each dish back if you serve more items." };
+    },
+  },
+  "calculators.mobile-data": {
+    fields: [numF("video", "Video a day", "1.5", { suffix: "hours", min: 0, step: "any" }), select("q", "Video quality", [["0.7", "SD 480p (0.7 GB an hour)"], ["1.5", "HD 720p (1.5 GB)"], ["3", "Full HD (3 GB)"], ["7", "4K (7 GB)"], ["0.3", "Data saver (0.3 GB)"]]), numF("reels", "Reels and social apps", "1", { suffix: "hours", min: 0, step: "any" }), numF("music", "Music", "0.5", { suffix: "hours", min: 0, step: "any" }), numF("calls", "Video calls", "0.25", { suffix: "hours", min: 0, step: "any" }), numF("web", "Browsing and maps", "1", { suffix: "hours", min: 0, step: "any" }), numF("plan", "Plan limit a day", "2", { suffix: "GB", min: 0, step: "any" })],
+    compute: (v) => {
+      const parts: [string, number][] = [["Video", (num(v.video) || 0) * (num(v.q) || 0.7)], ["Reels and social", (num(v.reels) || 0) * 0.8], ["Music", (num(v.music) || 0) * 0.07], ["Video calls", (num(v.calls) || 0) * 0.9], ["Browsing and maps", (num(v.web) || 0) * 0.1]];
+      const day = parts.reduce((s, p) => s + p[1], 0), plan = num(v.plan);
+      if (!pos(day)) return null;
+      return { stats: [nstat("Data a day", r2(day), true, "GB"), nstat("In 28 days", r1(day * 28), false, "GB"), ...(pos(plan) ? [txt("Your plan", day <= plan ? `Enough, ${(plan - day).toFixed(1)} GB spare a day` : `Short by ${(day - plan).toFixed(1)} GB a day`, false, day <= plan ? "good" as const : "warn" as const)] : [])], table: { caption: "Where it goes", head: ["Use", "GB a day"], rows: parts.map(([n, g]) => [n, r2(g)]) }, note: "Typical rates; apps vary and many change quality by themselves. Setting video to 480p on mobile data usually saves the most." };
+    },
+  },
+  "calculators.video-file-size": {
+    fields: [numF("min", "Length", "10", { suffix: "min", min: 0, step: "any" }), select("preset", "Quality", [["8", "1080p, 8 Mbps"], ["12", "1080p 60 fps, 12 Mbps"], ["5", "720p, 5 Mbps"], ["2.5", "480p, 2.5 Mbps"], ["35", "4K, 35 Mbps"], ["custom", "My own bitrate"]]), numF("br", "Video bitrate", "10", { suffix: "Mbps", min: 0, step: "any", show: (v) => v.preset === "custom" }), numF("audio", "Audio bitrate", "192", { suffix: "kbps", min: 0 }), numF("up", "Upload speed", "20", { suffix: "Mbps", min: 0, step: "any" }), numF("limit", "Size limit (0 = none)", "0", { suffix: "MB", min: 0, step: "any" })],
+    compute: (v) => {
+      const sec = num(v.min) * 60, br = v.preset === "custom" ? num(v.br) : num(v.preset), audio = (num(v.audio) || 0) / 1000;
+      if (!pos(sec, br)) return null;
+      const mb = ((br + audio) * sec) / 8, up = num(v.up), limit = num(v.limit), fit = pos(limit) ? (limit * 8) / sec - audio : 0;
+      return { stats: [txt("File size", mb >= 1000 ? `${(mb / 1000).toFixed(2)} GB` : `${mb.toFixed(1)} MB`, true), nstat("Per minute", r1((mb / sec) * 60), false, "MB"), ...(pos(up) ? [txt("Upload time", (() => { const s = (mb * 8) / up; return s < 90 ? `${Math.ceil(s)} seconds` : `${Math.ceil(s / 60)} minutes`; })())] : []), ...(pos(limit) ? [txt("To fit the limit", fit > 0 ? `use ${fit.toFixed(2)} Mbps video or less` : "not possible at this length", false, fit >= br ? "good" as const : "warn" as const)] : [])], note: "Size = (video + audio bitrate) × length ÷ 8, with 1 MB = 1,000,000 bytes. Variable-bitrate files can come out smaller or larger." };
+    },
+  },
+  "calculators.cctv-storage": {
+    fields: [numF("cams", "Cameras", "4", { min: 1 }), select("res", "Resolution", [["2", "2 MP (1080p)"], ["4", "4 MP"], ["5", "5 MP"], ["8", "8 MP (4K)"]]), seg("codec", "Compression", [["h265", "H.265"], ["h264", "H.264"]]), numF("fps", "Frames a second", "15", { min: 1, max: 60 }), numF("hours", "Recording a day", "24", { suffix: "hours", min: 0, max: 24, step: "any" }), numF("days", "Days to keep", "30", { min: 1 })],
+    compute: (v) => {
+      const [n, mp, fps, h, d] = [num(v.cams), num(v.res), num(v.fps), num(v.hours), num(v.days)];
+      if (!pos(n, mp, fps, h, d)) return null;
+      const each = mp * (fps / 15) ** 0.7 * (v.codec === "h264" ? 1.5 : 0.75), tb = (each * n * h * 3600 * d) / 8 / 1e6;
+      const disk = [0.5, 1, 2, 4, 6, 8, 10, 12, 16, 20].find((x) => x * 0.93 >= tb);
+      return { stats: [txt("Storage needed", tb >= 1 ? `${tb.toFixed(1)} TB` : `${Math.round(tb * 1000)} GB`, true), txt("Hard disk to buy", disk ? (disk < 1 ? "500 GB" : `${disk} TB`) : "More than one disk"), nstat("Bitrate per camera (estimate)", r1(each), false, "Mbps"), nstat("Total network load", r1(each * n), false, "Mbps")], note: "An estimate from typical bitrates; busy scenes and night noise need more, motion-only recording much less. Your recorder's settings show the real bitrate. Choose a surveillance-grade disk." };
+    },
+  },
+  "finance.no-cost-emi": {
+    money: true,
+    fields: [numF("price", "Price on EMI", "60000", { min: 0 }), numF("disc", "Discount you lose by not paying in full", "3000", { min: 0 }), numF("n", "Months", "6", { min: 2, max: 60 }), numF("rate", "Bank's EMI rate", "16", { suffix: "% a year", min: 0, max: 60, step: "any" }), numF("fee", "Processing fee (before GST)", "199", { min: 0 })],
+    compute: (v) => {
+      const o = { price: num(v.price), discount: num(v.disc) || 0, months: Math.round(num(v.n)), rate: num(v.rate) || 0, fee: num(v.fee) || 0 };
+      if (!pos(o.price, o.months)) return null;
+      if (o.discount + o.fee * 1.18 >= o.price) return { error: "The discount and fee must be smaller than the price." };
+      const r = noCostEmi(o);
+      return { stats: [money("Real extra cost", r.extra, true, r.extra > 0 ? "warn" : "good"), pctS("Real yearly interest", r1(r.rate)), money("EMI (before GST)", r.emi), money("You pay in total", r.total), money("If you pay in full today", r.cash, false, "good")], table: { caption: "Where the extra comes from", head: ["Part", "Amount"], rows: [["18% GST on the bank's interest", r.gst], ["Processing fee with GST", r.fee], ["Discount you miss", o.discount]], fmt: ["text", "money"] }, note: "In a no-cost EMI the shop covers the interest as a discount, but the bank still charges 18% GST on it. Your card's statement shows the exact figures. If there's no cash discount and no fee, the extra cost is small." };
+    },
+  },
+  "finance.loan-balance-transfer": {
+    money: true,
+    fields: [numF("bal", "Loan left", "3000000", { min: 0 }), numF("m", "Months left", "180", { min: 1, max: 480 }), numF("old", "Current rate", "9.2", { suffix: "%", min: 0, step: "any" }), numF("neu", "New rate", "8.4", { suffix: "%", min: 0, step: "any" }), numF("fee", "Transfer costs (fees, legal, stamp)", "20000", { min: 0 })],
+    compute: (v) => {
+      const [b, m, o, n, fee] = [num(v.bal), Math.round(num(v.m)), num(v.old), num(v.neu), num(v.fee) || 0];
+      if (!pos(b, m) || !(o >= 0) || !(n >= 0)) return null;
+      const a = payment(b, o, m), c = payment(b, n, m), save = (a - c) * m - fee, even = a > c ? Math.ceil(fee / (a - c)) : 0;
+      const same = amortise(b, n, m, Math.max(0, a - c));
+      return { stats: [money(save >= 0 ? "You save" : "You lose", Math.abs(save), true, save > 0 ? "good" : "bad"), money("Current EMI", a), money("New EMI", c), txt("Costs recovered in", a > c ? `${even} months` : "never"), ...(a > c ? [txt("Keep paying the old EMI", `finish ${m - same.months} months sooner`)] : [])], note: "Same months left, floating rates assumed steady. Ask your current bank for a lower rate first: a conversion fee is often cheaper than moving the loan. Don't restart a long tenure, or the interest saved disappears." };
+    },
+  },
+  "finance.hours-of-work": {
+    money: true,
+    fields: [numF("price", "Price of the item", "25000", { min: 0 }), numF("pay", "Monthly take-home pay", "50000", { min: 0 }), numF("days", "Working days a month", "22", { min: 1, max: 31 }), numF("hrs", "Hours a day, with travel", "9.5", { min: 0.5, max: 24, step: "any" }), numF("r", "Return if invested instead", "10", { suffix: "% a year", min: 0, step: "any" })],
+    compute: (v) => {
+      const [p, pay, d, h] = [num(v.price), num(v.pay), num(v.days), num(v.hrs)];
+      if (!pos(p, pay, d, h)) return null;
+      const hour = pay / (d * h), hours = p / hour;
+      return { stats: [nstat("Hours of your work", r1(hours), true, "hours"), nstat("Working days", r1(hours / h)), money("You really earn per hour", hour), pctS("Share of a month's pay", (p / pay) * 100), money("Invested for 10 years", p * (1 + (num(v.r) || 0) / 100) ** 10)], note: "Including travel time shows what an hour of your day is really worth. The investment figure is before tax and not guaranteed." };
+    },
+  },
+  "business.overtime-pay": {
+    money: true,
+    fields: [numF("sal", "Monthly basic + DA", "26000", { min: 0 }), select("days", "Days used for the daily rate", [["26", "26 days"], ["30", "30 days"]]), numF("hrs", "Normal hours a day", "8", { min: 1, max: 24, step: "any" }), numF("ot", "Overtime hours this month", "20", { min: 0, step: "any" }), select("x", "Overtime rate", [["2", "Double (2×)"], ["1.5", "Time and a half (1.5×)"], ["1", "Normal (1×)"]])],
+    compute: (v) => {
+      const [s, d, h, ot, x] = [num(v.sal), num(v.days), num(v.hrs), num(v.ot), num(v.x)];
+      if (!pos(s, d, h, x) || !(ot >= 0)) return null;
+      const hour = s / d / h;
+      return { stats: [money("Overtime pay", hour * x * ot, true, "good"), money("Normal hourly rate", hour), money("Overtime hourly rate", hour * x), money("Month's total", s + hour * x * ot)], note: "In India, factory and many shop workers are entitled to twice the ordinary rate for overtime; managers and some office staff aren't covered. Check your state's rules and your contract." };
+    },
+  },
+  "business.youtube-earnings": {
+    money: true,
+    fields: [numF("views", "Long-video views a month", "100000", { min: 0 }), numF("rpm", "RPM for long videos (per 1,000 views)", "60", { min: 0, step: "any" }), numF("shorts", "Shorts views a month", "200000", { min: 0 }), numF("srpm", "RPM for Shorts", "3", { min: 0, step: "any" }), numF("other", "Sponsors and affiliates a month", "0", { min: 0 })],
+    compute: (v) => {
+      const long = ((num(v.views) || 0) * (num(v.rpm) || 0)) / 1000, sh = ((num(v.shorts) || 0) * (num(v.srpm) || 0)) / 1000, other = num(v.other) || 0, m = long + sh + other;
+      if (!pos(m)) return null;
+      return { stats: [money("Estimated per month", m, true), money("Per year", m * 12), txt("Likely range", `${Math.round(m * 0.6).toLocaleString("en-IN")} – ${Math.round(m * 1.4).toLocaleString("en-IN")} a month`)], split: [{ label: "Long videos", value: long }, { label: "Shorts", value: sh }, { label: "Sponsors", value: other }].filter((x) => x.value > 0), note: "RPM is what you keep per 1,000 views after YouTube's share; find yours in YouTube Studio → Analytics → Revenue. It varies a lot by topic, country and season, so treat this as a planning figure." };
+    },
+  },
+  "health.caffeine-cutoff": {
+    fields: [timeF("bed", "Bedtime", "23:00"), timeF("cup", "Last cup at", "17:00"), select("mg", "Drink", [["95", "Filter coffee, 240 ml (95 mg)"], ["60", "Instant coffee (60 mg)"], ["40", "Tea / chai (40 mg)"], ["75", "Espresso or cappuccino (75 mg)"], ["80", "Energy drink, 250 ml (80 mg)"], ["35", "Cola, 330 ml (35 mg)"]]), numF("cups", "Cups", "1", { min: 0.5, max: 10, step: "any" }), select("hl", "How long caffeine affects you", [["5", "Average"], ["3.5", "Wears off quickly"], ["7", "Lasts long / sensitive"]])],
+    compute: (v) => {
+      const bed = minutesOf(v.bed), cup = minutesOf(v.cup), mg = num(v.mg) * num(v.cups), hl = num(v.hl) || 5;
+      if (!pos(mg) || Number.isNaN(bed) || Number.isNaN(cup)) return null;
+      const gap = (bed - cup + 1440) % 1440, left = mg * 0.5 ** (gap / 60 / hl), need = Math.max(0, hl * Math.log2(mg / 25)) * 60;
+      return { stats: [nstat("Still in your body at bedtime", Math.round(left), true, "mg", left > 25 ? "warn" : "good"), txt("Better to finish by", need >= 1440 ? "the day before" : clock(bed - need)), pctS("Share left", (left / mg) * 100)], table: { caption: "Caffeine left after the last cup", head: ["Time", "mg"], rows: [0, 2, 4, 6, 8, 10, 12].map((h) => [clock(cup + h * 60), Math.round(mg * 0.5 ** (h / hl))]) }, note: "Uses a typical 5-hour half-life and aims for 25 mg or less at bedtime. Most healthy adults can have up to about 400 mg a day; in pregnancy the usual advice is under 200 mg." };
+    },
+  },
+  "health.sleep-debt": {
+    fields: [area("log", "Hours slept each night (one per line or with commas)", "6.5, 7, 5.5, 6, 7, 8.5, 8"), select("need", "Sleep you need", [["8", "8 hours (adult)"], ["7", "7 hours"], ["9", "9 hours (teenager)"], ["10", "10 hours (child)"]])],
+    compute: (v) => {
+      const xs = (v.log ?? "").split(/[\s,;]+/).filter(Boolean).map(Number), need = num(v.need) || 8;
+      if (!xs.length) return null;
+      if (xs.some((x) => !(x >= 0 && x <= 24))) return { error: "Enter hours between 0 and 24, for example 6.5, 7, 8." };
+      const total = xs.reduce((a, b) => a + b, 0), debt = need * xs.length - total, avg = total / xs.length;
+      return { stats: [txt("Sleep debt", debt > 0 ? `${r1(debt)} ${r1(debt) === 1 ? "hour" : "hours"}` : "None", true, debt > 5 ? "warn" : "good"), nstat("Average a night", r1(avg), false, "hours"), nstat("Nights below your need", xs.filter((x) => x < need).length), ...(debt > 0 ? [nstat("Nights to catch up at +1 hour", Math.ceil(debt))] : [])], note: "Extra sleep at the weekend helps only partly; an earlier, steady bedtime works better. If you sleep enough but still feel tired most days, talk to a doctor." };
+    },
+  },
+  "education.reading-planner": {
+    fields: [numF("pages", "Pages left to read", "320", { min: 1 }), numF("speed", "Pages an hour", "30", { min: 1, step: "any" }), numF("mins", "Minutes a day", "30", { min: 1, max: 1440 }), dateF("start", "Start on", "today"), dateF("by", "Finish by (optional)")],
+    compute: (v) => {
+      const [p, s, m] = [num(v.pages), num(v.speed), num(v.mins)];
+      if (!pos(p, s, m)) return null;
+      const start = ymd(v.start) ?? todayU(), perDay = (s * m) / 60, days = Math.ceil(p / perDay - 1e-9), by = ymd(v.by), have = by ? Math.round((+by - +start) / 86400000) + 1 : 0;
+      if (by && have < 1) return { error: "The finish date is before the start date." };
+      return { stats: [txt("You finish on", fmtDate(addDaysU(start, days - 1)), true, "good"), nstat("Days", days), nstat("Pages a day", r1(perDay)), nstat("Total reading time", r1(p / s), false, "hours"), ...(by ? [txt("To finish by your date", `${Math.ceil(p / have)} pages, ${Math.ceil((p / have / s) * 60)} minutes a day`)] : [])], note: "Time yourself on 5 pages to find your real speed. Textbooks usually take two or three times as long as a novel." };
+    },
+  },
+  "date-time.age-difference": {
+    fields: [dateF("a", "First person's birth date", "1998-03-15"), dateF("b", "Second person's birth date", "2001-11-02")],
+    compute: (v) => {
+      const a = ymd(v.a), b = ymd(v.b);
+      if (!a || !b) return null;
+      const g = dateGap(a, b), same = g.days === 0, part = (n: number, w: string) => (n ? `${n} ${w}${n === 1 ? "" : "s"}` : "");
+      return { stats: [txt("Age difference", same ? "Born on the same day" : [part(g.y, "year"), part(g.m, "month"), part(g.d, "day")].filter(Boolean).join(", "), true), nstat("In days", g.days, false, "days"), nstat("In weeks", r1(g.days / 7), false, "weeks"), ...(same ? [] : [txt("Older", a < b ? "First person" : "Second person"), txt("One was twice the other's age on", fmtDate(addDaysU(a < b ? b : a, g.days)))])], note: "Counted in calendar years, months and days." };
+    },
+  },
+};

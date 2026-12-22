@@ -10,7 +10,7 @@ import { asciiArt, borderColor, chromaKey, duotone, posterize, vignette } from "
 import { convertDigits, jsonSchema, jsonToCode, listConvert, minifyHtml, optimizeSvg, parseAnyDate, signJwt } from "@/tool-ui/configs/text-10";
 import { calcEvaluate } from "@/engines/calc/expr";
 import { formatResult } from "@/tool-ui/tools/scientific-calculator";
-import { leaveEncashment, lifeCover } from "@/tool-ui/configs/gap-calcs";
+import { brickCount, CALC_CONFIGS_N9, dateGap, impliedRate, leaveEncashment, lifeCover, noCostEmi } from "@/tool-ui/configs/gap-calcs";
 import { ageOn, amortise, bpCategory, combinedTime, commission, examScore, gateScore, parseFlows, payment, pregnancyGain, rentVsBuy, upscWindow, xirr } from "@/tool-ui/configs/gap-calcs";
 
 describe("query strings and requests", () => {
@@ -336,5 +336,41 @@ describe("batch N8", () => {
     expect(buildCron({ freq: "weekly", time: "18:05", dow: "0" })).toBe("5 18 * * 0");
     expect(buildCron({ freq: "monthly", time: "00:00", dom: "40" })).toBe("0 0 31 * *");
     expect(buildCron({ freq: "yearly", time: "09:00", dom: "15", month: "8" })).toBe("0 9 15 8 *");
+  });
+});
+
+describe("batch N9", () => {
+  const D = (s: string) => new Date(`${s}T00:00:00Z`);
+  const stat = (id: string, v: Record<string, string>, label: RegExp) => CALC_CONFIGS_N9[id].compute(v)!.stats!.find((s) => label.test(s.label))!.value;
+  it("counts 500 modular bricks per cubic metre", () => {
+    const r = brickCount({ areaM2: 5, thickCm: 20, l: 19, w: 9, h: 9, waste: 0, sand: 6 });
+    expect(r.wall).toBeCloseTo(1);
+    expect(r.bricks).toBe(500);
+    expect(r.mortar).toBeCloseTo(0.2305);
+  });
+  it("finds the real cost of a no-cost EMI", () => {
+    const free = noCostEmi({ price: 12000, discount: 0, months: 12, rate: 0, fee: 0 });
+    expect(free.extra).toBeCloseTo(0);
+    expect(free.rate).toBeCloseTo(0, 4);
+    const r = noCostEmi({ price: 60000, discount: 3000, months: 6, rate: 16, fee: 199 });
+    expect(r.interest).toBeCloseTo(2703.35, 2);
+    expect(r.extra).toBeCloseTo(r.interest * 0.18 + 234.82 + 3000, 2);
+    expect(r.rate).toBeGreaterThan(16);
+    expect(impliedRate(100000, 8884.88, 12)).toBeCloseTo(12, 2);
+  });
+  it("measures calendar gaps, including month ends and leap days", () => {
+    expect(dateGap(D("1998-03-15"), D("2001-11-02"))).toEqual({ y: 3, m: 7, d: 18, days: 1328 });
+    expect(dateGap(D("2024-03-01"), D("2024-01-31"))).toEqual({ y: 0, m: 1, d: 1, days: 30 });
+    expect(dateGap(D("2020-02-29"), D("2021-02-28"))).toMatchObject({ y: 1, m: 0, d: 0 });
+  });
+  it("matches hand-worked values", () => {
+    expect(stat("calculators.water-tank", { shape: "box", unit: "1", l: "2", w: "1", h: "1", people: "4", use: "135" }, /Capacity/)).toBe(2000);
+    expect(stat("business.overtime-pay", { sal: "26000", days: "26", hrs: "8", ot: "20", x: "2" }, /^Overtime pay/)).toBe(5000);
+    expect(stat("calculators.video-file-size", { min: "10", preset: "8", audio: "0", up: "0", limit: "0" }, /File size/)).toBe("600.0 MB");
+    expect(stat("health.caffeine-cutoff", { bed: "22:00", cup: "17:00", mg: "100", cups: "1", hl: "5" }, /Still/)).toBe(50);
+    expect(stat("health.caffeine-cutoff", { bed: "22:00", cup: "17:00", mg: "100", cups: "1", hl: "5" }, /finish by/)).toBe("12:00 pm");
+    expect(stat("calculators.staircase", { rise: "300", riser: "17", tread: "27" }, /risers/)).toBe(18);
+    expect(stat("education.reading-planner", { pages: "300", speed: "30", mins: "60", start: "2027-01-01", by: "" }, /finish on/)).toMatch(/10 Jan 2027/);
+    expect(stat("health.sleep-debt", { log: "7, 7, 9", need: "8" }, /debt/)).toBe("1 hour");
   });
 });

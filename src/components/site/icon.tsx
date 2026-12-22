@@ -206,6 +206,14 @@ import {
   Network,
   FileUser,
   Keyboard,
+  ArrowLeftRight,
+  BrickWall,
+  Clock,
+  Coffee,
+  FileVideo,
+  MonitorPlay,
+  Smartphone,
+  Utensils,
   type LucideIcon,
   type LucideProps,
 } from "lucide-react";
@@ -214,6 +222,14 @@ import { isIconName, type IconName } from "@/registry/icons";
 
 /** Typed against ICON_NAMES: a registry icon without an entry here is a type error. */
 const ICONS: Record<IconName, LucideIcon> = {
+  ArrowLeftRight,
+  BrickWall,
+  Clock,
+  Coffee,
+  FileVideo,
+  MonitorPlay,
+  Smartphone,
+  Utensils,
   Keyboard,
   FileUser,
   GitBranch,

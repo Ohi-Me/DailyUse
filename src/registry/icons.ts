@@ -214,6 +214,14 @@ export const ICON_NAMES = [
   "Network",
   "FileUser",
   "Keyboard",
+  "ArrowLeftRight",
+  "BrickWall",
+  "Clock",
+  "Coffee",
+  "FileVideo",
+  "MonitorPlay",
+  "Smartphone",
+  "Utensils",
 ] as const;
 
 export type IconName = (typeof ICON_NAMES)[number];

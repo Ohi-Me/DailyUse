@@ -765,3 +765,121 @@ export const n8Tools: ToolInput[] = [
     related: ["developer.cron-explainer", "developer.linux-commands", "date-time.time-zone"],
   }),
 ];
+
+/** Batch N9 (2026-12-22): home, money, creator, sleep and study calculators (CALC_CONFIGS_N9 in gap-calcs.ts). */
+export const n9Tools: ToolInput[] = [
+  calc({
+    id: "calculators.gas-cylinder", slug: "lpg-gas-cylinder-calculator", name: "Gas Cylinder Duration Calculator", icon: "Flame", popularity: 40,
+    summary: "How many days your LPG cylinder will last from your daily cooking time, with the likely empty date and cost per day.",
+    tags: ["lpg", "gas cylinder", "cooking", "home", "kitchen"], aliases: ["gas cylinder calculator", "how long will lpg cylinder last", "lpg calculator", "14.2 kg cylinder days"],
+    faq: [["How long does a 14.2 kg cylinder last?", "Around 30–45 days for a family of four that cooks 2–3 burner hours a day."]], related: ["calculators.appliance-energy", "calculators.electricity-bill", "finance.budget-50-30-20"],
+  }),
+  calc({
+    id: "calculators.water-tank", slug: "water-tank-capacity-calculator", name: "Water Tank Capacity Calculator (Litres)", icon: "Droplets", popularity: 44,
+    summary: "Litres in a rectangular, round or lying tank from feet, inches, cm or metres, and how many days it lasts your family.",
+    tags: ["water tank", "litres", "capacity", "home", "construction"], aliases: ["water tank calculator", "tank capacity in litres", "water tank size calculator", "tank volume calculator"],
+    faq: [["How many litres in one cubic foot?", "About 28.3 litres."]], related: ["calculators.volume", "converters.volume", "calculators.bricks"],
+  }),
+  calc({
+    id: "calculators.bricks", slug: "brick-calculator", name: "Brick Calculator for Walls", icon: "BrickWall", popularity: 44,
+    summary: "Bricks or blocks, cement bags and sand for a wall, after doors, windows and wastage, for common Indian brick sizes.",
+    tags: ["bricks", "construction", "wall", "cement", "sand", "civil"], aliases: ["brick calculator", "how many bricks do i need", "brickwork calculator", "bricks per square metre", "block calculator"],
+    faq: [["How many bricks are in 1 m³?", "500 modular bricks (19 × 9 × 9 cm) with a 1 cm joint."]], related: ["calculators.concrete-mix", "calculators.tiles", "calculators.paint"],
+  }),
+  calc({
+    id: "calculators.staircase", slug: "staircase-calculator", name: "Staircase Calculator", icon: "TrendingUp", popularity: 34,
+    summary: "Number of steps, exact step height, floor length and slope for a straight staircase, with a comfort check.",
+    tags: ["stairs", "construction", "riser", "tread", "home"], aliases: ["stair calculator", "staircase calculator", "riser and tread calculator", "how many steps"],
+    faq: [["What is a comfortable step?", "About 15–18 cm high and 25–30 cm deep."]], related: ["calculators.bricks", "calculators.slope-distance", "calculators.concrete-mix"],
+  }),
+  calc({
+    id: "calculators.tv-distance", slug: "tv-viewing-distance-calculator", name: "TV Size & Viewing Distance Calculator", icon: "Monitor", popularity: 40,
+    summary: "How far to sit from a 43, 55 or 65-inch TV, or which TV size suits your sofa distance, for HD, 4K and 8K.",
+    tags: ["tv", "viewing distance", "screen size", "4k", "living room"], aliases: ["tv viewing distance", "tv size calculator", "how far to sit from 55 inch tv", "best tv size for room"],
+    faq: [["How far should I sit from a 55-inch TV?", "Roughly 1.7 to 2.3 metres."]], related: ["calculators.screen-ppi", "calculators.aspect-ratio", "calculators.mobile-data"],
+  }),
+  calc({
+    id: "calculators.curtain-fabric", slug: "curtain-fabric-calculator", name: "Curtain Fabric Calculator", icon: "Ruler", popularity: 30,
+    summary: "Metres of fabric to buy for curtains from rod width, length, fullness, fabric width, hems and pattern repeat.",
+    tags: ["curtains", "sewing", "fabric", "home decor", "tailoring"], aliases: ["curtain calculator", "how much fabric for curtains", "curtain fabric calculator", "curtain cloth in metres"],
+    faq: [["What does fullness mean?", "How gathered the curtain looks: 2× means fabric twice as wide as the rod."]], related: ["converters.length", "calculators.area", "calculators.paint"],
+  }),
+  calc({
+    id: "calculators.party-food", slug: "party-food-calculator", name: "Party Food Quantity Calculator (Indian)", icon: "Utensils", popularity: 38,
+    summary: "How much rice, dal, paneer, chicken, rotis, sweets and water to buy for your guests, veg or non-veg.",
+    tags: ["party", "catering", "cooking", "guests", "function"], aliases: ["party food calculator", "food quantity for 50 people", "catering calculator", "rice for 100 people", "how much food for party"],
+    faq: [["How much rice for 50 people?", "About 4 kg uncooked when rotis and other dishes are served too."]], related: ["calculators.recipe-scaler", "calculators.bill-splitter", "converters.cooking"],
+  }),
+  calc({
+    id: "calculators.mobile-data", slug: "mobile-data-usage-calculator", name: "Mobile Data Usage Calculator", icon: "Smartphone", popularity: 38,
+    summary: "Estimate how many GB a day you need for video, reels, music and calls, and whether your data plan is enough.",
+    tags: ["data", "gb", "recharge plan", "streaming", "mobile"], aliases: ["data usage calculator", "how much data do i need", "how much data does youtube use", "gb per hour streaming"],
+    faq: [["How much data does an hour of video use?", "Roughly 0.7 GB at 480p, 1.5 GB at 720p and 3 GB at 1080p."]], related: ["calculators.download-time", "converters.data-storage", "calculators.video-file-size"],
+  }),
+  calc({
+    id: "calculators.video-file-size", slug: "video-file-size-calculator", name: "Video File Size Calculator", icon: "FileVideo", popularity: 36,
+    summary: "Work out a video's size from its length and bitrate, the upload time, and the bitrate that fits a size limit.",
+    tags: ["video", "bitrate", "file size", "youtube", "export"], aliases: ["video size calculator", "video file size calculator", "bitrate calculator", "bitrate for 10 mb video"],
+    faq: [["What decides the size?", "Bitrate and length. Resolution matters only because it needs a higher bitrate."]], related: ["calculators.download-time", "calculators.cctv-storage", "converters.data-storage"],
+  }),
+  calc({
+    id: "calculators.cctv-storage", slug: "cctv-storage-calculator", name: "CCTV Storage Calculator", icon: "HardDrive", popularity: 36,
+    summary: "Hard disk size for CCTV recording from cameras, resolution, H.264 or H.265, frame rate and days to keep.",
+    tags: ["cctv", "dvr", "nvr", "hard disk", "security camera"], aliases: ["cctv storage calculator", "cctv hard disk calculator", "dvr storage calculator", "1tb cctv how many days"],
+    faq: [["How do I store more days on the same disk?", "Use H.265, lower the frame rate, or record only on motion."]], related: ["calculators.video-file-size", "converters.data-storage", "calculators.download-time"],
+  }),
+  calc({
+    id: "finance.no-cost-emi", slug: "no-cost-emi-calculator", name: "No-Cost EMI Calculator (Real Cost)", icon: "CreditCard", popularity: 48,
+    summary: "See what a no-cost EMI really costs after GST on interest, the processing fee and the discount you give up.",
+    tags: ["no cost emi", "credit card", "shopping", "gst", "interest"], aliases: ["no cost emi calculator", "is no cost emi really free", "zero cost emi", "credit card emi calculator"],
+    faq: [["Is no-cost EMI free?", "Rarely. You usually pay 18% GST on the interest and a processing fee, and miss the cash discount."]], related: ["finance.emi", "finance.credit-card", "finance.flat-vs-reducing"],
+  }),
+  calc({
+    id: "finance.loan-balance-transfer", slug: "home-loan-balance-transfer-calculator", name: "Loan Balance Transfer Calculator", icon: "ArrowLeftRight", popularity: 40,
+    summary: "Check whether moving your home loan to a lower rate saves money after fees, and how soon the costs are recovered.",
+    tags: ["balance transfer", "home loan", "refinance", "interest rate", "emi"], aliases: ["home loan balance transfer calculator", "loan refinance calculator", "should i transfer my home loan", "balance transfer savings"],
+    faq: [["When is it worth it?", "Usually early in the loan, with a rate cut of about 0.5% or more and many years left."]], related: ["finance.emi", "finance.loan-prepayment", "finance.mortgage"],
+  }),
+  calc({
+    id: "finance.hours-of-work", slug: "price-in-work-hours-calculator", name: "Price in Hours of Work Calculator", icon: "Hourglass", popularity: 34,
+    summary: "Turn a price into hours and days of your work, using your take-home pay and real working hours, before you buy.",
+    tags: ["spending", "saving", "salary", "budget", "impulse buying"], aliases: ["how many hours of work to buy", "price in work hours", "is it worth it calculator", "time cost calculator"],
+    faq: [["Why include travel time?", "You give that time up for the job too, so it lowers what an hour really earns."]], related: ["finance.pay-converter", "finance.budget-50-30-20", "finance.subscription-cost"],
+  }),
+  calc({
+    id: "business.overtime-pay", slug: "overtime-calculator", name: "Overtime Pay Calculator", icon: "Clock", popularity: 40,
+    summary: "Overtime pay from monthly basic + DA, 26 or 30 days, daily hours and a double or 1.5× overtime rate.",
+    tags: ["overtime", "wages", "salary", "hr", "payroll"], aliases: ["overtime calculator", "ot calculator", "overtime pay calculator", "double overtime salary"],
+    faq: [["How is the hourly rate found?", "Monthly basic + DA ÷ 26 (or 30) days ÷ 8 hours."]], related: ["date-time.hours-worked", "finance.salary", "finance.leave-encashment"],
+  }),
+  calc({
+    id: "business.youtube-earnings", slug: "youtube-earnings-calculator", name: "YouTube Earnings Calculator", icon: "MonitorPlay", popularity: 50,
+    summary: "Estimate monthly and yearly YouTube income from long videos, Shorts and sponsors, using your own RPM.",
+    tags: ["youtube", "creator", "rpm", "shorts", "income"], aliases: ["youtube money calculator", "youtube earnings calculator", "youtube income per 1000 views", "youtube shorts earnings"],
+    faq: [["What is RPM?", "What you receive per 1,000 views after YouTube takes its share. CPM is what advertisers pay before that."]], related: ["business.ad-metrics", "text.youtube-chapters", "business.freelance-rate"],
+  }),
+  calc({
+    id: "health.caffeine-cutoff", slug: "caffeine-calculator", name: "Caffeine & Sleep Cut-off Calculator", icon: "Coffee", popularity: 38,
+    summary: "How much caffeine from tea or coffee is left at bedtime, and the latest time for your last cup.",
+    tags: ["caffeine", "coffee", "tea", "sleep", "half-life"], aliases: ["caffeine calculator", "when to stop drinking coffee", "caffeine half life calculator", "coffee before bed"],
+    faq: [["How long does caffeine last?", "About half is left after 5 hours and a quarter after 10, though people differ a lot."]], related: ["health.sleep-cycle", "health.sleep-debt", "health.water-intake"],
+  }),
+  calc({
+    id: "health.sleep-debt", slug: "sleep-debt-calculator", name: "Sleep Debt Calculator", icon: "Moon", popularity: 36,
+    summary: "Add up the sleep you missed this week, your nightly average and how many nights it takes to catch up.",
+    tags: ["sleep", "sleep debt", "rest", "health", "tired"], aliases: ["sleep debt calculator", "how much sleep am i missing", "sleep deficit"],
+    faq: [["Can I repay sleep debt?", "Partly. Going to bed an hour earlier for several nights works better than one long lie-in."]], related: ["health.sleep-cycle", "health.caffeine-cutoff", "productivity.habit-tracker"],
+  }),
+  calc({
+    id: "education.reading-planner", slug: "book-reading-planner", name: "Book Reading Planner", icon: "BookOpen", popularity: 34,
+    summary: "When you'll finish a book at your reading speed, or how many pages a day you need to finish by a date.",
+    tags: ["reading", "books", "study", "pages per day", "planner"], aliases: ["reading time calculator book", "pages per day calculator", "how long to read a book", "finish book by date"],
+    faq: [["How do I find my speed?", "Time yourself reading 5 pages, then work out the pages for an hour."]], related: ["education.study-planner", "text.readability", "date-time.add-days"],
+  }),
+  calc({
+    id: "date-time.age-difference", slug: "age-difference-calculator", name: "Age Difference Calculator", icon: "Users", popularity: 46,
+    summary: "The exact age gap between two people in years, months and days, and the day one was twice the other's age.",
+    tags: ["age gap", "birthday", "couple", "siblings", "dates"], aliases: ["age difference calculator", "age gap calculator", "difference between two birthdays"],
+    faq: [["How are months counted?", "By calendar months from the older person's birthday, then the days left over."]], related: ["date-time.age", "date-time.date-difference", "date-time.day-of-week"],
+  }),
+];
