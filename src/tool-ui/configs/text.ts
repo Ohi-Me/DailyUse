@@ -8,7 +8,7 @@ import { TEXT_CONFIGS_8 } from "./text-8";
 import { TEXT_CONFIGS_9 } from "./text-9";
 import { TEXT_CONFIGS_AI } from "./ai";
 import { TEXT_CONFIGS_10, TEXT_CONFIGS_N4, TEXT_CONFIGS_N6 } from "./text-10";
-import { TEXT_CONFIGS_N7 } from "./text-11";
+import { TEXT_CONFIGS_N7, TEXT_CONFIGS_N8 } from "./text-11";
 import {
   decodeEntities, decodeJwt, encodeEntities, formatXml, jsonToCsv, csvToJson, jsonToTs, minifyXml, regexMatches, uuidV4, uuidV7,
 } from "@/engines/dev/convert";
@@ -469,4 +469,4 @@ const WAVE_1: Record<string, TextConfig> = {
 
 
 /** Every text-template config, by tool id. */
-export const TEXT_CONFIGS: Record<string, TextConfig> = { ...WAVE_1, ...TEXT_CONFIGS_2, ...TEXT_CONFIGS_3, ...TEXT_CONFIGS_4, ...TEXT_CONFIGS_5, ...TEXT_CONFIGS_6, ...TEXT_CONFIGS_7, ...TEXT_CONFIGS_8, ...TEXT_CONFIGS_9, ...TEXT_CONFIGS_AI, ...TEXT_CONFIGS_10, ...TEXT_CONFIGS_N4, ...TEXT_CONFIGS_N6, ...TEXT_CONFIGS_N7 };
+export const TEXT_CONFIGS: Record<string, TextConfig> = { ...WAVE_1, ...TEXT_CONFIGS_2, ...TEXT_CONFIGS_3, ...TEXT_CONFIGS_4, ...TEXT_CONFIGS_5, ...TEXT_CONFIGS_6, ...TEXT_CONFIGS_7, ...TEXT_CONFIGS_8, ...TEXT_CONFIGS_9, ...TEXT_CONFIGS_AI, ...TEXT_CONFIGS_10, ...TEXT_CONFIGS_N4, ...TEXT_CONFIGS_N6, ...TEXT_CONFIGS_N7, ...TEXT_CONFIGS_N8 };

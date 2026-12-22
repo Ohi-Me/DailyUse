@@ -213,6 +213,7 @@ export const ICON_NAMES = [
   "MousePointerClick",
   "Network",
   "FileUser",
+  "Keyboard",
 ] as const;
 
 export type IconName = (typeof ICON_NAMES)[number];

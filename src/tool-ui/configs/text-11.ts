@@ -380,3 +380,46 @@ export const TEXT_CONFIGS_N7: Record<string, TextConfig> = {
     },
   },
 };
+
+/* Batch N8: cron builder. */
+/** Builds a five-field cron expression from plain choices. */
+export function buildCron(v: Record<string, string>): string {
+  const int = (s: string | undefined, lo: number, hi: number, d: number) => { const n = Math.round(Number(s)); return s?.trim() && Number.isFinite(n) ? Math.min(hi, Math.max(lo, n)) : d; };
+  const [h, m] = (v.time || "09:00").split(":").map(Number), at = `${m || 0} ${h || 0}`;
+  switch (v.freq) {
+    case "minutes": { const n = int(v.every, 1, 59, 5); return n === 1 ? "* * * * *" : `*/${n} * * * *`; }
+    case "hours": { const n = int(v.every, 1, 23, 1); return `${m || 0} ${n === 1 ? "*" : `*/${n}`} * * *`; }
+    case "weekdays": return `${at} * * 1-5`;
+    case "weekly": return `${at} * * ${v.dow || "1"}`;
+    case "monthly": return `${at} ${int(v.dom, 1, 31, 1)} * *`;
+    case "yearly": return `${at} ${int(v.dom, 1, 31, 1)} ${v.month || "1"} *`;
+    default: return `${at} * * *`;
+  }
+}
+const names = (s: string, from: number): [string, string][] => s.split(" ").map((n, i) => [String(i + from), n]);
+
+export const TEXT_CONFIGS_N8: Record<string, TextConfig> = {
+  "developer.cron-generator": {
+    input: null, mono: true, outputLabel: "Cron expression",
+    fields: [
+      select("freq", "Run", [["daily", "Every day"], ["weekdays", "Monday to Friday"], ["weekly", "Every week"], ["monthly", "Every month"], ["yearly", "Every year"], ["hours", "Every few hours"], ["minutes", "Every few minutes"]]),
+      { id: "every", label: "Every how many", kind: "number", default: "5", min: 1, max: 59, step: 1, show: (v) => v.freq === "hours" || v.freq === "minutes" },
+      { id: "time", label: "At (for hours: the minute is used)", kind: "time", default: "09:00", show: (v) => v.freq !== "minutes" },
+      { ...select("dow", "Day of the week", [...names("Monday Tuesday Wednesday Thursday Friday Saturday", 1), ["0", "Sunday"]]), show: (v) => v.freq === "weekly" },
+      { id: "dom", label: "Day of the month", kind: "number", default: "1", min: 1, max: 31, step: 1, show: (v) => v.freq === "monthly" || v.freq === "yearly" },
+      { ...select("month", "Month", names("January February March April May June July August September October November December", 1)), show: (v) => v.freq === "yearly" },
+    ],
+    run: async (_t, v) => {
+      const cron = buildCron(v), every = Number(v.every), dom = Number(v.dom);
+      const cronstrue = (await import("cronstrue")).default;
+      const uneven = (v.freq === "minutes" && 60 % every !== 0) || (v.freq === "hours" && 24 % every !== 0);
+      const warn = uneven ? ` ${every} doesn't divide evenly, so the last gap before each ${v.freq === "hours" ? "midnight" : "hour"} is shorter.` : (v.freq === "monthly" || v.freq === "yearly") && dom > 28 ? " Months without that day are skipped." : "";
+      return {
+        output: cron,
+        stats: [{ label: "Meaning", value: cronstrue.toString(cron, { verbose: true }) }],
+        table: { caption: "Use it in", head: ["Where", "Line"], rows: [["crontab -e", `${cron} /path/to/script.sh`], ["GitHub Actions (UTC)", `- cron: "${cron}"`], ["Kubernetes CronJob", `schedule: "${cron}"`]] },
+        note: `Fields: minute, hour, day of month, month, day of week.${warn} Cron uses the server's time zone, which is often UTC (India is UTC+5:30).`,
+      };
+    },
+  },
+};

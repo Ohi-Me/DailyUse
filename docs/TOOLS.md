@@ -1,6 +1,6 @@
 # DailyUse tools
 
-**667 tools** in 24 categories. Every tool runs in the browser; nothing is uploaded.
+**671 tools** in 24 categories. Every tool runs in the browser; nothing is uploaded.
 Each tool lives at `/<slug>` and each category at `/<category-slug>`.
 
 _Generated from the registry by `tests/unit/tools-md.test.ts`; don't edit by hand._
@@ -14,7 +14,7 @@ _Generated from the registry by `tests/unit/tools-md.test.ts`; don't edit by han
 | [Documents](#documents) | 17 | `/document` |
 | [Data & Spreadsheets](#data-spreadsheets) | 12 | `/data` |
 | [Text & Writing](#text-writing) | 43 | `/text` |
-| [Developer](#developer) | 57 | `/developer` |
+| [Developer](#developer) | 60 | `/developer` |
 | [Security & Privacy](#security-privacy) | 11 | `/security` |
 | [Calculators](#calculators) | 146 | `/calculators` |
 | [Finance & Money](#finance-money) | 52 | `/finance` |
@@ -26,7 +26,7 @@ _Generated from the registry by `tests/unit/tools-md.test.ts`; don't edit by han
 | [Audio](#audio) | 14 | `/audio` |
 | [Video](#video) | 11 | `/video` |
 | [Productivity](#productivity) | 7 | `/productivity` |
-| [Education & Learning](#education-learning) | 28 | `/education` |
+| [Education & Learning](#education-learning) | 29 | `/education` |
 | [Business & Career](#business-career) | 26 | `/business` |
 | [Web, SEO & Social](#web-seo-social) | 12 | `/web-seo` |
 | [Language & Unicode](#language-unicode) | 9 | `/language` |
@@ -303,7 +303,7 @@ Count, clean, compare and change the case of text. (43 tools)
 
 ## Developer
 
-Format, validate, encode and convert code and data. (57 tools)
+Format, validate, encode and convert code and data. (60 tools)
 
 ### Format
 
@@ -366,7 +366,9 @@ Format, validate, encode and convert code and data. (57 tools)
 | --- | --- | --- |
 | ASCII Table (Decimal, Hex, Octal, Binary) | `ascii-table` | Full ASCII table of 128 characters with decimal, hex, octal and binary codes, searchable by letter or number. |
 | Case Converter | `case-converter` | Change text to UPPER, lower, Title, Sentence, camelCase and more. |
+| Code to Image Converter | `code-to-image` | Turn a code snippet into a clean PNG with syntax colours, line numbers and a backdrop, for posts and slides. |
 | Conventional Commit Message Builder | `conventional-commit-generator` | Write a clean Conventional Commits message (feat, fix, scope, breaking change, closes #) and see the version bump. |
+| Cron Expression Generator | `cron-expression-generator` | Build a cron schedule by choosing how often, the time and day, with lines for crontab, GitHub Actions and Kubernetes. |
 | curl, fetch & axios Request Generator | `curl-command-generator` | Fill in a method, URL, headers and body to get ready-to-run curl, fetch, axios, Python requests and HTTPie code. |
 | Docker Commands Cheat Sheet | `docker-cheat-sheet` | Searchable Docker commands for images, containers, volumes, networks, Compose and clean-up, with Dockerfile basics. |
 | Git Branch Name Generator | `git-branch-name-generator` | Turn task or ticket titles into clean branch names like feature/PROJ-12-add-dark-mode, with the git command. |
@@ -376,6 +378,7 @@ Format, validate, encode and convert code and data. (57 tools)
 | HTTP Headers Reference | `http-headers-reference` | What every common HTTP request and response header does: caching, CORS, cookies, security and more. |
 | IP Range to CIDR Converter | `ip-range-to-cidr` | Convert an IPv4 start–end range into the fewest CIDR blocks, or CIDR blocks back into address ranges. |
 | IPv6 Address Expander, Compressor & Calculator | `ipv6-calculator` | Expand or compress an IPv6 address, see its type, reverse DNS name, binary form and the size of its prefix. |
+| JavaScript Keycode Viewer | `javascript-keycode-viewer` | Press any key to see its event.key, event.code and keyCode, with a ready JavaScript condition to copy. |
 | JSON Schema Generator | `json-schema-generator` | Infer a JSON Schema (draft 2020-12) from sample JSON, with types, nested objects, arrays and required keys. |
 | JSON to Go, Pydantic, Python & C# Classes | `json-to-go-python-classes` | Generate Go structs, Pydantic models, Python dataclasses or C# classes from sample JSON, with nested types. |
 | JWT Generator (HS256 Signer) | `jwt-generator` | Create and sign a JSON Web Token with HS256, HS384 or HS512, with issued-at and expiry, in your browser. |
@@ -940,7 +943,7 @@ Notes, lists, planners and focus timers. (7 tools)
 
 ## Education & Learning
 
-Maths practice, flashcards, grades and citations. (28 tools)
+Maths practice, flashcards, grades and citations. (29 tools)
 
 | Tool | Slug | What it does |
 | --- | --- | --- |
@@ -950,6 +953,7 @@ Maths practice, flashcards, grades and citations. (28 tools)
 | CBSE Best of Five Percentage Calculator | `cbse-best-of-five-calculator` | Class 10 or 12 percentage from your best five subjects (English + best four), plus best four and all subjects. |
 | CGPA to Percentage Converter | `cgpa-to-percentage` | Convert CGPA to percentage and back, with the CBSE 9.5 rule or your university's multiplier. |
 | Citation Generator (APA, MLA, Chicago, Harvard) | `citation-generator` | References for articles, books, chapters and web pages in APA 7, MLA 9, Chicago, Harvard, IEEE and BibTeX. |
+| Class Timetable Maker (Printable) | `timetable-maker` | Make a weekly class timetable with periods and breaks, colour-coded subjects, and print or save it as PDF. |
 | Exam Score Calculator (Negative Marking) | `negative-marking-calculator` | Score with negative marking for JEE, NEET, CUET, CAT, UPSC, SSC, bank exams or a custom scheme, plus when guessing pays. |
 | Exam Study Planner (Day-by-Day Timetable) | `study-planner` | Give your exam date and subjects to get a day-by-day study timetable with rest days, revision and mock tests. |
 | Flashcard Maker & Study Mode | `flashcard-maker` | Paste questions and answers, then study with flip cards, ‘knew it / again’ and shuffle. Deck saved locally. |

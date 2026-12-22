@@ -1,4 +1,6 @@
-import { romanToDevanagari, sshRsa, TEXT_CONFIGS_N7 } from "@/tool-ui/configs/text-11";
+import { highlight } from "@/engines/text/highlight";
+import { buildPeriods, resizeCells, subjectCounts, timetableCsv, timetableHtml } from "@/engines/text/timetable";
+import { buildCron, romanToDevanagari, sshRsa, TEXT_CONFIGS_N7 } from "@/tool-ui/configs/text-11";
 import { describe, expect, it } from "vitest";
 import {
   branchName, buildQuery, cidrRange, compressIpv6, conventionalCommit, doubledWords, expandIpv6, parseGithubUrl, parseQuery, parseSubjects,
@@ -305,4 +307,34 @@ describe("batch N7", () => {
     expect(ssh).toBe(sshRsa(jwk.n!, jwk.e!, "me@pc"));
     expect(ssh.startsWith("ssh-rsa AAAAB3NzaC1yc2EAAAADAQAB")).toBe(true);
   }, 20_000);
+});
+
+describe("batch N8", () => {
+  const periods = buildPeriods({ start: "09:00", count: 3, minutes: 45, breakAfter: 2, breakMinutes: 15 });
+  const t = { title: "A <b>", days: ["Mon", "Tue"], periods, cells: [["Maths\nR1", "=1+1"], ["Maths", ""], ["", ""], ["Art", ""]] };
+  it("builds periods with a break and keeps subjects when they change", () => {
+    expect(periods.map((p) => p.time)).toEqual(["09:00–09:45", "09:45–10:30", "10:30–10:45", "10:45–11:30"]);
+    expect(periods[2].breakLabel).toBe("Break");
+    const noBreak = buildPeriods({ start: "10:00", count: 3, minutes: 60, breakAfter: 2, breakMinutes: 0 });
+    expect(resizeCells(t, ["Mon", "Wed"], noBreak)).toEqual([["Maths\nR1", ""], ["Maths", ""], ["Art", ""]]);
+    expect(subjectCounts(t.cells)[0]).toEqual(["Maths", 2]);
+  });
+  it("escapes the printed page and spreadsheet formulas", () => {
+    expect(timetableHtml(t)).toContain("<h1>A &lt;b&gt;</h1>");
+    expect(timetableCsv(t)).toContain("'=1+1");
+  });
+  it("highlights without losing any text", () => {
+    const src = 'const a = "x // y"; // note\n/* two\nlines */ call(42)\n# py\ncolor: #fff `a\nb`';
+    const out = highlight(src);
+    expect(out.map((l) => l.map((x) => x.text).join("")).join("\n")).toBe(src);
+    const kind = (s: string) => out.flat().find((x) => x.text === s)?.kind;
+    expect([kind("const"), kind('"x // y"'), kind("// note"), kind("lines */"), kind("call"), kind("42"), kind("# py")]).toEqual(["keyword", "string", "comment", "comment", "call", "number", "comment"]);
+  });
+  it("builds cron expressions", () => {
+    expect(buildCron({ freq: "minutes", every: "5" })).toBe("*/5 * * * *");
+    expect(buildCron({ freq: "hours", every: "2", time: "09:30" })).toBe("30 */2 * * *");
+    expect(buildCron({ freq: "weekly", time: "18:05", dow: "0" })).toBe("5 18 * * 0");
+    expect(buildCron({ freq: "monthly", time: "00:00", dom: "40" })).toBe("0 0 31 * *");
+    expect(buildCron({ freq: "yearly", time: "09:00", dom: "15", month: "8" })).toBe("0 9 15 8 *");
+  });
 });

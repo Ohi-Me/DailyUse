@@ -730,3 +730,38 @@ export const n7Tools: ToolInput[] = [
     related: ["developer.jwt-generator", "security.password-generator", "security.hash-generator"],
   }),
 ];
+
+/** Batch N8 (2026-12-22): bespoke timetable, code picture and key viewer, plus the cron builder (TEXT_CONFIGS_N8). */
+export const n8Tools: ToolInput[] = [
+  custom({
+    id: "education.timetable-maker", slug: "timetable-maker", name: "Class Timetable Maker (Printable)", icon: "CalendarRange", popularity: 58,
+    summary: "Make a weekly class timetable with periods and breaks, colour-coded subjects, and print or save it as PDF.",
+    tags: ["timetable", "schedule", "school", "study plan", "college", "printable"], aliases: ["timetable maker", "class timetable", "school time table", "weekly schedule maker", "class schedule maker"],
+    faq: [["Is my timetable saved?", "Yes, in this browser only. Print it or save the PDF to keep a copy elsewhere."], ["Can I change the timings later?", "Yes. Subjects stay in place when you change the start time, period length or break."]],
+    related: ["education.study-planner", "date-time.printable-calendar", "education.revision-scheduler"],
+    howTo: ["Set the start time, number of periods and break.", "Choose the days and type a subject in each box.", "Print it, save it as PDF or download a CSV for Excel."],
+  }),
+  custom({
+    id: "developer.code-to-image", slug: "code-to-image", name: "Code to Image Converter", icon: "Image", popularity: 40,
+    summary: "Turn a code snippet into a clean PNG with syntax colours, line numbers and a backdrop, for posts and slides.",
+    tags: ["code screenshot", "snippet", "syntax highlighting", "png", "social media"], aliases: ["code to image", "code screenshot", "carbon code image", "code snippet to png", "beautiful code image"],
+    faq: [["Which languages work?", "The colours suit most of them, including JavaScript, Python, Java, C, Go and SQL. No language needs to be chosen."]],
+    related: ["image.add-border", "developer.markdown-table", "developer.json-formatter"],
+    howTo: ["Paste your code and give it a title.", "Choose a theme, backdrop and text size.", "Download the PNG or copy the image."],
+  }),
+  custom({
+    id: "developer.keycode-viewer", slug: "javascript-keycode-viewer", name: "JavaScript Keycode Viewer", icon: "Keyboard", popularity: 34,
+    summary: "Press any key to see its event.key, event.code and keyCode, with a ready JavaScript condition to copy.",
+    tags: ["keycode", "javascript", "keyboard event", "event.key", "event.code"], aliases: ["keycode", "javascript key codes", "event.code viewer", "key code finder", "keyboard event viewer"],
+    faq: [["key, code or keyCode?", "Use key for the character, code for the physical key. keyCode is deprecated."]],
+    related: ["developer.ascii-table", "developer.unicode-inspector", "developer.user-agent"],
+    howTo: ["Click the box if it isn't active.", "Press a key or a combination.", "Copy the values or the ready condition."],
+  }),
+  text({
+    id: "developer.cron-generator", slug: "cron-expression-generator", name: "Cron Expression Generator", icon: "CalendarClock", popularity: 42, generator: true,
+    summary: "Build a cron schedule by choosing how often, the time and day, with lines for crontab, GitHub Actions and Kubernetes.",
+    tags: ["cron", "crontab", "schedule", "github actions", "devops"], aliases: ["cron generator", "crontab generator", "cron expression generator", "cron every 5 minutes", "cron job schedule maker"],
+    faq: [["Why does my job run at the wrong time?", "Servers and GitHub Actions usually use UTC. India is 5 hours 30 minutes ahead, so 9:00 am IST is 3:30 am UTC."]],
+    related: ["developer.cron-explainer", "developer.linux-commands", "date-time.time-zone"],
+  }),
+];
