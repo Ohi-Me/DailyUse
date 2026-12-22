@@ -560,6 +560,197 @@
   .dropzone.is-over .dropzone-icon {
     transform: translateY(-6px) scale(1.12);
   }
+  /* Personal space, feedback and coffee pages */
+  .signin-window .day-sky {
+    height: clamp(11rem, 38vw, 24rem);
+  }
+  .day-birds {
+    position: absolute;
+    top: 34%;
+    left: 22%;
+    width: 3.75rem;
+    height: 1.5rem;
+    opacity: 0;
+    transition: opacity 1s ease;
+  }
+  .day-window:is([data-phase="day"], [data-phase="dawn"]) .day-birds {
+    opacity: 0.55;
+    animation: birds 9s ease-in-out 0.6s 1 both;
+  }
+  .day-bird {
+    fill: none;
+    stroke: #2b3a55;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+  }
+  .space-avatar {
+    display: inline-grid;
+    flex-shrink: 0;
+    place-items: center;
+    border-radius: 50%;
+    font-family: var(--font-anek), sans-serif;
+    font-weight: 700;
+    line-height: 1;
+    background: oklch(0.78 0.13 var(--tile-h, 50));
+    color: oklch(0.24 0.06 var(--tile-h, 50));
+    transition: background-color 0.4s ease;
+  }
+  .space-input {
+    display: block;
+    width: 100%;
+    min-height: 3.25rem;
+    padding: 0 1rem;
+    border: 2px solid var(--input);
+    border-radius: 0.875rem;
+    background: var(--card);
+    font-size: 1.0625rem;
+    outline: none;
+    transition: border-color 0.15s ease;
+  }
+  .space-input:focus {
+    border-color: var(--brand);
+  }
+  .space-dot {
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 4px solid var(--background);
+    border-radius: 50%;
+    background: oklch(0.78 0.13 var(--tile-h));
+    cursor: pointer;
+    transition: box-shadow 0.15s ease, transform 0.25s cubic-bezier(0.3, 1.6, 0.5, 1);
+  }
+  .space-dot:has(:checked) {
+    box-shadow: 0 0 0 2.5px var(--foreground);
+    transform: scale(1.08);
+  }
+  .space-dot:has(:focus-visible) {
+    box-shadow: 0 0 0 3px var(--ring);
+  }
+  .kind-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 0.875rem;
+    border: 2px solid var(--border);
+    border-radius: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+  }
+  .kind-card svg {
+    color: var(--brand-ink);
+    transition: transform 0.25s cubic-bezier(0.3, 1.6, 0.5, 1);
+  }
+  .dark .kind-card svg {
+    color: var(--brand);
+  }
+  .kind-card:has(:checked) {
+    border-color: var(--brand);
+    background: var(--brand-soft);
+  }
+  .kind-card:has(:checked) svg {
+    transform: rotate(-8deg) scale(1.15);
+  }
+  .kind-card:has(:focus-visible) {
+    box-shadow: 0 0 0 3px color-mix(in oklch, var(--ring) 60%, transparent);
+  }
+  .coffee-scene {
+    width: min(100%, 20rem);
+    margin-inline: auto;
+  }
+  .coffee-steam path {
+    fill: none;
+    stroke: var(--muted-foreground);
+    stroke-width: 5;
+    stroke-linecap: round;
+    opacity: 0;
+    animation: steam 3.6s ease-in-out infinite;
+  }
+  .coffee-steam path:nth-child(2) {
+    animation-delay: 0.5s;
+  }
+  .coffee-steam path:nth-child(3) {
+    animation-delay: 1s;
+  }
+  .coffee-cup {
+    fill: var(--brand);
+  }
+  .coffee-handle {
+    fill: none;
+    stroke: var(--brand);
+    stroke-width: 12;
+  }
+  .coffee-liquid {
+    fill: #5a3420;
+    animation: pour 1.6s cubic-bezier(0.3, 0.8, 0.3, 1) both;
+  }
+  .coffee-plate {
+    fill: var(--border);
+  }
+
+  /* Phones: main places within reach of the thumb */
+  .bottom-nav {
+    position: fixed;
+    z-index: 40;
+    inset: auto 0 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    padding: 0.25rem 0.5rem calc(0.25rem + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--border);
+    background: var(--background);
+    view-transition-name: bottom-nav;
+  }
+  .bottom-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.125rem;
+    padding: 0.25rem 0;
+    border-radius: 0.75rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--muted-foreground);
+    outline: none;
+  }
+  .bottom-item:focus-visible {
+    box-shadow: inset 0 0 0 3px var(--ring);
+  }
+  .bottom-icon {
+    display: grid;
+    place-items: center;
+    width: 3.5rem;
+    height: 1.875rem;
+    border-radius: 1rem;
+    transition: background-color 0.2s ease;
+  }
+  .bottom-icon > svg {
+    width: 1.375rem;
+    height: 1.375rem;
+    transition: transform 0.25s cubic-bezier(0.3, 1.6, 0.5, 1);
+  }
+  .bottom-item[aria-current] {
+    color: var(--foreground);
+  }
+  .bottom-item[aria-current] .bottom-icon {
+    background: var(--brand-soft);
+    color: var(--brand-ink);
+  }
+  .dark .bottom-item[aria-current] .bottom-icon {
+    color: var(--brand);
+  }
+  .bottom-item[aria-current] .bottom-icon > svg {
+    transform: translateY(-1px) scale(1.08);
+  }
+
+  /* New suggestions and finished files arrive one after another */
+  .rise > li,
+  .audience-panel:not([hidden]) > li {
+    animation: soft-in 0.28s ease calc(var(--i, 0) * 35ms) both;
+  }
+  .ready-box {
+    animation: ready 0.45s cubic-bezier(0.3, 1.5, 0.5, 1) both;
+  }
   /* A result that changed gives a small nudge */
   .value-pop {
     display: inline-block;
@@ -575,6 +766,24 @@
 }
 
 @layer base {
+  /* Fingers need bigger targets than a mouse, and iPhones zoom into fields under 16px. */
+  @media (pointer: coarse) {
+    main :is([data-slot="button"], [role="group"] > button, select) {
+      min-height: 2.5rem;
+    }
+    main [data-slot="button"][class*="size-7"],
+    main [data-slot="button"][class*="size-8"] {
+      min-width: 2.5rem;
+    }
+    :is(input, select, textarea) {
+      font-size: max(1rem, 1em) !important;
+    }
+  }
+  @media (max-width: 39.99rem) {
+    body {
+      padding-bottom: calc(3.75rem + env(safe-area-inset-bottom));
+    }
+  }
   html {
     overflow-x: clip;
     scroll-padding-top: 5rem;
@@ -596,6 +805,35 @@
     opacity: 0;
   }
 }
+@keyframes birds {
+  from {
+    transform: translate(-3rem, 1rem);
+  }
+}
+@keyframes steam {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  40% {
+    opacity: 0.55;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+}
+@keyframes pour {
+  from {
+    transform: translateY(90px);
+  }
+}
+@keyframes ready {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
 @keyframes value-pop {
   from {
     opacity: 0.45;
@@ -614,6 +852,15 @@
 }
 ::view-transition-group(site-header) {
   z-index: 100;
+}
+::view-transition-group(bottom-nav) {
+  z-index: 100;
+}
+::view-transition-old(bottom-nav) {
+  display: none;
+}
+::view-transition-new(bottom-nav) {
+  animation: none;
 }
 ::view-transition-old(site-header) {
   display: none;

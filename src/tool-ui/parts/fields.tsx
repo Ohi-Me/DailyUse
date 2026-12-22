@@ -92,7 +92,7 @@ export function FieldsForm({
       {visible.map((f) => {
         const full = f.width === "full" || f.kind === "textarea" || f.kind === "segmented";
         return (
-          <div key={f.id} className={cn(full && "sm:col-span-2 lg:col-span-3")}>
+          <div key={f.id} className={cn("min-w-0", full && "sm:col-span-2 lg:col-span-3")}>
             <FieldControl field={f} value={values[f.id] ?? ""} onChange={(v) => onChange(f.id, v)} />
           </div>
         );

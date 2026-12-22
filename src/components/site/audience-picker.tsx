@@ -1,34 +1,13 @@
 "use client";
 
-import { useRef, useSyncExternalStore, type KeyboardEvent } from "react";
+import { useRef, type KeyboardEvent } from "react";
+import { saveAudience as save, useAudience } from "@/lib/space";
 import { Icon } from "./icon";
 import { LiteCard, type ToolLite } from "./tool-lite";
 
-const KEY = "du-audience";
-const listeners = new Set<() => void>();
-const subscribe = (cb: () => void) => {
-  listeners.add(cb);
-  return () => listeners.delete(cb);
-};
-const read = () => {
-  try {
-    return localStorage.getItem(KEY) ?? "";
-  } catch {
-    return "";
-  }
-};
-function save(id: string) {
-  try {
-    localStorage.setItem(KEY, id);
-  } catch {
-    // Storage blocked: the choice lasts until the next click only.
-  }
-  listeners.forEach((l) => l());
-}
-
 /** Tools grouped by who uses them. Every list is in the HTML (links work without scripts); the choice is remembered. */
 export function AudiencePicker({ groups }: { groups: { id: string; label: string; icon: string; tools: ToolLite[] }[] }) {
-  const saved = useSyncExternalStore(subscribe, read, () => "");
+  const saved = useAudience();
   const active = groups.some((g) => g.id === saved) ? saved : groups[0].id;
   const tabs = useRef<Record<string, HTMLButtonElement | null>>({});
 
@@ -74,8 +53,8 @@ export function AudiencePicker({ groups }: { groups: { id: string; label: string
           hidden={g.id !== active}
           className="audience-panel mt-2 gap-1 sm:grid-cols-2 lg:grid-cols-4 [&:not([hidden])]:grid"
         >
-          {g.tools.map((t) => (
-            <li key={t.slug}>
+          {g.tools.map((t, i) => (
+            <li key={t.slug} style={{ "--i": i } as React.CSSProperties}>
               <LiteCard tool={t} />
             </li>
           ))}

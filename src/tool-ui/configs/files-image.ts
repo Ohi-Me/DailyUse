@@ -12,12 +12,12 @@ const enc = () => import("@/engines/image/encode");
 const pix = () => import("@/engines/image/pixels");
 const base = (f: File) => baseName(f.name);
 
-const RASTER = ["jpg", "jpeg", "png", "webp", "gif", "bmp", "avif"];
+export const RASTER = ["jpg", "jpeg", "png", "webp", "gif", "bmp", "avif"];
 const ANY = [...RASTER, "svg"];
 const MAX_PIXELS = 60_000_000;
 
 /** Decodes any browser-readable image (SVG too) through an <img>, so orientation and SVG sizing are handled. */
-async function load(file: File): Promise<HTMLImageElement> {
+export async function load(file: File): Promise<HTMLImageElement> {
   const url = URL.createObjectURL(file);
   try {
     const img = new Image();
@@ -35,7 +35,7 @@ async function load(file: File): Promise<HTMLImageElement> {
   }
 }
 
-function canvas(w: number, h: number, bg?: string) {
+export function canvas(w: number, h: number, bg?: string) {
   const c = document.createElement("canvas");
   c.width = Math.max(1, Math.round(w));
   c.height = Math.max(1, Math.round(h));
@@ -43,7 +43,7 @@ function canvas(w: number, h: number, bg?: string) {
   if (bg) { ctx.fillStyle = bg; ctx.fillRect(0, 0, c.width, c.height); }
   return { c, ctx };
 }
-const toBlob = (c: HTMLCanvasElement, type: string, q = 0.92) =>
+export const toBlob = (c: HTMLCanvasElement, type: string, q = 0.92) =>
   new Promise<Blob>((res, rej) => c.toBlob((b) => (b ? res(b) : rej(new ToolError("The browser couldn't encode the image"))), type, q));
 
 const EXT: Record<string, string> = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp" };

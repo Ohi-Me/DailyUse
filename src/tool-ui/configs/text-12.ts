@@ -159,14 +159,6 @@ Things :: Unanimous :: Agreed by everyone`);
 export const HINDI_NUMBERS = "शून्य एक दो तीन चार पाँच छह सात आठ नौ दस ग्यारह बारह तेरह चौदह पंद्रह सोलह सत्रह अठारह उन्नीस बीस इक्कीस बाईस तेईस चौबीस पच्चीस छब्बीस सत्ताईस अट्ठाईस उनतीस तीस इकतीस बत्तीस तैंतीस चौंतीस पैंतीस छत्तीस सैंतीस अड़तीस उनतालीस चालीस इकतालीस बयालीस तैंतालीस चौवालीस पैंतालीस छियालीस सैंतालीस अड़तालीस उनचास पचास इक्यावन बावन तिरपन चौवन पचपन छप्पन सत्तावन अट्ठावन उनसठ साठ इकसठ बासठ तिरसठ चौंसठ पैंसठ छियासठ सड़सठ अड़सठ उनहत्तर सत्तर इकहत्तर बहत्तर तिहत्तर चौहत्तर पचहत्तर छिहत्तर सतहत्तर अठहत्तर उनासी अस्सी इक्यासी बयासी तिरासी चौरासी पचासी छियासी सत्तासी अट्ठासी नवासी नब्बे इक्यानवे बानवे तिरानवे चौरानवे पचानवे छियानवे सत्तानवे अट्ठानवे निन्यानवे सौ".split(" ");
 const devDigits = (n: number) => String(n).replace(/\d/g, (d) => "०१२३४५६७८९"[+d]);
 
-const PHRASES: Record<string, [string, string][]> = {
-  Spanish: [["Hello", "Hola"], ["Thank you", "Gracias"], ["Please", "Por favor"], ["Excuse me / Sorry", "Perdón"], ["Yes / No", "Sí / No"], ["How much is it?", "¿Cuánto cuesta?"], ["Where is the toilet?", "¿Dónde está el baño?"], ["I don't understand", "No entiendo"], ["Do you speak English?", "¿Habla inglés?"], ["I am vegetarian", "Soy vegetariano / vegetariana"], ["Help!", "¡Ayuda!"], ["Goodbye", "Adiós"]],
-  French: [["Hello", "Bonjour"], ["Thank you", "Merci"], ["Please", "S'il vous plaît"], ["Excuse me / Sorry", "Excusez-moi / Pardon"], ["Yes / No", "Oui / Non"], ["How much is it?", "C'est combien ?"], ["Where is the toilet?", "Où sont les toilettes ?"], ["I don't understand", "Je ne comprends pas"], ["Do you speak English?", "Parlez-vous anglais ?"], ["I am vegetarian", "Je suis végétarien / végétarienne"], ["Help!", "Au secours !"], ["Goodbye", "Au revoir"]],
-  German: [["Hello", "Hallo"], ["Thank you", "Danke"], ["Please", "Bitte"], ["Excuse me / Sorry", "Entschuldigung"], ["Yes / No", "Ja / Nein"], ["How much is it?", "Wie viel kostet das?"], ["Where is the toilet?", "Wo ist die Toilette?"], ["I don't understand", "Ich verstehe nicht"], ["Do you speak English?", "Sprechen Sie Englisch?"], ["I am vegetarian", "Ich bin Vegetarier / Vegetarierin"], ["Help!", "Hilfe!"], ["Goodbye", "Auf Wiedersehen"]],
-  Japanese: [["Hello", "こんにちは (konnichiwa)"], ["Thank you", "ありがとうございます (arigatō gozaimasu)"], ["Please", "お願いします (onegai shimasu)"], ["Excuse me / Sorry", "すみません (sumimasen)"], ["Yes / No", "はい / いいえ (hai / iie)"], ["How much is it?", "いくらですか (ikura desu ka)"], ["Where is the toilet?", "トイレはどこですか (toire wa doko desu ka)"], ["I don't understand", "わかりません (wakarimasen)"], ["Do you speak English?", "英語を話せますか (eigo o hanasemasu ka)"], ["I am vegetarian", "ベジタリアンです (bejitarian desu)"], ["Help!", "助けて (tasukete)"], ["Goodbye", "さようなら (sayōnara)"]],
-  Hindi: [["Hello", "नमस्ते (namaste)"], ["Thank you", "धन्यवाद (dhanyavaad)"], ["Please", "कृपया (kripya)"], ["Excuse me / Sorry", "माफ़ कीजिए (maaf keejiye)"], ["Yes / No", "हाँ / नहीं (haan / nahin)"], ["How much is it?", "यह कितने का है? (yah kitne ka hai)"], ["Where is the toilet?", "शौचालय कहाँ है? (shauchaalay kahaan hai)"], ["I don't understand", "मुझे समझ नहीं आया (mujhe samajh nahin aaya)"], ["Do you speak English?", "क्या आप अंग्रेज़ी बोलते हैं? (kya aap angrezi bolte hain)"], ["I am vegetarian", "मैं शाकाहारी हूँ (main shaakaahaari hoon)"], ["Help!", "बचाओ! (bachao)"], ["Goodbye", "फिर मिलेंगे (phir milenge)"]],
-};
-
 /* ---------- romaji → kana ---------- */
 const KANA: Record<string, string> = (() => {
   const out: Record<string, string> = {};
@@ -530,10 +522,6 @@ export const TEXT_CONFIGS_N10: Record<string, TextConfig> = {
   "language.hindi-numbers": {
     input: null, fields: [textF("q", "Search", "", "45, पैंतालीस…", "full")],
     run: (_t, v) => { const q = (v.q ?? "").trim(); const rows = HINDI_NUMBERS.map((w, i) => [String(i), devDigits(i), w]).filter((r) => !q || r[0] === q || r[1] === q || r[2].includes(q)); return { stats: [{ label: "Numbers", value: rows.length }], table: { head: ["Number", "Hindi digits", "In words"], rows }, note: "Several numbers have more than one accepted spelling, such as छह / छः." }; },
-  },
-  "language.travel-phrases": {
-    input: null, fields: [select("lang", "Language", Object.keys(PHRASES).map((k) => [k, k]))],
-    run: (_t, v) => ({ table: { caption: `Useful phrases in ${v.lang || "Spanish"}`, head: ["English", v.lang || "Spanish"], rows: PHRASES[v.lang] ?? PHRASES.Spanish }, note: "Polite forms you can use with strangers. Where two forms are given, the first is for a man and the second for a woman, or either works." }),
   },
   "language.romaji-to-kana": {
     input: { label: "Japanese in English letters (romaji)", placeholder: "arigatou", sample: "arigatou, gakkou, toukyou, shin'you" },

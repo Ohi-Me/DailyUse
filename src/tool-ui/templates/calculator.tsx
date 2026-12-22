@@ -16,7 +16,7 @@ const noop = () => () => {};
 const GROUPING_KEY = "du-grouping";
 const SPLIT_COLORS = ["bg-brand", "bg-chart-2", "bg-chart-3", "bg-chart-4"];
 
-export function formatValue(value: number | string, fmt: Fmt = "number", grouping: Grouping = "en-IN"): string {
+export function formatValue(value: number | string, fmt: Fmt = "number", grouping: Grouping = "en-IN", decimals = 4): string {
   if (typeof value === "string") return value;
   if (!Number.isFinite(value)) return "—";
   switch (fmt) {
@@ -29,7 +29,7 @@ export function formatValue(value: number | string, fmt: Fmt = "number", groupin
     case "text":
       return String(value);
     default:
-      return value.toLocaleString(grouping, { maximumFractionDigits: 4 });
+      return value.toLocaleString(grouping, { maximumFractionDigits: decimals });
   }
 }
 
@@ -61,7 +61,9 @@ export default function Calculator({ params, toolId }: ToolProps) {
     }
   }, [config, values, mounted]);
 
-  const fmt = (s: CalcStat) => `${formatValue(s.value, s.fmt, grouping)}${s.unit ? ` ${s.unit}` : ""}`;
+  // Four decimals suit maths and science; for money and health they only suggest false precision.
+  const decimals = /^(health|finance|business)\./.test(toolId) ? 2 : 4;
+  const fmt = (s: CalcStat) => `${formatValue(s.value, s.fmt, grouping, decimals)}${s.unit ? ` ${s.unit}` : ""}`;
   const big = result?.stats?.filter((s) => s.big) ?? [];
   const small = result?.stats?.filter((s) => !s.big) ?? [];
   const splitTotal = result?.split?.reduce((a, b) => a + Math.max(0, b.value), 0) ?? 0;
@@ -92,11 +94,11 @@ export default function Calculator({ params, toolId }: ToolProps) {
           {big.length > 0 && (
             <dl className="grid gap-3 sm:grid-cols-2">
               {big.map((s, i) => (
-                <div key={`${s.label}-${i}`} className="rounded-xl border bg-brand-soft/40 p-4">
+                <div key={`${s.label}-${i}`} className="min-w-0 rounded-xl border bg-brand-soft/40 p-4">
                   <dt className="text-sm text-muted-foreground">{s.label}</dt>
                   <dd
                     className={cn(
-                      "mt-1 text-3xl font-semibold tabular break-words",
+                      "mt-1 text-3xl font-semibold tabular wrap-anywhere",
                       s.tone === "good" && "text-success",
                       s.tone === "bad" && "text-danger",
                       s.tone === "warn" && "text-warning",
@@ -137,12 +139,12 @@ export default function Calculator({ params, toolId }: ToolProps) {
           {small.length > 0 && (
             <dl className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
               {small.map((s, i) => (
-                <div key={`${s.label}-${i}`} className="flex items-start justify-between gap-2 rounded-lg border p-3">
+                <div key={`${s.label}-${i}`} className="flex min-w-0 items-start justify-between gap-2 rounded-lg border p-3">
                   <div className="min-w-0">
                     <dt className="text-xs text-muted-foreground">{s.label}</dt>
                     <dd
                       className={cn(
-                        "text-lg font-semibold tabular break-words",
+                        "text-lg font-semibold tabular wrap-anywhere",
                         s.tone === "good" && "text-success",
                         s.tone === "bad" && "text-danger",
                         s.tone === "warn" && "text-warning",

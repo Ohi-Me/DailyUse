@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Logo } from "./logo";
 import { SearchTrigger } from "./search-trigger";
+import { SpaceLink } from "./space-link";
 import { ThemeToggle } from "./theme-toggle";
 
 export function SiteHeader() {
@@ -15,6 +16,7 @@ export function SiteHeader() {
         </Link>
         <div className="ml-auto flex items-center gap-1">
           <SearchTrigger className="sm:w-64" />
+          <SpaceLink />
           <ThemeToggle />
         </div>
       </div>

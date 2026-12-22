@@ -10,7 +10,7 @@ import { SITE_TAGLINE } from "@/lib/site";
 import { categories, tools, toolsInCategory } from "@/registry";
 
 const QUICK = [
-  { label: "Photo to 50 KB", href: "/compress-image?target=50kb", icon: "ImageDown", hue: 300 },
+  { label: "Exam form photo", href: "/exam-form-photo-resizer", icon: "IdCard", hue: 300 },
   { label: "Merge PDF", href: "/merge-pdf", icon: "Files", hue: 25 },
   { label: "Income tax", href: "/income-tax-calculator", icon: "Receipt", hue: 155 },
   { label: "UPI QR code", href: "/upi-qr-code-generator", icon: "IndianRupee", hue: 250 },
@@ -18,7 +18,7 @@ const QUICK = [
 
 const PROMISES = [
   { title: "Your files stay with you", text: "Tools run inside your browser. Nothing you open or type is uploaded." },
-  { title: "Free, with no catch", text: "No sign-up, no watermarks, no daily limits." },
+  { title: "Free, with no catch", text: "No watermarks, no daily limits, and no account needed." },
   { title: "Works without internet", text: "Once a tool has opened, it keeps working if the connection drops." },
 ];
 
@@ -35,7 +35,7 @@ export default function Home() {
     <div className="space-y-16 pb-8 sm:space-y-24">
       <section className="mx-auto grid w-full max-w-content items-center gap-10 px-4 pt-8 sm:pt-14 lg:grid-cols-[1.25fr_1fr] lg:gap-16">
         <div className="min-w-0">
-          <h1 className="hero-title">{SITE_TAGLINE}</h1>
+          <h1 className="hero-title text-balance">{SITE_TAGLINE}</h1>
           <p className="mt-5 max-w-lg text-lg text-muted-foreground">
             <span className="tabular">{tools.length}</span> free tools for files, money, study, work and home. They run on your device, so nothing is uploaded.
           </p>

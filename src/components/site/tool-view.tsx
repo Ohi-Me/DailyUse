@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Lock } from "lucide-react";
 import { ViewTransition } from "react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
@@ -7,6 +8,7 @@ import { ToolHost } from "@/tool-ui/loaders";
 import { Breadcrumbs } from "./breadcrumbs";
 import { IconTile } from "./icon";
 import { JsonLd } from "./json-ld";
+import { CONTACT_EMAIL } from "@/lib/site";
 import { ToolActions } from "./tool-actions";
 import { ToolGrid } from "./tool-card";
 
@@ -42,6 +44,15 @@ export function ToolView({ tool }: { tool: ToolDef }) {
       <section aria-label={`${tool.name} workspace`} className="tool-workspace mt-4 rounded-2xl border bg-card p-4 sm:p-6">
         <ToolHost id={tool.id} />
       </section>
+
+      {(CONTACT_EMAIL || process.env.NODE_ENV === "development") && (
+        <p className="mt-3 text-sm text-muted-foreground">
+          Wrong answer or something not working?{" "}
+          <Link href={`/feedback?about=wrong&tool=${encodeURIComponent(tool.name)}`} className="underline underline-offset-4 hover:text-foreground">
+            Tell us
+          </Link>
+        </p>
+      )}
 
       <div className="mt-10 grid gap-8 md:grid-cols-2">
         <section>

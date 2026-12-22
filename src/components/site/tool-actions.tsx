@@ -4,6 +4,7 @@ import { Check, Share2, Star } from "lucide-react";
 import { useEffect, useState } from "react";
 import { cn } from "cn";
 import { Button } from "@/components/ui/button";
+import { countUse } from "@/lib/space";
 import { recordVisit, toggleFavourite, useToolList } from "@/lib/user-tools";
 
 /** Favourite + share buttons on a tool page; also records the visit for "Recently used". */
@@ -12,7 +13,10 @@ export function ToolActions({ slug, name }: { slug: string; name: string }) {
   const fav = favs.includes(slug);
   const [copied, setCopied] = useState(false);
 
-  useEffect(() => recordVisit(slug), [slug]);
+  useEffect(() => {
+    recordVisit(slug);
+    countUse(slug);
+  }, [slug]);
 
   async function share() {
     // Share the page without the query string: presets may hold personal values.

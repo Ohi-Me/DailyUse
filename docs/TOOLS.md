@@ -1,6 +1,6 @@
 # DailyUse tools
 
-**752 tools** in 24 categories. Every tool runs in the browser; nothing is uploaded.
+**753 tools** in 24 categories. Every tool runs in the browser; nothing is uploaded.
 Each tool lives at `/<slug>` and each category at `/<category-slug>`.
 
 _Generated from the registry by `tests/unit/tools-md.test.ts`; don't edit by hand._
@@ -10,7 +10,7 @@ _Generated from the registry by `tests/unit/tools-md.test.ts`; don't edit by han
 | Category | Tools | Page |
 | --- | ---: | --- |
 | [PDF](#pdf) | 36 | `/pdf` |
-| [Image](#image) | 44 | `/image` |
+| [Image](#image) | 47 | `/image` |
 | [Documents](#documents) | 17 | `/document` |
 | [Data & Spreadsheets](#data-spreadsheets) | 13 | `/data` |
 | [Text & Writing](#text-writing) | 45 | `/text` |
@@ -29,7 +29,7 @@ _Generated from the registry by `tests/unit/tools-md.test.ts`; don't edit by han
 | [Education & Learning](#education-learning) | 41 | `/education` |
 | [Business & Career](#business-career) | 37 | `/business` |
 | [Web, SEO & Social](#web-seo-social) | 12 | `/web-seo` |
-| [Language & Unicode](#language-unicode) | 21 | `/language` |
+| [Language & Unicode](#language-unicode) | 19 | `/language` |
 | [Random & Fun](#random-fun) | 14 | `/fun` |
 | [Files & Archives](#files-archives) | 15 | `/files` |
 | [AI & Prompts](#ai-prompts) | 8 | `/ai-tools` |
@@ -101,7 +101,7 @@ Merge, split, compress, convert and secure PDFs on your device. (36 tools)
 
 ## Image
 
-Compress, resize, convert and edit photos without uploading them. (44 tools)
+Compress, resize, convert and edit photos without uploading them. (47 tools)
 
 ### Optimise
 
@@ -114,8 +114,11 @@ Compress, resize, convert and edit photos without uploading them. (44 tools)
 | Tool | Slug | What it does |
 | --- | --- | --- |
 | Crop Image | `crop-image` | Crop photos to 1:1, 4:5, 9:16, 16:9, passport or any custom ratio, in bulk. |
+| Exam & Form Photo Maker | `exam-form-photo-resizer` | Crop your photo to the exact size and KB an online form asks for, with name and date if needed. |
 | Make Image Square (No Crop) | `make-image-square` | Fit whole photos into a square with a blurred or coloured background, without cropping, for Instagram. |
+| Passport Photo Print Sheet | `passport-photo-print-sheet` | Lay out passport-size photos on 4 × 6 inch or A4 paper, ready to print and cut. |
 | Resize Image | `resize-image` | Change image width and height in pixels or by percentage. |
+| Signature Cleaner & Resizer | `signature-resizer` | Turn a phone photo of your signature into clean ink on white, at the pixels and KB your form needs. |
 
 ### Convert
 
@@ -1009,7 +1012,7 @@ Maths practice, flashcards, grades and citations. (41 tools)
 | Citation Generator (APA, MLA, Chicago, Harvard) | `citation-generator` | References for articles, books, chapters and web pages in APA 7, MLA 9, Chicago, Harvard, IEEE and BibTeX. |
 | Class Timetable Maker (Printable) | `timetable-maker` | Make a weekly class timetable with periods and breaks, colour-coded subjects, and print or save it as PDF. |
 | Computer Full Forms List | `computer-full-forms` | Full forms of CPU, RAM, URL, HTTP and other computer terms with simple meanings, for school, CCC, SSC and bank exams. |
-| Country Capitals and Currencies List | `country-capitals-and-currencies` | Capitals and currencies of 80+ countries often asked in exams and quizzes, searchable by country, city or currency. |
+| Country Capitals and Currencies List | `country-capitals-and-currencies` | Capitals and currencies of all 195 countries, for exams and quizzes, searchable by country, city or currency. |
 | Exam Score Calculator (Negative Marking) | `negative-marking-calculator` | Score with negative marking for JEE, NEET, CUET, CAT, UPSC, SSC, bank exams or a custom scheme, plus when guessing pays. |
 | Exam Study Planner (Day-by-Day Timetable) | `study-planner` | Give your exam date and subjects to get a day-by-day study timetable with rest days, revision and mock tests. |
 | Flashcard Maker & Study Mode | `flashcard-maker` | Paste questions and answers, then study with flip cards, ‘knew it / again’ and shuffle. Deck saved locally. |
@@ -1106,7 +1109,7 @@ Meta tags, robots.txt, sitemaps and social sizes. (12 tools)
 
 ## Language & Unicode
 
-Unicode, scripts, Morse, Braille and numerals. (21 tools)
+Unicode, scripts, Morse, Braille and numerals. (19 tools)
 
 | Tool | Slug | What it does |
 | --- | --- | --- |
@@ -1127,8 +1130,6 @@ Unicode, scripts, Morse, Braille and numerals. (21 tools)
 | Phrasal Verbs with Hindi Meanings | `phrasal-verbs-with-hindi-meaning` | Common English phrasal verbs such as give up, look after and put off, with meanings in English and Hindi and examples. |
 | Romaji to Hiragana & Katakana Converter | `romaji-to-hiragana-katakana` | Type Japanese in English letters and get hiragana or katakana, with small っ, long vowels and combined sounds. |
 | Russian to Latin Transliteration | `russian-to-latin-transliteration` | Transliterate Russian Cyrillic into Latin letters using the ICAO table that Russian passports use. |
-| Synonyms and Antonyms List | `synonyms-and-antonyms-list` | Exam vocabulary with two synonyms and two antonyms for each word, searchable, for SSC, bank and school tests. |
-| Travel Phrases in 5 Languages | `travel-phrases` | Hello, thank you, how much and other useful travel phrases in Spanish, French, German, Japanese and Hindi. |
 | Unicode Normalizer (NFC, NFD, NFKC, NFKD) | `unicode-normalizer` | Convert text to NFC, NFD, NFKC or NFKD and see exactly which characters changed. |
 | Vilom Shabd (Hindi Antonyms) List | `vilom-shabd` | Important Hindi opposite words (विलोम शब्द) with English meanings, searchable, for school and competitive exams. |
 

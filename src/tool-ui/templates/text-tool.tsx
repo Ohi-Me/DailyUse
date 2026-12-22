@@ -65,11 +65,11 @@ export default function TextTool({ params, toolId }: ToolProps) {
 
       {config.input && (
         <div className={cn("grid gap-3", config.second && "md:grid-cols-2")}>
-          <label className="block space-y-1.5">
-            <span className="flex items-center justify-between text-sm font-medium">
+          <label className="block min-w-0 space-y-1.5">
+            <span className="flex items-center justify-between gap-3 text-sm font-medium">
               {config.input.label}
               {config.input.sample && !text && (
-                <button type="button" className="text-xs font-normal text-brand hover:underline" onClick={() => setText(config.input!.sample!)}>
+                <button type="button" className="shrink-0 py-1 text-sm font-normal text-brand-ink underline underline-offset-4" onClick={() => setText(config.input!.sample!)}>
                   Try an example
                 </button>
               )}
@@ -83,11 +83,11 @@ export default function TextTool({ params, toolId }: ToolProps) {
             />
           </label>
           {config.second && (
-            <label className="block space-y-1.5">
-              <span className="flex items-center justify-between text-sm font-medium">
+            <label className="block min-w-0 space-y-1.5">
+              <span className="flex items-center justify-between gap-3 text-sm font-medium">
                 {config.second.label}
                 {config.second.sample && !second && (
-                  <button type="button" className="text-xs font-normal text-brand hover:underline" onClick={() => setSecond(config.second!.sample!)}>
+                  <button type="button" className="shrink-0 py-1 text-sm font-normal text-brand-ink underline underline-offset-4" onClick={() => setSecond(config.second!.sample!)}>
                     Try an example
                   </button>
                 )}
@@ -134,9 +134,9 @@ function Output({ result, config, file }: { result: TextResult; config: { label?
       {result.stats?.length ? (
         <dl className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
           {result.stats.map((s) => (
-            <div key={s.label} className="rounded-lg border bg-card px-3 py-2">
+            <div key={s.label} className="min-w-0 rounded-lg border bg-card px-3 py-2">
               <dt className="text-xs text-muted-foreground">{s.label}</dt>
-              <dd className="mt-0.5 font-semibold tabular-nums break-all">{typeof s.value === "number" ? s.value.toLocaleString("en-IN") : s.value}</dd>
+              <dd className="mt-0.5 font-semibold tabular-nums wrap-anywhere">{typeof s.value === "number" ? s.value.toLocaleString("en-IN") : s.value}</dd>
             </div>
           ))}
         </dl>
@@ -187,7 +187,7 @@ function Output({ result, config, file }: { result: TextResult; config: { label?
               {result.table.rows.map((r, i) => (
                 <tr key={i} className="border-t">
                   {r.map((c, j) => (
-                    <td key={j} className="px-3 py-1.5 align-top tabular-nums break-all">
+                    <td key={j} className="px-3 py-1.5 align-top tabular-nums wrap-anywhere">
                       {c}
                     </td>
                   ))}

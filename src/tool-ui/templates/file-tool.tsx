@@ -4,6 +4,7 @@ import { Download, FileArchive, Printer } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { isAbortError } from "@/engines/types";
+import { KeepButton } from "@/components/site/keep-button";
 import { downloadBlob, formatBytes } from "@/lib/files";
 import { printHtml } from "../parts/live";
 import { FILE_CONFIGS } from "../configs/files";
@@ -146,7 +147,7 @@ export default function FileTool({ toolId, params = {} }: ToolProps) {
           )}
 
           {outFiles.length > 0 && (
-            <div className="space-y-2 rounded-xl border bg-success-soft/40 p-3">
+            <div className="ready-box space-y-2 rounded-xl border bg-success-soft/40 p-3">
               <div className="flex flex-wrap items-center gap-2">
                 <p className="mr-auto text-sm font-medium text-success">
                   {outFiles.length === 1 ? "Ready" : `${outFiles.length} files ready`} · {formatBytes(total)}
@@ -159,10 +160,11 @@ export default function FileTool({ toolId, params = {} }: ToolProps) {
               </div>
               <ul className="max-h-96 space-y-1.5 overflow-auto">
                 {outFiles.map((f, i) => (
-                  <li key={`${f.name}-${i}`} className="flex items-center gap-3 rounded-lg bg-background px-3 py-2">
+                  <li key={`${f.name}-${i}`} className="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-lg bg-background px-3 py-2">
                     <Preview file={f} />
-                    <span className="min-w-0 flex-1 truncate text-sm">{f.name}</span>
+                    <span className="min-w-0 flex-1 basis-full truncate text-sm sm:basis-0">{f.name}</span>
                     <span className="text-xs text-muted-foreground tabular">{formatBytes(f.blob.size)}</span>
+                    <KeepButton name={f.name} blob={f.blob} tool={toolId} />
                     <Button size="sm" variant={outFiles.length === 1 ? "default" : "outline"} onClick={() => downloadBlob(f.blob, f.name)}>
                       <Download aria-hidden="true" /> Download
                     </Button>

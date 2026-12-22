@@ -45,7 +45,7 @@ function write(kind: Kind, list: string[]) {
 
 function subscribe(cb: () => void) {
   listeners.add(cb);
-  const onStorage = (e: StorageEvent) => (e.key === KEYS.favs || e.key === KEYS.recent) && cb();
+  const onStorage = (e: StorageEvent) => (e.key === null || e.key === KEYS.favs || e.key === KEYS.recent) && cb();
   window.addEventListener("storage", onStorage);
   return () => {
     listeners.delete(cb);

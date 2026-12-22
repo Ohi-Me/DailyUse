@@ -7,6 +7,12 @@ import { degrees, EncryptedPDFError, PageSizes, PDFDict, PDFDocument, PDFName, r
 import { ToolError } from "../types";
 import { looksLikePdf } from "./merge";
 
+/** pdf-lib refuses to embed a page with nothing drawn on it, so an empty page gets an empty drawing. */
+function drawable(page: PDFPage): PDFPage {
+  if (!page.node.Contents()) page.node.set(PDFName.of("Contents"), page.doc.context.register(page.doc.context.stream("")));
+  return page;
+}
+
 export const PAPER: Record<string, [number, number]> = {
   a4: PageSizes.A4, a3: PageSizes.A3, a5: PageSizes.A5, letter: PageSizes.Letter, legal: PageSizes.Legal, tabloid: PageSizes.Tabloid,
 };
@@ -101,7 +107,7 @@ export async function nUp(src: PDFDocument, cols: number, rows: number, sheet: [
   const out = await newDoc();
   const slots = order ?? src.getPageIndices();
   const real = [...new Set(slots.filter((i): i is number => i !== null))];
-  const embedded = new Map((await out.embedPages(real.map((i) => src.getPage(i)))).map((e, k) => [real[k], e]));
+  const embedded = new Map((await out.embedPages(real.map((i) => drawable(src.getPage(i))))).map((e, k) => [real[k], e]));
   const per = cols * rows;
   const [W, H] = sheet;
   const cw = (W - gapPt * (cols + 1)) / cols, ch = (H - gapPt * (rows + 1)) / rows;
@@ -146,7 +152,7 @@ export async function cropMargins(src: PDFDocument, m: [number, number, number, 
 /** Scale every page onto a target paper size (fit, centred), with an optional margin. Null target just adds margins. */
 export async function resizePages(src: PDFDocument, target: [number, number] | null, marginPt: number, keepOrientation = true) {
   const out = await newDoc();
-  const embedded = await out.embedPages(src.getPages());
+  const embedded = await out.embedPages(src.getPages().map(drawable));
   for (const e of embedded) {
     let [W, H] = target ?? [e.width + 2 * marginPt, e.height + 2 * marginPt];
     if (target && keepOrientation && e.width > e.height !== W > H) [W, H] = [H, W];

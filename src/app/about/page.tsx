@@ -1,31 +1,54 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { ProsePage } from "@/components/site/prose-page";
-import { REPO_URL } from "@/lib/site";
+import { CONTACT_EMAIL, COFFEE_URL, MAKER } from "@/lib/site";
+import { tools } from "@/registry";
 
 export const metadata: Metadata = {
   title: "About",
-  description: "What DailyUse is and how it works.",
+  description: `DailyUse is made by ${MAKER}: free everyday tools that work on your own device.`,
   alternates: { canonical: "/about" },
 };
 
 export default function AboutPage() {
   return (
-    <ProsePage title="About DailyUse" intro="Small, reliable tools for the jobs that come up every day.">
+    <ProsePage title={`Hi, I'm ${MAKER}`} intro="I make DailyUse: one place for the small jobs that come up every day.">
       <p>
-        DailyUse is a free collection of tools for PDFs, images, text, code and numbers. The tools run in your
-        browser, so your files do not have to travel to a server to be processed.
+        A form wants your photo under 50 KB. A bill has to be split four ways. An exam is six weeks away and you need a plan. Each of these used to
+        mean a new website, a sign-up and a file sent to someone else&apos;s computer. I wanted one site that simply does the job.
       </p>
-      <h2>What we hold ourselves to</h2>
+      <p>
+        There are now {tools.length} tools here. They run inside your browser, so your files and text stay on your device, and there is nothing to
+        pay and no limit to hit.
+      </p>
+      <h2>What I hold the tools to</h2>
       <ul>
-        <li>A tool is listed only when it works.</li>
-        <li>No sign-up, no watermarks and no daily limits.</li>
-        <li>Tools say what they are not good at.</li>
+        <li>A tool is listed only when it works. One that gives poor results gets fixed or taken down.</li>
+        <li>No watermarks, no daily limits and no forced sign-up.</li>
+        <li>A tool says what it is not good at.</li>
       </ul>
-      <h2>Open source</h2>
+      <h2>Make it yours</h2>
       <p>
-        The code is released under the MIT licence. You can read it, report a problem or suggest a tool on{" "}
-        <a href={REPO_URL}>GitHub</a>.
+        If you visit often, open <Link href="/my-space">your own space</Link> for suggestions and saved files. It stays on your device, and
+        everything works without it.
       </p>
+      {(CONTACT_EMAIL || COFFEE_URL) && (
+        <>
+          <h2>Talk to me</h2>
+          <p>
+            {CONTACT_EMAIL && (
+              <>
+                Missing a tool, or found a wrong answer? <Link href="/feedback">Send me a message</Link>.{" "}
+              </>
+            )}
+            {COFFEE_URL && (
+              <>
+                If DailyUse saved you some time, you can <Link href="/coffee">buy me a coffee</Link>.
+              </>
+            )}
+          </p>
+        </>
+      )}
     </ProsePage>
   );
 }

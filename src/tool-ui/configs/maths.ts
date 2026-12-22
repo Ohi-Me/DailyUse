@@ -165,7 +165,7 @@ export const CALC_CONFIGS_MATHS: Record<string, CalcConfig> = {
       const deg = v.unit === "rad" ? (a * 180) / Math.PI : a;
       const r = trig(deg);
       const ex = v.unit === "rad" ? null : exactTrig(deg);
-      const f = (x: number) => (Number.isFinite(x) ? sci(x, 6) : "undefined");
+      const f = (x: number) => (Number.isFinite(x) ? sci(x, 6) : "not defined");
       return {
         stats: [t("sin", f(r.sin), true), t("cos", f(r.cos), true), t("tan", f(r.tan), true), t("cosec", f(r.cosec)), t("sec", f(r.sec)), t("cot", f(r.cot)), ...(ex ? [t("Exact values", `sin = ${ex.sin}, cos = ${ex.cos}, tan = ${ex.tan}`)] : []), q(v.unit === "rad" ? "In degrees" : "In radians", v.unit === "rad" ? deg : r.rad)],
         note: "Exact surd values are shown for multiples of 30° and 45°. tan and sec are undefined at 90° and 270°; cot and cosec at 0° and 180°.",

@@ -126,6 +126,8 @@ const NUKTA_MARK = cp(0x93c);
 const SIMPLE: [RegExp, string][] = [
   [/ch/g, "chh"], [/c(?!hh)/g, "ch"], [/ā/g, "aa"], [/ī/g, "ee"], [/ū/g, "oo"], [/ṛh/g, "rh"], [/ṝ|ṛ/g, "ri"],
   [/ṅ|ñ|ṇ/g, "n"], [/ṭ/g, "t"], [/ḍ/g, "d"], [/ś|ṣ/g, "sh"], [/ḷ/g, "l"], [/ṁ/g, "n"], [/m̐/g, "n"], [/ḥ/g, "h"],
+  // People write a word-final long a as one letter: mera, kya, Asha.
+  [/(?<=[a-z]{2})aa(?![a-z])/g, "a"],
   [/ḵ/g, "k"], [/ġ/g, "g"], [/ẏ/g, "y"], [/ê/g, "e"], [/ô/g, "o"],
 ];
 

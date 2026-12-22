@@ -1,10 +1,15 @@
 import Link from "next/link";
 import { categories, tools } from "@/registry";
-import { REPO_URL, SITE_TAGLINE } from "@/lib/site";
+import { COFFEE_URL, CONTACT_EMAIL, SITE_TAGLINE } from "@/lib/site";
 import { Logo } from "./logo";
 
+/** While building, unfinished pages are linked so they can be reviewed. */
+const DEV = process.env.NODE_ENV === "development";
 const COMPANY = [
   { href: "/about", label: "About" },
+  { href: "/my-space", label: "My space" },
+  ...(CONTACT_EMAIL || DEV ? [{ href: "/feedback", label: "Suggest or report" }] : []),
+  ...(COFFEE_URL || DEV ? [{ href: "/coffee", label: "Buy me a coffee" }] : []),
   { href: "/privacy", label: "Privacy" },
   { href: "/terms", label: "Terms" },
 ];
@@ -23,7 +28,7 @@ export function SiteFooter() {
           <ul className="grid grid-cols-2 gap-1.5 sm:grid-cols-3">
             {categories.map((c) => (
               <li key={c.id}>
-                <Link href={`/${c.slug}`} className="text-muted-foreground hover:text-foreground">
+                <Link href={`/${c.slug}`} className="inline-block py-1 text-muted-foreground hover:text-foreground">
                   {c.name}
                 </Link>
               </li>
@@ -35,16 +40,11 @@ export function SiteFooter() {
           <ul className="space-y-1.5">
             {COMPANY.map((l) => (
               <li key={l.href}>
-                <Link href={l.href} className="text-muted-foreground hover:text-foreground">
+                <Link href={l.href} className="inline-block py-1 text-muted-foreground hover:text-foreground">
                   {l.label}
                 </Link>
               </li>
             ))}
-            <li>
-              <a href={REPO_URL} className="text-muted-foreground hover:text-foreground">
-                Source code
-              </a>
-            </li>
           </ul>
         </nav>
       </div>

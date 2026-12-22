@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { ProsePage } from "@/components/site/prose-page";
 
 export const metadata: Metadata = {
@@ -16,7 +17,16 @@ export default function PrivacyPage() {
         logged. The site&apos;s security policy only allows scripts to connect back to the site itself.
       </p>
       <h2>What is stored in your browser</h2>
-      <p>Your light or dark theme choice is saved in local storage. DailyUse sets no tracking cookies.</p>
+      <p>
+        Your theme, saved and recent tools, and anything a tool is meant to remember, such as notes or a habit list. If you open your own space, it
+        also holds the name you gave, how often you use each tool and the files you press Keep on. All of it stays in this browser and is never sent
+        to us. You can remove single items, or everything at once, in <Link href="/my-space">My space</Link>. DailyUse sets no tracking cookies.
+      </p>
+      <h2>Messages and payments</h2>
+      <p>
+        If you email us, we receive your address and whatever you write. If you buy a coffee, you pay on Stripe&apos;s own page; we never see your
+        card details.
+      </p>
       <h2>Analytics and advertising</h2>
       <p>There are none.</p>
       <h2>Hosting</h2>

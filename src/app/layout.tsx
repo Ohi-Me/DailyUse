@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Anek_Latin, Geist, Geist_Mono } from "next/font/google";
+import { BottomNav } from "@/components/site/bottom-nav";
 import { CommandPalette } from "@/components/site/command-palette";
 import { SiteFooter } from "@/components/site/site-footer";
 import { SiteHeader } from "@/components/site/site-header";
@@ -23,6 +24,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
+  viewportFit: "cover",
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#ffffff" },
     { media: "(prefers-color-scheme: dark)", color: "#0c0c0e" },
@@ -46,8 +48,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               {children}
             </main>
             <SiteFooter />
+            <BottomNav />
             <CommandPalette />
-            <Toaster />
+            <Toaster mobileOffset={{ bottom: "calc(4.75rem + env(safe-area-inset-bottom))" }} />
           </TooltipProvider>
         </ThemeProvider>
       </body>

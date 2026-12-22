@@ -17,6 +17,18 @@ const img = (
   });
 
 export const imageFileTools: ToolInput[] = [
+  img("form-photo", "exam-form-photo-resizer", "Exam & Form Photo Maker", "Resize", "IdCard", 88,
+    "Crop your photo to the exact size and KB an online form asks for, with name and date if needed.",
+    ["exam form", "photo", "kb", "passport size", "application"], ["ssc photo resize", "upsc photo size", "neet photo with name and date", "photo resize for online form", "passport size photo 50 kb", "photo with name and date"],
+    ["Which size should I choose?", "The one printed in your own form's instructions. Exam boards and visa offices change their rules, so no preset here claims to be official."], ["image.form-signature", "image.passport-sheet", "image.compress"], { multiple: false, out: ["jpg"] }),
+  img("form-signature", "signature-resizer", "Signature Cleaner & Resizer", "Resize", "Signature", 84,
+    "Turn a phone photo of your signature into clean ink on white, at the pixels and KB your form needs.",
+    ["signature", "exam form", "scan", "kb"], ["signature resize for online form", "clean signature from photo", "signature 20 kb", "scan signature", "sign resize"],
+    ["Why does my signature look faint?", "Raise the faint ink setting, or sign again with a dark pen on plain white paper in even light."], ["image.form-photo", "image.passport-sheet"], { multiple: false, out: ["jpg"] }),
+  img("passport-sheet", "passport-photo-print-sheet", "Passport Photo Print Sheet", "Resize", "Grid3x3", 82,
+    "Lay out passport-size photos on 4 × 6 inch or A4 paper, ready to print and cut.",
+    ["passport photo", "print", "4x6", "a4", "id photo"], ["8 passport photos on 4x6", "passport size photo print a4", "id photo sheet", "passport photo maker"],
+    ["Does it check passport rules?", "No. It sets size and layout only; check the background, expression and lighting rules of the office you are applying to."], ["image.form-photo", "image.form-signature"], { multiple: false, out: ["jpg"] }),
   img("convert-to-png", "convert-to-png", "Convert Images to PNG", "Convert", "FileImage", 60,
     "Convert JPG, WebP, AVIF, GIF, BMP and SVG images to lossless PNG, in bulk.",
     ["png", "convert", "lossless", "avif", "gif"], ["avif to png", "gif to png", "bmp to png", "image to png"],

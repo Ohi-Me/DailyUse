@@ -60,30 +60,79 @@ export const TEXT_CONFIGS_N12: Record<string, TextConfig> = {
   },
   "education.world-capitals": sheet(rowsOf(`
 Afghanistan :: Kabul :: Afghani (AFN)
+Albania :: Tirana :: Lek (ALL)
+Algeria :: Algiers :: Dinar (DZD)
+Andorra :: Andorra la Vella :: Euro (EUR)
+Angola :: Luanda :: Kwanza (AOA)
+Antigua and Barbuda :: St. John's :: East Caribbean dollar (XCD)
 Argentina :: Buenos Aires :: Peso (ARS)
+Armenia :: Yerevan :: Dram (AMD)
 Australia :: Canberra :: Australian dollar (AUD)
 Austria :: Vienna :: Euro (EUR)
+Azerbaijan :: Baku :: Manat (AZN)
+Bahamas :: Nassau :: Bahamian dollar (BSD)
 Bahrain :: Manama :: Dinar (BHD)
 Bangladesh :: Dhaka :: Taka (BDT)
+Barbados :: Bridgetown :: Barbados dollar (BBD)
+Belarus :: Minsk :: Rouble (BYN)
 Belgium :: Brussels :: Euro (EUR)
+Belize :: Belmopan :: Belize dollar (BZD)
+Benin :: Porto-Novo :: West African CFA franc (XOF)
 Bhutan :: Thimphu :: Ngultrum (BTN)
+Bolivia :: Sucre (government sits in La Paz) :: Boliviano (BOB)
+Bosnia and Herzegovina :: Sarajevo :: Convertible mark (BAM)
+Botswana :: Gaborone :: Pula (BWP)
 Brazil :: Brasília :: Real (BRL)
+Brunei :: Bandar Seri Begawan :: Brunei dollar (BND)
+Bulgaria :: Sofia :: Euro (EUR), since 2026
+Burkina Faso :: Ouagadougou :: West African CFA franc (XOF)
+Burundi :: Gitega :: Franc (BIF)
+Cabo Verde :: Praia :: Escudo (CVE)
 Cambodia :: Phnom Penh :: Riel (KHR)
+Cameroon :: Yaoundé :: Central African CFA franc (XAF)
 Canada :: Ottawa :: Canadian dollar (CAD)
+Central African Republic :: Bangui :: Central African CFA franc (XAF)
+Chad :: N'Djamena :: Central African CFA franc (XAF)
 Chile :: Santiago :: Peso (CLP)
 China :: Beijing :: Yuan renminbi (CNY)
 Colombia :: Bogotá :: Peso (COP)
+Comoros :: Moroni :: Franc (KMF)
+Congo (Democratic Republic) :: Kinshasa :: Franc (CDF)
+Congo (Republic) :: Brazzaville :: Central African CFA franc (XAF)
+Costa Rica :: San José :: Colón (CRC)
+Côte d'Ivoire (Ivory Coast) :: Yamoussoukro :: West African CFA franc (XOF)
+Croatia :: Zagreb :: Euro (EUR)
 Cuba :: Havana :: Peso (CUP)
+Cyprus :: Nicosia :: Euro (EUR)
 Czechia :: Prague :: Koruna (CZK)
 Denmark :: Copenhagen :: Krone (DKK)
+Djibouti :: Djibouti :: Franc (DJF)
+Dominica :: Roseau :: East Caribbean dollar (XCD)
+Dominican Republic :: Santo Domingo :: Peso (DOP)
+Ecuador :: Quito :: US dollar (USD)
 Egypt :: Cairo :: Pound (EGP)
+El Salvador :: San Salvador :: US dollar (USD)
+Equatorial Guinea :: Malabo (moving to Ciudad de la Paz) :: Central African CFA franc (XAF)
+Eritrea :: Asmara :: Nakfa (ERN)
+Estonia :: Tallinn :: Euro (EUR)
+Eswatini :: Mbabane (parliament sits in Lobamba) :: Lilangeni (SZL)
 Ethiopia :: Addis Ababa :: Birr (ETB)
 Fiji :: Suva :: Fijian dollar (FJD)
 Finland :: Helsinki :: Euro (EUR)
 France :: Paris :: Euro (EUR)
+Gabon :: Libreville :: Central African CFA franc (XAF)
+Gambia :: Banjul :: Dalasi (GMD)
+Georgia :: Tbilisi :: Lari (GEL)
 Germany :: Berlin :: Euro (EUR)
 Ghana :: Accra :: Cedi (GHS)
 Greece :: Athens :: Euro (EUR)
+Grenada :: St. George's :: East Caribbean dollar (XCD)
+Guatemala :: Guatemala City :: Quetzal (GTQ)
+Guinea :: Conakry :: Franc (GNF)
+Guinea-Bissau :: Bissau :: West African CFA franc (XOF)
+Guyana :: Georgetown :: Guyanese dollar (GYD)
+Haiti :: Port-au-Prince :: Gourde (HTG)
+Honduras :: Tegucigalpa :: Lempira (HNL)
 Hungary :: Budapest :: Forint (HUF)
 Iceland :: Reykjavik :: Króna (ISK)
 India :: New Delhi :: Rupee (INR)
@@ -93,28 +142,59 @@ Iraq :: Baghdad :: Dinar (IQD)
 Ireland :: Dublin :: Euro (EUR)
 Israel :: Jerusalem (status disputed) :: New shekel (ILS)
 Italy :: Rome :: Euro (EUR)
+Jamaica :: Kingston :: Jamaican dollar (JMD)
 Japan :: Tokyo :: Yen (JPY)
 Jordan :: Amman :: Dinar (JOD)
 Kazakhstan :: Astana :: Tenge (KZT)
 Kenya :: Nairobi :: Shilling (KES)
+Kiribati :: South Tarawa :: Australian dollar (AUD)
 Kuwait :: Kuwait City :: Dinar (KWD)
+Kyrgyzstan :: Bishkek :: Som (KGS)
 Laos :: Vientiane :: Kip (LAK)
+Latvia :: Riga :: Euro (EUR)
 Lebanon :: Beirut :: Pound (LBP)
+Lesotho :: Maseru :: Loti (LSL)
+Liberia :: Monrovia :: Liberian dollar (LRD)
+Libya :: Tripoli :: Dinar (LYD)
+Liechtenstein :: Vaduz :: Swiss franc (CHF)
+Lithuania :: Vilnius :: Euro (EUR)
+Luxembourg :: Luxembourg :: Euro (EUR)
+Madagascar :: Antananarivo :: Ariary (MGA)
+Malawi :: Lilongwe :: Kwacha (MWK)
 Malaysia :: Kuala Lumpur :: Ringgit (MYR)
 Maldives :: Malé :: Rufiyaa (MVR)
+Mali :: Bamako :: West African CFA franc (XOF)
+Malta :: Valletta :: Euro (EUR)
+Marshall Islands :: Majuro :: US dollar (USD)
+Mauritania :: Nouakchott :: Ouguiya (MRU)
 Mauritius :: Port Louis :: Rupee (MUR)
 Mexico :: Mexico City :: Peso (MXN)
+Micronesia :: Palikir :: US dollar (USD)
+Moldova :: Chișinău :: Leu (MDL)
+Monaco :: Monaco :: Euro (EUR)
 Mongolia :: Ulaanbaatar :: Tögrög (MNT)
+Montenegro :: Podgorica :: Euro (EUR)
 Morocco :: Rabat :: Dirham (MAD)
+Mozambique :: Maputo :: Metical (MZN)
 Myanmar :: Naypyidaw :: Kyat (MMK)
+Namibia :: Windhoek :: Namibian dollar (NAD)
+Nauru :: Yaren (no official capital) :: Australian dollar (AUD)
 Nepal :: Kathmandu :: Rupee (NPR)
 Netherlands :: Amsterdam :: Euro (EUR)
 New Zealand :: Wellington :: New Zealand dollar (NZD)
+Nicaragua :: Managua :: Córdoba (NIO)
+Niger :: Niamey :: West African CFA franc (XOF)
 Nigeria :: Abuja :: Naira (NGN)
 North Korea :: Pyongyang :: Won (KPW)
+North Macedonia :: Skopje :: Denar (MKD)
 Norway :: Oslo :: Krone (NOK)
 Oman :: Muscat :: Rial (OMR)
 Pakistan :: Islamabad :: Rupee (PKR)
+Palau :: Ngerulmud :: US dollar (USD)
+Palestine :: Ramallah (administrative; East Jerusalem claimed) :: New shekel (ILS)
+Panama :: Panama City :: Balboa (PAB) and US dollar
+Papua New Guinea :: Port Moresby :: Kina (PGK)
+Paraguay :: Asunción :: Guaraní (PYG)
 Peru :: Lima :: Sol (PEN)
 Philippines :: Manila :: Peso (PHP)
 Poland :: Warsaw :: Złoty (PLN)
@@ -122,26 +202,59 @@ Portugal :: Lisbon :: Euro (EUR)
 Qatar :: Doha :: Riyal (QAR)
 Romania :: Bucharest :: Leu (RON)
 Russia :: Moscow :: Rouble (RUB)
+Rwanda :: Kigali :: Franc (RWF)
+Saint Kitts and Nevis :: Basseterre :: East Caribbean dollar (XCD)
+Saint Lucia :: Castries :: East Caribbean dollar (XCD)
+Saint Vincent and the Grenadines :: Kingstown :: East Caribbean dollar (XCD)
+Samoa :: Apia :: Tālā (WST)
+San Marino :: San Marino :: Euro (EUR)
+São Tomé and Príncipe :: São Tomé :: Dobra (STN)
 Saudi Arabia :: Riyadh :: Riyal (SAR)
+Senegal :: Dakar :: West African CFA franc (XOF)
+Serbia :: Belgrade :: Dinar (RSD)
+Seychelles :: Victoria :: Rupee (SCR)
+Sierra Leone :: Freetown :: Leone (SLE)
 Singapore :: Singapore :: Singapore dollar (SGD)
+Slovakia :: Bratislava :: Euro (EUR)
+Slovenia :: Ljubljana :: Euro (EUR)
+Solomon Islands :: Honiara :: Solomon Islands dollar (SBD)
+Somalia :: Mogadishu :: Shilling (SOS)
 South Africa :: Pretoria, Cape Town, Bloemfontein :: Rand (ZAR)
 South Korea :: Seoul :: Won (KRW)
+South Sudan :: Juba :: Pound (SSP)
 Spain :: Madrid :: Euro (EUR)
 Sri Lanka :: Sri Jayawardenepura Kotte (Colombo is the commercial capital) :: Rupee (LKR)
+Sudan :: Khartoum :: Pound (SDG)
+Suriname :: Paramaribo :: Surinamese dollar (SRD)
 Sweden :: Stockholm :: Krona (SEK)
 Switzerland :: Bern :: Swiss franc (CHF)
+Syria :: Damascus :: Pound (SYP)
+Tajikistan :: Dushanbe :: Somoni (TJS)
 Tanzania :: Dodoma :: Shilling (TZS)
 Thailand :: Bangkok :: Baht (THB)
+Timor-Leste :: Dili :: US dollar (USD)
+Togo :: Lomé :: West African CFA franc (XOF)
+Tonga :: Nukuʻalofa :: Paʻanga (TOP)
+Trinidad and Tobago :: Port of Spain :: Trinidad and Tobago dollar (TTD)
+Tunisia :: Tunis :: Dinar (TND)
 Turkey (Türkiye) :: Ankara :: Lira (TRY)
+Turkmenistan :: Ashgabat :: Manat (TMT)
+Tuvalu :: Funafuti :: Australian dollar (AUD)
 Uganda :: Kampala :: Shilling (UGX)
 Ukraine :: Kyiv :: Hryvnia (UAH)
 United Arab Emirates :: Abu Dhabi :: Dirham (AED)
 United Kingdom :: London :: Pound sterling (GBP)
 United States :: Washington, D.C. :: US dollar (USD)
+Uruguay :: Montevideo :: Peso (UYU)
 Uzbekistan :: Tashkent :: Soʻm (UZS)
+Vanuatu :: Port Vila :: Vatu (VUV)
+Vatican City :: Vatican City :: Euro (EUR)
+Venezuela :: Caracas :: Bolívar (VES)
 Vietnam :: Hanoi :: Đồng (VND)
+Yemen :: Sana'a (government sits in Aden) :: Rial (YER)
 Zambia :: Lusaka :: Kwacha (ZMW)
-`), ["Country", "Capital", "Currency"], "Countries", "Japan, Canberra, euro…", "Covers the countries most often asked in exams, not every country in the world."),
+Zimbabwe :: Harare :: Zimbabwe Gold (ZWG)
+`), ["Country", "Capital", "Currency"], "Countries", "Japan, Canberra, euro…", "All 193 UN member states plus Palestine and Vatican City."),
   "education.vitamins": sheet(rowsOf(`
 Vitamin A (retinol) :: Night blindness, dry eyes :: Carrots, leafy greens, milk, eggs, liver
 Vitamin B1 (thiamine) :: Beriberi :: Whole grains, pulses, nuts
@@ -320,55 +433,6 @@ wake up :: stop sleeping (जागना) :: I wake up early.
 work out :: exercise; solve (कसरत करना; हल निकालना) :: She works out every day.
 write down :: note (लिख लेना) :: Write down the number.
 `), ["Phrasal verb", "Meaning", "Example"], "Phrasal verbs", "give up, रद्द, look…"),
-  "language.synonyms-antonyms": sheet(rowsOf(`
-abundant :: plentiful, ample :: scarce, insufficient
-ancient :: old, antique :: modern, recent
-arrogant :: proud, haughty :: humble, modest
-brave :: courageous, bold :: cowardly, timid
-brief :: short, concise :: long, lengthy
-calm :: peaceful, serene :: agitated, disturbed
-candid :: frank, honest :: evasive, guarded
-cautious :: careful, wary :: careless, reckless
-conceal :: hide, mask :: reveal, disclose
-cruel :: harsh, brutal :: kind, merciful
-diligent :: hardworking, industrious :: lazy, idle
-eager :: keen, enthusiastic :: reluctant, indifferent
-encourage :: inspire, motivate :: discourage, dishearten
-enormous :: huge, gigantic :: tiny, minute
-expand :: enlarge, extend :: contract, shrink
-fertile :: productive, fruitful :: barren, sterile
-flexible :: adaptable, supple :: rigid, stiff
-fragile :: delicate, brittle :: sturdy, strong
-generous :: liberal, charitable :: stingy, miserly
-genuine :: real, authentic :: fake, counterfeit
-gloomy :: dark, dismal :: bright, cheerful
-hostile :: unfriendly, antagonistic :: friendly, amicable
-innocent :: guiltless, blameless :: guilty, culpable
-lenient :: tolerant, mild :: strict, severe
-lucid :: clear, intelligible :: vague, obscure
-mandatory :: compulsory, obligatory :: optional, voluntary
-meticulous :: thorough, precise :: careless, sloppy
-novice :: beginner, learner :: expert, veteran
-obstinate :: stubborn, adamant :: flexible, compliant
-optimistic :: hopeful, positive :: pessimistic, hopeless
-permanent :: lasting, enduring :: temporary, transient
-praise :: commend, applaud :: criticise, condemn
-prosperous :: wealthy, thriving :: poor, struggling
-prudent :: wise, sensible :: foolish, rash
-rapid :: quick, swift :: slow, sluggish
-rare :: uncommon, unusual :: common, frequent
-reluctant :: unwilling, hesitant :: willing, eager
-sacred :: holy, divine :: profane, unholy
-superficial :: shallow, surface :: deep, profound
-transparent :: clear, see-through :: opaque, cloudy
-trivial :: unimportant, petty :: important, significant
-unite :: join, combine :: separate, divide
-vacant :: empty, unoccupied :: occupied, full
-victory :: triumph, win :: defeat, loss
-vigilant :: watchful, alert :: inattentive, negligent
-wane :: decrease, fade :: wax, grow
-zeal :: passion, fervour :: apathy, indifference
-`), ["Word", "Synonyms", "Antonyms"], "Words", "abundant, lazy, clear…"),
   "language.linking-words": sheet(rowsOf(`
 Adding :: moreover, furthermore, in addition, besides, also :: The plan is cheap; moreover, it is quick.
 Contrast :: however, although, whereas, on the other hand, despite :: Although it rained, we went out.

@@ -782,7 +782,7 @@ export const n12Tools: ToolInput[] = [
   }),
   text({
     id: "education.world-capitals", slug: "country-capitals-and-currencies", name: "Country Capitals and Currencies List", icon: "Globe", popularity: 46, generator: true,
-    summary: "Capitals and currencies of 80+ countries often asked in exams and quizzes, searchable by country, city or currency.",
+    summary: "Capitals and currencies of all 195 countries, for exams and quizzes, searchable by country, city or currency.",
     tags: ["gk", "countries", "capitals", "currency", "ssc", "quiz"], aliases: ["country capitals", "countries and capitals", "country currency list", "capital of australia", "world capitals"],
     faq: [["What is the capital of Australia?", "Canberra, not Sydney."]], related: ["education.indian-states-capitals", "education.important-days", "education.flashcards"],
   }),
@@ -808,19 +808,13 @@ export const n12Tools: ToolInput[] = [
     id: "language.phrasal-verbs", slug: "phrasal-verbs-with-hindi-meaning", name: "Phrasal Verbs with Hindi Meanings", icon: "BookOpen", popularity: 42, generator: true,
     summary: "Common English phrasal verbs such as give up, look after and put off, with meanings in English and Hindi and examples.",
     tags: ["english", "phrasal verbs", "hindi", "spoken english", "vocabulary"], aliases: ["phrasal verbs", "phrasal verbs list", "give up meaning in hindi", "phrasal verbs with examples"],
-    faq: [["What is a phrasal verb?", "A verb with a small word like up or off that together have a new meaning."]], related: ["language.idioms", "language.english-tenses", "language.synonyms-antonyms"],
-  }),
-  text({
-    id: "language.synonyms-antonyms", slug: "synonyms-and-antonyms-list", name: "Synonyms and Antonyms List", icon: "BookOpen", popularity: 42, generator: true,
-    summary: "Exam vocabulary with two synonyms and two antonyms for each word, searchable, for SSC, bank and school tests.",
-    tags: ["vocabulary", "synonyms", "antonyms", "ssc", "english"], aliases: ["synonyms and antonyms", "opposite words", "similar words list", "antonyms list"],
-    faq: [["How can I remember them?", "Learn five a day and write one sentence for each."]], related: ["language.one-word-substitution", "language.confusing-words", "education.flashcards"],
+    faq: [["What is a phrasal verb?", "A verb with a small word like up or off that together have a new meaning."]], related: ["language.idioms", "language.english-tenses", "language.one-word-substitution"],
   }),
   text({
     id: "language.linking-words", slug: "linking-words-for-essays", name: "Linking Words for Essays (IELTS)", icon: "Link", popularity: 36, generator: true,
     summary: "Linking words and connectors grouped by use, such as contrast, result and conclusion, with example sentences.",
     tags: ["ielts", "essay", "writing", "connectors", "english"], aliases: ["linking words", "transition words", "connectors in english", "ielts linking words", "words to use instead of but"],
-    faq: [["How many should I use?", "Two or three in a paragraph. Too many sound forced."]], related: ["text.readability", "language.confusing-words", "language.synonyms-antonyms"],
+    faq: [["How many should I use?", "Two or three in a paragraph. Too many sound forced."]], related: ["text.readability", "language.confusing-words", "language.one-word-substitution"],
   }),
   text({
     id: "language.hindi-antonyms", slug: "vilom-shabd", name: "Vilom Shabd (Hindi Antonyms) List", icon: "Languages", popularity: 44, generator: true,
@@ -1085,18 +1079,11 @@ export const n10Tools: ToolInput[] = [
     related: ["language.indian-digits", "language.number-to-words", "language.hindi-typing"],
   }),
   text({
-    id: "language.travel-phrases", slug: "travel-phrases", name: "Travel Phrases in 5 Languages", icon: "Globe", popularity: 34, generator: true,
-    summary: "Hello, thank you, how much and other useful travel phrases in Spanish, French, German, Japanese and Hindi.",
-    tags: ["travel", "spanish", "french", "german", "japanese", "phrases"], aliases: ["travel phrases", "basic spanish phrases", "basic french phrases", "basic japanese phrases", "thank you in other languages"],
-    faq: [["Are these formal or casual?", "Polite forms that are safe to use with strangers."]],
-    related: ["language.romaji-to-kana", "date-time.time-zone", "language.nato-alphabet"],
-  }),
-  text({
     id: "language.romaji-to-kana", slug: "romaji-to-hiragana-katakana", name: "Romaji to Hiragana & Katakana Converter", icon: "Languages", popularity: 36,
     summary: "Type Japanese in English letters and get hiragana or katakana, with small っ, long vowels and combined sounds.",
     tags: ["japanese", "hiragana", "katakana", "romaji", "jlpt"], aliases: ["romaji to hiragana", "romaji to katakana", "english to hiragana", "japanese converter"],
     faq: [["Does it translate?", "No. It writes the sounds you type in Japanese letters."]],
-    related: ["language.travel-phrases", "language.hindi-typing", "text.fancy-text"],
+    related: ["language.nato-alphabet", "language.hindi-typing", "text.fancy-text"],
   }),
   text({
     id: "education.greek-alphabet", slug: "greek-alphabet", name: "Greek Alphabet Chart (Maths & Science Uses)", icon: "Sigma", popularity: 36, generator: true,

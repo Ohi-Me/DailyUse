@@ -30,7 +30,7 @@ describe("unicode tools", () => {
     expect(devanagariToLatin("कमल", { hindi: true })).toBe("kamal");
     expect(devanagariToLatin("कमल")).toBe("kamala");
     expect(devanagariToLatin("भारत", { style: "iso", hindi: true })).toBe("bhārat");
-    expect(devanagariToLatin("ज़रा", { style: "simple", hindi: true })).toBe("zaraa");
+    expect(devanagariToLatin("ज़रा", { style: "simple", hindi: true })).toBe("zara");
     expect(devanagariToLatin("२०२६")).toBe("2026");
   });
   it("extracts emails, links, numbers and phones", () => {
