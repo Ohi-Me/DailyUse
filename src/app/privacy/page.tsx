@@ -1,0 +1,44 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { ProsePage } from "@/components/site/prose-page";
+
+export const metadata: Metadata = {
+  title: "Privacy",
+  description: "What DailyUse does and does not collect.",
+  alternates: { canonical: "/privacy" },
+};
+
+export default function PrivacyPage() {
+  return (
+    <ProsePage title="Privacy" intro="Your files and text stay on your device.">
+      <h2>Files and text you use in tools</h2>
+      <p>
+        They are read and processed by code running in your browser. They are not uploaded, stored on our side or
+        logged. The site&apos;s security policy only allows scripts to connect back to the site itself.
+      </p>
+      <h2>What is stored in your browser</h2>
+      <p>
+        Your theme, saved and recent tools, and anything a tool is meant to remember, such as notes or a habit list. If you open your own space, it
+        also holds the name you gave, how often you use each tool and the files you press Keep on. All of it stays in this browser and is never sent
+        to us. You can remove single items, or everything at once, in <Link href="/my-space">My space</Link>. DailyUse sets no tracking cookies.
+      </p>
+      <h2>Messages and payments</h2>
+      <p>
+        If you email us, we receive your address and whatever you write. If you buy a coffee, you pay on Stripe&apos;s own page; we never see your
+        card details.
+      </p>
+      <h2>Analytics and advertising</h2>
+      <p>There are none.</p>
+      <h2>Hosting</h2>
+      <p>
+        Like any website, the hosting provider receives technical request data such as your IP address, browser type
+        and the page requested, in order to deliver pages and protect the service.
+      </p>
+      <h2>Addresses can contain what you typed</h2>
+      <p>
+        The search page puts your search words in the page address so you can share it. Do not type private
+        information into search.
+      </p>
+    </ProsePage>
+  );
+}
