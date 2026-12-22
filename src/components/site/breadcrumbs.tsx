@@ -14,7 +14,7 @@ export function Breadcrumbs({ trail }: { trail: { name: string; href: string }[]
         <BreadcrumbList>
           {all.map((item, i) =>
             i === all.length - 1 ? (
-              <BreadcrumbItem key={item.href}>
+              <BreadcrumbItem key={item.href} className="max-sm:sr-only">
                 <BreadcrumbPage>{item.name}</BreadcrumbPage>
               </BreadcrumbItem>
             ) : (
@@ -25,7 +25,7 @@ export function Breadcrumbs({ trail }: { trail: { name: string; href: string }[]
                     {item.name}
                   </Link>
                 </BreadcrumbItem>
-                <BreadcrumbSeparator />
+                <BreadcrumbSeparator className={i === all.length - 2 ? "max-sm:hidden" : undefined} />
               </Fragment>
             ),
           )}

@@ -5,7 +5,7 @@ import { ThemeToggle } from "./theme-toggle";
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-40 border-b bg-background/90 backdrop-blur">
+    <header className="sticky top-0 z-40 border-b bg-background/90 backdrop-blur" style={{ viewTransitionName: "site-header" }}>
       <div className="mx-auto flex h-14 w-full max-w-content items-center gap-3 px-4">
         <Link href="/" className="rounded-md" aria-label="DailyUse home">
           <Logo />

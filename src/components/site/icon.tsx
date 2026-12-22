@@ -229,6 +229,7 @@ import {
   PartyPopper,
   Sunrise,
   MoonStar,
+  Star,
   type LucideIcon,
   type LucideProps,
 } from "lucide-react";
@@ -237,6 +238,7 @@ import { isIconName, type IconName } from "@/registry/icons";
 
 /** Typed against ICON_NAMES: a registry icon without an entry here is a type error. */
 const ICONS: Record<IconName, LucideIcon> = {
+  Star,
   Store,
   PackageCheck,
   Medal,

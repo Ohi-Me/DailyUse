@@ -24,9 +24,10 @@ export function LiteCard({ tool, compact }: { tool: ToolLite; compact?: boolean 
   return (
     <Link
       href={`/${tool.slug}`}
-      className="card-lift group flex h-full items-start gap-3 rounded-xl border bg-card p-3 outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+      className="tool-row"
+      style={{ "--tile-h": tool.hue } as React.CSSProperties}
     >
-      <IconTile name={tool.icon} hue={tool.hue} className="transition-transform group-hover:scale-110" />
+      <IconTile name={tool.icon} hue={tool.hue} />
       <span className="min-w-0">
         <span className="block text-sm font-medium">{tool.name}</span>
         {compact ? (

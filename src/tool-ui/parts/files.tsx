@@ -1,11 +1,12 @@
 "use client";
 
 import { ArrowDown, ArrowUp, FileUp, X } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import { cn } from "cn";
 import { Button } from "@/components/ui/button";
 import { formatBytes, hasExtension } from "@/lib/files";
+import { readPendingFiles } from "@/lib/pending-files";
 
 export interface PickedFile {
   key: string;
@@ -25,7 +26,7 @@ export function Dropzone({
   /** "*" accepts any file type. */
   const any = accept.includes("*");
 
-  function take(list: FileList | null) {
+  function take(list: ArrayLike<File> | null) {
     const ok: PickedFile[] = [];
     for (const file of Array.from(list ?? [])) {
       if (!any && !hasExtension(file, accept)) toast.error(`"${file.name}" is not a supported file type`);
@@ -34,6 +35,17 @@ export function Dropzone({
     }
     if (ok.length) onFiles(ok);
   }
+
+  // Files dropped on the home page arrive here, once per mounted tool.
+  const started = useRef(false);
+  useEffect(() => {
+    if (started.current) return;
+    started.current = true;
+    const waiting = readPendingFiles();
+    if (waiting.length) take(waiting);
+    // Runs on mount only.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   return (
     <label
@@ -48,11 +60,13 @@ export function Dropzone({
         take(e.dataTransfer.files);
       }}
       className={cn(
-        "flex cursor-pointer flex-col items-center gap-2 rounded-xl border-2 border-dashed px-4 py-10 text-center has-focus-visible:ring-3 has-focus-visible:ring-ring/50",
-        over ? "border-brand bg-brand-soft" : "hover:border-foreground/25",
+        "dropzone group flex cursor-pointer flex-col items-center gap-2 rounded-xl border-2 border-dashed px-4 py-10 text-center has-focus-visible:ring-3 has-focus-visible:ring-ring/50",
+        over ? "is-over border-brand bg-brand-soft" : "hover:border-foreground/25",
       )}
     >
-      <FileUp className="size-7 text-muted-foreground" aria-hidden="true" />
+      <span className="dropzone-icon inline-flex size-12 items-center justify-center rounded-xl bg-brand-soft text-brand-ink">
+        <FileUp className="size-6" aria-hidden="true" />
+      </span>
       <span className="font-medium">{label}</span>
       <span className="text-xs text-muted-foreground">
         or drop them here · {any ? "Any file type" : accept.join(", ").toUpperCase()} · up to {maxSizeMB} MB each

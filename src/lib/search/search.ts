@@ -12,6 +12,8 @@ export interface SearchDoc {
   category: string;
   categoryName: string;
   icon: string;
+  /** Category hue for the icon tile. */
+  hue: number;
   aliases: string;
   verbs: string;
   tags: string;
@@ -32,6 +34,7 @@ export interface SearchResult {
 
 export function buildSearchDocs(tools: ToolDef[], categories: CategoryDef[]): SearchDoc[] {
   const catName = new Map(categories.map((c) => [c.id, c.name]));
+  const hue = new Map(categories.map((c) => [c.id, c.hue]));
   return tools.map((t) => ({
     id: t.id,
     slug: t.slug,
@@ -40,6 +43,7 @@ export function buildSearchDocs(tools: ToolDef[], categories: CategoryDef[]): Se
     category: t.category,
     categoryName: catName.get(t.category) ?? t.category,
     icon: t.icon,
+    hue: hue.get(t.category) ?? 286,
     aliases: t.aliases.join(" · "),
     verbs: t.verbs.join(" "),
     tags: t.tags.join(" · "),

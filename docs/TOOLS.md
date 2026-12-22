@@ -1,6 +1,6 @@
 # DailyUse tools
 
-**754 tools** in 24 categories. Every tool runs in the browser; nothing is uploaded.
+**752 tools** in 24 categories. Every tool runs in the browser; nothing is uploaded.
 Each tool lives at `/<slug>` and each category at `/<category-slug>`.
 
 _Generated from the registry by `tests/unit/tools-md.test.ts`; don't edit by hand._

@@ -102,7 +102,9 @@ export default function Calculator({ params, toolId }: ToolProps) {
                       s.tone === "warn" && "text-warning",
                     )}
                   >
-                    {fmt(s)}
+                    <span key={fmt(s)} className="value-pop">
+                      {fmt(s)}
+                    </span>
                   </dd>
                   {s.copy && (
                     <div className="mt-2">
@@ -118,7 +120,7 @@ export default function Calculator({ params, toolId }: ToolProps) {
             <div>
               <div className="flex h-3 overflow-hidden rounded-full bg-muted" aria-hidden="true">
                 {result.split.map((p, i) => (
-                  <div key={p.label} className={SPLIT_COLORS[i % SPLIT_COLORS.length]} style={{ width: `${(Math.max(0, p.value) / splitTotal) * 100}%` }} />
+                  <div key={p.label} className={cn("transition-[width] duration-300 ease-out", SPLIT_COLORS[i % SPLIT_COLORS.length])} style={{ width: `${(Math.max(0, p.value) / splitTotal) * 100}%` }} />
                 ))}
               </div>
               <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">

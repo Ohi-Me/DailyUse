@@ -1,52 +1,71 @@
 "use client";
 
-import { Clock, Star } from "lucide-react";
+import { useEffect, useState } from "react";
+import type { SearchDoc } from "@/lib/search/client";
 import { clearRecent, useToolList } from "@/lib/user-tools";
-import { LiteCard, type ToolLite } from "./tool-lite";
+import { Icon } from "./icon";
+import Link from "next/link";
 
-/** "Your tools": favourites and recently used, from this browser only. Hidden until there is something to show. */
-export function HomePersonal({ index }: { index: Record<string, ToolLite> }) {
-  const favs = useToolList("favs").flatMap((s) => (index[s] ? [index[s]] : []));
-  const recent = useToolList("recent").flatMap((s) => (index[s] ? [index[s]] : []));
-  if (!favs.length && !recent.length) return null;
+type SearchModule = typeof import("@/lib/search/client");
+
+/**
+ * "Pick up where you left off": saved and recent tools, from this browser only. Tool details come from the search
+ * index, loaded only when there is something to show, so first-time visitors download nothing for it.
+ */
+export function HomePersonal() {
+  const favs = useToolList("favs"), recent = useToolList("recent");
+  const [mod, setMod] = useState<SearchModule>();
+  const any = favs.length + recent.length > 0;
+
+  useEffect(() => {
+    if (any && !mod) void import("@/lib/search/client").then(setMod);
+  }, [any, mod]);
+
+  if (!any || !mod) return null;
+  const pick = (list: readonly string[]) => list.flatMap((s) => mod.docBySlug(s) ?? []);
+  const saved = pick(favs), last = pick(recent.filter((s) => !favs.includes(s)));
+  if (!saved.length && !last.length) return null;
 
   return (
-    <section aria-labelledby="yours" className="fade-up space-y-5">
-      <h2 id="yours" className="text-xl font-semibold">
-        Your tools
-      </h2>
-      {favs.length > 0 && (
-        <div>
-          <h3 className="mb-2 flex items-center gap-1.5 text-sm font-medium text-muted-foreground">
-            <Star className="size-4 fill-current text-brand" aria-hidden /> Saved
-          </h3>
-          <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {favs.map((t) => (
-              <li key={t.slug}>
-                <LiteCard tool={t} compact />
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
-      {recent.length > 0 && (
-        <div>
-          <h3 className="mb-2 flex items-center gap-1.5 text-sm font-medium text-muted-foreground">
-            <Clock className="size-4" aria-hidden /> Recently used
-            <button type="button" onClick={clearRecent} className="ml-auto text-xs font-normal hover:text-foreground hover:underline">
-              Clear
-            </button>
-          </h3>
-          <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {recent.map((t) => (
-              <li key={t.slug}>
-                <LiteCard tool={t} compact />
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
-      <p className="text-xs text-muted-foreground">Saved and recent tools are stored only in this browser.</p>
+    <section aria-labelledby="yours" className="mx-auto w-full max-w-content px-4">
+      <div className="mb-3 flex items-baseline justify-between gap-4">
+        <h2 id="yours" className="text-2xl font-semibold">
+          Pick up where you left off
+        </h2>
+        {recent.length > 0 && (
+          <button type="button" onClick={clearRecent} className="text-sm text-muted-foreground hover:text-foreground hover:underline">
+            Clear recent
+          </button>
+        )}
+      </div>
+      <ul className="flex flex-wrap gap-2">
+        {saved.map((d) => (
+          <li key={d.id}>
+            <Chip doc={d} saved />
+          </li>
+        ))}
+        {last.map((d) => (
+          <li key={d.id}>
+            <Chip doc={d} />
+          </li>
+        ))}
+      </ul>
+      <p className="mt-3 text-sm text-muted-foreground">Only this browser remembers these.</p>
     </section>
+  );
+}
+
+function Chip({ doc, saved }: { doc: SearchDoc; saved?: boolean }) {
+  return (
+    <Link href={`/${doc.slug}`} className="chip" style={{ "--tile-h": doc.hue } as React.CSSProperties}>
+      <Icon name={doc.icon} className="size-4" />
+      {doc.name}
+      {saved && (
+        <span className="text-brand">
+          <Icon name="Star" className="size-3.5 fill-current" />
+          <span className="sr-only">(saved)</span>
+        </span>
+      )}
+    </Link>
   );
 }

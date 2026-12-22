@@ -5,7 +5,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { describe, expect, it } from "vitest";
-import { categories, toolsInCategory } from "@/registry";
+import { categories, tools, toolsInCategory } from "@/registry";
 
 const FILE = resolve(__dirname, "../../docs/TOOLS.md");
 const cell = (s: string) => s.replace(/\|/g, "\\|").replace(/\s+/g, " ").trim();
@@ -13,7 +13,8 @@ const anchor = (s: string) => s.toLowerCase().replace(/[^a-z0-9 -]/g, "").trim()
 
 function render(): string {
   const cats = [...categories].sort((a, b) => a.order - b.order);
-  const total = cats.reduce((n, c) => n + toolsInCategory(c.id).length, 0);
+  // Counted once each: a few tools are also listed in a second category.
+  const total = tools.length;
   const out = [
     "# DailyUse tools",
     "",

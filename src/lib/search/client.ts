@@ -1,8 +1,23 @@
 /** Loaded on demand (dynamic import) so pages do not ship the search index up front. */
 import { categories, tools } from "@/registry";
-import { buildSearchDocs, createSearcher } from "./search";
+import { hasExtension } from "@/lib/files";
+import { buildSearchDocs, createSearcher, type SearchResult } from "./search";
 
 const docs = buildSearchDocs(tools, categories);
 export const search = createSearcher(docs);
+const bySlug = new Map(docs.map((d) => [d.slug, d]));
+export const docBySlug = (slug: string) => bySlug.get(slug);
+export { instantAnswer } from "./instant";
+
+/** Tools that open every one of these files, best known first, optionally filtered by words. */
+export function toolsForFiles(files: File[], query = "", limit = 7): SearchResult[] {
+  const fits = docs.filter((d) => d.formatsIn.length > 0 && !d.formatsIn.includes("*") && files.every((f) => hasExtension(f, d.formatsIn)));
+  if (query) {
+    const ids = new Set(fits.map((d) => d.id));
+    return search(query, docs.length).filter((r) => ids.has(r.doc.id)).slice(0, limit);
+  }
+  return fits.sort((a, b) => b.popularity - a.popularity).slice(0, limit).map((doc) => ({ doc, score: 0 }));
+}
+
 export const popularDocs = docs.slice(0, 6);
 export type { SearchDoc, SearchResult } from "./search";
