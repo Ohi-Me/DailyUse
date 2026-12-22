@@ -642,3 +642,91 @@ export const n6Tools: ToolInput[] = [
     related: ["developer.unix-timestamp", "date-time.time-zone", "date-time.date-difference"],
   }),
 ];
+
+/** Batch N7 (2026-12-22): language, school tables and developer cheat sheets (TEXT_CONFIGS_N7 in text-11.ts). */
+export const n7Tools: ToolInput[] = [
+  text({
+    id: "language.hindi-typing", slug: "hindi-typing", name: "Hindi Typing (English to Hindi Letters)", icon: "Languages", popularity: 60,
+    summary: "Type Hindi with an English keyboard: write namaste and get नमस्ते, with matras, half letters and conjuncts.",
+    tags: ["hindi", "devanagari", "typing", "phonetic", "transliteration"], aliases: ["hindi typing", "english to hindi typing", "type in hindi", "hinglish to hindi", "roman to hindi"],
+    faq: [["Does it translate English into Hindi?", "No. It changes the letters, not the language: type the Hindi words by sound."]],
+    related: ["language.devanagari-transliteration", "language.indian-digits", "education.typing-test"],
+  }),
+  text({
+    id: "language.irregular-verbs", slug: "irregular-verbs-list", name: "Irregular Verbs List (V1 V2 V3, with Hindi)", icon: "BookOpen", popularity: 46, generator: true,
+    summary: "Searchable list of common English irregular verbs: base, past and past participle forms with Hindi meanings.",
+    tags: ["english grammar", "verbs", "v1 v2 v3", "past participle", "hindi meaning"], aliases: ["irregular verbs", "v1 v2 v3 list", "verb forms", "past participle list", "verb forms with hindi meaning"],
+    faq: [["When do I use V3?", "After have, has, had or be: I have written, it was broken."]],
+    related: ["language.hindi-typing", "education.flashcards", "text.readability"],
+  }),
+  text({
+    id: "education.multiplication-table", slug: "multiplication-table", name: "Multiplication Tables Generator", icon: "Table", popularity: 54, generator: true,
+    summary: "Make times tables for any numbers from 1 to 1000 as a grid and as a list you can copy, download or print.",
+    tags: ["tables", "maths", "kids", "times table", "school"], aliases: ["multiplication table", "times tables", "table of 17", "maths tables 2 to 20", "pahada"],
+    faq: [["Can I make tables from 2 to 20?", "Yes: set the first table to 2 and the last to 20."]],
+    related: ["education.maths-drill", "calculators.long-division", "education.maths-formulas"],
+  }),
+  text({
+    id: "education.trigonometry-table", slug: "trigonometry-table", name: "Trigonometry Table (0° to 360°)", icon: "Table", popularity: 44, generator: true,
+    summary: "Exact sin, cos, tan, cosec, sec and cot values for standard angles, or decimals for every degree from 0 to 90.",
+    tags: ["trigonometry", "sin cos tan", "class 10", "maths", "angles"], aliases: ["trigonometry table", "sin cos tan table", "trigonometric values", "value of sin 60", "trig table"],
+    faq: [["Why is tan 90° not defined?", "tan is sin ÷ cos, and cos 90° is 0, so it would mean dividing by zero."]],
+    related: ["calculators.trigonometry", "calculators.scientific", "education.maths-formulas"],
+  }),
+  text({
+    id: "education.maths-formulas", slug: "maths-formulas", name: "Maths Formulas (Class 9–12, Searchable)", icon: "BookOpen", popularity: 48, generator: true,
+    summary: "Searchable maths formula sheet: algebra, trigonometry, mensuration, sequences, statistics, probability and calculus.",
+    tags: ["maths", "formula", "class 10", "class 12", "jee", "revision"], aliases: ["maths formulas", "math formula sheet", "class 10 maths formulas", "class 12 maths formulas", "algebra formulas"],
+    faq: [["Which classes does it cover?", "The most used formulas from Class 9 to 12, useful for boards and entrance revision."]],
+    related: ["education.physics-formulas", "education.trigonometry-table", "calculators.equation-solver"],
+  }),
+  text({
+    id: "education.physics-formulas", slug: "physics-formulas", name: "Physics Formulas (Class 11–12, Searchable)", icon: "Atom", popularity: 44, generator: true,
+    summary: "Searchable physics formula sheet: motion, forces, energy, heat, waves, electricity, optics and modern physics.",
+    tags: ["physics", "formula", "class 12", "neet", "jee", "revision"], aliases: ["physics formulas", "physics formula sheet", "class 12 physics formulas", "neet physics formulas"],
+    faq: [["Which units should I use?", "SI units throughout: metres, kilograms, seconds, amperes and kelvin."]],
+    related: ["education.maths-formulas", "calculators.suvat", "calculators.lens-mirror"],
+  }),
+  text({
+    id: "developer.linux-commands", slug: "linux-commands-cheat-sheet", name: "Linux Commands Cheat Sheet", icon: "BookOpen", popularity: 42, generator: true,
+    summary: "Searchable Linux and bash commands for files, search, processes, disk, network, permissions and archives.",
+    tags: ["linux", "bash", "terminal", "commands", "cheat sheet"], aliases: ["linux commands", "bash commands list", "linux cheat sheet", "ubuntu terminal commands"],
+    faq: [["Do these work on a Mac?", "Most do. A few, such as ss, free and systemctl, are Linux only, and sed -i needs an extra argument."]],
+    related: ["developer.git-cheat-sheet", "developer.docker-cheat-sheet", "developer.chmod"],
+  }),
+  text({
+    id: "developer.sql-cheat-sheet", slug: "sql-cheat-sheet", name: "SQL Cheat Sheet (Searchable)", icon: "BookOpen", popularity: 44, generator: true,
+    summary: "Searchable SQL examples: filters, joins, GROUP BY, window functions, subqueries, inserts, tables and transactions.",
+    tags: ["sql", "database", "joins", "interview", "cheat sheet"], aliases: ["sql cheat sheet", "sql commands list", "sql joins", "second highest salary query", "sql interview queries"],
+    faq: [["Which database is this for?", "Standard SQL that runs on PostgreSQL and MySQL; a few keywords differ in SQL Server and Oracle."]],
+    related: ["developer.sql-formatter", "data.csv-to-sql", "developer.git-cheat-sheet"],
+  }),
+  text({
+    id: "developer.regex-cheat-sheet", slug: "regex-cheat-sheet", name: "Regex Cheat Sheet with Ready Patterns", icon: "BookOpen", popularity: 40, generator: true,
+    summary: "Regex syntax in plain words, plus ready patterns for email, Indian mobile, PIN code, PAN, IFSC, dates and colours.",
+    tags: ["regex", "regular expression", "pattern", "validation", "cheat sheet"], aliases: ["regex cheat sheet", "regex for mobile number", "regex for email", "pan card regex", "regular expression list"],
+    faq: [["How do I try a pattern?", "Copy it into the Regex Tester with some sample text."]],
+    related: ["developer.regex-tester", "text.find-replace", "calculators.pan-validator"],
+  }),
+  text({
+    id: "developer.docker-cheat-sheet", slug: "docker-cheat-sheet", name: "Docker Commands Cheat Sheet", icon: "BookOpen", popularity: 38, generator: true,
+    summary: "Searchable Docker commands for images, containers, volumes, networks, Compose and clean-up, with Dockerfile basics.",
+    tags: ["docker", "containers", "compose", "devops", "cheat sheet"], aliases: ["docker commands", "docker cheat sheet", "docker compose commands", "docker commands list"],
+    faq: [["How do I free disk space?", "docker system df shows what is used; docker system prune removes stopped containers and unused data."]],
+    related: ["developer.linux-commands", "developer.git-cheat-sheet", "developer.port-numbers"],
+  }),
+  text({
+    id: "developer.ascii-table", slug: "ascii-table", name: "ASCII Table (Decimal, Hex, Octal, Binary)", icon: "Table", popularity: 38, generator: true,
+    summary: "Full ASCII table of 128 characters with decimal, hex, octal and binary codes, searchable by letter or number.",
+    tags: ["ascii", "character codes", "hex", "binary", "programming"], aliases: ["ascii table", "ascii chart", "ascii value of a", "ascii code", "character code table"],
+    faq: [["What is the ASCII value of A?", "65 for A and 97 for a: the lower-case letters are always 32 higher."]],
+    related: ["developer.unicode-inspector", "text.text-to-binary", "developer.number-base"],
+  }),
+  text({
+    id: "developer.rsa-key-generator", slug: "rsa-key-generator", name: "RSA & SSH Key Pair Generator", icon: "KeyRound", popularity: 40, generator: true,
+    summary: "Create a 2048, 3072 or 4096-bit RSA key pair in PEM and OpenSSH format, made in your browser and never uploaded.",
+    tags: ["rsa", "ssh key", "pem", "public key", "private key"], aliases: ["rsa key generator", "ssh key generator", "generate pem key", "public private key generator", "openssh key"],
+    faq: [["Is it safe to create a private key here?", "It is made by your browser's built-in crypto and never leaves the page. For important servers, ssh-keygen on your own machine with a passphrase is safer still."]],
+    related: ["developer.jwt-generator", "security.password-generator", "security.hash-generator"],
+  }),
+];

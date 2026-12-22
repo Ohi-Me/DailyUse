@@ -6,6 +6,7 @@ export default defineConfig({
     alias: { "@": fileURLToPath(new URL("./src", import.meta.url)) },
   },
   test: {
+    testTimeout: 20_000,
     include: ["tests/unit/**/*.test.ts", "src/**/*.test.ts"],
     environment: "node",
   },

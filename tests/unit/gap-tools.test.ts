@@ -1,3 +1,4 @@
+import { romanToDevanagari, sshRsa, TEXT_CONFIGS_N7 } from "@/tool-ui/configs/text-11";
 import { describe, expect, it } from "vitest";
 import {
   branchName, buildQuery, cidrRange, compressIpv6, conventionalCommit, doubledWords, expandIpv6, parseGithubUrl, parseQuery, parseSubjects,
@@ -260,4 +261,48 @@ describe("batch N6", () => {
     expect(parseAnyDate("12/22/2026", false)!.getMonth()).toBe(11);
     expect(parseAnyDate("nope")).toBeNull();
   });
+});
+
+describe("batch N7", () => {
+  const table = async (id: string, v: Record<string, string>) => (await TEXT_CONFIGS_N7[id].run("", v, "")).table!.rows;
+  it("types Hindi phonetically", () => {
+    expect(romanToDevanagari("namaste")).toBe("नमस्ते");
+    expect(romanToDevanagari("mera")).toBe("मेरा");
+    expect(romanToDevanagari("mera", false)).toBe("मेर");
+    expect(romanToDevanagari("bhaarat")).toBe("भारत");
+    expect(romanToDevanagari("kaise haiM|")).toBe("कैसे हैं।");
+    expect(romanToDevanagari("kshamaa 12")).toBe("क्षमा 12");
+  });
+  it("has complete three-part rows in every sheet", async () => {
+    for (const id of Object.keys(TEXT_CONFIGS_N7).filter((k) => /formulas|cheat-sheet|linux/.test(k))) {
+      const rows = await table(id, {});
+      expect(rows.length, id).toBeGreaterThan(20);
+      expect(rows.every((r) => r.length === 3 && r.every(Boolean)), id).toBe(true);
+      expect(await table(id, { q: "zzzz" }), id).toHaveLength(0);
+    }
+    expect((await table("language.irregular-verbs", {})).every((r) => r.length === 4 && r.every(Boolean))).toBe(true);
+    expect((await table("language.irregular-verbs", { q: "went" }))[0].slice(0, 3)).toEqual(["go", "went", "gone"]);
+  });
+  it("keeps the ready-made regexes valid", async () => {
+    const pats = (await table("developer.regex-cheat-sheet", { q: "ready-made" })).map((r) => [String(r[2]), new RegExp(String(r[1]))] as const);
+    const find = (w: string) => pats.find(([m]) => m.includes(w))![1];
+    expect(find("mobile").test("9876543210")).toBe(true);
+    expect(find("mobile").test("1234567890")).toBe(false);
+    expect(find("PAN").test("ABCDE1234F")).toBe(true);
+    expect(find("IFSC").test("SBIN0001234")).toBe(true);
+  });
+  it("builds tables and ASCII rows", async () => {
+    expect((await TEXT_CONFIGS_N7["education.multiplication-table"].run("", { from: "17", to: "17", n: "10" }, "")).output).toContain("17 × 9 = 153");
+    expect(await table("developer.ascii-table", { q: "A" })).toEqual([["65", "0x41", "101", "1000001", "A"]]);
+    expect((await table("education.trigonometry-table", { set: "all" }))[60]).toEqual(["60°", "0.8660", "0.5000", "1.7321"]);
+  });
+  it("writes an RSA key pair Node can read, with a matching SSH line", async () => {
+    const { createPrivateKey, createPublicKey } = await import("node:crypto");
+    const out = (await TEXT_CONFIGS_N7["developer.rsa-key-generator"].run("", { bits: "2048", comment: "me@pc" }, "")).output!;
+    const [priv, pub, ssh] = out.trim().split("\n\n");
+    const jwk = createPublicKey(pub).export({ format: "jwk" });
+    expect(createPublicKey(createPrivateKey(priv)).export({ format: "jwk" })).toEqual(jwk);
+    expect(ssh).toBe(sshRsa(jwk.n!, jwk.e!, "me@pc"));
+    expect(ssh.startsWith("ssh-rsa AAAAB3NzaC1yc2EAAAADAQAB")).toBe(true);
+  }, 20_000);
 });

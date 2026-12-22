@@ -1,6 +1,6 @@
 # DailyUse tools
 
-**655 tools** in 24 categories. Every tool runs in the browser; nothing is uploaded.
+**667 tools** in 24 categories. Every tool runs in the browser; nothing is uploaded.
 Each tool lives at `/<slug>` and each category at `/<category-slug>`.
 
 _Generated from the registry by `tests/unit/tools-md.test.ts`; don't edit by hand._
@@ -14,7 +14,7 @@ _Generated from the registry by `tests/unit/tools-md.test.ts`; don't edit by han
 | [Documents](#documents) | 17 | `/document` |
 | [Data & Spreadsheets](#data-spreadsheets) | 12 | `/data` |
 | [Text & Writing](#text-writing) | 43 | `/text` |
-| [Developer](#developer) | 51 | `/developer` |
+| [Developer](#developer) | 57 | `/developer` |
 | [Security & Privacy](#security-privacy) | 11 | `/security` |
 | [Calculators](#calculators) | 146 | `/calculators` |
 | [Finance & Money](#finance-money) | 52 | `/finance` |
@@ -26,10 +26,10 @@ _Generated from the registry by `tests/unit/tools-md.test.ts`; don't edit by han
 | [Audio](#audio) | 14 | `/audio` |
 | [Video](#video) | 11 | `/video` |
 | [Productivity](#productivity) | 7 | `/productivity` |
-| [Education & Learning](#education-learning) | 24 | `/education` |
+| [Education & Learning](#education-learning) | 28 | `/education` |
 | [Business & Career](#business-career) | 26 | `/business` |
 | [Web, SEO & Social](#web-seo-social) | 12 | `/web-seo` |
-| [Language & Unicode](#language-unicode) | 7 | `/language` |
+| [Language & Unicode](#language-unicode) | 9 | `/language` |
 | [Random & Fun](#random-fun) | 13 | `/fun` |
 | [Files & Archives](#files-archives) | 15 | `/files` |
 | [AI & Prompts](#ai-prompts) | 8 | `/ai-tools` |
@@ -303,7 +303,7 @@ Count, clean, compare and change the case of text. (43 tools)
 
 ## Developer
 
-Format, validate, encode and convert code and data. (51 tools)
+Format, validate, encode and convert code and data. (57 tools)
 
 ### Format
 
@@ -364,9 +364,11 @@ Format, validate, encode and convert code and data. (51 tools)
 
 | Tool | Slug | What it does |
 | --- | --- | --- |
+| ASCII Table (Decimal, Hex, Octal, Binary) | `ascii-table` | Full ASCII table of 128 characters with decimal, hex, octal and binary codes, searchable by letter or number. |
 | Case Converter | `case-converter` | Change text to UPPER, lower, Title, Sentence, camelCase and more. |
 | Conventional Commit Message Builder | `conventional-commit-generator` | Write a clean Conventional Commits message (feat, fix, scope, breaking change, closes #) and see the version bump. |
 | curl, fetch & axios Request Generator | `curl-command-generator` | Fill in a method, URL, headers and body to get ready-to-run curl, fetch, axios, Python requests and HTTPie code. |
+| Docker Commands Cheat Sheet | `docker-cheat-sheet` | Searchable Docker commands for images, containers, volumes, networks, Compose and clean-up, with Dockerfile basics. |
 | Git Branch Name Generator | `git-branch-name-generator` | Turn task or ticket titles into clean branch names like feature/PROJ-12-add-dark-mode, with the git command. |
 | Git Commands Cheat Sheet (Searchable) | `git-cheat-sheet` | Searchable list of everyday and rescue git commands: branches, remotes, undo, stash, rebase and more, explained simply. |
 | GitHub Raw Link Converter & URL Parser | `github-raw-url-converter` | Turn a GitHub file link into its raw, jsDelivr CDN and download links, and get the owner, repo, branch and path. |
@@ -377,7 +379,11 @@ Format, validate, encode and convert code and data. (51 tools)
 | JSON Schema Generator | `json-schema-generator` | Infer a JSON Schema (draft 2020-12) from sample JSON, with types, nested objects, arrays and required keys. |
 | JSON to Go, Pydantic, Python & C# Classes | `json-to-go-python-classes` | Generate Go structs, Pydantic models, Python dataclasses or C# classes from sample JSON, with nested types. |
 | JWT Generator (HS256 Signer) | `jwt-generator` | Create and sign a JSON Web Token with HS256, HS384 or HS512, with issued-at and expiry, in your browser. |
+| Linux Commands Cheat Sheet | `linux-commands-cheat-sheet` | Searchable Linux and bash commands for files, search, processes, disk, network, permissions and archives. |
 | Mock Data Generator (JSON, CSV, SQL) | `mock-data-generator` | Generate fake test data with names, emails, cities, numbers and dates as JSON, CSV or SQL INSERT statements. |
+| Regex Cheat Sheet with Ready Patterns | `regex-cheat-sheet` | Regex syntax in plain words, plus ready patterns for email, Indian mobile, PIN code, PAN, IFSC, dates and colours. |
+| RSA & SSH Key Pair Generator | `rsa-key-generator` | Create a 2048, 3072 or 4096-bit RSA key pair in PEM and OpenSSH format, made in your browser and never uploaded. |
+| SQL Cheat Sheet (Searchable) | `sql-cheat-sheet` | Searchable SQL examples: filters, joins, GROUP BY, window functions, subqueries, inserts, tables and transactions. |
 | SVG Optimizer & Minifier | `svg-optimizer` | Shrink SVG code: remove editor metadata, comments and whitespace and round long decimals, with bytes saved. |
 | URL Query String Parser & Builder | `query-string-parser` | Split a URL's query string into decoded parameters, edit or remove them, and rebuild the URL correctly encoded. |
 
@@ -934,7 +940,7 @@ Notes, lists, planners and focus timers. (7 tools)
 
 ## Education & Learning
 
-Maths practice, flashcards, grades and citations. (24 tools)
+Maths practice, flashcards, grades and citations. (28 tools)
 
 | Tool | Slug | What it does |
 | --- | --- | --- |
@@ -952,11 +958,15 @@ Maths practice, flashcards, grades and citations. (24 tools)
 | GPA Calculator (4.0 scale) | `gpa-calculator` | Term and cumulative GPA on the US 4.0 scale from letter grades and credit hours. |
 | Grouped Data Mean, Median & Mode | `grouped-data-mean-median-mode` | Mean, median, mode and standard deviation of a frequency table with class intervals, with the full working. |
 | Marks Percentage Calculator | `marks-percentage-calculator` | Overall percentage from marks in each subject, for board exams, semesters and entrance tests. |
+| Maths Formulas (Class 9–12, Searchable) | `maths-formulas` | Searchable maths formula sheet: algebra, trigonometry, mensuration, sequences, statistics, probability and calculus. |
 | Mental Maths & Times Tables Practice | `maths-practice` | Timed practice for addition, subtraction, multiplication, division and times tables, with mistakes to review. |
+| Multiplication Tables Generator | `multiplication-table` | Make times tables for any numbers from 1 to 1000 as a grid and as a list you can copy, download or print. |
 | Percentile to Rank Calculator (JEE, NEET, CAT) | `percentile-to-rank-calculator` | Estimate your rank from a percentile (or percentile from rank) for JEE Main, NEET, CAT, GATE or any exam. |
 | Periodic Table of Elements (Searchable) | `periodic-table` | All 118 elements with atomic mass, group, period, type and state; search, filter and sort. |
+| Physics Formulas (Class 11–12, Searchable) | `physics-formulas` | Searchable physics formula sheet: motion, forces, energy, heat, waves, electricity, optics and modern physics. |
 | SGPA & CGPA Calculator (10-point) | `sgpa-cgpa-calculator` | SGPA from subject grades and credits, and CGPA from semester SGPAs, on the Indian 10-point CBCS scale. |
 | Spaced Repetition Revision Scheduler | `spaced-repetition-revision-scheduler` | Plan revision of each topic at growing gaps (1, 3, 7, 14, 30 days) and add the reminders to your calendar. |
+| Trigonometry Table (0° to 360°) | `trigonometry-table` | Exact sin, cos, tan, cosec, sec and cot values for standard angles, or decimals for every degree from 0 to 90. |
 | Typing Speed Test (WPM) | `typing-speed-test` | Test your typing speed in words per minute and accuracy with easy, medium and hard passages. |
 | UK Degree Classification Calculator | `uk-degree-classification-calculator` | Your weighted average and degree class (First, 2:1, 2:2, Third), and what you need in the final year for the next class. |
 | UPSC Age Limit & Attempts Calculator | `upsc-age-limit-calculator` | Check UPSC CSE age eligibility on 1 August, attempts left and your last exam year for General, EWS, OBC, SC/ST or PwBD. |
@@ -1017,13 +1027,15 @@ Meta tags, robots.txt, sitemaps and social sizes. (12 tools)
 
 ## Language & Unicode
 
-Unicode, scripts, Morse, Braille and numerals. (7 tools)
+Unicode, scripts, Morse, Braille and numerals. (9 tools)
 
 | Tool | Slug | What it does |
 | --- | --- | --- |
 | Braille Translator | `braille-translator` | Turn English text into Grade 1 Braille using Unicode Braille characters, with capital and number signs. |
 | Hindi & Indian Digits Converter (०१२ ↔ 012) | `hindi-numbers-converter` | Convert digits between 0–9 and Hindi, Bengali, Gujarati, Punjabi, Tamil, Telugu, Kannada, Malayalam, Odia or Urdu. |
 | Hindi to English Letters (Transliteration) | `hindi-to-english-transliteration` | Write Hindi, Marathi, Nepali or Sanskrit Devanagari text in Roman letters, easy or scholarly spelling. |
+| Hindi Typing (English to Hindi Letters) | `hindi-typing` | Type Hindi with an English keyboard: write namaste and get नमस्ते, with matras, half letters and conjuncts. |
+| Irregular Verbs List (V1 V2 V3, with Hindi) | `irregular-verbs-list` | Searchable list of common English irregular verbs: base, past and past participle forms with Hindi meanings. |
 | NATO Phonetic Alphabet | `nato-phonetic-alphabet` | Spell out names, codes and booking references with the NATO alphabet (Alfa, Bravo, Charlie…), or read them back. |
 | Number to Words | `number-to-words` | Write numbers in words in the Indian (lakh, crore) or international system, or as a cheque amount in rupees or dollars. |
 | Russian to Latin Transliteration | `russian-to-latin-transliteration` | Transliterate Russian Cyrillic into Latin letters using the ICAO table that Russian passports use. |
