@@ -90,6 +90,8 @@ const GOLDEN: [query: string, slug: string][] = [
   ["html to pdf", "html-to-pdf"],
   ["excel to csv", "excel-to-csv"],
   ["csv to excel", "csv-to-excel"],
+  ["bank statement to excel", "bank-statement-to-csv"],
+  ["credit card statement to csv", "bank-statement-to-csv"],
   ["latex to word", "latex-equation-renderer"],
   ["epub to text", "epub-to-text"],
   ["txt to pdf", "text-to-pdf"],

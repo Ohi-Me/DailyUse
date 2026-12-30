@@ -22,12 +22,19 @@ export async function closePdf(doc: PDFDocumentProxy) {
   await tasks.get(doc)?.destroy();
 }
 
-export async function loadPdf(file: File | Uint8Array, name = "This file"): Promise<PDFDocumentProxy> {
+/** The file needs a password: none was given, or it was the wrong one. */
+export class PasswordError extends ToolError {
+  constructor(name: string, readonly wrong: boolean) {
+    super(`${name} is password-protected`, "Remove the password first, then try again.");
+  }
+}
+
+export async function loadPdf(file: File | Uint8Array, name = "This file", password?: string): Promise<PDFDocumentProxy> {
   const m = await pdfjs();
   const data = file instanceof Uint8Array ? file.slice() : new Uint8Array(await file.arrayBuffer());
   try {
     const task = m.getDocument({
-      data, cMapUrl: "/pdfjs/cmaps/", cMapPacked: true, standardFontDataUrl: "/pdfjs/standard_fonts/",
+      data, password, cMapUrl: "/pdfjs/cmaps/", cMapPacked: true, standardFontDataUrl: "/pdfjs/standard_fonts/",
       wasmUrl: "/pdfjs/wasm/", iccUrl: "/pdfjs/iccs/",
     });
     const doc = await task.promise;
@@ -35,7 +42,7 @@ export async function loadPdf(file: File | Uint8Array, name = "This file"): Prom
     return doc;
   } catch (e) {
     const n = (e as { name?: string })?.name;
-    if (n === "PasswordException") throw new ToolError(`${name} is password-protected`, "Remove the password first, then try again.");
+    if (n === "PasswordException") throw new PasswordError(name, !!password);
     if (n === "InvalidPDFException") throw new ToolError(`${name} is not a valid PDF`);
     throw new ToolError(`${name} could not be read`, "The file may be damaged.");
   }
@@ -77,6 +84,16 @@ export async function eachPage<T>(
 export async function pageLines(page: PDFPageProxy): Promise<string[]> {
   const content = await page.getTextContent();
   return piecesToLines(content.items.filter((i) => "str" in i) as unknown as TextPiece[]);
+}
+
+/** Text pieces as they stand on the page the reader sees, also when the page is stored sideways. y grows upwards. */
+export async function pagePieces(page: PDFPageProxy): Promise<TextPiece[]> {
+  const content = await page.getTextContent();
+  const { transform: [a, b, c, d, e, f], height } = page.getViewport({ scale: 1 });
+  return (content.items.filter((i) => "str" in i) as unknown as TextPiece[]).map((p) => {
+    const [x, y] = [p.transform[4], p.transform[5]];
+    return { ...p, transform: [...p.transform.slice(0, 4), a * x + c * y + e, height - (b * x + d * y + f)] };
+  });
 }
 
 /** Embedded raster images on a page, as canvases decoded by pdf.js. Tiny images (icons, spacers) are skipped. */

@@ -1,6 +1,6 @@
 # DailyUse tools
 
-**754 tools** in 24 categories. Every tool runs in the browser; nothing is uploaded.
+**755 tools** in 24 categories. Every tool runs in the browser; nothing is uploaded.
 Each tool lives at `/<slug>` and each category at `/<category-slug>`.
 
 _Generated from the registry by `tests/unit/tools-md.test.ts`; don't edit by hand._
@@ -12,12 +12,12 @@ _Generated from the registry by `tests/unit/tools-md.test.ts`; don't edit by han
 | [PDF](#pdf) | 36 | `/pdf` |
 | [Image](#image) | 48 | `/image` |
 | [Documents](#documents) | 17 | `/document` |
-| [Data & Spreadsheets](#data-spreadsheets) | 13 | `/data` |
+| [Data & Spreadsheets](#data-spreadsheets) | 14 | `/data` |
 | [Text & Writing](#text-writing) | 45 | `/text` |
 | [Developer](#developer) | 65 | `/developer` |
 | [Security & Privacy](#security-privacy) | 11 | `/security` |
 | [Calculators](#calculators) | 164 | `/calculators` |
-| [Finance & Money](#finance-money) | 61 | `/finance` |
+| [Finance & Money](#finance-money) | 62 | `/finance` |
 | [Health & Fitness](#health-fitness) | 46 | `/health` |
 | [Date & Time](#date-time) | 22 | `/date-time` |
 | [Unit Converters](#unit-converters) | 25 | `/converters` |
@@ -209,12 +209,13 @@ Word, Markdown, HTML, eBooks and slides, converted locally. (17 tools)
 
 ## Data & Spreadsheets
 
-CSV, Excel and JSON tables: convert, clean, merge and chart. (13 tools)
+CSV, Excel and JSON tables: convert, clean, merge and chart. (14 tools)
 
 ### Convert
 
 | Tool | Slug | What it does |
 | --- | --- | --- |
+| Bank Statement to CSV or Excel | `bank-statement-to-csv` | Turn a bank or credit card statement PDF into a CSV or Excel sheet, checked against the running balance. |
 | CSV to Excel | `csv-to-excel` | Turn CSV files into an Excel .xlsx workbook, one sheet per file, with numbers kept as numbers. |
 | CSV to PDF Table | `csv-to-pdf` | Print CSV data as a neat PDF table with a repeating header, striped rows and right-aligned numbers. |
 | CSV to SQL (CREATE + INSERT) | `csv-to-sql` | Turn CSV into CREATE TABLE and INSERT statements for PostgreSQL, MySQL, SQLite or SQL Server. |
@@ -667,7 +668,7 @@ Everyday, maths and business calculators with clear workings. (164 tools)
 
 ## Finance & Money
 
-Loans, EMI, savings, tax and salary calculators. (61 tools)
+Loans, EMI, savings, tax and salary calculators. (62 tools)
 
 ### Loans
 
@@ -732,6 +733,7 @@ Loans, EMI, savings, tax and salary calculators. (61 tools)
 | Tool | Slug | What it does |
 | --- | --- | --- |
 | Advance Tax Due Dates & Instalments | `advance-tax-calculator` | How much advance tax to pay by 15 June, September, December and March, after TDS, including the 44AD single instalment. |
+| Bank Statement to CSV or Excel | `bank-statement-to-csv` | Turn a bank or credit card statement PDF into a CSV or Excel sheet, checked against the running balance. |
 | Capital Gains Tax Calculator (India) | `capital-gains-tax-calculator` | LTCG or STCG tax on shares, mutual funds, gold or property with the July 2024 rates, the ₹1.25 lakh exemption and cess. |
 | Car Ownership Cost Calculator | `car-ownership-cost-calculator` | The real monthly and per-km cost of a car with loss in value, fuel, insurance and service, compared with cabs. |
 | Child Education Planning Calculator | `child-education-cost-calculator` | What a degree may cost when your child grows up, and the monthly SIP needed to pay for it. |

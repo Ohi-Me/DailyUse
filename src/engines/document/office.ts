@@ -250,9 +250,10 @@ const NUMERIC = /^-?(?:0|[1-9]\d{0,14})(?:\.\d+)?$/;
 
 /**
  * Builds the XML parts of a minimal .xlsx workbook (one file per sheet). Cells that look like plain numbers are stored
- * as numbers, everything else as inline strings; the first row can be bold and frozen as a header.
+ * as numbers, everything else as inline strings; the first row can be bold and frozen as a header. With `dates`,
+ * YYYY-MM-DD cells become real dates that Excel can sort and filter by month.
  */
-export function xlsxParts(sheets: { name: string; rows: string[][] }[], o: { header?: boolean } = {}): Record<string, string> {
+export function xlsxParts(sheets: { name: string; rows: string[][] }[], o: { header?: boolean; dates?: boolean } = {}): Record<string, string> {
   if (!sheets.length) throw new Error("Nothing to write");
   const used = new Set<string>();
   const names = sheets.map((s, i) => {
@@ -266,7 +267,7 @@ export function xlsxParts(sheets: { name: string; rows: string[][] }[], o: { hea
     "_rels/.rels": `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`,
     "xl/workbook.xml": `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>${names.map((n, i) => `<sheet name="${escXml(n)}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join("")}</sheets></workbook>`,
     "xl/_rels/workbook.xml.rels": `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${sheets.map((_, i) => `<Relationship Id="rId${i + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i + 1}.xml"/>`).join("")}<Relationship Id="rId${sheets.length + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`,
-    "xl/styles.xml": `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/></cellXfs></styleSheet>`,
+    "xl/styles.xml": `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="3"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/><xf numFmtId="14" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/></cellXfs></styleSheet>`,
   };
   sheets.forEach((s, si) => {
     const widths: number[] = [];
@@ -279,6 +280,7 @@ export function xlsxParts(sheets: { name: string; rows: string[][] }[], o: { hea
             if (v === "") return "";
             const ref = `${columnName(c)}${r + 1}`;
             const st = head ? ' s="1"' : "";
+            if (o.dates && !head && /^(19|20)\d{2}-\d{2}-\d{2}$/.test(v)) return `<c r="${ref}" s="2"><v>${Date.parse(v) / 86_400_000 + 25569}</v></c>`;
             return !head && NUMERIC.test(v.trim()) ? `<c r="${ref}"${st}><v>${v.trim()}</v></c>` : `<c r="${ref}"${st} t="inlineStr"><is><t xml:space="preserve">${escXml(v)}</t></is></c>`;
           })
           .join("");

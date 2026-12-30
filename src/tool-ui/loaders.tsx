@@ -55,6 +55,7 @@ export const TOOL_UIS: Record<string, ComponentType<ToolProps>> = {
   "education.upsc-answer-writing": dynamic(() => import("./tools/answer-writing"), { loading: Loading }),
   "calculators.scientific": dynamic(() => import("./tools/scientific-calculator"), { loading: Loading }),
   "education.timetable-maker": dynamic(() => import("./tools/timetable-maker"), { loading: Loading }),
+  "data.bank-statement-to-csv": dynamic(() => import("./tools/bank-statement"), { loading: Loading }),
   "image.avatar-maker": dynamic(() => import("./tools/avatar-maker"), { loading: Loading }),
   "developer.code-to-image": dynamic(() => import("./tools/code-to-image"), { loading: Loading }),
   "developer.keycode-viewer": dynamic(() => import("./tools/keycode-viewer"), { loading: Loading }),
