@@ -440,11 +440,13 @@ const WAVE_1: Record<string, TextConfig> = {
       const k = Math.max(1, Math.trunc(num(v.count) || 1));
       if (v.mode === "shuffle") return { output: s.map((x, i) => `${i + 1}. ${x}`).join("\n") };
       if (v.mode === "teams") {
-        const teams = Array.from({ length: Math.min(k, items.length) }, (_, i) => s.filter((_, j) => j % Math.min(k, items.length) === i));
+        const teams = Array.from({ length: Math.min(k, items.length) }, (): string[] => []);
+        s.forEach((x, i) => teams[i % teams.length].push(x));
         return { output: teams.map((tm, i) => `Team ${i + 1}: ${tm.join(", ")}`).join("\n") };
       }
       const winners = s.slice(0, Math.min(k, items.length));
-      return { stats: winners.map((w, i) => ({ label: winners.length > 1 ? `Winner ${i + 1}` : "Winner", value: w })), output: winners.join("\n") };
+      // Everyone is in the text below; cards are only drawn for the first ones.
+      return { stats: winners.slice(0, 12).map((w, i) => ({ label: winners.length > 1 ? `Winner ${i + 1}` : "Winner", value: w })), output: winners.join("\n") };
     },
   },
   "fun.dice-roller": {

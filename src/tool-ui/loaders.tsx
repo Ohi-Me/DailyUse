@@ -2,7 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { useSearchParams } from "next/navigation";
-import { Suspense, type ComponentType } from "react";
+import { Suspense, useEffect, useMemo, useState, type ComponentType } from "react";
 import type { ToolProps } from "./params";
 import { TEMPLATE_TOOL_IDS, type TemplateKind } from "./template-ids";
 
@@ -55,6 +55,7 @@ export const TOOL_UIS: Record<string, ComponentType<ToolProps>> = {
   "education.upsc-answer-writing": dynamic(() => import("./tools/answer-writing"), { loading: Loading }),
   "calculators.scientific": dynamic(() => import("./tools/scientific-calculator"), { loading: Loading }),
   "education.timetable-maker": dynamic(() => import("./tools/timetable-maker"), { loading: Loading }),
+  "image.avatar-maker": dynamic(() => import("./tools/avatar-maker"), { loading: Loading }),
   "developer.code-to-image": dynamic(() => import("./tools/code-to-image"), { loading: Loading }),
   "developer.keycode-viewer": dynamic(() => import("./tools/keycode-viewer"), { loading: Loading }),
   "business.resume-builder": dynamic(() => import("./tools/resume-builder"), { loading: Loading }),
@@ -65,19 +66,25 @@ export const TOOL_UIS: Record<string, ComponentType<ToolProps>> = {
   ),
 };
 
-function WithParams({ Tool, id }: { Tool: ComponentType<ToolProps>; id: string }) {
-  const query = useSearchParams();
-  // Keyed on the query so that following a preset link re-applies it.
-  return <Tool key={query.toString()} toolId={id} params={Object.fromEntries(query)} />;
+/** Reports the page's query. It draws nothing, so waiting for the query never replaces the tool. */
+function QueryReader({ onQuery }: { onQuery: (query: string) => void }) {
+  const query = useSearchParams().toString();
+  useEffect(() => onQuery(query), [query, onQuery]);
+  return null;
 }
 
 export function ToolHost({ id }: { id: string }) {
+  const [query, setQuery] = useState("");
+  const params = useMemo(() => Object.fromEntries(new URLSearchParams(query)), [query]);
   const Tool = TOOL_UIS[id];
   if (!Tool) return <p role="alert">This tool could not be loaded.</p>;
   return (
-    // The fallback is the tool without presets, so the static page already shows the real controls.
-    <Suspense fallback={<Tool toolId={id} params={{}} />}>
-      <WithParams Tool={Tool} id={id} />
-    </Suspense>
+    <>
+      <Suspense>
+        <QueryReader onQuery={setQuery} />
+      </Suspense>
+      {/* The static page already holds the real controls. They stay in place, and only a preset link starts them again. */}
+      <Tool key={query} toolId={id} params={params} />
+    </>
   );
 }

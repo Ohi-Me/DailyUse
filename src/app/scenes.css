@@ -1,0 +1,1977 @@
+/*
+ * Scenes: the open drawer, the windows of the house, the tiles that act out a job, the file on a leash, the cabinet,
+ * the name card and the footer. The idea: DailyUse is the drawer at home where everyone finds everything.
+ * Flat colour, big type, and one shape for everything with a face in it: the arch of a doorway.
+ * Movement uses transform and opacity, and stops when nothing is happening.
+ */
+:root {
+  --arch: 50% 50% 14% 14% / 46% 46% 12% 12%;
+  --gold: #e3ab3c;
+  --gold-dark: #b9801f;
+}
+@layer components {
+  /* ------------------------------------------------------------ the open drawer (top of the home page) */
+  .drawer-hero {
+    --floor: #ffc02e;
+    --deep: #f0a306;
+    --on: #232544;
+    position: relative;
+    z-index: 10;
+    isolation: isolate;
+    margin-top: -4.25rem;
+    padding-top: 6rem;
+    /* Objects near the edges must not widen the page; the search results may still hang below. */
+    overflow-x: clip;
+    background: var(--floor);
+    color: var(--on);
+  }
+  .drawer-hero[data-phase="dawn"] {
+    --floor: #ffb3a1;
+    --deep: #f58e7a;
+  }
+  .drawer-hero[data-phase="dusk"] {
+    --floor: #ff8d5c;
+    --deep: #ec6c3a;
+  }
+  .drawer-hero[data-phase="night"],
+  .dark .drawer-hero {
+    --floor: #343a8c;
+    --deep: #252a6e;
+    --on: #fff;
+  }
+  .drawer-top {
+    position: relative;
+    z-index: 5;
+  }
+  .hero-title {
+    font-size: clamp(3.5rem, 12.6vw, 10.5rem);
+    font-stretch: 100%;
+    font-weight: 800;
+    line-height: 0.84;
+    letter-spacing: -0.045em;
+  }
+  .hero-title > span {
+    display: block;
+  }
+  .drawer-find {
+    display: grid;
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+  /* Below the search on small screens, so that the search box comes right under the title. */
+  .hero-lead {
+    order: 1;
+    max-width: 34rem;
+    font-size: 1.125rem;
+    font-weight: 500;
+  }
+  /* The family looking over the search box, beside the last line of the title. Phones have room for one of them. */
+  .lookers {
+    position: absolute;
+    right: 0.25rem;
+    bottom: calc(100% - 1px);
+    left: calc(4.35 * max(3.5rem, 12.6vw));
+    display: grid;
+    grid-auto-columns: minmax(0, 7rem);
+    grid-auto-flow: column;
+    align-items: end;
+    justify-content: end;
+    clip-path: inset(-12rem -4rem 0);
+  }
+  /* Wider than their place, so that shoulders overlap, and lower, so that the box hides everything below the collar. */
+  .lookers > span {
+    margin: 0 -11% -26%;
+  }
+  /* The girl and the cat can only just see over it. */
+  .lookers > :nth-child(1) {
+    margin-bottom: -47%;
+  }
+  .lookers > :nth-child(5) {
+    margin-bottom: -40%;
+  }
+  .lookers > :not(:nth-child(2)) {
+    display: none;
+  }
+  .lookers svg {
+    display: block;
+    width: 100%;
+    animation: come-up 0.65s cubic-bezier(0.3, 1.25, 0.5, 1) calc(0.35s + var(--i) * 90ms) backwards;
+  }
+  @media (width < 22rem) {
+    .lookers {
+      display: none;
+    }
+  }
+  @media (width >= 30rem) {
+    .lookers > :nth-child(3) {
+      display: block;
+    }
+  }
+  @media (width >= 40rem) {
+    .lookers > :nth-child(4) {
+      display: block;
+    }
+  }
+  .drawer-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    min-height: 2rem;
+    border-radius: 0.25rem;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+    text-decoration-color: color-mix(in oklch, currentColor 35%, transparent);
+    outline: none;
+  }
+  @media (max-width: 39.99rem) {
+    .drawer-link:nth-of-type(n + 3) {
+      display: none;
+    }
+  }
+  .drawer-link:hover {
+    text-decoration-color: currentColor;
+  }
+  .pile {
+    --thing: clamp(5.25rem, 24vw, 6.75rem);
+    position: relative;
+    z-index: 1;
+    height: 23rem;
+    margin-top: 0.5rem;
+  }
+  .pile > li {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: calc(var(--thing) * var(--size));
+    visibility: hidden;
+    /* Without scripts the things still show up, in rows. */
+    animation: show-late 0s 4s forwards;
+  }
+  .pile[data-live] > li {
+    visibility: visible;
+    animation: none;
+    will-change: transform;
+  }
+  .pile:not([data-live]) {
+    display: flex;
+    flex-wrap: wrap;
+    align-content: flex-end;
+    justify-content: center;
+  }
+  .pile:not([data-live]) > li {
+    position: static;
+  }
+  .thing {
+    position: relative;
+    display: block;
+    outline: none;
+    cursor: grab;
+    user-select: none;
+    -webkit-user-drag: none;
+    -webkit-touch-callout: none;
+    touch-action: pan-y;
+  }
+  .thing > svg {
+    width: 100%;
+    overflow: visible;
+    transform: rotate(var(--tilt, 0deg));
+    pointer-events: none;
+  }
+  .thing text {
+    font-family: var(--font-anek), sans-serif;
+  }
+  .thing-name {
+    position: absolute;
+    bottom: -0.125rem;
+    left: 50%;
+    padding: 0.125rem 0.5rem;
+    border-radius: 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    white-space: nowrap;
+    background: #fff;
+    color: #232544;
+    transform: translateX(-50%);
+    transition: transform 0.2s cubic-bezier(0.3, 1.6, 0.5, 1);
+    pointer-events: none;
+  }
+  .pile > li:is(:hover, :focus-within, [data-held]) {
+    z-index: 3;
+  }
+  .thing:is(:hover, :focus-visible) .thing-name {
+    background: #232544;
+    color: #fff;
+    transform: translateX(-50%) scale(1.18);
+  }
+  .thing:focus-visible .thing-name {
+    box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--ring);
+  }
+  [data-held] .thing {
+    cursor: grabbing;
+  }
+  .drawer-front {
+    position: relative;
+    z-index: 4;
+    height: 5rem;
+    background: var(--deep);
+  }
+  .drawer-plate {
+    font-family: var(--font-anek), sans-serif;
+    font-size: clamp(1.0625rem, 2.2vw, 1.375rem);
+    font-weight: 600;
+    line-height: 1.2;
+  }
+  .drawer-shake {
+    flex-shrink: 0;
+    height: 2.75rem;
+    padding: 0 1.25rem;
+    border-radius: 1.5rem;
+    font-weight: 600;
+    background: var(--on);
+    color: var(--deep);
+    outline: none;
+  }
+  .drawer-shake:hover {
+    animation: shake 0.4s ease;
+  }
+  :is(.drawer-shake, .drawer-link, .leash-fling):focus-visible {
+    box-shadow: 0 0 0 3px #fff, 0 0 0 6px #5560c9;
+  }
+  .show-range {
+    appearance: none;
+    display: block;
+    width: 100%;
+    height: 1.75rem;
+    background: transparent;
+    cursor: grab;
+    outline: none;
+  }
+  .show-range:active {
+    cursor: grabbing;
+  }
+  .show-range:focus-visible::-webkit-slider-thumb {
+    box-shadow: 0 0 0 4px var(--ring);
+  }
+  .show-range:focus-visible::-moz-range-thumb {
+    box-shadow: 0 0 0 4px var(--ring);
+  }
+  @media (min-width: 64rem) {
+    .drawer-hero {
+      padding-top: 6.25rem;
+    }
+    .hero-title {
+      font-size: clamp(6rem, 9.7vw, 8.25rem);
+      white-space: nowrap;
+    }
+    .drawer-find {
+      grid-template-columns: 1fr 1.25fr;
+      gap: 3rem;
+      align-items: center;
+    }
+    .hero-lead {
+      order: 0;
+    }
+    .lookers {
+      right: 2.5%;
+      left: 14%;
+    }
+    .lookers > :nth-child(n) {
+      display: block;
+    }
+    .pile {
+      --thing: 8.25rem;
+      height: 18.5rem;
+      margin-top: 0;
+    }
+    .thing-name {
+      font-size: 0.8125rem;
+    }
+  }
+
+  /* ------------------------------------------------------------ who it is for: a house front with a window for everyone */
+  .who {
+    --pane: oklch(0.89 0.075 var(--tile-h));
+    --frame: oklch(0.995 0.008 var(--tile-h));
+    overflow: hidden;
+    border-radius: 2rem;
+    background: oklch(0.935 0.052 var(--tile-h));
+    transition: background-color 0.5s ease;
+  }
+  .dark .who {
+    --pane: oklch(0.76 0.08 var(--tile-h));
+    --frame: color-mix(in oklch, var(--card) 70%, oklch(0.72 0.05 var(--tile-h)));
+    background: color-mix(in oklch, var(--card) 90%, oklch(0.6 0.12 var(--tile-h)));
+  }
+  .who-row {
+    position: relative;
+    display: flex;
+    gap: 1.125rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    /* Room above for the one who leans out. */
+    padding: 1.75rem 1.25rem 1.25rem;
+  }
+  .who-tab {
+    display: flex;
+    flex: 0 0 5.75rem;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    border-radius: 1rem;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    line-height: 1.2;
+    text-align: center;
+    text-wrap: balance;
+    color: color-mix(in oklch, var(--foreground) 78%, transparent);
+    outline: none;
+  }
+  .window {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1.16;
+  }
+  .window::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50% 50% 6% 6% / 44% 44% 5% 5%;
+    background: var(--pane);
+    box-shadow: 0 0 0 0.3125rem var(--frame);
+    transition: background-color 0.3s ease;
+  }
+  /* The sill, in front of whoever is standing there. */
+  .window::after {
+    content: "";
+    position: absolute;
+    bottom: -0.5rem;
+    left: -0.625rem;
+    width: calc(100% + 1.25rem);
+    height: 0.625rem;
+    border-radius: 0.25rem;
+    background: var(--frame);
+    box-shadow: 0 0.1875rem 0 color-mix(in oklch, var(--pane) 80%, #1c1d38);
+  }
+  .window-in {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: end center;
+    clip-path: inset(-3rem 0 0 0);
+  }
+  .window-in > svg {
+    width: 100%;
+    transform: translateY(4%) scale(0.88);
+    transform-origin: 50% 100%;
+    transition: transform 0.45s cubic-bezier(0.3, 1.5, 0.5, 1);
+    animation: come-up 0.6s cubic-bezier(0.3, 1.25, 0.5, 1) calc(0.1s + var(--i) * 60ms) backwards;
+  }
+  /* One window on its own: whoever looks after a kind of tool, beside its title, or someone lost in space. */
+  .host {
+    --i: 0;
+    --pane: oklch(0.85 0.085 var(--tile-h));
+    --frame: var(--card);
+    --edge: oklch(var(--tile-ink-l) var(--tile-ink-c) var(--tile-h) / 0.2);
+    flex-shrink: 0;
+    width: 5rem;
+    margin: 0.375rem 0.6875rem 0.75rem;
+  }
+  .dark .host {
+    --pane: oklch(0.76 0.08 var(--tile-h));
+  }
+  .host .window::before {
+    box-shadow: 0 0 0 0.3125rem var(--frame), 0 0 0 0.375rem var(--edge);
+  }
+  .host .window::after {
+    box-shadow: 0 0 0 0.0625rem var(--edge), 0 0.25rem 0 color-mix(in oklch, var(--pane) 88%, #1c1d38);
+  }
+  .host .window-in > svg {
+    transform: scale(1.02);
+  }
+  @media (width >= 40rem) {
+    .host {
+      width: 8rem;
+    }
+  }
+  /* The same host on the page of a tool, behind the counter: a small window that grows out of the top of the card. */
+  .counter {
+    position: absolute;
+    right: 1rem;
+    bottom: calc(100% - 1px);
+    width: 4.25rem;
+    padding: 0.25rem 0.25rem 0;
+    border: 1px solid var(--border);
+    border-bottom: 0;
+    border-radius: 10rem 10rem 0 0;
+    background: var(--card);
+  }
+  .counter > .gaze {
+    display: block;
+    overflow: hidden;
+    aspect-ratio: 52 / 46;
+    border-radius: inherit;
+    background: oklch(0.88 0.075 var(--tile-h));
+  }
+  .dark .counter > .gaze {
+    background: oklch(0.76 0.08 var(--tile-h));
+  }
+  /* The doorway is 52 of the 60 units of the drawing wide, as in saved pictures. */
+  .counter svg {
+    display: block;
+    width: 115.4%;
+    margin: -2% 0 0 -7.7%;
+    animation: come-up 0.6s cubic-bezier(0.3, 1.25, 0.5, 1) 0.15s backwards;
+  }
+  @media (width >= 40rem) {
+    .counter {
+      right: 1.5rem;
+      width: 5.75rem;
+      padding: 0.3125rem 0.3125rem 0;
+    }
+  }
+  .who-tab:hover .window-in > svg {
+    transform: scale(0.96);
+  }
+  .who-tab[aria-selected="true"] {
+    --pane: oklch(0.8 0.13 var(--tile-h));
+    font-weight: 700;
+    color: var(--foreground);
+  }
+  .who-tab[aria-selected="true"] .window-in > svg {
+    transform: scale(1.17);
+  }
+  .who-tab:focus-visible .window::before {
+    box-shadow: 0 0 0 0.3125rem var(--foreground);
+  }
+  .who-panel {
+    gap: 0.25rem;
+    margin: 0 0.75rem 0.75rem;
+    padding: 0.5rem;
+    border-radius: 1.375rem;
+    background: color-mix(in oklch, var(--card) 74%, transparent);
+  }
+  .who-panel:not([hidden]) {
+    display: grid;
+  }
+  .who-panel .tool-row:hover {
+    background: var(--card);
+  }
+  .who-panel .text-muted-foreground {
+    color: color-mix(in oklch, var(--foreground) 74%, transparent);
+  }
+  @media (min-width: 40rem) {
+    .who-panel {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 64rem) {
+    .who {
+      border-radius: 2.5rem;
+    }
+    .who-row {
+      gap: 1.75rem;
+      padding: 2.25rem 2.25rem 1.75rem;
+    }
+    .who-tab {
+      flex: 1 1 0;
+      min-width: 0;
+    }
+    .who-panel {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      margin: 0 1rem 1rem;
+      padding: 0.75rem;
+      border-radius: 1.625rem;
+    }
+  }
+
+  /* ------------------------------------------------------------ see it work */
+  .show {
+    display: grid;
+    gap: 0.875rem;
+  }
+  .show-tile {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1rem;
+    overflow: hidden;
+    padding: 1.25rem;
+    border-radius: 1.5rem;
+    background: oklch(var(--tile-l) calc(var(--tile-c) * 1.15) var(--tile-h));
+  }
+  .show-tile h3 {
+    font-size: 1.625rem;
+    font-weight: 600;
+  }
+  .show-text > p {
+    margin-top: 0.375rem;
+  }
+  .show-text > label {
+    margin-top: 0.75rem;
+  }
+  .show-go {
+    display: inline-block;
+    margin-top: 0.75rem;
+    padding: 0.25rem 0;
+    border-radius: 0.25rem;
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 5px;
+    text-decoration-color: oklch(0.7 0.15 var(--tile-h));
+    outline: none;
+  }
+  .show-go:hover {
+    text-decoration-color: currentColor;
+  }
+  :is(.show-go, .show-step, .head-link, .head-cta, .head-face, .head-logo):focus-visible {
+    box-shadow: 0 0 0 3px color-mix(in oklch, var(--ring) 70%, transparent);
+    outline: none;
+  }
+  .show-art {
+    display: grid;
+    place-items: center;
+    min-height: 9rem;
+  }
+  .snap {
+    width: min(70%, 15rem);
+    padding: 0.5rem 0.5rem 1.5rem;
+    border-radius: 0.375rem;
+    background: #fff;
+    rotate: -3deg;
+    box-shadow: 0 16px 30px -18px rgb(30 10 50 / 0.55);
+  }
+  .snap-size {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 0.75rem;
+    width: 100%;
+    max-width: 19rem;
+    margin-top: 1.25rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  .snap-bar {
+    height: 0.75rem;
+    overflow: hidden;
+    border-radius: 1rem;
+    background: color-mix(in oklch, var(--card) 80%, transparent);
+  }
+  .snap-bar > span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    transform: scaleX(0.05);
+    transform-origin: 100% 50%;
+    background: oklch(0.68 0.17 var(--tile-h));
+  }
+  .show-range::-webkit-slider-runnable-track {
+    height: 0.5rem;
+    border-radius: 1rem;
+    background: color-mix(in oklch, var(--card) 85%, transparent);
+  }
+  .show-range::-moz-range-track {
+    height: 0.5rem;
+    border-radius: 1rem;
+    background: color-mix(in oklch, var(--card) 85%, transparent);
+  }
+  .show-range::-webkit-slider-thumb {
+    appearance: none;
+    width: 1.5rem;
+    height: 1.5rem;
+    margin-top: -0.5rem;
+    border-radius: 50%;
+    background: oklch(0.55 0.13 var(--tile-h));
+  }
+  .show-range::-moz-range-thumb {
+    width: 1.5rem;
+    height: 1.5rem;
+    border: 0;
+    border-radius: 50%;
+    background: oklch(0.55 0.13 var(--tile-h));
+  }
+  .sip-bars {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0.625rem;
+  }
+  .sip-col {
+    display: grid;
+    gap: 0.375rem;
+    font-size: 0.8125rem;
+    text-align: center;
+  }
+  .sip-bar {
+    display: block;
+    height: 7.5rem;
+    border-radius: 0.5rem 0.5rem 0 0;
+    transform-origin: 50% 100%;
+    background: oklch(0.72 0.14 var(--tile-h));
+    transition: transform 0.45s cubic-bezier(0.3, 1.3, 0.5, 1);
+  }
+  .sheets {
+    position: relative;
+    width: 5.5rem;
+    aspect-ratio: 3 / 4;
+  }
+  .sheet {
+    position: absolute;
+    inset: 0;
+    padding: 1.1rem 0.9rem;
+    border-radius: 0.5rem;
+    background: #fff;
+    box-shadow: 0 6px 18px -8px rgb(60 10 10 / 0.5);
+  }
+  .sheet:nth-child(1) {
+    transform: translate(-0.6rem, 0.35rem) rotate(-5deg);
+  }
+  .sheet:nth-child(2) {
+    transform: translate(0.6rem, 0.2rem) rotate(4deg);
+  }
+  .sheet i {
+    display: block;
+    height: 0.375rem;
+    margin-bottom: 0.5rem;
+    border-radius: 1rem;
+    background: oklch(0.8 0.1 var(--tile-h));
+  }
+  .sheet i:last-child {
+    width: 60%;
+  }
+  .qr {
+    width: 8.5rem;
+    padding: 0.5rem;
+    border-radius: 1rem;
+    background: #fff;
+    color: #1d2546;
+    fill: currentColor;
+  }
+  .show-step {
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    font-size: 1.375rem;
+    line-height: 1;
+    background: var(--card);
+  }
+  .show-step:disabled {
+    opacity: 0.45;
+  }
+  .plates {
+    display: flex;
+    flex-wrap: wrap;
+    align-content: center;
+    gap: 0.375rem;
+    min-height: 4.75rem;
+    margin: 1rem 0 0.5rem;
+  }
+  .plates span {
+    width: 2.125rem;
+    height: 2.125rem;
+    border: 4px solid #fff;
+    border-radius: 50%;
+    background: oklch(0.8 0.13 var(--tile-h));
+    box-shadow: 0 2px 6px rgb(60 40 0 / 0.25);
+    animation: pop 0.35s cubic-bezier(0.3, 1.6, 0.5, 1) both;
+  }
+  @media (min-width: 48rem) {
+    .show {
+      grid-template-columns: repeat(6, 1fr);
+    }
+    .show-photo,
+    .show-sip {
+      grid-column: span 3;
+    }
+    .show-merge,
+    .show-qr,
+    .show-bill {
+      grid-column: span 2;
+    }
+    .show-tile {
+      padding: 1.75rem;
+    }
+    .show-photo .show-art {
+      flex: 1;
+    }
+  }
+  /* Where the browser can tie motion to scrolling, each job is acted out as its tile comes into view. */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .show-tile {
+        view-timeline: --tile block;
+      }
+      .snap-bar > span {
+        animation: shrink linear both;
+        animation-timeline: --tile;
+        animation-range: entry 60% cover 55%;
+      }
+      .snap {
+        animation: snap-in linear both;
+        animation-timeline: --tile;
+        animation-range: entry 20% cover 45%;
+      }
+      .sheet {
+        animation: stack linear both;
+        animation-timeline: --tile;
+        animation-range: entry 30% cover 50%;
+      }
+      .sheet:nth-child(1) {
+        --from: translate(-5.5rem, 0.8rem) rotate(-16deg);
+      }
+      .sheet:nth-child(2) {
+        --from: translate(5.5rem, 0.6rem) rotate(15deg);
+      }
+      .sheet:nth-child(3) {
+        --from: translate(0, -1.2rem);
+      }
+      .qr rect {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: pop linear both;
+        animation-timeline: --tile;
+        animation-range: entry calc(20% + var(--d) * 2.2%) entry calc(60% + var(--d) * 2.2%);
+      }
+    }
+  }
+
+  /* ------------------------------------------------------------ files stay home */
+  .stay {
+    background: #14443f;
+    color: #f2fbf6;
+    overflow: hidden;
+  }
+  .leash {
+    width: 100%;
+    min-width: 0;
+  }
+  .leash-art {
+    width: 100%;
+    overflow: visible;
+  }
+  .leash-cloud {
+    fill: #2c6a62;
+  }
+  .leash-no {
+    fill: none;
+    stroke: #ff9d86;
+    stroke-width: 9;
+    stroke-linecap: round;
+  }
+  .leash-band {
+    fill: none;
+    stroke: #ffc02e;
+    stroke-linecap: round;
+  }
+  .leash-pin {
+    fill: #ffc02e;
+  }
+  .leash-file {
+    cursor: grab;
+    touch-action: pan-y;
+  }
+  .leash-file:active {
+    cursor: grabbing;
+  }
+  .leash-say {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-top: 1rem;
+    font-family: var(--font-anek), sans-serif;
+    font-size: 1.375rem;
+    font-weight: 600;
+  }
+  .leash-fling {
+    height: 2.75rem;
+    padding: 0 1.25rem;
+    border-radius: 1.5rem;
+    font-size: 1rem;
+    background: #ffc02e;
+    color: #232544;
+    outline: none;
+  }
+
+  /* ------------------------------------------------------------ the cabinet of categories */
+  .cabinet {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+    padding: 0.625rem;
+    border-radius: 2rem;
+    background: #232544;
+  }
+  .drawer {
+    position: relative;
+    display: block;
+    height: 11rem;
+    overflow: hidden;
+    border-radius: 1.375rem;
+    background: #14152c;
+    color: #1c1d38;
+    outline: none;
+  }
+  .drawer:focus-visible {
+    box-shadow: 0 0 0 4px #ffc02e;
+  }
+  .drawer-inside {
+    position: absolute;
+    inset: 0.625rem 0 auto;
+    display: flex;
+    justify-content: center;
+    gap: 0.25rem;
+  }
+  .drawer-inside > span {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 3.75rem;
+    padding-bottom: 0.75rem;
+    border-radius: 0.625rem;
+    background: #fffdf8;
+    color: oklch(0.45 0.13 var(--tile-h));
+    transform: translateY(0.375rem) rotate(calc((var(--i) - 1) * 7deg));
+    transition: transform 0.4s cubic-bezier(0.3, 1.6, 0.5, 1) calc(var(--i) * 35ms);
+  }
+  .drawer-inside svg {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+  .drawer-face {
+    position: absolute;
+    inset: 2.875rem 0 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem 0.75rem 0.875rem;
+    border-radius: 1.25rem;
+    background: oklch(0.875 0.078 var(--tile-h));
+    box-shadow: inset 0 0.125rem 0 oklch(0.95 0.04 var(--tile-h)), inset 0 -0.25rem 0 oklch(0.8 0.09 var(--tile-h));
+    transition: transform 0.4s cubic-bezier(0.3, 1.3, 0.5, 1);
+  }
+  /* A paper label in a brass holder, and a brass pull. */
+  .drawer-label {
+    width: 100%;
+    padding: 0.3125rem 0.625rem 0.25rem;
+    border: 0.125rem solid var(--gold);
+    border-radius: 0.5rem;
+    background: #fffcf4;
+  }
+  .drawer-pull {
+    width: 3.375rem;
+    height: 1rem;
+    border-radius: 0.25rem 0.25rem 1.125rem 1.125rem;
+    background: linear-gradient(var(--gold) 62%, var(--gold-dark) 62%);
+  }
+  .drawer:is(:hover, :focus-visible) .drawer-face {
+    transform: translateY(1.5rem);
+  }
+  .drawer:is(:hover, :focus-visible) .drawer-inside > span {
+    transform: translateY(0.125rem) rotate(calc((var(--i) - 1) * 13deg)) scale(1.1);
+  }
+  .dark .drawer-face {
+    background: oklch(0.78 0.08 var(--tile-h));
+    box-shadow: inset 0 0.125rem 0 oklch(0.86 0.06 var(--tile-h)), inset 0 -0.25rem 0 oklch(0.7 0.09 var(--tile-h));
+  }
+  @media (min-width: 40rem) {
+    .cabinet {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 64rem) {
+    .cabinet {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      padding: 0.875rem;
+    }
+  }
+
+  /* ------------------------------------------------------------ header */
+  .site-header {
+    position: sticky;
+    z-index: 40;
+    top: 0;
+    height: 4.25rem;
+    padding: 0.625rem 0.75rem 0;
+    pointer-events: none;
+  }
+  .head-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    width: 100%;
+    max-width: 74rem;
+    height: 3.375rem;
+    margin-inline: auto;
+    padding: 0 0.5rem 0 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: 1.25rem;
+    background: var(--background);
+    pointer-events: auto;
+  }
+  .head-logo {
+    margin-right: 0.5rem;
+    border-radius: 0.625rem;
+    outline: none;
+  }
+  .head-link {
+    align-items: center;
+    gap: 0.25rem;
+    height: 2.25rem;
+    padding: 0 0.75rem;
+    border-radius: 0.75rem;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    outline: none;
+    transition: background-color 0.15s ease;
+  }
+  .head-link:hover,
+  .head-link[data-open] {
+    background: var(--muted);
+  }
+  .head-link[data-open] svg {
+    transform: rotate(180deg);
+  }
+  .head-cta,
+  .head-face {
+    display: none;
+    outline: none;
+  }
+  @media (min-width: 40rem) {
+    .head-cta {
+      display: inline-flex;
+      align-items: center;
+      height: 2.5rem;
+      margin-left: 0.25rem;
+      padding: 0 1rem;
+      border-radius: 0.875rem;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      background: var(--primary);
+      color: var(--primary-foreground);
+    }
+    .head-cta:hover {
+      background: color-mix(in oklch, var(--primary) 85%, var(--brand));
+    }
+    .head-face {
+      display: inline-flex;
+      margin-left: 0.25rem;
+      border-radius: 50%;
+      transition: transform 0.3s cubic-bezier(0.3, 1.6, 0.5, 1);
+    }
+    .head-face:hover {
+      transform: rotate(-6deg) scale(1.08);
+    }
+  }
+  .browse-panel {
+    width: min(58rem, calc(100vw - 2rem));
+    max-height: calc(100vh - 7rem);
+    overflow-y: auto;
+    padding: 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: 1.25rem;
+    background: var(--popover);
+    box-shadow: 0 30px 60px -30px rgb(10 20 60 / 0.5);
+    transform-origin: 3rem 0;
+    transition: opacity 0.18s ease, transform 0.18s ease;
+    outline: none;
+  }
+  .browse-panel[data-starting-style],
+  .browse-panel[data-ending-style] {
+    opacity: 0;
+    transform: scale(0.97) translateY(-0.5rem);
+  }
+  .browse-panel li {
+    animation: soft-in 0.3s ease calc(var(--i) * 30ms) both;
+  }
+  .theme-toggle {
+    position: relative;
+  }
+  .theme-toggle svg {
+    position: absolute;
+    transition: transform 0.45s cubic-bezier(0.3, 1.4, 0.5, 1), opacity 0.2s ease;
+  }
+  .theme-sun,
+  .dark .theme-moon {
+    opacity: 0;
+    transform: translateY(1.25rem) rotate(-60deg);
+  }
+  .dark .theme-sun {
+    opacity: 1;
+    transform: none;
+  }
+  .logo-rays {
+    fill: none;
+    stroke: var(--brand);
+    stroke-width: 1.8;
+    stroke-linecap: round;
+  }
+  .logo-line {
+    stroke: var(--background);
+    stroke-width: 1.8;
+    stroke-linecap: round;
+  }
+  .logo-sun {
+    transition: transform 0.5s cubic-bezier(0.3, 1.4, 0.5, 1);
+  }
+  a:hover .logo-sun {
+    transform: translateY(-2.5px);
+  }
+
+  /* ------------------------------------------------------------ foot of every page */
+  .night {
+    margin-top: 6rem;
+    overflow: hidden;
+    border-radius: 2.5rem 2.5rem 0 0;
+    background: #232660;
+    color: #f1f2ff;
+  }
+  .night-link {
+    display: inline-block;
+    padding: 0.3rem 0;
+    color: #cfd3fa;
+    text-underline-offset: 4px;
+  }
+  .night-link:hover {
+    color: #fff;
+    text-decoration: underline;
+  }
+  .night :is(a, button):focus-visible {
+    border-radius: 0.25rem;
+    outline: 3px solid #ffc02e;
+    outline-offset: 2px;
+  }
+  .night .logo :is(rect, svg > path:not(.logo-line)) {
+    fill: #14163f;
+  }
+  .night .logo-line {
+    stroke: #f1f2ff;
+  }
+  /* The name, with everyone looking over it. All of it is measured in parts of the name's width. */
+  .wordmark {
+    position: relative;
+    width: calc(100% - 1.5rem);
+    max-width: 94.5rem;
+    margin: clamp(7rem, 15.5vw, 14.5rem) auto 0;
+    padding-bottom: 0.5rem;
+  }
+  .wordmark-text {
+    position: relative;
+    display: block;
+    width: 100%;
+    fill: #ffc02e;
+    font-family: var(--font-anek), sans-serif;
+    font-size: 262px;
+    font-weight: 800;
+    pointer-events: none;
+  }
+  /* Ends just above the line of the letters, so that nobody shows below them. */
+  .crowd {
+    position: absolute;
+    inset: 0 0 auto;
+    aspect-ratio: 5;
+    clip-path: inset(-100vh -100vw 0);
+  }
+  .crowd-one {
+    --at: var(--x);
+    --wide: var(--w);
+    --up: var(--y);
+    position: absolute;
+    bottom: 0;
+    left: calc((var(--at) - var(--wide) / 2) * 1%);
+    width: calc(var(--wide) * 1%);
+    margin-bottom: calc(var(--up) * 1%);
+    aspect-ratio: 1;
+  }
+  .crowd-one > span {
+    position: relative;
+    display: block;
+    transform: translateY(250%);
+    transition: transform 0.85s cubic-bezier(0.25, 1.22, 0.45, 1) calc(var(--i) * 80ms);
+  }
+  /* What shows of them through an open letter. It fades before the letter ends. */
+  .crowd-one > [data-chest]::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: 86%;
+    left: calc(50% - 330% / var(--wide));
+    width: calc(660% / var(--wide));
+    height: calc((var(--up) - 2.8) * 100% / var(--wide) + 12%);
+    background: linear-gradient(var(--chest) 58%, transparent);
+    clip-path: polygon(0 0, 100% 0, calc(100% - var(--taper, 0%)) 100%, var(--taper, 0%) 100%);
+  }
+  /* Shoulders wider than their letter fade out instead of ending in a straight cut. */
+  .crowd svg {
+    mask-image: linear-gradient(#000 88%, transparent);
+  }
+  [data-up] .crowd-one > span {
+    transform: none;
+  }
+  /* Beside the tail of the y, in line with the first and the last letter. */
+  .night-bye {
+    position: absolute;
+    right: 1.4%;
+    bottom: 0.5rem;
+    left: 2.1%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: calc(21% - 0.5rem);
+    font-size: clamp(0.8125rem, 1.35vw, 1.25rem);
+    font-weight: 500;
+  }
+  @media (width < 40rem) {
+    .wordmark {
+      margin-top: 6.5rem;
+      padding-bottom: 1rem;
+    }
+    .crowd-one {
+      --at: var(--px);
+      --wide: var(--pw);
+      --up: var(--py);
+    }
+    .crowd-one[data-wide] {
+      display: none;
+    }
+    .night-bye {
+      bottom: 0.625rem;
+      height: 1.25rem;
+    }
+  }
+
+  /* ------------------------------------------------------------ the card: sign in and My space */
+  .card-stage {
+    --step: 2.25rem;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    /* Clip, so that the card can stay in view while a long form scrolls. */
+    overflow: clip;
+    background: oklch(0.83 0.115 var(--tile-h));
+    color: #1c1d38;
+    transition: background-color 0.5s ease;
+  }
+  /* Doorways one inside the other, lightest where the card hangs. */
+  .card-stage::before,
+  .signin-hang::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: var(--door-top, 9rem);
+    bottom: 0;
+    left: var(--door-x, 50%);
+    width: var(--door-w, 13rem);
+    border-radius: 50vw 50vw 0 0;
+    background: oklch(0.925 0.06 var(--tile-h));
+    box-shadow: 0 0 0 var(--step) oklch(0.893 0.08 var(--tile-h)), 0 0 0 calc(var(--step) * 2) oklch(0.861 0.098 var(--tile-h));
+    transform: translateX(-50%);
+    transition: background-color 0.5s ease, box-shadow 0.5s ease;
+  }
+  .signin-hang::before {
+    display: none;
+  }
+  .card-hang {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: min-content;
+    margin-inline: auto;
+    transform-origin: 50% 0;
+    cursor: grab;
+    touch-action: pan-y;
+    user-select: none;
+  }
+  .card-hang:active {
+    cursor: grabbing;
+  }
+  .card-ribbon {
+    --stripe: oklch(0.8 0.115 var(--tile-h));
+    width: 2rem;
+    height: var(--ribbon, 5rem);
+    background: linear-gradient(90deg, #232544 16%, var(--stripe) 16% 26%, #232544 26% 74%, var(--stripe) 74% 84%, #232544 84%);
+  }
+  .card {
+    position: relative;
+    width: var(--card-w, 13rem);
+    margin-top: -0.75rem;
+    padding: 2.25rem 0.875rem 0.875rem;
+    border-radius: 1.5rem;
+    background: #fff;
+    box-shadow: 0 30px 40px -26px rgb(20 20 60 / 0.6);
+    text-align: center;
+  }
+  .card-slot {
+    position: absolute;
+    top: 0.75rem;
+    left: 50%;
+    width: 3.25rem;
+    height: 0.625rem;
+    border-radius: 1rem;
+    background: #232544;
+    transform: translateX(-50%);
+  }
+  .card-pic {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    place-items: end center;
+    aspect-ratio: 1.04;
+    overflow: hidden;
+    border-radius: 1rem;
+    background: oklch(0.81 0.115 var(--tile-h));
+    transition: background-color 0.5s ease;
+  }
+  .card-pic::before,
+  .card-own {
+    width: 82%;
+    height: 91%;
+    border-radius: 50% 50% 0 0 / 45% 45% 0 0;
+  }
+  .card-pic::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    bottom: 0;
+    left: 9%;
+    background: oklch(0.945 0.042 var(--tile-h));
+    transition: background-color 0.5s ease;
+  }
+  .card-pop {
+    animation: card-pop 0.5s cubic-bezier(0.3, 1.5, 0.5, 1) both;
+  }
+  .card-pop:not(.card-own) {
+    width: 87%;
+    aspect-ratio: 1;
+  }
+  .card-own > .space-avatar {
+    border-radius: inherit;
+    background: transparent;
+  }
+  /* Light on the laminated card. It runs across while the card passes, and is gone when it hangs still. */
+  .card-shine {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    border-radius: inherit;
+    pointer-events: none;
+  }
+  .card-shine > span {
+    position: absolute;
+    inset: -5% 30%;
+    opacity: 0;
+    background: linear-gradient(90deg, rgb(255 255 255 / 0), #fff 40%, #fff 55%, rgb(255 255 255 / 0));
+  }
+  .card-name {
+    overflow: hidden;
+    padding: 0.5rem 0 0.125rem;
+    font-family: var(--font-anek), sans-serif;
+    font-size: calc(var(--card-w, 13rem) * 0.135);
+    font-weight: 700;
+    line-height: 1.1;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .card-name[data-empty] {
+    color: #8587a3;
+  }
+  .card-line {
+    display: grid;
+    place-items: center;
+    min-height: 1.875rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+  .card-stamp {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.125rem 0.625rem;
+    border: 2px solid oklch(0.48 0.16 var(--tile-h));
+    border-radius: 0.5rem;
+    color: oklch(0.42 0.15 var(--tile-h));
+    rotate: -3deg;
+    animation: stamp 0.35s cubic-bezier(0.3, 1.2, 0.5, 1) both;
+  }
+  .card-hello {
+    position: absolute;
+    top: 5rem;
+    left: 1rem;
+    max-width: calc(100% - 2rem);
+    overflow-wrap: anywhere;
+    font-family: var(--font-anek), sans-serif;
+    font-size: clamp(3rem, 9vw, 7.5rem);
+    font-weight: 800;
+    line-height: 0.88;
+    letter-spacing: -0.04em;
+  }
+
+  .space-avatar {
+    display: inline-grid;
+    flex-shrink: 0;
+    place-items: center;
+    overflow: hidden;
+    border-radius: 50%;
+    font-family: var(--font-anek), sans-serif;
+    font-weight: 700;
+    line-height: 1;
+    background: oklch(0.82 0.11 var(--tile-h, 50));
+    color: oklch(0.24 0.06 var(--tile-h, 50));
+    transition: background-color 0.4s ease;
+  }
+  .signin {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: -4.25rem;
+  }
+  .signin-form {
+    width: 100%;
+    max-width: 38rem;
+    margin-inline: auto;
+    padding: 1.5rem 1rem 1rem;
+  }
+  @media (min-width: 64rem) {
+    .signin {
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      align-items: stretch;
+    }
+    .signin-form {
+      margin-inline: 0;
+      padding: 7rem 2rem 4rem 4.5rem;
+    }
+  }
+  /* A character that looks somewhere: the face turns a little, the eyes go further. */
+  .ch-turn {
+    transform: translate(calc(var(--look-x, 0) * 1px), calc(var(--look-y, 0) * 0.8px));
+    transition: transform 0.28s ease-out;
+  }
+  .ch-look {
+    transform: translate(calc(var(--look-x, 0) * 1.05px), calc(var(--look-y, 0) * 0.95px));
+    transition: transform 0.16s ease-out;
+  }
+  .signin-steps {
+    display: flex;
+    gap: 0.25rem;
+    margin-bottom: 1.75rem;
+  }
+  .signin-steps li {
+    flex: 1;
+  }
+  .signin-steps button {
+    display: flex;
+    width: 100%;
+    flex-direction: column;
+    gap: 0.5rem;
+    border-radius: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-align: left;
+    color: var(--muted-foreground);
+    outline: none;
+  }
+  .signin-steps button:focus-visible {
+    box-shadow: 0 0 0 3px var(--ring);
+  }
+  .signin-steps [aria-current] {
+    color: var(--foreground);
+  }
+  .signin-sun {
+    height: 0.375rem;
+    overflow: hidden;
+    border-radius: 1rem;
+    background: var(--border);
+  }
+  .signin-sun::before {
+    content: "";
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--brand);
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+    transition: transform 0.6s cubic-bezier(0.3, 0.8, 0.3, 1);
+  }
+  [data-done] > .signin-sun::before {
+    transform: none;
+  }
+  [aria-current] > .signin-sun::before {
+    transform: scaleX(0.5);
+  }
+  .signin-card {
+    animation: card-in 0.45s cubic-bezier(0.25, 0.8, 0.3, 1) both;
+  }
+  .signin-form fieldset {
+    min-width: 0;
+  }
+  /* The buttons stay in reach while the picture choices scroll under them. */
+  .signin-go {
+    position: sticky;
+    z-index: 5;
+    bottom: calc(4.1875rem + env(safe-area-inset-bottom));
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1.25rem;
+    padding: 0.75rem 0;
+    background: var(--background);
+  }
+  .signin-go::before {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 100%;
+    left: 0;
+    height: 1.5rem;
+    background: linear-gradient(color-mix(in oklch, var(--background) 0%, transparent), var(--background));
+    pointer-events: none;
+  }
+  .maker :is(input, button) {
+    scroll-margin-bottom: 9.5rem;
+  }
+  @media (min-width: 40rem) {
+    .signin-go {
+      bottom: 0;
+    }
+  }
+  /* ---- the picture maker */
+  .maker {
+    max-width: 27rem;
+  }
+  .maker-tabs {
+    display: flex;
+    gap: 0.125rem;
+    margin: 1.25rem 0 1.125rem;
+    padding: 0.25rem;
+    border-radius: 1rem;
+    background: var(--muted);
+  }
+  .maker-tabs > button {
+    flex: 1 1 auto;
+    min-height: 2.5rem;
+    padding: 0 0.375rem;
+    border-radius: 0.75rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: color-mix(in oklch, var(--foreground) 68%, transparent);
+    outline: none;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+  .maker-tabs > button:hover {
+    color: var(--foreground);
+  }
+  .maker-tabs > [aria-pressed="true"] {
+    font-weight: 600;
+    background: oklch(0.83 0.115 var(--tile-h));
+    color: #1c1d38;
+  }
+  .face-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+  .face {
+    position: relative;
+    display: grid;
+    place-items: end center;
+    aspect-ratio: 1 / 1.1;
+    overflow: hidden;
+    border-radius: var(--arch);
+    cursor: pointer;
+    background: oklch(0.925 0.052 var(--tile-h));
+    transition: background-color 0.4s ease, box-shadow 0.15s ease;
+  }
+  .face > svg {
+    width: 100%;
+    transform-origin: 50% 100%;
+    transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1);
+    animation: come-up 0.45s cubic-bezier(0.3, 1.2, 0.5, 1) calc(var(--i) * 28ms) backwards;
+  }
+  .face:hover > svg {
+    transform: scale(1.07);
+  }
+  .face:has(:checked) {
+    background: oklch(0.83 0.115 var(--tile-h));
+    box-shadow: 0 0 0 3px var(--background), 0 0 0 6px var(--foreground);
+  }
+  .face:has(:checked) > svg {
+    transform: scale(1.04);
+  }
+  .face:has(:focus-visible) {
+    box-shadow: 0 0 0 3px var(--background), 0 0 0 6px var(--ring);
+  }
+  .maker-own,
+  .maker-extras {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .maker-own {
+    margin-top: 1.5rem;
+    font-weight: 500;
+  }
+  .maker-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.5rem;
+    padding: 0 0.875rem;
+    border-radius: 1.25rem;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    cursor: pointer;
+    background: var(--muted);
+    outline: none;
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+  .maker-pill:hover {
+    background: color-mix(in oklch, var(--muted) 88%, var(--foreground));
+  }
+  .maker-pill > svg {
+    width: 1.125rem;
+    height: 1.125rem;
+  }
+  .maker-pill > b {
+    font-family: var(--font-anek), sans-serif;
+    font-size: 1.125rem;
+    line-height: 1;
+  }
+  .maker-pill > img {
+    width: 1.625rem;
+    height: 1.625rem;
+    margin-left: -0.375rem;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+  .maker-pill[data-on] {
+    background: var(--foreground);
+    color: var(--background);
+  }
+  .maker-rows {
+    display: grid;
+    gap: 0.375rem;
+    margin-top: 1rem;
+  }
+  .maker-row {
+    display: flex;
+    align-items: center;
+    gap: 0.1875rem;
+  }
+  .maker-row > span {
+    flex: 0 0 4.25rem;
+    font-size: 0.9375rem;
+    font-weight: 500;
+  }
+  .maker-extras {
+    margin-top: 0.75rem;
+  }
+  .swatch {
+    display: grid;
+    flex: 0 1 2.5rem;
+    place-items: center;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    cursor: pointer;
+  }
+  .swatch::before {
+    content: "";
+    width: 72%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--base) 60%, var(--dark) 60%);
+    box-shadow: inset 0 0 0 1px rgb(28 29 56 / 0.12);
+    transition: transform 0.25s cubic-bezier(0.3, 1.6, 0.5, 1);
+  }
+  .swatch:hover::before {
+    transform: scale(1.12);
+  }
+  .swatch:has(:checked) {
+    box-shadow: inset 0 0 0 2px var(--foreground);
+  }
+  .swatch:has(:focus-visible),
+  .maker-pill:has(:focus-visible),
+  .maker-pill:focus-visible,
+  .maker-tabs > button:focus-visible {
+    box-shadow: 0 0 0 3px var(--ring);
+  }
+
+  /* The avatar maker's picture, as it will be saved: in its doorway, in a circle, or with nothing behind it. */
+  .avatar-pic {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 1;
+    border-radius: 1.25rem;
+    background: oklch(0.83 0.115 var(--tile-h));
+    transition: background-color 0.4s ease;
+  }
+  .avatar-pic::before {
+    content: "";
+    position: absolute;
+    inset: 7.8% 9.4% 0;
+    border-radius: 50% 50% 0 0 / 44% 44% 0 0;
+    background: oklch(0.945 0.042 var(--tile-h));
+  }
+  .avatar-pic > svg {
+    position: absolute;
+    top: 6.25%;
+    left: 3.125%;
+    width: 93.75%;
+  }
+  .avatar-pic[data-frame="round"] {
+    border-radius: 50%;
+  }
+  .avatar-pic[data-frame="round"]::before {
+    inset: 4%;
+    border-radius: 50%;
+  }
+  .avatar-pic:not([data-frame="square"]) > svg {
+    top: 0;
+    left: 0;
+    width: 100%;
+  }
+  .avatar-pic[data-frame="cutout"] {
+    background: repeating-conic-gradient(var(--muted) 0 25%, var(--card) 0 50%) 0 0 / 1.25rem 1.25rem;
+  }
+  .avatar-pic[data-frame="cutout"]::before {
+    display: none;
+  }
+
+  /*
+   * The way into a space: two doorways in the visitor's own colour rise over the page, one after the other, then lift
+   * away. Each is a tall slab with an arch on top and an arch cut out of its foot, and only moves.
+   */
+  .burst {
+    position: fixed;
+    z-index: 60;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .burst::before,
+  .burst::after {
+    --slab: oklch(0.925 0.06 var(--tile-h, 50));
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: calc(100% + 100vw);
+    background:
+      radial-gradient(50% 100% at 50% 100%, var(--slab) 99.7%, transparent) 0 0 / 100% 50vw no-repeat,
+      linear-gradient(var(--slab) 0 0) 0 calc(50vw - 1px) / 100% calc(100% - 100vw + 2px) no-repeat,
+      radial-gradient(50% 100% at 50% 100%, transparent 99.7%, var(--slab)) 0 100% / 100% 50vw no-repeat;
+    animation: door-up 0.55s cubic-bezier(0.5, 0, 0.25, 1) both;
+  }
+  .burst::after {
+    --slab: oklch(0.83 0.115 var(--tile-h, 50));
+    animation-delay: 0.08s;
+  }
+  .burst[data-stage="clear"]::before,
+  .burst[data-stage="clear"]::after {
+    animation: door-off 0.6s cubic-bezier(0.5, 0, 0.35, 1) both;
+  }
+  .burst[data-stage="clear"]::before {
+    animation-delay: 0.1s;
+  }
+  .week {
+    --strip: oklch(0.965 0.022 var(--tile-h));
+    display: flex;
+    gap: 0.4375rem;
+    width: fit-content;
+    padding: 0.625rem 0.75rem 0.375rem;
+    border-radius: 1.125rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    text-align: center;
+    background: var(--strip);
+    color: #1c1d38;
+  }
+  .week li {
+    display: grid;
+    gap: 0.25rem;
+    justify-items: center;
+  }
+  /* Seven small windows. The light is on for every day a tool was used. */
+  .week-pane {
+    position: relative;
+    display: block;
+    width: 1.75rem;
+    aspect-ratio: 1 / 1.2;
+    overflow: hidden;
+    border-radius: 50% 50% 12% 12% / 42% 42% 10% 10%;
+    background: #454b8c;
+  }
+  .week [data-used] .week-pane::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(#ffdc82, #ffb52e);
+    animation: come-up 0.6s cubic-bezier(0.3, 0.9, 0.4, 1) calc(0.35s + var(--i) * 70ms) backwards;
+  }
+  /* The bars of the window. */
+  .week-pane::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(var(--strip) 0 0) 50% 0 / 0.125rem 100% no-repeat,
+      linear-gradient(var(--strip) 0 0) 0 52% / 100% 0.125rem no-repeat;
+  }
+  .week [data-today] {
+    font-weight: 700;
+  }
+  .week [data-today] .week-pane {
+    box-shadow: 0 0 0 2px var(--strip), 0 0 0 4px #1c1d38;
+  }
+  @media (min-width: 40rem) {
+    .week {
+      gap: 0.625rem;
+      padding: 0.75rem 0.875rem 0.5rem;
+    }
+    .week-pane {
+      width: 2.125rem;
+    }
+  }
+
+  .signin-scene {
+    --ribbon: 4.5rem;
+    --card-w: 11rem;
+    --door-x: calc(100% - 6.75rem);
+    padding-bottom: 1.75rem;
+  }
+  .signin-scene .card-hang {
+    margin-right: 1.25rem;
+  }
+  .signin-scene .card-hello {
+    max-width: calc(100% - 13.5rem);
+    font-size: clamp(2.25rem, 10vw, 5rem);
+  }
+  .room {
+    --ribbon: 2.5rem;
+    --card-w: 11.5rem;
+    --door-top: 17rem;
+    border-radius: 2rem;
+    padding-bottom: 1.5rem;
+  }
+  .room-text {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    padding: 1.5rem 1.25rem 0;
+  }
+  .room-text h1 {
+    overflow-wrap: anywhere;
+  }
+  /* The card is as bright at night, so what is on it keeps its colours too. */
+  .room-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    height: 2.75rem;
+    padding: 0 1.125rem;
+    border-radius: 0.75rem;
+    font-weight: 500;
+    background: #1c1d38;
+    color: #fff;
+    outline: none;
+    transition: background-color 0.15s ease;
+  }
+  .room-button:hover {
+    background: #34365f;
+  }
+  .room-button:focus-visible {
+    box-shadow: 0 0 0 3px #fff, 0 0 0 6px #1c1d38;
+  }
+  .room-soft {
+    background: rgb(255 255 255 / 0.42);
+    color: #1c1d38;
+  }
+  .room-soft:hover {
+    background: rgb(255 255 255 / 0.68);
+  }
+  @media (min-width: 40rem) {
+    .room {
+      --card-w: 14rem;
+      --step: 3.5rem;
+      --door-top: 4.5rem;
+      --door-w: 17rem;
+      --door-x: calc(100% - clamp(1.5rem, 7vw, 6rem) - 7rem);
+      display: grid;
+      grid-template-columns: 1fr auto;
+      padding-bottom: 2.5rem;
+    }
+    .room-text {
+      justify-content: space-between;
+      padding: 2.5rem 0 0 2.5rem;
+    }
+    .room .card-hang {
+      margin: 0 clamp(1.5rem, 7vw, 6rem);
+    }
+  }
+  /* The coffee page: a mug on the floor of the stage, with its doorways behind it. */
+  .coffee {
+    --door-top: calc(100% - 17rem);
+  }
+  .mug {
+    width: 15rem;
+    margin: 0.75rem auto -1.5rem;
+  }
+  .mug > .gaze,
+  .mug > .gaze > svg {
+    display: block;
+    width: 100%;
+  }
+  @media (min-width: 40rem) {
+    .coffee {
+      --door-top: calc(100% - 20rem);
+      --door-x: calc(100% - clamp(1rem, 6vw, 5rem) - 9rem);
+      min-height: 29rem;
+    }
+    .mug {
+      align-self: end;
+      width: 18rem;
+      margin: 0 clamp(1rem, 6vw, 5rem) -2.5rem;
+    }
+  }
+  @media (min-width: 64rem) {
+    .signin-scene {
+      --ribbon: 6.5rem;
+      --card-w: 18rem;
+      --step: clamp(3rem, 5vw, 5.5rem);
+      --door-top: 11rem;
+      --door-w: 22rem;
+      --door-x: 50%;
+      min-height: 48rem;
+      margin-bottom: -6rem;
+      padding-bottom: 6rem;
+    }
+    /* The card, its doorways and the greeting stay in view while the picture choices scroll. */
+    .signin-scene::before {
+      display: none;
+    }
+    .signin-hang::before {
+      display: block;
+      bottom: -100vh;
+    }
+    .signin-hang {
+      position: sticky;
+      top: 0;
+      height: min(100svh, 48rem);
+      min-height: 41rem;
+    }
+    .signin-scene .card-hang {
+      margin-inline: auto;
+    }
+    .signin-scene .card-hello {
+      top: auto;
+      bottom: 1.25rem;
+      left: 0;
+      width: 100%;
+      max-width: none;
+      padding: 0.1em 1.5rem;
+      overflow: hidden;
+      font-size: clamp(4rem, 6.4vw, 7rem);
+      text-align: center;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+  }
+}
+
+@keyframes show-late {
+  to {
+    visibility: visible;
+  }
+}
+@keyframes shake {
+  25% {
+    transform: rotate(-4deg) translateX(-3px);
+  }
+  60% {
+    transform: rotate(4deg) translateX(3px);
+  }
+}
+@keyframes card-pop {
+  from {
+    transform: translateY(80%);
+  }
+}
+@keyframes stamp {
+  from {
+    opacity: 0;
+    transform: scale(2.2) rotate(14deg);
+  }
+}
+@keyframes shrink {
+  from {
+    transform: scaleX(1);
+  }
+}
+@keyframes snap-in {
+  from {
+    transform: rotate(9deg) scale(1.25);
+  }
+}
+@keyframes stack {
+  from {
+    transform: var(--from);
+  }
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+}
+@keyframes come-up {
+  from {
+    transform: translateY(105%);
+  }
+}
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateX(1.75rem);
+  }
+}
+@keyframes door-up {
+  from {
+    transform: translateY(100vh);
+  }
+  to {
+    transform: translateY(-50vw);
+  }
+}
+@keyframes door-off {
+  from {
+    transform: translateY(-50vw);
+  }
+  to {
+    transform: translateY(-100%);
+  }
+}
+
+/* Changing the theme: the new one spreads out from the button. */
+[data-lamp]::view-transition-old(root) {
+  animation: none;
+}
+[data-lamp]::view-transition-new(root) {
+  animation: lamp 0.55s cubic-bezier(0.4, 0, 0.3, 1);
+}
+[data-lamp]::view-transition-group(site-header) {
+  z-index: 0;
+}
+@keyframes lamp {
+  from {
+    clip-path: circle(0 at var(--spot));
+  }
+  to {
+    clip-path: circle(150vmax at var(--spot));
+  }
+}

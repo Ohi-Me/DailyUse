@@ -1,7 +1,9 @@
 import Link from "next/link";
+import { COFFEE_URL, CONTACT_EMAIL, MAKER } from "@/lib/site";
 import { categories, tools } from "@/registry";
-import { COFFEE_URL, CONTACT_EMAIL, SITE_TAGLINE } from "@/lib/site";
+import { Email } from "./email";
 import { Logo } from "./logo";
+import { Peekers } from "./peekers";
 
 /** While building, unfinished pages are linked so they can be reviewed. */
 const DEV = process.env.NODE_ENV === "development";
@@ -14,21 +16,26 @@ const COMPANY = [
   { href: "/terms", label: "Terms" },
 ];
 
+/** The foot of every page: where to go next, then the name in huge letters with the characters looking over it. */
 export function SiteFooter() {
   return (
-    <footer className="mt-20 border-t">
-      <div className="mx-auto grid w-full max-w-content gap-8 px-4 py-10 text-sm md:grid-cols-[1.5fr_2fr_1fr]">
-        <div className="space-y-2">
+    <footer className="night">
+      <div className="relative mx-auto grid w-full max-w-content gap-10 px-4 pt-12 text-sm sm:pt-16 md:grid-cols-[1.4fr_2.4fr_1fr]">
+        <div className="space-y-4">
           <Logo />
-          <p className="text-muted-foreground">{SITE_TAGLINE}</p>
-          <p className="text-muted-foreground tabular">{tools.length} free tools</p>
+          <p className="max-w-56 text-base text-balance">{tools.length} free tools that work on your device and keep nothing.</p>
+          {CONTACT_EMAIL && (
+            <p>
+              <Email address={CONTACT_EMAIL} className="font-medium underline underline-offset-4" />
+            </p>
+          )}
         </div>
         <nav aria-label="Categories">
-          <h2 className="mb-2 font-medium">Categories</h2>
-          <ul className="grid grid-cols-2 gap-1.5 sm:grid-cols-3">
+          <h2 className="mb-3 text-base font-semibold">Tools</h2>
+          <ul className="grid grid-cols-2 gap-x-4 lg:grid-cols-3">
             {categories.map((c) => (
               <li key={c.id}>
-                <Link href={`/${c.slug}`} className="inline-block py-1 text-muted-foreground hover:text-foreground">
+                <Link href={`/${c.slug}`} className="night-link">
                   {c.name}
                 </Link>
               </li>
@@ -36,17 +43,28 @@ export function SiteFooter() {
           </ul>
         </nav>
         <nav aria-label="About DailyUse">
-          <h2 className="mb-2 font-medium">DailyUse</h2>
-          <ul className="space-y-1.5">
+          <h2 className="mb-3 text-base font-semibold">DailyUse</h2>
+          <ul className="grid grid-cols-2 gap-x-4 md:block">
             {COMPANY.map((l) => (
               <li key={l.href}>
-                <Link href={l.href} className="inline-block py-1 text-muted-foreground hover:text-foreground">
+                <Link href={l.href} className="night-link">
                   {l.label}
                 </Link>
               </li>
             ))}
           </ul>
         </nav>
+      </div>
+      <div className="wordmark">
+        <Peekers />
+        <svg viewBox="0 0 1000 262" className="wordmark-text" aria-hidden="true">
+          <text x="500" y="205" textAnchor="middle" textLength="985" lengthAdjust="spacingAndGlyphs">
+            DailyUse
+          </text>
+        </svg>
+        <p className="night-bye">
+          <span>Made by {MAKER}.</span> <span>See you tomorrow.</span>
+        </p>
       </div>
     </footer>
   );

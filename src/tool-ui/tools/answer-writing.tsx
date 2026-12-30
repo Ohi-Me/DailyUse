@@ -10,19 +10,21 @@ import {
 } from "@/engines/text/personal";
 import { Field, NativeSelect, Stat } from "../parts/controls";
 import { beep, downloadText, fmtDuration, primeAudio, printHtml, useMounted, useNow, useStoredState, useTitle } from "../parts/live";
+import { maybe } from "../parts/shape";
 
 const PAPERS = ["All", "GS1", "GS2", "GS3", "GS4", "Essay"];
 const MARKS = [10, 15, 20, 125] as const;
 interface Draft { paper: string; question: string; marks: number; limit: number; minutes: number; answer: string }
 const FIRST = PRACTICE_QUESTIONS[0];
 const START: Draft = { paper: FIRST.paper, question: FIRST.text, marks: FIRST.marks, limit: MARK_RULES[FIRST.marks].words, minutes: MARK_RULES[FIRST.marks].minutes, answer: "" };
+const ANSWERS = [{ id: "", date: "", paper: "", question: "", answer: "", words: 0, limit: 0, seconds: 0, allowed: 0, selfScore: maybe("number") }];
 const esc = (s: string) => s.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c]!);
 
 /** Timed answer-writing practice with a live word count against the limit, structure tips and a local history. */
 export default function AnswerWriting() {
   const mounted = useMounted();
   const [draft, setDraft] = useStoredState<Draft>("upsc-draft", START);
-  const [history, setHistory] = useStoredState<AnswerRecord[]>("upsc-answers", []);
+  const [history, setHistory] = useStoredState<AnswerRecord[]>("upsc-answers", [], ANSWERS);
   const [filter, setFilter] = useState("All");
   const [score, setScore] = useState("");
   // Timer: elapsed ms before the current run + start time of the current run.

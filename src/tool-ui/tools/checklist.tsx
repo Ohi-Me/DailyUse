@@ -5,7 +5,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { CopyButton, NativeSelect } from "../parts/controls";
-import { useStoredState } from "../parts/live";
+import { printHtml, useStoredState } from "../parts/live";
 
 interface Item { id: string; text: string; done: boolean }
 interface List { id: string; name: string; items: Item[] }
@@ -48,13 +48,8 @@ export default function Checklist() {
   const asText = [list.name, "", ...list.items.map((i) => `${i.done ? "[x]" : "[ ]"} ${i.text}`)].join("\n");
 
   const print = () => {
-    const w = window.open("", "_blank");
-    if (!w) return;
     const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
-    w.document.write(`<!doctype html><title>${esc(list.name)}</title><style>body{font:16px system-ui,sans-serif;margin:2cm}h1{font-size:22px}li{list-style:none;padding:8px 0;border-bottom:1px solid #ddd}span{display:inline-block;width:16px;height:16px;border:2px solid #333;border-radius:3px;margin-right:12px;vertical-align:-3px;text-align:center;line-height:14px;font-size:14px}.d{text-decoration:line-through;color:#777}</style><h1>${esc(list.name)}</h1><ul>${list.items.map((i) => `<li class="${i.done ? "d" : ""}"><span>${i.done ? "✓" : ""}</span>${esc(i.text)}</li>`).join("")}</ul>`);
-    w.document.close();
-    w.focus();
-    w.print();
+    printHtml(`<!doctype html><title>${esc(list.name)}</title><style>body{font:16px system-ui,sans-serif;margin:2cm}h1{font-size:22px}li{list-style:none;padding:8px 0;border-bottom:1px solid #ddd}span{display:inline-block;width:16px;height:16px;border:2px solid #333;border-radius:3px;margin-right:12px;vertical-align:-3px;text-align:center;line-height:14px;font-size:14px}.d{text-decoration:line-through;color:#777}</style><h1>${esc(list.name)}</h1><ul>${list.items.map((i) => `<li class="${i.done ? "d" : ""}"><span>${i.done ? "✓" : ""}</span>${esc(i.text)}</li>`).join("")}</ul>`);
   };
 
   return (

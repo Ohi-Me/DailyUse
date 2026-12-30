@@ -2,6 +2,7 @@
  * Document and spreadsheet tools on the shared file template. PDFs are made through the browser's print dialog
  * ("Save as PDF"), which keeps real, selectable text in every script and language. Parsing libraries load on demand.
  */
+import { BombError, cleanHtml, safeUnzip, safeUrl } from "@/engines/security/sanitize";
 import { ToolError } from "@/engines/types";
 import { baseName } from "@/lib/files";
 import { num, type FieldDef, type Values } from "../parts/fields";
@@ -92,7 +93,8 @@ async function markdownHtml(md: string, math: boolean): Promise<string> {
       ],
     });
   }
-  return marked.parse(md, { async: false }) as string;
+  // Markdown may contain raw HTML; scripts and code links in it are dropped.
+  return cleanHtml(marked.parse(md, { async: false }) as string);
 }
 
 /** HTML → Markdown for the common elements (headings, emphasis, links, images, lists, code, quotes, tables). */
@@ -100,7 +102,8 @@ export function htmlToMarkdown(html: string): string {
   const doc = new DOMParser().parseFromString(html, "text/html");
   doc.querySelectorAll("script, style, noscript, template, head").forEach((n) => n.remove());
   const inline = (n: Node): string => [...n.childNodes].map(walk).join("");
-  const escMd = (s: string) => s.replace(/([\\`*_[\]])/g, "\\$1");
+  const mdUrl = (s: string) => s.replace(/[()\s<>]/g, (c) => encodeURIComponent(c).replace("(", "%28").replace(")", "%29"));
+  const escMd = (s: string) => s.replace(/([\\`*_[\]<])/g, "\\$1");
   const list = (el: Element, depth: number): string =>
     [...el.children].filter((c) => c.tagName === "LI").map((li, i) => {
       const marker = el.tagName === "OL" ? `${(Number(el.getAttribute("start")) || 1) + i}.` : "-";
@@ -125,8 +128,8 @@ export function htmlToMarkdown(html: string): string {
       case "DEL": case "S": return `~~${inline(el)}~~`;
       case "CODE": return el.parentElement?.tagName === "PRE" ? el.textContent ?? "" : `\`${el.textContent ?? ""}\``;
       case "PRE": { const lang = (el.querySelector("code")?.className.match(/language-(\S+)/) ?? [])[1] ?? ""; return `\n\n\`\`\`${lang}\n${(el.textContent ?? "").replace(/\n$/, "")}\n\`\`\`\n\n`; }
-      case "A": { const href = el.getAttribute("href"); const s = inline(el).trim(); return href && !href.startsWith("javascript:") ? `[${s || href}](${href})` : s; }
-      case "IMG": return `![${el.getAttribute("alt") ?? ""}](${el.getAttribute("src") ?? ""})`;
+      case "A": { const href = safeUrl(el.getAttribute("href")); const s = inline(el).trim(); return href ? `[${s || href}](${mdUrl(href)})` : s; }
+      case "IMG": return `![${escMd(el.getAttribute("alt") ?? "")}](${mdUrl(safeUrl(el.getAttribute("src"), true))})`;
       case "UL": case "OL": return `\n\n${list(el, 0)}\n`;
       case "BLOCKQUOTE": return `\n\n${inline(el).trim().split("\n").map((l) => `> ${l}`).join("\n")}\n\n`;
       case "TABLE": {
@@ -142,13 +145,22 @@ export function htmlToMarkdown(html: string): string {
   return walk(doc.body).replace(/[ \t]+\n/g, (m) => (m.endsWith("  \n") ? m : "\n")).replace(/\n{3,}/g, "\n\n").trim() + "\n";
 }
 
+/** An office file never needs more than this once unpacked. */
+const OFFICE_LIMIT = 400 * 1024 * 1024;
+/** Mammoth unzips by itself, so a Word file is checked first and nothing is unpacked here. */
+async function checkZip(f: File) {
+  await safeUnzip(new Uint8Array(await f.arrayBuffer()), OFFICE_LIMIT, () => false);
+}
+
 async function docxHtml(f: File): Promise<{ html: string; warnings: number }> {
   if (!/\.docx$/i.test(f.name)) throw new ToolError(`“${f.name}” isn't a .docx file`, "Old .doc files must be saved as .docx in Word or LibreOffice first.");
   const mammoth = (await import("mammoth")).default;
   try {
+    await checkZip(f);
     const r = await mammoth.convertToHtml({ arrayBuffer: await f.arrayBuffer() });
-    return { html: r.value, warnings: r.messages.filter((m) => m.type === "warning").length };
-  } catch {
+    return { html: cleanHtml(r.value), warnings: r.messages.filter((m) => m.type === "warning").length };
+  } catch (e) {
+    if (e instanceof BombError) throw new ToolError(`“${f.name}” is not safe to open`, e.message);
     throw new ToolError(`“${f.name}” couldn't be read as a Word document`);
   }
 }
@@ -156,18 +168,20 @@ async function docxText(f: File): Promise<string> {
   if (!/\.docx$/i.test(f.name)) throw new ToolError(`“${f.name}” isn't a .docx file`, "Old .doc files must be saved as .docx first.");
   const mammoth = (await import("mammoth")).default;
   try {
+    await checkZip(f);
     return (await mammoth.extractRawText({ arrayBuffer: await f.arrayBuffer() })).value.replace(/\n{3,}/g, "\n\n").trim();
-  } catch {
+  } catch (e) {
+    if (e instanceof BombError) throw new ToolError(`“${f.name}” is not safe to open`, e.message);
     throw new ToolError(`“${f.name}” couldn't be read as a Word document`);
   }
 }
 
 /** Unzips an office or eBook file; names are kept as stored. */
 async function unzipFile(f: File, kind: string): Promise<Record<string, Uint8Array>> {
-  const { unzipSync } = await import("fflate");
   try {
-    return unzipSync(new Uint8Array(await f.arrayBuffer()));
-  } catch {
+    return await safeUnzip(new Uint8Array(await f.arrayBuffer()), OFFICE_LIMIT);
+  } catch (e) {
+    if (e instanceof BombError) throw new ToolError(`“${f.name}” is not safe to open`, e.message);
     throw new ToolError(`“${f.name}” isn't a valid ${kind} file`, "It may be damaged, password-protected or an older binary format.");
   }
 }
@@ -349,7 +363,7 @@ export const FILE_CONFIGS_DOCUMENT: Record<string, FileToolConfig> = {
   "document.html-to-pdf": {
     accept: ["html", "htm", "xhtml"], minFiles: 0, action: "Make PDF", inputLabel: "Choose an HTML file (or paste below)",
     fields: [fArea("html", "HTML", "<h1>Invoice #1042</h1>\n<p>Thank you for your order.</p>\n<table>\n  <tr><th>Item</th><th>Price</th></tr>\n  <tr><td>Design work</td><td>$400</td></tr>\n</table>", "<h1>Hello</h1>"), fToggle("style", "Add clean default styles", "true"), ...pageFields()],
-    hint: "Scripts never run. Images and styles linked by relative paths can't load; inline them or use full https:// links.",
+    hint: "Scripts never run. Pictures, fonts and styles linked from other places aren't loaded, so embed them in the file.",
     run: async (files, v) => {
       const html = await sourceText(files, v, "html", "HTML");
       const body = html.match(/<body\b[^>]*>([\s\S]*)<\/body>/i)?.[1] ?? html;

@@ -5,6 +5,9 @@
  * localStorage, a short beep via Web Audio, and time formatting. Nothing here talks to a server.
  */
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { lockDocument } from "@/engines/security/sanitize";
+import { downloadBlob } from "@/lib/files";
+import { keepGood, sameShape } from "./shape";
 
 /** Re-renders every `ms` while `active`; returns Date.now() (0 during prerender so static HTML never holds a time). */
 export function useNow(ms = 250, active = true): number {
@@ -24,20 +27,28 @@ export function useMounted(): boolean {
   return useSyncExternalStore(() => () => {}, () => true, () => false);
 }
 
+/** Storage keys the tools on this page have read, so an error screen can offer to reset exactly those. */
+export const usedKeys = new Set<string>();
+
 /**
  * useState that persists to localStorage under `dailyuse:<key>`. Loads after mount (no hydration mismatch);
- * corrupt or missing data falls back to `initial`. Pass key=null to keep state in memory only.
+ * corrupt or missing data falls back to `initial`. `sample` describes good data for stores that start empty or null. Pass key=null to keep state in memory only.
  */
-export function useStoredState<T>(key: string | null, initial: T): [T, (next: T | ((prev: T) => T)) => void, boolean] {
+export function useStoredState<T>(key: string | null, initial: T, sample?: unknown): [T, (next: T | ((prev: T) => T)) => void, boolean] {
   const [value, setValue] = useState<T>(initial);
   const [loaded, setLoaded] = useState(false);
   const full = key ? `dailyuse:${key}` : null;
+  const shape = useRef(sample);
   useEffect(() => {
     if (full) {
+      usedKeys.add(full);
       try {
         const raw = localStorage.getItem(full);
-        // eslint-disable-next-line react-hooks/set-state-in-effect -- reading browser storage must wait for mount
-        if (raw != null) setValue(JSON.parse(raw) as T);
+        if (raw != null) {
+          // Parsed here, not in the updater: an error thrown there would reach the page.
+          const data: unknown = JSON.parse(raw);
+          setValue((prev) => (shape.current === undefined ? sameShape(data, prev) : keepGood(data, shape.current, prev)));
+        }
       } catch { /* ignore unreadable data */ }
     }
     setLoaded(true);
@@ -98,12 +109,7 @@ export function useTitle(title: string | null) {
 
 /** Saves text as a download. */
 export function downloadText(name: string, text: string, type = "text/plain;charset=utf-8") {
-  const url = URL.createObjectURL(new Blob([text], { type }));
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = name;
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  downloadBlob(new Blob([text], { type }), name);
 }
 
 /** Single-key shortcuts that ignore typing in fields and modified keys. */
@@ -129,7 +135,7 @@ export function printHtml(html: string) {
   // No allow-scripts: a pasted or uploaded HTML file must never run code in this origin. allow-modals permits print().
   frame.setAttribute("sandbox", "allow-same-origin allow-modals");
   frame.style.cssText = "position:fixed;right:0;bottom:0;width:0;height:0;border:0";
-  frame.srcdoc = html;
+  frame.srcdoc = lockDocument(html);
   frame.onload = () => {
     const w = frame.contentWindow;
     if (!w) return;

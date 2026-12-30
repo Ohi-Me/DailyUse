@@ -8,14 +8,15 @@ import { Textarea } from "@/components/ui/textarea";
 import { coverLetter, coverLetterHtml, EMPTY_COVER, type CoverInput, type Resume } from "@/engines/text/personal";
 import { CopyButton, Field, Segmented } from "../parts/controls";
 import { downloadText, printHtml, useMounted, useStoredState } from "../parts/live";
+import { RESUME_SHAPE } from "../parts/shape";
 
 /** Write a tailored cover letter from a few answers, edit it freely, then copy, download or print it. */
 export default function CoverLetterBuilder() {
   const mounted = useMounted();
   const [c, setC] = useStoredState<CoverInput>("cover-letter", EMPTY_COVER);
   // null = follow the generated text; a string = the user's own edits.
-  const [edited, setEdited] = useStoredState<string | null>("cover-letter-edit", null);
-  const [resume] = useStoredState<Resume | null>("resume", null);
+  const [edited, setEdited] = useStoredState<string | null>("cover-letter-edit", null, "");
+  const [resume] = useStoredState<Resume | null>("resume", null, RESUME_SHAPE);
   const generated = useMemo(() => coverLetter(c), [c]);
   if (!mounted) return <p className="py-10 text-center text-sm text-muted-foreground">Loading…</p>;
 

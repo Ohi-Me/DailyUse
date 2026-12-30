@@ -116,6 +116,11 @@ export const tools: ToolDef[] = allTools
 const toolById = new Map(tools.map((t) => [t.id, t]));
 const toolBySlug = new Map(tools.map((t) => [t.slug, t]));
 
+/** The title of a category page: "PDF tools", "Document tools", but "Calculators" and "Unit Converters" as they are. */
+export function categoryHeading({ name }: Pick<CategoryDef, "name">): string {
+  return /(Calculators|Converters)$/.test(name) ? name : `${name.replace(/^Documents$/, "Document")} tools`;
+}
+
 export function toolsInCategory(id: CategoryId): ToolDef[] {
   return tools.filter((t) => t.category === id || t.secondaryCategories.includes(id));
 }

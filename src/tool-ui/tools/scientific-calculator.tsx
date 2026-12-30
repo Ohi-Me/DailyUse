@@ -38,7 +38,7 @@ const BASIC: Key[] = [
 export default function ScientificCalculator() {
   const [expr, setExpr] = useState("");
   const [deg, setDeg] = useStoredState<boolean>("scientific-deg", true);
-  const [history, setHistory] = useStoredState<Entry[]>("scientific-history", []);
+  const [history, setHistory] = useStoredState<Entry[]>("scientific-history", [], [{ expr: "", result: "" }]);
   const [shown, setShown] = useState<{ result: string; error?: string } | null>(null);
   const input = useRef<HTMLInputElement>(null);
   const ans = useMemo(() => { const last = history[0]?.result; const n = last ? Number(last.replace("−", "-")) : 0; return Number.isFinite(n) ? n : 0; }, [history]);

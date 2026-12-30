@@ -1,25 +1,32 @@
 import Link from "next/link";
+import { Portrait } from "@/components/site/art";
 import { AudiencePicker } from "@/components/site/audience-picker";
-import { DayWindow } from "@/components/site/day-window";
+import { DrawerHero } from "@/components/site/drawer-hero";
+import { Gaze } from "@/components/site/gaze";
 import { HeroSearch } from "@/components/site/hero-search";
 import { HomePersonal } from "@/components/site/home-personal";
-import { Icon, IconTile } from "@/components/site/icon";
+import { Icon } from "@/components/site/icon";
+import { Leash } from "@/components/site/leash";
 import { toLite, type ToolLite } from "@/components/site/tool-lite";
+import { ToolShow } from "@/components/site/tool-show";
+import { castOf, type CharacterId } from "@/lib/cast";
 import { AUDIENCES, SLOT_TOOLS, type Slot } from "@/lib/day";
-import { SITE_TAGLINE } from "@/lib/site";
+import type { Look } from "@/lib/look";
 import { categories, tools, toolsInCategory } from "@/registry";
 
-const QUICK = [
-  { label: "Exam form photo", href: "/exam-form-photo-resizer", icon: "IdCard", hue: 300 },
-  { label: "Merge PDF", href: "/merge-pdf", icon: "Files", hue: 25 },
-  { label: "Income tax", href: "/income-tax-calculator", icon: "Receipt", hue: 155 },
-  { label: "UPI QR code", href: "/upi-qr-code-generator", icon: "IndianRupee", hue: 250 },
+const PROMISES = [
+  { title: "Nothing is sent", text: "Tools run inside your browser. The files you open and the text you type stay on your device." },
+  { title: "Nothing is kept by us", text: "There is no account, no database of visitors and no tracking. What you save stays in your own browser." },
+  { title: "Nothing to pay", text: "No watermarks and no daily limits." },
 ];
 
-const PROMISES = [
-  { title: "Your files stay with you", text: "Tools run inside your browser. Nothing you open or type is uploaded." },
-  { title: "Free, with no catch", text: "No watermarks, no daily limits, and no account needed." },
-  { title: "Works without internet", text: "Once a tool has opened, it keeps working if the connection drops." },
+/** The family looking over the search box. Small screens have room for the second one first (scenes.css). */
+const FAMILY: { who: CharacterId; look?: Look }[] = [
+  { who: "girl-ponytail" },
+  { who: "woman-headwrap", look: { wear: 4 } },
+  { who: "man-beard" },
+  { who: "grandfather" },
+  { who: "cat" },
 ];
 
 const bySlug = new Map(tools.map((t) => [t.slug, t]));
@@ -27,77 +34,103 @@ const lite = (slugs: string[]): ToolLite[] => slugs.flatMap((s) => (bySlug.has(s
 
 export default function Home() {
   const popular = [...tools].sort((a, b) => b.popularity - a.popularity).slice(0, 8).map((t) => t.slug);
-  const sill = Object.fromEntries(Object.entries(SLOT_TOOLS).map(([k, v]) => [k, lite(v.slugs)])) as Record<Slot, ToolLite[]>;
-  const groups = AUDIENCES.map((a) => ({ id: a.id, label: a.label, icon: a.icon, tools: lite(a.id === "popular" ? popular : a.slugs) }));
+  const slots = Object.fromEntries(Object.entries(SLOT_TOOLS).map(([k, v]) => [k, lite(v.slugs)])) as Record<Slot, ToolLite[]>;
+  const groups = AUDIENCES.map((a) => ({ id: a.id, label: a.label, tools: lite(a.id === "popular" ? popular : a.slugs) }));
   const sorted = [...categories].sort((a, b) => toolsInCategory(b.id).length - toolsInCategory(a.id).length);
 
   return (
-    <div className="space-y-16 pb-8 sm:space-y-24">
-      <section className="mx-auto grid w-full max-w-content items-center gap-10 px-4 pt-8 sm:pt-14 lg:grid-cols-[1.25fr_1fr] lg:gap-16">
-        <div className="min-w-0">
-          <h1 className="hero-title text-balance">{SITE_TAGLINE}</h1>
-          <p className="mt-5 max-w-lg text-lg text-muted-foreground">
-            <span className="tabular">{tools.length}</span> free tools for files, money, study, work and home. They run on your device, so nothing is uploaded.
+    <div className="flex flex-col gap-16 pb-4 sm:gap-24">
+      <DrawerHero tools={slots}>
+        <h1 className="hero-title">
+          Everything you need. <span>Every day.</span>
+        </h1>
+        <div className="drawer-find">
+          <p className="hero-lead">
+            {tools.length} free tools for files, money, study, work and home. They run on your device, so nothing is uploaded.
           </p>
-          <div className="mt-7 max-w-xl">
+          <div className="relative text-foreground">
+            <Gaze className="lookers">
+              {FAMILY.map(({ who, look }, i) => (
+                <span key={who} className="gaze" style={{ "--i": i } as React.CSSProperties}>
+                  <Portrait id={who} stock={castOf(who).stock} look={look} />
+                </span>
+              ))}
+            </Gaze>
             <HeroSearch />
           </div>
-          <ul className="mt-4 flex flex-wrap gap-2" aria-label="Quick actions">
-            {QUICK.map((q) => (
-              <li key={q.href}>
-                <Link href={q.href} className="chip" style={{ "--tile-h": q.hue } as React.CSSProperties}>
-                  <Icon name={q.icon} className="size-4" />
-                  {q.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
         </div>
-        <div className="mx-auto w-full max-w-sm lg:max-w-none">
-          <DayWindow tools={sill} />
-        </div>
-      </section>
+      </DrawerHero>
 
       <HomePersonal />
 
+      <section aria-labelledby="show" className="mx-auto w-full max-w-content px-4">
+        <h2 id="show" className="mb-6 max-w-2xl text-4xl font-semibold text-balance sm:text-5xl">
+          Small jobs, done before the tea gets cold
+        </h2>
+        <ToolShow />
+      </section>
+
       <section aria-labelledby="fits" className="mx-auto w-full max-w-content px-4">
-        <h2 id="fits" className="mb-4 text-3xl font-semibold">
-          Pick what fits you
+        <h2 id="fits" className="mb-6 text-4xl font-semibold text-balance sm:text-5xl">
+          Which one is you?
         </h2>
         <AudiencePicker groups={groups} />
       </section>
 
+      <section aria-labelledby="stay" className="stay">
+        <div className="mx-auto grid w-full max-w-content items-center gap-10 px-4 py-14 sm:py-20 lg:grid-cols-[1.35fr_1fr] lg:gap-14">
+          <Leash />
+          <div>
+            <h2 id="stay" className="text-5xl font-bold text-balance sm:text-6xl">
+              Your files never leave home
+            </h2>
+            <dl className="mt-6 space-y-5">
+              {PROMISES.map((p) => (
+                <div key={p.title}>
+                  <dt className="font-heading text-xl font-semibold">{p.title}</dt>
+                  <dd className="mt-0.5 max-w-md opacity-85">{p.text}</dd>
+                </div>
+              ))}
+            </dl>
+            <p className="mt-6 max-w-md">Try it: open a tool, switch off your internet, and it keeps working.</p>
+          </div>
+        </div>
+      </section>
+
       <section aria-labelledby="categories" className="mx-auto w-full max-w-content px-4">
-        <div className="mb-4 flex items-baseline justify-between gap-4">
-          <h2 id="categories" className="text-3xl font-semibold">
+        <div className="mb-5 flex items-baseline justify-between gap-4">
+          <h2 id="categories" className="text-3xl font-semibold sm:text-4xl">
             Browse everything
           </h2>
           <Link href="/tools" className="shrink-0 py-1.5 font-medium underline underline-offset-4">
-            See all {tools.length} tools
+            All {tools.length} tools
           </Link>
         </div>
-        <ul className="-mx-3 grid grid-cols-1 gap-1 min-[26rem]:grid-cols-2 lg:grid-cols-4">
-          {sorted.map((c) => (
-            <li key={c.id}>
-              <Link href={`/${c.slug}`} className="tool-row items-center" style={{ "--tile-h": c.hue } as React.CSSProperties}>
-                <IconTile name={c.icon} hue={c.hue} />
-                <span className="min-w-0 text-sm font-medium">{c.name}</span>
-                <span className="ml-auto text-sm tabular text-muted-foreground">{toolsInCategory(c.id).length}</span>
-              </Link>
-            </li>
-          ))}
+        <ul className="cabinet">
+          {sorted.map((c) => {
+            const inside = toolsInCategory(c.id);
+            return (
+              <li key={c.id}>
+                <Link href={`/${c.slug}`} className="drawer" style={{ "--tile-h": c.hue } as React.CSSProperties}>
+                  <span className="drawer-inside" aria-hidden="true">
+                    {[...inside].sort((a, b) => b.popularity - a.popularity).slice(0, 3).map((t, i) => (
+                      <span key={t.slug} style={{ "--i": i } as React.CSSProperties}>
+                        <Icon name={t.icon} />
+                      </span>
+                    ))}
+                  </span>
+                  <span className="drawer-face">
+                    <span className="drawer-label">
+                      <span className="block font-heading text-[1.0625rem] leading-tight font-semibold">{c.name}</span>
+                      <span className="block text-[0.8125rem] tabular">{inside.length} tools</span>
+                    </span>
+                    <span className="drawer-pull" aria-hidden="true" />
+                  </span>
+                </Link>
+              </li>
+            );
+          })}
         </ul>
-      </section>
-
-      <section aria-label="Why use DailyUse" className="mx-auto w-full max-w-content px-4">
-        <dl className="grid gap-8 border-t pt-10 md:grid-cols-3">
-          {PROMISES.map((p) => (
-            <div key={p.title}>
-              <dt className="font-heading text-xl font-semibold">{p.title}</dt>
-              <dd className="mt-1.5 max-w-xs text-muted-foreground">{p.text}</dd>
-            </div>
-          ))}
-        </dl>
       </section>
     </div>
   );

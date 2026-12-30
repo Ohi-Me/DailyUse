@@ -1,6 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import { parseLook, type Look } from "./look";
 
 /**
  * "My space": an optional profile kept only in this browser. There is no account and no server: signing in just
@@ -12,9 +13,15 @@ export interface Profile {
   audience: string;
   hue: number;
   since: string;
+  /** A character id, "photo" or "letter". */
+  pic: string;
+  /** Skin, hair, clothes and glasses chosen for the character. */
+  look?: Look;
+  /** The visitor's own picture as a small data URL, kept only here. */
+  photo?: string;
 }
 
-const PROFILE = "du-profile", COUNTS = "du-counts", AUDIENCE = "du-audience";
+const PROFILE = "du-profile", COUNTS = "du-counts", AUDIENCE = "du-audience", DAYS = "du-days";
 /** Everything the site and its tools store starts with one of these. */
 const OURS = /^(du-|dailyuse:)/;
 export const SPACE_HUES = [50, 155, 200, 250, 300, 350];
@@ -71,7 +78,28 @@ export function parseProfile(x: unknown): Profile | null {
     audience: typeof p.audience === "string" ? p.audience : "popular",
     hue: typeof p.hue === "number" && SPACE_HUES.includes(p.hue) ? p.hue : SPACE_HUES[0],
     since: typeof p.since === "string" ? p.since : "",
+    pic: p.pic === "photo" && !isPhoto(p.photo) ? "letter" : typeof p.pic === "string" ? p.pic.slice(0, 20) : "letter",
+    look: parseLook(p.look),
+    photo: isPhoto(p.photo) ? p.photo : undefined,
   };
+}
+
+/** Only a small, plain picture is accepted, whatever ends up in storage. */
+const isPhoto = (x: unknown): x is string => typeof x === "string" && x.length < 120_000 && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/]+=*$/.test(x);
+
+const NO_DAYS: readonly string[] = Object.freeze([]);
+/** Days a visitor with a space used a tool, newest last. */
+export function parseDays(x: unknown): readonly string[] {
+  return Array.isArray(x) ? x.filter((d): d is string => typeof d === "string" && /^\d{4}-\d{2}-\d{2}$/.test(d)).slice(-60) : NO_DAYS;
+}
+export const dayKey = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+/** The current Monday-to-Sunday week, for the row of suns in My space. */
+export function weekOf(now: Date, days: readonly string[]) {
+  const monday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - ((now.getDay() + 6) % 7));
+  return Array.from({ length: 7 }, (_, i) => {
+    const d = new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() + i);
+    return { key: dayKey(d), label: d.toLocaleDateString("en", { weekday: "short" }), used: days.includes(dayKey(d)), today: dayKey(d) === dayKey(now) };
+  });
 }
 
 export type Counts = Readonly<Record<string, number>>;
@@ -83,6 +111,7 @@ export function parseCounts(x: unknown): Counts {
 
 /** undefined on the server and the first render, then the profile or null. */
 export const useProfile = () => useSyncExternalStore<Profile | null | undefined>(subscribe, () => read(PROFILE, parseProfile), () => undefined);
+export const useDays = () => useSyncExternalStore(subscribe, () => read(DAYS, parseDays), () => NO_DAYS);
 export const useCounts = () => useSyncExternalStore(subscribe, () => read(COUNTS, parseCounts), () => NO_COUNTS);
 
 export function saveProfile(p: Omit<Profile, "since"> & { since?: string }) {
@@ -93,6 +122,8 @@ export function saveProfile(p: Omit<Profile, "since"> & { since?: string }) {
 /** Counted only for people who made a space, so nobody else is profiled. */
 export function countUse(slug: string) {
   if (!read(PROFILE, parseProfile)) return;
+  const days = read(DAYS, parseDays), today = dayKey(new Date());
+  if (!days.includes(today)) write(DAYS, JSON.stringify([...days, today].slice(-60)));
   const c = read(COUNTS, parseCounts);
   write(COUNTS, JSON.stringify({ ...c, [slug]: Math.min(999, (c[slug] ?? 0) + 1) }));
 }

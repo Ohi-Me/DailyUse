@@ -5,8 +5,8 @@ export const SITE_DESCRIPTION =
   "Free everyday tools for PDFs, images, text, code, money and more. Files stay on your device. No sign-up.";
 /** Who makes the site, as shown on the About page. */
 export const MAKER = "Ohi";
-/** Where feedback goes. Pages that need it stay unlinked until it is set. */
-export const CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "";
+/** Public contact address, shown on the About and feedback pages. The environment can replace it. */
+export const CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL || "rohitkumar.build@gmail.com";
 /** A Stripe Payment Link; card details are only ever typed on Stripe's own page. */
 export const COFFEE_URL = /^https:\/\/(buy|donate)\.stripe\.com\//.test(process.env.NEXT_PUBLIC_COFFEE_URL ?? "") ? process.env.NEXT_PUBLIC_COFFEE_URL! : "";
 

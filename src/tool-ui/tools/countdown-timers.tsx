@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Field } from "../parts/controls";
 import { beep, fmtDuration, primeAudio, useNow, useStoredState, useTitle } from "../parts/live";
+import { maybe } from "../parts/shape";
 
 interface Timer { id: string; name: string; duration: number; left: number; endsAt: number | null; rang?: boolean }
 
@@ -13,7 +14,7 @@ const PRESETS: [string, number][] = [["1 min", 60], ["3 min", 180], ["5 min", 30
 
 /** Several named countdowns at once, kept on this device so they survive a reload. */
 export default function CountdownTimers() {
-  const [timers, setTimers] = useStoredState<Timer[]>("countdown-timers", []);
+  const [timers, setTimers] = useStoredState<Timer[]>("countdown-timers", [], [{ id: "", name: "", duration: 0, left: 0, endsAt: maybe("number"), rang: maybe("boolean") }]);
   const [name, setName] = useState("");
   const [h, setH] = useState("0"), [m, setM] = useState("5"), [s, setS] = useState("0");
   const anyRunning = timers.some((t) => t.endsAt != null);

@@ -118,6 +118,9 @@ export default function TextTool({ params, toolId }: ToolProps) {
   );
 }
 
+/** A single value of many thousand characters freezes the page while it is laid out in its small box. */
+const clip = (value: string) => (value.length > 2000 ? `${value.slice(0, 2000)}…` : value);
+
 function Output({ result, config, file }: { result: TextResult; config: { label?: string; mono?: boolean }; file: string }) {
   return (
     <>
@@ -136,7 +139,7 @@ function Output({ result, config, file }: { result: TextResult; config: { label?
           {result.stats.map((s) => (
             <div key={s.label} className="min-w-0 rounded-lg border bg-card px-3 py-2">
               <dt className="text-xs text-muted-foreground">{s.label}</dt>
-              <dd className="mt-0.5 font-semibold tabular-nums wrap-anywhere">{typeof s.value === "number" ? s.value.toLocaleString("en-IN") : s.value}</dd>
+              <dd className="mt-0.5 font-semibold tabular-nums wrap-anywhere">{typeof s.value === "number" ? s.value.toLocaleString("en-IN") : clip(s.value)}</dd>
             </div>
           ))}
         </dl>

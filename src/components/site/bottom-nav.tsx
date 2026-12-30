@@ -27,7 +27,7 @@ export function BottomNav() {
         </span>
         Search
       </button>
-      {item("/my-space", "My space", p ? <Avatar name={p.name} hue={p.hue} /> : <UserRound aria-hidden />)}
+      {item("/my-space", "My space", p ? <Avatar {...p} /> : <UserRound aria-hidden />)}
     </nav>
   );
 }

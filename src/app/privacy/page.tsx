@@ -14,13 +14,18 @@ export default function PrivacyPage() {
       <h2>Files and text you use in tools</h2>
       <p>
         They are read and processed by code running in your browser. They are not uploaded, stored on our side or
-        logged. The site&apos;s security policy only allows scripts to connect back to the site itself.
+        logged. The site&apos;s security policy only allows its own scripts to run, and only lets them connect back to the site itself.
       </p>
       <h2>What is stored in your browser</h2>
       <p>
         Your theme, saved and recent tools, and anything a tool is meant to remember, such as notes or a habit list. If you open your own space, it
-        also holds the name you gave, how often you use each tool and the files you press Keep on. All of it stays in this browser and is never sent
+        also holds your name and picture, how often and on which days you use each tool, and the files you press Keep on. All of it stays in this browser and is never sent
         to us. You can remove single items, or everything at once, in <Link href="/my-space">My space</Link>. DailyUse sets no tracking cookies.
+      </p>
+      <h2>Shared phones and computers</h2>
+      <p>
+        Anyone who uses the same browser profile can open what is stored in it. You can put a passphrase on your kept files, which encrypts them. It
+        does not cover notes and lists that tools remember, so erase those on a shared device. We can&apos;t reset a forgotten passphrase.
       </p>
       <h2>Messages and payments</h2>
       <p>

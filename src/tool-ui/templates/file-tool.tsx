@@ -3,6 +3,7 @@
 import { Download, FileArchive, Printer } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
+import { lockDocument, safeFileName } from "@/engines/security/sanitize";
 import { isAbortError } from "@/engines/types";
 import { KeepButton } from "@/components/site/keep-button";
 import { downloadBlob, formatBytes } from "@/lib/files";
@@ -20,8 +21,9 @@ async function zipAll(files: FileOut[]) {
   const used = new Set<string>();
   const entries: Record<string, Uint8Array> = {};
   for (const f of files) {
-    let name = f.name;
-    for (let i = 2; used.has(name); i++) name = f.name.replace(/(\.[^.]*)?$/, (ext) => `-${i}${ext}`);
+    const own = safeFileName(f.name);
+    let name = own;
+    for (let i = 2; used.has(name); i++) name = own.replace(/(\.[^.]*)?$/, (ext) => `-${i}${ext}`);
     used.add(name);
     entries[name] = new Uint8Array(await f.blob.arrayBuffer());
   }
@@ -178,7 +180,7 @@ export default function FileTool({ toolId, params = {} }: ToolProps) {
             <iframe
               title="Document preview"
               sandbox=""
-              srcDoc={result.printHtml}
+              srcDoc={lockDocument(result.printHtml)}
               className="h-[28rem] w-full rounded-xl border bg-white"
             />
           )}
@@ -189,7 +191,7 @@ export default function FileTool({ toolId, params = {} }: ToolProps) {
               <Button onClick={() => printHtml(result.printHtml!)}>
                 <Printer aria-hidden="true" /> Save as PDF
               </Button>
-              <Button variant="outline" onClick={() => downloadBlob(new Blob([result.printHtml!], { type: "text/html" }), "document.html")}>
+              <Button variant="outline" onClick={() => downloadBlob(new Blob([lockDocument(result.printHtml!)], { type: "text/html" }), "document.html")}>
                 <Download aria-hidden="true" /> HTML
               </Button>
             </div>

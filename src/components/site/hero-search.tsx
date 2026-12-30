@@ -1,6 +1,7 @@
 "use client";
 
 import { Check, Equal, FileUp, Search, X } from "lucide-react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { cn } from "cn";
@@ -205,7 +206,12 @@ export function HeroSearch() {
           </ul>
           {mod && !results.length && !answer && (
             <p className="px-3 pb-4 text-sm text-muted-foreground">
-              {files.length ? "No tool opens this type of file yet." : "Nothing matches. Try fewer or simpler words."}
+              {files.length ? "No tool opens this type of file yet. You can " : "Nothing matches. Try fewer or simpler words, or "}
+              {/* The box keeps the focus, so that the panel is still open when the link is let go. */}
+              <Link href="/feedback" onMouseDown={(e) => e.preventDefault()} className="font-medium text-foreground underline underline-offset-4">
+                suggest a tool
+              </Link>
+              .
             </p>
           )}
           {!mod && <p className="px-3 pb-4 text-sm text-muted-foreground">Getting tools ready…</p>}

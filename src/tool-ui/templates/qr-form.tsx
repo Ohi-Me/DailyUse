@@ -4,7 +4,7 @@ import { Download } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { DEFAULT_QR, qrPngDataUrl, qrSvg } from "@/engines/qr/qr";
-import { downloadBlob } from "@/lib/files";
+import { dataUrlBytes, downloadBlob } from "@/lib/files";
 import { FieldsForm, useFieldValues, type FieldDef, type Values } from "../parts/fields";
 import type { ToolProps } from "../params";
 
@@ -117,31 +117,39 @@ export default function QrForm({ params, toolId }: ToolProps) {
   // Secrets are never taken from the URL: query strings end up in history and server logs.
   const safeParams = Object.fromEntries(Object.entries(params).filter(([k]) => k !== "password"));
   const [values, set] = useFieldValues(config?.fields ?? [], safeParams);
-  const [made, setMade] = useState<{ svg?: string; png?: string; text?: string }>({});
+  const [made, setMade] = useState<{ svg?: string; png?: string; text?: string; problem?: string }>({});
   const result = config?.payload(values) ?? null;
   const text = result && "text" in result ? result.text : "";
 
   useEffect(() => {
     let live = true;
     if (!text) return;
-    Promise.all([qrSvg(text, DEFAULT_QR), qrPngDataUrl(text, DEFAULT_QR)]).then(([svg, png]) => live && setMade({ svg, png, text }));
+    Promise.all([qrSvg(text, DEFAULT_QR), qrPngDataUrl(text, DEFAULT_QR)]).then(
+      ([svg, png]) => live && setMade({ svg, png, text }),
+      () => live && setMade({ text, problem: "This is too much text for one QR code. Shorten it." }),
+    );
     return () => {
       live = false;
     };
   }, [text]);
 
   if (!config) return <p role="alert">This tool is not configured.</p>;
-  const shown = made.text === text && text ? made : null;
+  const current = made.text === text && text ? made : null;
+  const shown = current?.svg ? current : null;
 
-  async function downloadPng() {
-    const bytes = await (await fetch(shown!.png!)).arrayBuffer();
-    downloadBlob(new Blob([bytes], { type: "image/png" }), `${config.file}.png`);
+  function downloadPng() {
+    downloadBlob(new Blob([dataUrlBytes(shown!.png!)], { type: "image/png" }), `${config.file}.png`);
   }
 
   return (
     <div className="grid gap-6 md:grid-cols-[1fr_auto]">
       <div className="space-y-4">
         <FieldsForm fields={config.fields} values={values} onChange={set} />
+        {current?.problem && (
+          <p role="alert" className="text-sm text-destructive">
+            {current.problem}
+          </p>
+        )}
         {result && "error" in result && (
           <p role="alert" className="text-sm text-destructive">
             {result.error}

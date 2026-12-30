@@ -170,7 +170,7 @@ export function devanagariToLatin(input: string, o: { style?: "iso" | "simple"; 
 // ---------- Extractors ----------
 export type ExtractKind = "emails" | "urls" | "numbers" | "phones" | "hashtags" | "mentions";
 const PATTERNS: Record<ExtractKind, RegExp> = {
-  emails: /[\p{L}\p{N}._%+-]+@[\p{L}\p{N}-]+(?:\.[\p{L}\p{N}-]+)*\.\p{L}{2,}/gu,
+  emails: /(?<![\p{L}\p{N}._%+-])[\p{L}\p{N}._%+-]+@[\p{L}\p{N}-]+(?:\.[\p{L}\p{N}-]+)*\.\p{L}{2,}/gu,
   urls: /\b(?:https?:\/\/|www\.)[^\s<>"'()]*[^\s<>"'().,;:!?]/gi,
   numbers: /(?<![\p{L}\d.,])-?\d{1,3}(?:,\d{2,3})+(?:\.\d+)?(?!\d|,\d)|(?<![\p{L}\d.,])-?\d+(?:\.\d+)?(?![\d])/gu,
   phones: /(?<![\w+])(?:\+\d{1,3}[\s.-]?)?(?:\(\d{1,4}\)[\s.-]?)?\d{2,5}(?:[\s.-]?\d{2,5}){1,4}(?!\w)/g,

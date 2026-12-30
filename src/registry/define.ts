@@ -18,6 +18,8 @@ export type CompactTool = Omit<
   /** Words after the dash in the page title, e.g. "kg to lbs, Grams, Ounces". */
   seoTitle?: string;
   seoDescription?: string;
+  /** A picture in public/ for shared links to this tool. */
+  shareImage?: string;
   howTo?: string[];
   /** Tool-specific questions; a privacy answer is always added. */
   faq: [q: string, a: string][];
@@ -68,7 +70,7 @@ function buildTitle(name: string, words: string | undefined): string {
 }
 
 export function defineTool(t: CompactTool): ToolInput {
-  const { seoTitle, seoDescription, faq, howTo, description, addedAt = BATCH_DATE, ...rest } = t;
+  const { seoTitle, seoDescription, shareImage, faq, howTo, description, addedAt = BATCH_DATE, ...rest } = t;
   const io = IO[t.template];
   const howToSteps = howTo ?? HOW_TO[t.template];
   if (!howToSteps) throw new Error(`${t.id}: template "${t.template}" needs explicit howTo steps`);
@@ -87,6 +89,7 @@ export function defineTool(t: CompactTool): ToolInput {
     seo: {
       title: buildTitle(t.name, seoTitle),
       description: seoDescription ?? `${t.summary} Free, private and works in your browser.`.slice(0, 170),
+      image: shareImage,
     },
   };
 }

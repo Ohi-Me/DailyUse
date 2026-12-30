@@ -133,6 +133,8 @@ export const toolDefSchema = z
       .object({
         title: z.string().min(10).max(70),
         description: z.string().min(50).max(170),
+        /** Its own picture for shared links, 1200 by 630, in public/. Other tools use the picture of the site. */
+        image: z.string().regex(/^\/[a-z0-9-]+\.png$/).optional(),
       })
       .strict(),
     status: z.enum(["live", "beta", "draft"]),

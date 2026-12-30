@@ -9,8 +9,10 @@ import {
 } from "@/engines/text/personal";
 import { Field, NativeSelect, Stat } from "../parts/controls";
 import { downloadText, useMounted, useStoredState } from "../parts/live";
+import { isDay, maybe, maybeTexts } from "../parts/shape";
 
 const SYMPTOMS = ["Cramps", "Headache", "Bloating", "Back pain", "Acne", "Mood swings", "Tired", "Tender breasts", "Nausea", "Spotting"];
+const PERIODS = [{ start: isDay, end: (x: unknown) => x === undefined || isDay(x), flow: maybe("string"), symptoms: maybeTexts, note: maybe("string") }];
 const localDay = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 const fmt = (d: string, opts: Intl.DateTimeFormatOptions = { day: "numeric", month: "short" }) => new Date(`${d}T12:00:00`).toLocaleDateString(undefined, opts);
 const PHASE_CLASS: Record<string, string> = {
@@ -21,7 +23,7 @@ const PHASE_CLASS: Record<string, string> = {
 /** Log periods, see average cycle and period length, and predicted next periods and fertile days. Stored on this device. */
 export default function PeriodTracker() {
   const mounted = useMounted();
-  const [entries, setEntries] = useStoredState<PeriodEntry[]>("periods", []);
+  const [entries, setEntries] = useStoredState<PeriodEntry[]>("periods", [], PERIODS);
   const [settings, setSettings] = useStoredState<{ fallback: number }>("period-settings", { fallback: 28 });
   const today = mounted ? localDay() : "2000-01-01";
   const [form, setForm] = useState<PeriodEntry>({ start: "", end: "", flow: undefined, symptoms: [], note: "" });

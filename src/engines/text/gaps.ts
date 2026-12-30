@@ -213,7 +213,7 @@ export function passphrase(count: number, opts: { sep?: string; capitalize?: boo
 
 /* ---------- redaction ---------- */
 export const REDACT_RULES: { id: string; label: string; re: RegExp }[] = [
-  { id: "email", label: "Email addresses", re: /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g },
+  { id: "email", label: "Email addresses", re: /(?<![A-Za-z0-9._%+-])[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g },
   { id: "card", label: "Card numbers", re: /\b(?:\d[ -]?){12,18}\d\b/g },
   { id: "aadhaar", label: "Aadhaar numbers", re: /\b[2-9]\d{3}[ -]?\d{4}[ -]?\d{4}\b/g },
   { id: "pan", label: "PAN numbers", re: /\b[A-Z]{5}\d{4}[A-Z]\b/g },

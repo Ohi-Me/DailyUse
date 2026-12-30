@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { DEFAULT_QR, qrContrastWarning, qrPngDataUrl, qrSvg, type QrEcc, type QrOptions } from "@/engines/qr/qr";
-import { downloadBlob } from "@/lib/files";
+import { dataUrlBytes, downloadBlob } from "@/lib/files";
 import { ErrorNote, Field, NativeSelect } from "../parts/controls";
 import { describeError } from "../parts/errors";
 
@@ -31,11 +31,8 @@ export default function QrGenerator() {
 
   const warning = qrContrastWarning(options.dark, options.light);
 
-  async function downloadPng() {
-    // The data URL is turned into a Blob without fetch(), which the CSP would block for data: URLs.
-    const [, data] = made.png!.split(",");
-    const bytes = Uint8Array.from(atob(data), (c) => c.charCodeAt(0));
-    downloadBlob(new Blob([bytes], { type: "image/png" }), "qr-code.png");
+  function downloadPng() {
+    downloadBlob(new Blob([dataUrlBytes(made.png!)], { type: "image/png" }), "qr-code.png");
   }
 
   return (

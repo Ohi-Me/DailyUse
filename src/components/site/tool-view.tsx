@@ -1,14 +1,14 @@
-import Link from "next/link";
 import { Lock } from "lucide-react";
+import Link from "next/link";
 import { ViewTransition } from "react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { getCategory, relatedTools, type ToolDef } from "@/registry";
-import { SITE_URL } from "@/lib/site";
+import { CONTACT_EMAIL, SITE_URL } from "@/lib/site";
 import { ToolHost } from "@/tool-ui/loaders";
 import { Breadcrumbs } from "./breadcrumbs";
+import { HostCounter } from "./host-window";
 import { IconTile } from "./icon";
 import { JsonLd } from "./json-ld";
-import { CONTACT_EMAIL } from "@/lib/site";
 import { ToolActions } from "./tool-actions";
 import { ToolGrid } from "./tool-card";
 
@@ -22,7 +22,8 @@ export function ToolView({ tool }: { tool: ToolDef }) {
           { name: tool.name, href: `/${tool.slug}` },
         ]}
       />
-      <div className="mt-4 flex flex-wrap items-start justify-between gap-x-6 gap-y-3">
+      {/* On phones the buttons come last, so that the window on top of the card stands beside them. */}
+      <div className="mt-4 grid items-start gap-x-6 gap-y-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-y-4">
         <div className="flex min-w-0 items-start gap-3">
           <ViewTransition name={`tool-${tool.slug}`} share="tool-icon" default="none">
             <IconTile name={tool.icon} hue={category.hue} className="page-icon size-12 rounded-xl [&_svg]:size-6" />
@@ -32,18 +33,23 @@ export function ToolView({ tool }: { tool: ToolDef }) {
             <p className="mt-1 text-muted-foreground">{tool.summary}</p>
           </div>
         </div>
-        <ToolActions slug={tool.slug} name={tool.name} />
+        {tool.processing === "local" && (
+          <p className="flex items-center gap-1.5 text-sm font-medium text-success">
+            <Lock className="size-3.5" aria-hidden="true" />
+            Runs on your device. Nothing is uploaded.
+          </p>
+        )}
+        <div className="sm:col-start-2 sm:row-start-1">
+          <ToolActions slug={tool.slug} name={tool.name} />
+        </div>
       </div>
-      {tool.processing === "local" && (
-        <p className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-success">
-          <Lock className="size-3.5" aria-hidden="true" />
-          Runs on your device. Nothing is uploaded.
-        </p>
-      )}
 
-      <section aria-label={`${tool.name} workspace`} className="tool-workspace mt-4 rounded-2xl border bg-card p-4 sm:p-6">
-        <ToolHost id={tool.id} />
-      </section>
+      <div className="relative mt-4">
+        <section aria-label={`${tool.name} workspace`} className="tool-workspace rounded-2xl border bg-card p-4 sm:p-6">
+          <ToolHost id={tool.id} />
+        </section>
+        <HostCounter category={tool.category} />
+      </div>
 
       {(CONTACT_EMAIL || process.env.NODE_ENV === "development") && (
         <p className="mt-3 text-sm text-muted-foreground">

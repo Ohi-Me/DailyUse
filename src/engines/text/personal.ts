@@ -407,7 +407,8 @@ export function periodCsv(entries: PeriodEntry[]): string {
 
 /** Validates an imported JSON backup; returns only well-formed entries. */
 export function parsePeriodBackup(json: string): PeriodEntry[] {
-  const data: unknown = JSON.parse(json);
+  let data: unknown;
+  try { data = JSON.parse(json); } catch { throw new Error("This file is not a period tracker backup."); }
   const arr = Array.isArray(data) ? data : (data as { entries?: unknown })?.entries;
   if (!Array.isArray(arr)) throw new Error("This file is not a period tracker backup.");
   return arr.filter((e): e is PeriodEntry => !!e && isDate((e as PeriodEntry).start)).map((e) => ({

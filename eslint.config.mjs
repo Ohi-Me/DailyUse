@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Local scripts that are not part of the site.
+    ".local/**",
     // Vendored pdf.js worker and data copied from node_modules by scripts/copy-pdfjs.mjs.
     "public/pdfjs/**",
   ]),

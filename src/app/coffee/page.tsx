@@ -1,5 +1,8 @@
 import { Coffee } from "lucide-react";
 import type { Metadata } from "next";
+import { Art } from "@/components/site/art";
+import { Gaze } from "@/components/site/gaze";
+import { castOf } from "@/lib/cast";
 import { COFFEE_URL, MAKER } from "@/lib/site";
 import { tools } from "@/registry";
 
@@ -12,46 +15,64 @@ export const metadata: Metadata = {
 
 export default function CoffeePage() {
   return (
-    <div className="mx-auto grid w-full max-w-4xl items-center gap-8 px-4 py-10 sm:py-16 md:grid-cols-2 md:gap-14">
-      <div className="coffee-scene" aria-hidden="true">
-        <svg viewBox="0 0 240 240" className="h-full w-full">
-          <g className="coffee-steam">
-            <path d="M88 84c-12-14 12-22 0-40" />
-            <path d="M114 84c-12-14 12-22 0-40" />
-            <path d="M140 84c-12-14 12-22 0-40" />
-          </g>
-          <path d="M176 116h10a22 22 0 0 1 0 44h-14" className="coffee-handle" />
-          <clipPath id="cup">
-            <path d="M52 98h124v56a42 42 0 0 1-42 42H94a42 42 0 0 1-42-42Z" />
-          </clipPath>
-          <g clipPath="url(#cup)">
-            <path d="M52 98h124v100H52Z" className="coffee-cup" />
-            <path d="M20 118c14-8 28-8 42 0s28 8 42 0 28-8 42 0 28 8 42 0 28-8 42 0v100H20Z" className="coffee-liquid" />
-          </g>
-          <ellipse cx="114" cy="206" rx="84" ry="7" className="coffee-plate" />
-        </svg>
-      </div>
-      <div>
-        <h1 className="text-4xl font-semibold sm:text-5xl">Buy me a coffee</h1>
-        <p className="mt-4 text-lg text-muted-foreground">
-          All {tools.length} tools are free, with no ads. If one of them saved you some time, a coffee helps pay for the site and the next tool.
-        </p>
-        {COFFEE_URL ? (
-          <>
-            <a
-              href={COFFEE_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-7 inline-flex h-13 items-center gap-2.5 rounded-xl bg-primary px-6 text-lg font-medium text-primary-foreground outline-none hover:bg-primary/85 focus-visible:ring-3 focus-visible:ring-ring/60"
-            >
-              <Coffee className="size-5" aria-hidden /> Buy {MAKER} a coffee
-            </a>
-            <p className="mt-3 text-sm text-muted-foreground">You pay on Stripe&apos;s secure page. DailyUse never sees your card details.</p>
-          </>
-        ) : (
-          <p className="mt-7 rounded-xl bg-muted px-4 py-3">Coffee isn&apos;t on sale just yet. Telling a friend about DailyUse helps just as much.</p>
-        )}
-      </div>
+    <div className="mx-auto w-full max-w-content px-4 pt-4 pb-12 sm:pt-6">
+      <section className="card-stage room coffee" style={{ "--tile-h": 250 } as React.CSSProperties}>
+        <div className="room-text">
+          <div>
+            <h1 className="text-5xl font-bold text-balance sm:text-7xl">Buy me a coffee</h1>
+            <p className="mt-4 max-w-md text-lg text-pretty sm:text-xl">
+              All {tools.length} tools are free, with no ads. If one of them saved you some time, a coffee helps pay for the site and the next tool.
+            </p>
+          </div>
+          {COFFEE_URL ? (
+            <div>
+              <a href={COFFEE_URL} target="_blank" rel="noopener noreferrer" className="room-button h-13 px-6 text-lg">
+                <Coffee className="size-5" aria-hidden /> Buy {MAKER} a coffee
+              </a>
+              <p className="mt-3 max-w-md text-sm">You pay on Stripe&apos;s secure page. DailyUse never sees your card details.</p>
+            </div>
+          ) : (
+            <p className="max-w-md font-medium">Coffee isn&apos;t on sale just yet. Telling a friend about DailyUse helps just as much.</p>
+          )}
+        </div>
+        <Mug />
+      </section>
     </div>
+  );
+}
+
+/** The tiger of the About page, looking over a big mug. */
+function Mug() {
+  return (
+    <Gaze className="mug">
+      <span className="gaze">
+        <svg viewBox="0 0 240 236">
+          <g className="coffee-steam">
+            <path d="M42 88c-9-11 9-17 0-32" />
+            <path d="M182 88c-9-11 9-17 0-32" />
+          </g>
+          <svg x="38" y="-10.5" width="148" height="148" viewBox="0 0 64 64">
+            <Art id="tiger" stock={castOf("tiger").stock} />
+          </svg>
+          <ellipse cx="112" cy="225" rx="100" ry="10" fill="#1c1d38" opacity=".16" />
+          <ellipse cx="112" cy="219" rx="100" ry="10.5" fill="#fffdf8" />
+          <ellipse cx="112" cy="217" rx="60" ry="6" fill="#dfe4f3" />
+          <path d="M176 128h13a25 25 0 0 1 0 50h-19" fill="none" stroke="#eceff9" strokeWidth="14" />
+          <path d="M44 110h136v42a58 58 0 0 1-58 58h-20a58 58 0 0 1-58-58Z" fill="#fffdf8" />
+          <path d="M146 110h34v42a58 58 0 0 1-58 58h-12c25-14 36-48 36-100Z" fill="#dfe4f3" />
+          <path d="M44 112h136v6H44Z" fill="#cfd6ea" />
+          <rect x="37" y="101" width="150" height="14" rx="7" fill="#fff" />
+          <path d="M100 187c-17-12-26-21-26-33a13.6 13.6 0 0 1 26-6 13.6 13.6 0 0 1 26 6c0 12-9 21-26 33Z" fill="#ef6a4c" />
+          <path d="M84.5 152a5.5 5.5 0 0 1 4.5-5.2" fill="none" stroke="#fff" strokeWidth="3.6" strokeLinecap="round" opacity=".7" />
+          {/* Its paws, holding on to the rim. */}
+          {[62, 135].map((x) => (
+            <g key={x}>
+              <rect x={x} y="93" width="27" height="21" rx="10.5" fill="#faa148" />
+              <path d={`M${x + 9} 105.5v5.5M${x + 18} 105.5v5.5`} stroke="#d9822b" strokeWidth="2.4" strokeLinecap="round" />
+            </g>
+          ))}
+        </svg>
+      </span>
+    </Gaze>
   );
 }

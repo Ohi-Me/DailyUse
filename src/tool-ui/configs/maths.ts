@@ -204,6 +204,7 @@ export const CALC_CONFIGS_MATHS: Record<string, CalcConfig> = {
       if (n > 60) return { error: "Use a power of 60 or less" };
       const xs = (v.x ?? "").trim();
       const ys = (v.y ?? "").trim();
+      if (xs.length > 40 || ys.length > 40) return { error: "Use a shorter name for each variable, such as x or 2ab." };
       const vars = (px: number, py: number) => `${px && xs ? `${xs}${px > 1 ? `^${px}` : ""}` : ""}${py && ys ? `${ys}${py > 1 ? `^${py}` : ""}` : ""}`;
       const terms = binomialExpand(a, b, n);
       const parts = terms.filter(([c]) => c !== BigInt(0)).map(([c, px, py], i) => {
@@ -319,6 +320,7 @@ export const CALC_CONFIGS_MATHS: Record<string, CalcConfig> = {
     compute: (v) => {
       const [a, b, u] = [parseSet(v.a ?? ""), parseSet(v.b ?? ""), parseSet(v.u ?? "")];
       if (!a.length && !b.length) return null;
+      if ([...a, ...b, ...u].some((x) => x.length > 200)) return { error: "One element is very long. Separate elements with commas." };
       const r = setOps(a, b, u);
       const fmt = (xs: string[]) => (xs.length ? `{${xs.join(", ")}}` : "∅ (empty)");
       if (r.outsideU.length) return { error: `These aren't in U: ${r.outsideU.join(", ")}` };

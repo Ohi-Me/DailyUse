@@ -1,8 +1,9 @@
-import type { Metadata } from "next";
+import type { Metadata, ResolvingMetadata } from "next";
 import { notFound } from "next/navigation";
 import { CategoryView } from "@/components/site/category-view";
 import { ToolView } from "@/components/site/tool-view";
-import { allSlugs, resolveSlug } from "@/registry";
+import { SITE_NAME } from "@/lib/site";
+import { allSlugs, categoryHeading, resolveSlug } from "@/registry";
 
 /**
  * The whole page depends on the slug (tool vs category), so there is no shared App Shell worth streaming.
@@ -14,18 +15,27 @@ export function generateStaticParams() {
   return allSlugs().map((slug) => ({ slug }));
 }
 
-export async function generateMetadata({ params }: PageProps<"/[slug]">): Promise<Metadata> {
+export async function generateMetadata({ params }: PageProps<"/[slug]">, parent: ResolvingMetadata): Promise<Metadata> {
   const { slug } = await params;
   const match = resolveSlug(slug);
   if (!match) return {};
-  const heading = match.kind === "tool" ? match.tool.seo.title : `${match.category.name} tools`;
+  const heading = match.kind === "tool" ? match.tool.seo.title : categoryHeading(match.category);
   const description = match.kind === "tool" ? match.tool.seo.description : match.category.summary;
+  const image = match.kind === "tool" && match.tool.seo.image;
   return {
     // Tool SEO titles already carry the site name.
     title: match.kind === "tool" ? { absolute: heading } : heading,
     description,
     alternates: { canonical: `/${slug}` },
-    openGraph: { title: heading, description, url: `/${slug}` },
+    // A page replaces the whole object of the layout, so the picture for shared links and the site name are passed on.
+    openGraph: {
+      siteName: SITE_NAME,
+      type: "website",
+      title: heading,
+      description,
+      url: `/${slug}`,
+      images: image ? { url: image, width: 1200, height: 630 } : (await parent).openGraph?.images,
+    },
   };
 }
 

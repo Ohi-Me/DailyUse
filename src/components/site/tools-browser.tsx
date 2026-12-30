@@ -1,6 +1,7 @@
 "use client";
 
 import { Search, X } from "lucide-react";
+import Link from "next/link";
 import { useDeferredValue, useMemo, useState } from "react";
 import { cn } from "cn";
 import { LiteCard, type ToolLite } from "./tool-lite";
@@ -80,10 +81,14 @@ export function ToolsBrowser({ tools, categories }: { tools: ToolLite[]; categor
         </ul>
       ) : (
         <p className="rounded-xl border border-dashed p-8 text-center text-sm text-muted-foreground">
-          No tools match “{query}”. Try fewer words, or{" "}
+          No tools match “{query}”. Try fewer words,{" "}
           <button type="button" className="text-brand-ink underline" onClick={() => (setQuery(""), setCat("all"))}>
             show all tools
-          </button>
+          </button>{" "}
+          or{" "}
+          <Link href="/feedback" className="text-brand-ink underline">
+            suggest a tool
+          </Link>
           .
         </p>
       )}

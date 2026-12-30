@@ -71,12 +71,12 @@ export function cleanAiText(text: string, o: CleanOptions): { text: string; chan
       .replace(/(?<![\w*])\*(?!\s)([^*\n]+?)\*(?![\w*])/g, o.style === "whatsapp" ? "_$1_" : "$1")
       .replace(/\u0001/g, "*");
     s = s.replace(/~~(.+?)~~/g, o.style === "whatsapp" ? "~$1~" : "$1");
-    s = s.replace(/^\s*[-*+]\s+\[([ xX])\]\s+/gm, (_, x: string) => (x.trim() ? "☑ " : "☐ "));
-    count("Bullets", /^(\s*)[-*+]\s+/gm, s); s = s.replace(/^(\s*)[-*+]\s+/gm, "$1• ");
-    s = s.replace(/^\s*>\s?/gm, "");
+    s = s.replace(/^[ \t]*[-*+]\s+\[([ xX])\]\s+/gm, (_, x: string) => (x.trim() ? "☑ " : "☐ "));
+    count("Bullets", /^([ \t]*)[-*+]\s+/gm, s); s = s.replace(/^([ \t]*)[-*+]\s+/gm, "$1• ");
+    s = s.replace(/^[ \t]*>\s?/gm, "");
     s = s.replace(/!\[([^\]]*)\]\([^)]+\)/g, "$1").replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, "$1 ($2)");
     s = s.replace(/```[\w-]*\n?([\s\S]*?)```/g, o.style === "whatsapp" ? "```$1```" : "$1").replace(/`([^`\n]+)`/g, "$1");
-    s = s.replace(/^\s*(?:-{3,}|\*{3,}|_{3,})\s*$/gm, "");
+    s = s.replace(/^[ \t]*(?:-{3,}|\*{3,}|_{3,})[ \t]*$/gm, "");
     // Markdown tables → tab-separated rows (paste into a spreadsheet) without the |---| line.
     s = s.replace(/^[ \t]*\|?[ \t]*:?-{2,}:?[ \t]*(?:\|[ \t]*:?-{2,}:?[ \t]*)+\|?[ \t]*(?:\n|$)/gm, "").replace(/^[ \t]*\|(.+)\|[ \t]*$/gm, (_, row: string) => row.split("|").map((c) => c.trim()).join("\t"));
   }

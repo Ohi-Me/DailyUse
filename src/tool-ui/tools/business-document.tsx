@@ -12,6 +12,7 @@ import {
 import type { ToolProps } from "../params";
 import { Field, NativeSelect, SwitchRow } from "../parts/controls";
 import { downloadText, printHtml, useStoredState } from "../parts/live";
+import { maybe, oneOf } from "../parts/shape";
 
 const KIND_BY_TOOL: Record<string, DocKind> = {
   "business.invoice-generator": "invoice",
@@ -38,6 +39,7 @@ const newDraft = (kind: DocKind, number = PREFIX[kind]): Draft => ({
   to: { name: "" }, lines: [{ description: "", qty: 1, rate: 0, taxPct: 18 }], roundOff: false, notes: "",
 });
 
+const HISTORY = [{ id: "", kind: oneOf(...Object.keys(PREFIX)), savedAt: 0, total: 0, currency: oneOf(...CURRENCIES), draft: { number: "", date: "", dueDate: maybe("string"), to: { name: "" }, lines: [{ description: "", qty: 0, rate: 0, taxPct: maybe("number") }], notes: maybe("string") } }];
 interface Saved { id: string; kind: DocKind; savedAt: number; draft: Draft; total: number; currency: string }
 
 const n = (s: string) => { const v = Number(s); return Number.isFinite(v) ? v : 0; };
@@ -64,7 +66,7 @@ export default function BusinessDocument({ toolId, params }: ToolProps) {
   const L = DOC_LABELS[kind];
   const [profile, setProfile] = useStoredState<Profile>("bizdoc-profile", EMPTY_PROFILE);
   const [draft, setDraft] = useStoredState<Draft>(`bizdoc-${kind}`, newDraft(kind));
-  const [saved, setSaved] = useStoredState<Saved[]>("bizdoc-history", []);
+  const [saved, setSaved] = useStoredState<Saved[]>("bizdoc-history", [], HISTORY);
   const [qrState, setQrState] = useState<{ key: string; svg: string }>({ key: "", svg: "" });
   const [showHistory, setShowHistory] = useState(false);
 

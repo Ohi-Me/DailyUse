@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Segmented } from "../parts/controls";
 import { downloadText, useMounted, useStoredState } from "../parts/live";
+import { isDay } from "../parts/shape";
 
 interface Habit { id: string; name: string; days: string[] }
 
@@ -35,7 +36,7 @@ export function bestStreak(days: string[]): number {
 /** Tick habits off each day and watch streaks grow. Everything is stored in this browser only. */
 export default function HabitTracker() {
   const mounted = useMounted();
-  const [habits, setHabits] = useStoredState<Habit[]>("habits", []);
+  const [habits, setHabits] = useStoredState<Habit[]>("habits", [], [{ id: "", name: "", days: [isDay] }]);
   const [name, setName] = useState("");
   const [span, setSpan] = useState<"7" | "30">("7");
   if (!mounted) return <p className="py-10 text-center text-sm text-muted-foreground">Loading…</p>;

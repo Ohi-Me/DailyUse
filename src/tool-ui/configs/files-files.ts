@@ -2,6 +2,7 @@
  * File, archive and encryption tools on the shared file template. fflate does ZIP and Gzip; checksums, type
  * detection, renaming, TAR and AES-GCM live in src/engines/files/files.ts.
  */
+import { BombError, safeGunzip, safeUnzip } from "@/engines/security/sanitize";
 import { ToolError } from "@/engines/types";
 import { formatBytes } from "@/lib/files";
 import { num, type FieldDef } from "../parts/fields";
@@ -42,9 +43,8 @@ export const FILE_CONFIGS_FILES: Record<string, FileToolConfig> = {
     accept: ["zip", "cbz", "jar", "apk", "docx", "xlsx", "pptx", "epub", "odt"], maxSizeMB: 1024, action: "Extract", inputLabel: "Choose a ZIP file",
     hint: "Folders inside the ZIP are kept in the file names (folder__file). Password-protected ZIPs aren't supported.",
     run: async ([f]) => {
-      const { unzipSync } = await import("fflate");
       let entries: Record<string, Uint8Array>;
-      try { entries = unzipSync(await bytesOf(f)); } catch (e) { throw new ToolError(`“${f.name}” couldn't be extracted`, /encrypt/i.test(String(e)) ? "Password-protected ZIPs aren't supported." : "It may be damaged or use an unsupported compression method."); }
+      try { entries = await safeUnzip(await bytesOf(f)); } catch (e) { if (e instanceof BombError) throw new ToolError(`“${f.name}” is not safe to open`, e.message); throw new ToolError(`“${f.name}” couldn't be extracted`, /encrypt/i.test(String(e)) ? "Password-protected ZIPs aren't supported." : "It may be damaged or use an unsupported compression method."); }
       const kept = Object.entries(entries).filter(([p]) => !p.endsWith("/") && safePath(p));
       if (!kept.length) throw new ToolError("The ZIP is empty");
       return {
@@ -58,10 +58,9 @@ export const FILE_CONFIGS_FILES: Record<string, FileToolConfig> = {
     accept: ["tar", "tgz", "gz"], maxSizeMB: 1024, action: "Extract", inputLabel: "Choose a .tar, .tar.gz or .tgz file",
     run: async ([f]) => {
       const { untar } = await eng();
-      let data = await bytesOf(f);
+      let data: Uint8Array = await bytesOf(f);
       if (data[0] === 0x1f && data[1] === 0x8b) {
-        const { gunzipSync } = await import("fflate");
-        try { data = gunzipSync(data); } catch { throw new ToolError(`“${f.name}” isn't a valid gzip file`); }
+        try { data = await safeGunzip(data); } catch (e) { if (e instanceof BombError) throw new ToolError(`“${f.name}” is not safe to open`, e.message); throw new ToolError(`“${f.name}” isn't a valid gzip file`); }
       }
       let entries: { name: string; data: Uint8Array }[];
       try { entries = untar(data); } catch { throw new ToolError(`“${f.name}” isn't a TAR archive`, "For a single gzipped file use Gzip Decompress."); }
@@ -81,10 +80,9 @@ export const FILE_CONFIGS_FILES: Record<string, FileToolConfig> = {
   "files.gzip-decompress": {
     accept: ["gz", "gzip", "tgz"], multiple: true, perFile: true, maxSizeMB: 1024, action: "Decompress", inputLabel: "Choose .gz files",
     run: async ([f]) => {
-      const { gunzipSync } = await import("fflate");
       const data = await bytesOf(f);
       let out: Uint8Array;
-      try { out = gunzipSync(data); } catch { throw new ToolError(`“${f.name}” isn't a valid gzip file`); }
+      try { out = await safeGunzip(data); } catch (e) { if (e instanceof BombError) throw new ToolError(`“${f.name}” is not safe to open`, e.message); throw new ToolError(`“${f.name}” isn't a valid gzip file`); }
       let name = f.name.replace(/\.(tgz|gz|gzip)$/i, (m) => (m.toLowerCase() === ".tgz" ? ".tar" : ""));
       if (data[3] & 0x08) {
         const end = data.indexOf(0, 10);

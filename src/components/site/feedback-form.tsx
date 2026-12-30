@@ -4,6 +4,7 @@ import { Bug, Calculator, Lightbulb, Mail, MessageCircle } from "lucide-react";
 import { useState, useSyncExternalStore } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
+import { Email } from "./email";
 
 const KINDS = [
   { id: "idea", label: "Suggest a tool", Icon: Lightbulb, ask: "What should the tool do?", hint: "For example: I need to turn a bank statement PDF into Excel." },
@@ -21,7 +22,7 @@ export function FeedbackForm({ email }: { email: string }) {
   const [message, setMessage] = useState("");
   const params = new URLSearchParams(query);
   const kind = KINDS.find((k) => k.id === (picked ?? params.get("about"))) ?? KINDS[0];
-  const tool = toolText ?? (params.get("tool") ?? "").slice(0, 80);
+  const tool = toolText ?? (params.get("tool") ?? "").replace(/[^\p{L}\p{N} .,&()+/%-]/gu, "").slice(0, 80);
   const body = `${message.trim()}${tool && kind.id !== "idea" ? `\n\nTool: ${tool}` : ""}`;
   const href = `mailto:${email}?subject=${encodeURIComponent(`DailyUse: ${kind.label}${tool && kind.id !== "idea" ? ` (${tool})` : ""}`)}&body=${encodeURIComponent(body)}`;
   const ready = message.trim().length > 3;
@@ -86,7 +87,7 @@ export function FeedbackForm({ email }: { email: string }) {
       <p className="text-sm text-muted-foreground">
         {email ? (
           <>
-            Your email app opens with the message ready to send. No email app? Copy the message and send it to <span className="font-medium text-foreground select-all">{email}</span>.
+            Your email app opens with the message ready to send. No email app? Copy the message and send it to <Email address={email} className="font-medium text-foreground select-all" />.
           </>
         ) : (
           "The contact address isn't set up yet, so messages can't be sent from here."

@@ -1,6 +1,6 @@
 # DailyUse tools
 
-**753 tools** in 24 categories. Every tool runs in the browser; nothing is uploaded.
+**754 tools** in 24 categories. Every tool runs in the browser; nothing is uploaded.
 Each tool lives at `/<slug>` and each category at `/<category-slug>`.
 
 _Generated from the registry by `tests/unit/tools-md.test.ts`; don't edit by hand._
@@ -10,7 +10,7 @@ _Generated from the registry by `tests/unit/tools-md.test.ts`; don't edit by han
 | Category | Tools | Page |
 | --- | ---: | --- |
 | [PDF](#pdf) | 36 | `/pdf` |
-| [Image](#image) | 47 | `/image` |
+| [Image](#image) | 48 | `/image` |
 | [Documents](#documents) | 17 | `/document` |
 | [Data & Spreadsheets](#data-spreadsheets) | 13 | `/data` |
 | [Text & Writing](#text-writing) | 45 | `/text` |
@@ -101,7 +101,7 @@ Merge, split, compress, convert and secure PDFs on your device. (36 tools)
 
 ## Image
 
-Compress, resize, convert and edit photos without uploading them. (47 tools)
+Compress, resize, convert and edit photos without uploading them. (48 tools)
 
 ### Optimise
 
@@ -145,6 +145,7 @@ Compress, resize, convert and edit photos without uploading them. (47 tools)
 | Add Film Grain to Photo | `add-film-grain` | Add analogue film grain (noise) to photos, optionally in black and white, for a vintage look. |
 | Add Text or Watermark to Image | `add-text-to-image` | Add a copyright line or watermark text to photos, in a corner, centred or tiled, in bulk. |
 | Add Vignette to Photo | `add-vignette-to-photo` | Darken or lighten the corners of photos to draw attention to the centre, with adjustable strength and reach. |
+| Avatar Maker (Cartoon Profile Picture) | `avatar-maker` | Pick one of 60 cartoon faces, from kids to grandparents and animals, change its colours and save the picture. |
 | Black & White Photo | `black-and-white-image` | Turn photos black and white or sepia, in bulk. |
 | Blur Image | `blur-image` | Blur whole photos smoothly, for backgrounds, wallpapers and soft effects. |
 | Brightness, Contrast & Saturation | `adjust-image-brightness-contrast` | Brighten dark photos and adjust contrast and colour saturation, in bulk. |

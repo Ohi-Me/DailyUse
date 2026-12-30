@@ -20,11 +20,15 @@ function offsetMin(tz: string, at: number): number {
 }
 const fmtOffset = (m: number) => `UTC${m >= 0 ? "+" : "−"}${Math.floor(Math.abs(m) / 60)}${Math.abs(m) % 60 ? `:${String(Math.abs(m) % 60).padStart(2, "0")}` : ""}`;
 
+const isZone = (z: unknown) => {
+  try { return typeof z === "string" && !!new Intl.DateTimeFormat("en", { timeZone: z }); } catch { return false; }
+};
+
 /** Live clocks for the places you choose, with day/night and the difference from your own time. */
 export default function WorldClock() {
   const mounted = useMounted();
   const now = useNow(1000);
-  const [zones, setZones] = useStoredState<string[]>("world-clock", DEFAULT_ZONES);
+  const [zones, setZones] = useStoredState<string[]>("world-clock", DEFAULT_ZONES, [isZone]);
   const [h24, setH24] = useStoredState<boolean>("world-clock-24h", false);
   const [adding, setAdding] = useState("");
   const all = useMemo(() => {

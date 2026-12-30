@@ -79,11 +79,17 @@ export function CommandPalette() {
                 ))}
               </CommandGroup>
             )}
-            {trimmed && (
+            {mod && trimmed && (
               <CommandGroup>
-                <CommandItem value="all-results" onSelect={() => go(`/search?q=${encodeURIComponent(trimmed)}`)}>
-                  See all results for “{trimmed}”
-                </CommandItem>
+                {results.length > 0 ? (
+                  <CommandItem value="all-results" onSelect={() => go(`/search?q=${encodeURIComponent(trimmed)}`)}>
+                    See all results for “{trimmed}”
+                  </CommandItem>
+                ) : (
+                  <CommandItem value="suggest" onSelect={() => go("/feedback")}>
+                    Suggest a tool
+                  </CommandItem>
+                )}
               </CommandGroup>
             )}
           </CommandList>

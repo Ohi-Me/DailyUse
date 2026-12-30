@@ -144,6 +144,8 @@ function build(n: Node): (x: number) => number {
 
 /** Compile an expression in one variable. Throws ExprError with a friendly message. */
 export function compile(src: string, variable = "x"): (x: number) => number {
+  // Graphs run the expression thousands of times, so a pasted wall of text would freeze the page.
+  if (src.length > 2000) throw new ExprError("This expression is too long. Keep it under 2,000 characters.");
   return build(parse(src, variable));
 }
 

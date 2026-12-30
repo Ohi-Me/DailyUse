@@ -11,6 +11,7 @@ import {
 } from "@/engines/text/personal";
 import { CopyButton, Field, Segmented } from "../parts/controls";
 import { downloadText, printHtml, useMounted, useStoredState } from "../parts/live";
+import { keepGood, RESUME_SHAPE } from "../parts/shape";
 
 const NEW_JOB: ResumeJob = { role: "", org: "", place: "", start: "", end: "", bullets: "" };
 const NEW_EDU: ResumeEdu = { degree: "", school: "", year: "", score: "" };
@@ -47,7 +48,7 @@ function Items<T extends object>({ title, items, blank, onChange, render }: { ti
 /** Build a one-column, ATS-friendly resume with a live preview, checks, job-description keyword match and print to PDF. */
 export default function ResumeBuilder() {
   const mounted = useMounted();
-  const [r, setR] = useStoredState<Resume>("resume", EMPTY_RESUME);
+  const [r, setR] = useStoredState<Resume>("resume", EMPTY_RESUME, RESUME_SHAPE);
   const [look, setLook] = useStoredState<{ style: ResumeStyle; accent: string }>("resume-look", { style: "classic", accent: "#1f4e79" });
   const [jd, setJd] = useState("");
   const html = useMemo(() => resumeHtml(r, look.style, look.accent), [r, look]);
@@ -130,7 +131,7 @@ export default function ResumeBuilder() {
           <Button variant="outline" onClick={() => downloadText(`${fileName}.html`, html, "text/html;charset=utf-8")}><Download aria-hidden="true" /> HTML</Button>
           <Button variant="outline" onClick={() => downloadText(`${fileName}.json`, JSON.stringify(r, null, 2), "application/json")}><Download aria-hidden="true" /> Backup (JSON)</Button>
           <label className="inline-flex cursor-pointer items-center rounded-lg border px-3 text-sm hover:bg-muted">Restore
-            <input type="file" accept=".json,application/json" className="sr-only" onChange={async (e) => { const f = e.target.files?.[0]; if (!f) return; try { setR({ ...EMPTY_RESUME, ...(JSON.parse(await f.text()) as Resume) }); } catch { alert("That file is not a resume backup."); } }} />
+            <input type="file" accept=".json,application/json" className="sr-only" onChange={async (e) => { const f = e.target.files?.[0]; if (!f) return; try { setR(keepGood(JSON.parse(await f.text()), RESUME_SHAPE, EMPTY_RESUME)); } catch { alert("That file is not a resume backup."); } }} />
           </label>
           <CopyButton text={resumeText(r)} label="Copy as text" />
         </div>

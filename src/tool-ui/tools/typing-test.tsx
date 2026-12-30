@@ -34,7 +34,7 @@ export default function TypingTest() {
   const [typed, setTyped] = useState("");
   const [startedAt, setStartedAt] = useState<number | null>(null);
   const [finished, setFinished] = useState(false);
-  const [best, setBest] = useStoredState<Best | null>("typing-best", null);
+  const [best, setBest] = useStoredState<Best | null>("typing-best", null, { wpm: 0, accuracy: 0, at: "" });
   const input = useRef<HTMLTextAreaElement>(null);
   const target = useMemo(() => {
     const list = PASSAGES[level];

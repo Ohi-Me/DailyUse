@@ -1,24 +1,16 @@
 import { describe, expect, it } from "vitest";
-import { AUDIENCES, clockText, greetingAt, phaseAt, skyBody, SLOT_TOOLS, slotAt } from "@/lib/day";
+import { AUDIENCES, greetingAt, phaseAt, SLOT_TOOLS, slotAt } from "@/lib/day";
 import { readPendingFiles, setPendingFiles } from "@/lib/pending-files";
 import { toolsForFiles } from "@/lib/search/client";
 import { instantAnswer } from "@/lib/search/instant";
 import { isIconName } from "@/registry/icons";
 import { tools } from "@/registry";
 
-describe("home page day window", () => {
-  it("puts the sun at the horizon at six, at the top at noon, and swaps to the moon", () => {
-    expect(skyBody(360)).toMatchObject({ body: "sun", x: 0 });
-    expect(skyBody(720)).toMatchObject({ body: "sun", x: 0.5, y: 1 });
-    expect(skyBody(1080)).toMatchObject({ body: "moon", x: 0 });
-    expect(skyBody(0)).toMatchObject({ body: "moon", x: 0.5, y: 1 });
-    expect(skyBody(359).x).toBeCloseTo(1, 1);
-  });
+describe("home page through the day", () => {
   it("names every part of the day", () => {
     expect([300, 480, 1020, 1200, 0].map(phaseAt)).toEqual(["dawn", "day", "dusk", "night", "night"]);
     expect([400, 600, 1100, 1300, 100].map(slotAt)).toEqual(["morning", "work", "evening", "night", "night"]);
     expect([400, 800, 1100, 60].map(greetingAt)).toEqual(["Good morning", "Good afternoon", "Good evening", "Up late"]);
-    expect([0, 725, 1439].map(clockText)).toEqual(["12:00 am", "12:05 pm", "11:59 pm"]);
   });
   it("only points at live tools and real icons", () => {
     const live = new Set(tools.map((t) => t.slug));
