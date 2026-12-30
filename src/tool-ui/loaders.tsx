@@ -44,6 +44,7 @@ export const TOOL_UIS: Record<string, ComponentType<ToolProps>> = {
   "education.typing-test": dynamic(() => import("./tools/typing-test"), { loading: Loading }),
   "education.flashcards": dynamic(() => import("./tools/flashcards"), { loading: Loading }),
   "education.maths-drill": dynamic(() => import("./tools/maths-drill"), { loading: Loading }),
+  "fun.number-puzzle": dynamic(() => import("./tools/number-puzzle"), { loading: Loading }),
   "fun.decision-wheel": dynamic(() => import("./tools/decision-wheel"), { loading: Loading }),
   "business.invoice-generator": dynamic(() => import("./tools/business-document"), { loading: Loading }),
   "business.quotation-generator": dynamic(() => import("./tools/business-document"), { loading: Loading }),

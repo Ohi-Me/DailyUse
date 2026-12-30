@@ -7,10 +7,9 @@ import { CONTACT_EMAIL, SITE_URL } from "@/lib/site";
 import { ToolHost } from "@/tool-ui/loaders";
 import { Breadcrumbs } from "./breadcrumbs";
 import { HostCounter } from "./host-window";
-import { IconTile } from "./icon";
+import { Icon, IconTile } from "./icon";
 import { JsonLd } from "./json-ld";
 import { ToolActions } from "./tool-actions";
-import { ToolGrid } from "./tool-card";
 
 export function ToolView({ tool }: { tool: ToolDef }) {
   const category = getCategory(tool.category);
@@ -60,6 +59,23 @@ export function ToolView({ tool }: { tool: ToolDef }) {
         </p>
       )}
 
+      {/* The next job usually starts where this one ends, so these come before the reading. */}
+      <nav aria-labelledby="next-tools" className="mt-8">
+        <h2 id="next-tools" className="mb-3 text-lg font-semibold">
+          Goes well with this
+        </h2>
+        <ul className="flex flex-wrap gap-2">
+          {relatedTools(tool).map((t) => (
+            <li key={t.id}>
+              <Link href={`/${t.slug}`} className="chip" style={{ "--tile-h": getCategory(t.category).hue } as React.CSSProperties}>
+                <Icon name={t.icon} className="size-4 shrink-0" />
+                {t.name}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
       <div className="mt-10 grid gap-8 md:grid-cols-2">
         <section>
           <h2 className="text-lg font-semibold">How to use it</h2>
@@ -99,10 +115,6 @@ export function ToolView({ tool }: { tool: ToolDef }) {
         </Accordion>
       </section>
 
-      <section className="mt-10">
-        <h2 className="mb-3 text-lg font-semibold">Related tools</h2>
-        <ToolGrid tools={relatedTools(tool)} />
-      </section>
       <p className="mt-8 text-xs text-muted-foreground">Last reviewed {tool.reviewedAt}</p>
 
       <JsonLd

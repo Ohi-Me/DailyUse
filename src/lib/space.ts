@@ -1,11 +1,12 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import type { Provider } from "./identity";
 import { parseLook, type Look } from "./look";
 
 /**
  * "My space": an optional profile kept only in this browser. There is no account and no server: signing in just
- * means the visitor gave a name, and signing out erases everything stored here.
+ * means the visitor gave a name (typed, or read from Google or Microsoft), and signing out erases everything stored here.
  */
 export interface Profile {
   name: string;
@@ -19,9 +20,11 @@ export interface Profile {
   look?: Look;
   /** The visitor's own picture as a small data URL, kept only here. */
   photo?: string;
+  /** Where the name came from, when it wasn't typed. */
+  via?: Provider;
 }
 
-const PROFILE = "du-profile", COUNTS = "du-counts", AUDIENCE = "du-audience", DAYS = "du-days";
+const PROFILE = "du-profile", COUNTS = "du-counts", AUDIENCE = "du-audience", DAYS = "du-days", PUZZLE = "du-puzzle";
 /** Everything the site and its tools store starts with one of these. */
 const OURS = /^(du-|dailyuse:)/;
 export const SPACE_HUES = [50, 155, 200, 250, 300, 350];
@@ -81,6 +84,7 @@ export function parseProfile(x: unknown): Profile | null {
     pic: p.pic === "photo" && !isPhoto(p.photo) ? "letter" : typeof p.pic === "string" ? p.pic.slice(0, 20) : "letter",
     look: parseLook(p.look),
     photo: isPhoto(p.photo) ? p.photo : undefined,
+    via: p.via === "google" || p.via === "microsoft" ? p.via : undefined,
   };
 }
 
@@ -118,6 +122,10 @@ export function saveProfile(p: Omit<Profile, "since"> & { since?: string }) {
   saveAudience(p.audience);
   return write(PROFILE, JSON.stringify({ ...p, name: p.name.trim().slice(0, 40), since: p.since || new Date().toISOString().slice(0, 10) }));
 }
+
+/** The last day whose number puzzle was solved in this browser. */
+export const usePuzzleDay = () => useSyncExternalStore(subscribe, () => read(PUZZLE, (x) => (typeof x === "string" ? x : "")), () => "");
+export const savePuzzleDay = (day: string) => write(PUZZLE, JSON.stringify(day));
 
 /** Counted only for people who made a space, so nobody else is profiled. */
 export function countUse(slug: string) {

@@ -6,19 +6,23 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { AUDIENCES } from "@/lib/day";
 import { squarePhoto } from "@/lib/photo";
+import type { Answer } from "@/lib/identity";
 import { SPACE_HUES, type Profile } from "@/lib/space";
 import { Icon } from "./icon";
 import { Avatar } from "./my-space-avatar";
 import { NameCard, type CardHandle } from "./name-card";
+import { ProviderButtons } from "./provider-buttons";
 import { PictureMaker, type Picture } from "./picture-maker";
 
 const CHOICES = AUDIENCES.map((a) => (a.id === "popular" ? { ...a, label: "A bit of everything" } : a));
 const STEPS = ["Name", "Interests", "Picture"];
 
 /** Three small questions that fill in a card. The card swings with every letter, and its character watches. */
-export function SignIn({ profile, onSave, onCancel }: { profile: Profile | null; onSave: (p: Profile) => void; onCancel?: () => void }) {
-  const [step, setStep] = useState(profile ? 2 : 0);
-  const [name, setName] = useState(profile?.name ?? "");
+export function SignIn({ profile, answer, onSave, onCancel }: { profile: Profile | null; answer?: Answer | null; onSave: (p: Profile) => void; onCancel?: () => void }) {
+  const known = answer && "name" in answer ? answer : null;
+  const [step, setStep] = useState(profile ? 2 : known?.name ? 1 : 0);
+  const [name, setName] = useState(profile?.name ?? known?.name ?? "");
+  const [problem, setProblem] = useState(answer && "problem" in answer ? answer.problem : known && !known.name ? "Your account didn't share a name, so please type one." : "");
   const [audience, setAudience] = useState(profile?.audience ?? "");
   const [picture, setPicture] = useState<Picture>({ pic: profile?.pic ?? "tiger", look: profile?.look ?? {}, hue: profile?.hue ?? SPACE_HUES[0], photo: profile?.photo });
   const card = useRef<CardHandle>(null);
@@ -51,7 +55,7 @@ export function SignIn({ profile, onSave, onCancel }: { profile: Profile | null;
     e.preventDefault();
     if (!name.trim()) return go(0);
     if (step < 2) return go(step + 1);
-    onSave({ name, audience: audience || "popular", ...picture, photo: picture.pic === "photo" ? picture.photo : undefined, since: profile?.since ?? "" });
+    onSave({ name, audience: audience || "popular", ...picture, photo: picture.pic === "photo" ? picture.photo : undefined, since: profile?.since ?? "", via: profile?.via ?? known?.provider });
   }
 
   const title = [profile ? "Change your name" : "What should we call you?", `What brings you here${first ? `, ${first}` : ""}?`, "Choose your picture"][step];
@@ -87,8 +91,7 @@ export function SignIn({ profile, onSave, onCancel }: { profile: Profile | null;
           {step === 0 && (
             <>
               <p className="mt-3 text-muted-foreground">
-                A space of your own: tools suggested for you, and files kept to come back to. There is no email or password, because it all stays in this
-                browser. Every tool works without it too.
+                Get tools suggested for you, and keep files to come back to. No password, and it all stays in this browser. Every tool works without it too.
               </p>
               <label htmlFor="space-name" className="sr-only">
                 Your name
@@ -107,6 +110,11 @@ export function SignIn({ profile, onSave, onCancel }: { profile: Profile | null;
                 autoComplete="given-name"
                 className="space-input mt-6"
               />
+              {problem && (
+                <p role="alert" className="mt-3 rounded-xl bg-warning-soft px-4 py-3 text-sm">
+                  {problem}
+                </p>
+              )}
             </>
           )}
 
@@ -132,7 +140,7 @@ export function SignIn({ profile, onSave, onCancel }: { profile: Profile | null;
           {step === 2 && <PictureMaker value={picture} onChange={change} own={{ letter: [...first][0]?.toUpperCase() ?? "A", onPhoto: takePhoto }} />}
         </div>
 
-        <div className="signin-go">
+        <div className="signin-go" data-still={step === 0 || undefined}>
           {step > 0 && !profile && (
             <Button type="button" variant="outline" size="icon-lg" className="size-12" aria-label="Back" onClick={() => go(step - 1)}>
               <ArrowLeft className="size-5" aria-hidden />
@@ -149,6 +157,7 @@ export function SignIn({ profile, onSave, onCancel }: { profile: Profile | null;
           {/* Where the card scrolls away, the picture stays in sight beside the button. */}
           {step === 2 && <Avatar {...picture} name={name} className="ml-auto size-12 text-xl lg:hidden" />}
         </div>
+        {step === 0 && !profile && <ProviderButtons onProblem={setProblem} />}
       </form>
     </div>
   );

@@ -9,6 +9,7 @@ import { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, Di
 import { isCharacter } from "@/lib/cast";
 import { AUDIENCES, greetingAt } from "@/lib/day";
 import { downloadBlob, formatBytes } from "@/lib/files";
+import { finishSignIn, PROVIDER_NAMES, type Answer } from "@/lib/identity";
 import { portraitPng } from "@/lib/photo";
 import type { SearchDoc } from "@/lib/search/client";
 import { eraseSpace, removeDraft, saveProfile, storedDrafts, useCounts, useDays, useProfile, weekOf, type Profile } from "@/lib/space";
@@ -25,6 +26,14 @@ type SearchModule = typeof import("@/lib/search/client");
 export function MySpace() {
   const profile = useProfile();
   const [editing, setEditing] = useState(false);
+  /** What Google or Microsoft answered, when this visit is the way back from their page. */
+  const [answer, setAnswer] = useState<Answer | null>(null);
+  useEffect(() => {
+    // It can be read only once, so never inside an updater, which React may run twice.
+    const back = finishSignIn();
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    if (back) setAnswer(back);
+  }, []);
   /** Two doorways rise over the screen, the page changes behind them, and they lift away. */
   const [door, setDoor] = useState<{ stage: "cover" | "clear"; hue: number }>();
 
@@ -50,7 +59,7 @@ export function MySpace() {
       {profile === undefined ? (
         <div className="min-h-[36rem]" aria-busy="true" />
       ) : !profile || editing ? (
-        <SignIn profile={profile} onSave={save} onCancel={profile ? () => setEditing(false) : undefined} />
+        <SignIn key={answer ? "answered" : "new"} profile={profile} answer={answer} onSave={save} onCancel={profile ? () => setEditing(false) : undefined} />
       ) : (
         <Room profile={profile} onEdit={() => setEditing(true)} />
       )}
@@ -133,6 +142,7 @@ function Room({ profile, onEdit }: { profile: Profile; onEdit: () => void }) {
               </li>
             ))}
           </ul>
+          {profile.via && <p className="-mt-2 text-sm font-medium">Name from {PROVIDER_NAMES[profile.via]}. Everything here stays in this browser.</p>}
           <div className="flex flex-wrap items-center gap-2">
             <button type="button" className="room-button" onClick={onEdit}>
               Edit card

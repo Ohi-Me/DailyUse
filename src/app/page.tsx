@@ -8,6 +8,7 @@ import { HomePersonal } from "@/components/site/home-personal";
 import { Icon } from "@/components/site/icon";
 import { Leash } from "@/components/site/leash";
 import { toLite, type ToolLite } from "@/components/site/tool-lite";
+import { Today } from "@/components/site/today";
 import { ToolShow } from "@/components/site/tool-show";
 import { castOf, type CharacterId } from "@/lib/cast";
 import { AUDIENCES, SLOT_TOOLS, type Slot } from "@/lib/day";
@@ -16,7 +17,7 @@ import { categories, tools, toolsInCategory } from "@/registry";
 
 const PROMISES = [
   { title: "Nothing is sent", text: "Tools run inside your browser. The files you open and the text you type stay on your device." },
-  { title: "Nothing is kept by us", text: "There is no account, no database of visitors and no tracking. What you save stays in your own browser." },
+  { title: "Nothing is kept by us", text: "You never need an account, and there is no database of visitors or tracking. What you save stays in your own browser." },
   { title: "Nothing to pay", text: "No watermarks and no daily limits." },
 ];
 
@@ -34,6 +35,14 @@ const lite = (slugs: string[]): ToolLite[] => slugs.flatMap((s) => (bySlug.has(s
 
 export default function Home() {
   const popular = [...tools].sort((a, b) => b.popularity - a.popularity).slice(0, 8).map((t) => t.slug);
+  // One for each day of the month: well liked, but past the few that everybody already knows, and never many of a kind.
+  const picks: ToolLite[] = [], kinds = new Map<string, number>();
+  for (const t of [...tools].sort((a, b) => b.popularity - a.popularity).slice(8)) {
+    const n = kinds.get(t.category) ?? 0;
+    if (n === 2 || t.id === "fun.number-puzzle") continue;
+    kinds.set(t.category, n + 1);
+    if (picks.push(toLite(t)) === 31) break;
+  }
   const slots = Object.fromEntries(Object.entries(SLOT_TOOLS).map(([k, v]) => [k, lite(v.slugs)])) as Record<Slot, ToolLite[]>;
   const groups = AUDIENCES.map((a) => ({ id: a.id, label: a.label, tools: lite(a.id === "popular" ? popular : a.slugs) }));
   const sorted = [...categories].sort((a, b) => toolsInCategory(b.id).length - toolsInCategory(a.id).length);
@@ -62,6 +71,22 @@ export default function Home() {
       </DrawerHero>
 
       <HomePersonal />
+
+      <section aria-labelledby="today" className="mx-auto w-full max-w-content px-4">
+        <h2 id="today" className="mb-6 text-4xl font-semibold text-balance sm:text-5xl">
+          Something new every day
+        </h2>
+        <Today
+          picks={picks}
+          watcher={
+            <Gaze className="today-watcher">
+              <span className="gaze">
+                <Portrait id="owl" stock={castOf("owl").stock} />
+              </span>
+            </Gaze>
+          }
+        />
+      </section>
 
       <section aria-labelledby="show" className="mx-auto w-full max-w-content px-4">
         <h2 id="show" className="mb-6 max-w-2xl text-4xl font-semibold text-balance sm:text-5xl">

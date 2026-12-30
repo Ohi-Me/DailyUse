@@ -3,7 +3,7 @@ import { MySpace } from "@/components/site/my-space";
 
 export const metadata: Metadata = {
   title: "My space",
-  description: "Optional: get tool suggestions based on what you use and keep files on your own device. No email or password.",
+  description: "Optional: get tool suggestions based on what you use and keep files on your own device. No password.",
   alternates: { canonical: "/my-space" },
 };
 

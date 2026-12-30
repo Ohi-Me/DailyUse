@@ -92,4 +92,9 @@ export const everydayTools: ToolInput[] = [
     ["wheel", "spinner", "random picker", "decision"], ["spin the wheel", "wheel of names", "random wheel", "decision wheel", "wheel spinner"],
     [["Is it really random?", "Yes. The winner is picked with your browser's cryptographic random generator; every option has the same chance."], ["Does it work without animation?", "If your device asks for reduced motion, the result appears instantly."]],
     ["fun.random-picker"], { howTo: ["Type the options, one per line.", "Press Spin.", "Read the winner, or turn on “remove the winner” for draws."], stores: true }),
+  tool("fun.number-puzzle", "daily-number-puzzle", "Daily Number Puzzle", "Dices", 58,
+    "Join four numbers with + − × ÷ to make the target. A new puzzle every day, the same for everyone.",
+    ["puzzle", "maths game", "number game", "brain teaser"], ["daily puzzle", "number puzzle", "make the number game", "maths puzzle", "make 24 game"],
+    [["Is there always an answer?", "Yes. Each puzzle is made by playing it backwards from a real answer, and “Show an answer” shows one. There are often several."], ["Can I play more than one a day?", "Yes. “Another puzzle” gives you as many as you like. The daily one stays the same all day, so you can compare with friends."]],
+    ["education.maths-drill", "fun.decision-wheel"], { howTo: ["Tap a number, then + − × or ÷, then another number.", "The two become one. Keep going until a single number is left.", "Use all four numbers. Undo takes back a move."], stores: true }),
 ];

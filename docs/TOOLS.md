@@ -1,6 +1,6 @@
 # DailyUse tools
 
-**755 tools** in 24 categories. Every tool runs in the browser; nothing is uploaded.
+**756 tools** in 24 categories. Every tool runs in the browser; nothing is uploaded.
 Each tool lives at `/<slug>` and each category at `/<category-slug>`.
 
 _Generated from the registry by `tests/unit/tools-md.test.ts`; don't edit by hand._
@@ -30,7 +30,7 @@ _Generated from the registry by `tests/unit/tools-md.test.ts`; don't edit by han
 | [Business & Career](#business-career) | 37 | `/business` |
 | [Web, SEO & Social](#web-seo-social) | 12 | `/web-seo` |
 | [Language & Unicode](#language-unicode) | 19 | `/language` |
-| [Random & Fun](#random-fun) | 14 | `/fun` |
+| [Random & Fun](#random-fun) | 15 | `/fun` |
 | [Files & Archives](#files-archives) | 15 | `/files` |
 | [AI & Prompts](#ai-prompts) | 8 | `/ai-tools` |
 
@@ -1138,10 +1138,11 @@ Unicode, scripts, Morse, Braille and numerals. (19 tools)
 
 ## Random & Fun
 
-Pickers, dice, wheels and random generators. (14 tools)
+Pickers, dice, wheels and random generators. (15 tools)
 
 | Tool | Slug | What it does |
 | --- | --- | --- |
+| Daily Number Puzzle | `daily-number-puzzle` | Join four numbers with + − × ÷ to make the target. A new puzzle every day, the same for everyone. |
 | Dice Roller & Coin Flip | `dice-roller` | Roll one or more dice (d4 to d100) or flip coins. |
 | Dog & Cat Age in Human Years | `dog-age-calculator` | Convert your dog's or cat's age into human years by size, with its life stage. |
 | Flip a Coin (Heads or Tails) | `flip-a-coin` | Flip one coin or up to 1,000 at once with a fair cryptographic random generator, with a heads/tails count. |

@@ -22,6 +22,12 @@ export default function PrivacyPage() {
         also holds your name and picture, how often and on which days you use each tool, and the files you press Keep on. All of it stays in this browser and is never sent
         to us. You can remove single items, or everything at once, in <Link href="/my-space">My space</Link>. DailyUse sets no tracking cookies.
       </p>
+      <h2>Continuing with Google or Microsoft</h2>
+      <p>
+        This is optional. If you choose it, you sign in on their own page, and they learn that you used it for DailyUse. Their answer comes back to your
+        browser, not to us: we read your first name from it, throw the rest away, and never see your password. There is still no account
+        on our side, so nothing follows you to another device.
+      </p>
       <h2>Shared phones and computers</h2>
       <p>
         Anyone who uses the same browser profile can open what is stored in it. You can put a passphrase on your kept files, which encrypts them. It

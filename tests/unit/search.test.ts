@@ -23,6 +23,7 @@ const GOLDEN: [query: string, slug: string][] = [
   ["pomodoro", "pomodoro-timer"],
   ["typing test", "typing-speed-test"],
   ["spin the wheel", "spin-the-wheel"],
+  ["daily puzzle", "daily-number-puzzle"],
   ["graph paper", "printable-paper"],
   ["to do list", "checklist-maker"],
   ["world clock", "world-clock"],
