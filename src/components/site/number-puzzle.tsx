@@ -10,10 +10,14 @@ type Tiles = (number | null)[];
 const BLANK: Tiles = [null, null, null, null];
 const OP_NAMES: Record<Op, string> = { "+": "Plus", "−": "Minus", "×": "Times", "÷": "Divided by" };
 
-/** The board for one seed. Give it a new `key` for each puzzle. The daily one remembers that it was solved. */
-export function NumberPuzzle({ seed, daily }: { seed: string | null; daily?: boolean }) {
-  const [puzzle] = useState(() => (seed ? puzzleFor(seed) : null));
+/**
+ * The board for one seed. Give it a new `key` for each puzzle. The daily one remembers that it was solved. In the round of
+ * ten it gets the numbers as `round`, and hands over the moves each time a single number is left.
+ */
+export function NumberPuzzle({ seed, daily, round, onAnswer }: { seed?: string | null; daily?: boolean; round?: { numbers: number[]; target: number }; onAnswer?: (moves: string) => void }) {
+  const [puzzle] = useState(() => (round ? { ...round, steps: [] } : seed ? puzzleFor(seed) : null));
   const [past, setPast] = useState<Tiles[]>([]);
+  const [moves, setMoves] = useState<string[]>([]);
   const [tiles, setTiles] = useState<Tiles>(puzzle?.numbers ?? BLANK);
   const [picked, setPicked] = useState<number | null>(null);
   const [op, setOp] = useState<Op | null>(null);
@@ -37,10 +41,13 @@ export function NumberPuzzle({ seed, daily }: { seed: string | null; daily?: boo
       return;
     }
     const next = tiles.map((t, k) => (k === i ? r : k === picked ? null : t));
+    const made = [...moves, `${a} ${op} ${b}`];
     setPast([...past, tiles]);
+    setMoves(made);
     setTiles(next);
     setPicked(i);
     setOp(null);
+    if (made.length === 3) onAnswer?.(made.join(";"));
     if (daily && seed && r === puzzle.target && next.filter((t) => t !== null).length === 1) {
       savePuzzleDay(seed);
       countUse("daily-number-puzzle");
@@ -50,6 +57,7 @@ export function NumberPuzzle({ seed, daily }: { seed: string | null; daily?: boo
     if (!past.length) return;
     setTiles(all ? past[0] : past[past.length - 1]);
     setPast(all ? [] : past.slice(0, -1));
+    setMoves(all ? [] : moves.slice(0, -1));
     setPicked(null);
     setOp(null);
     setHint("");
@@ -82,9 +90,11 @@ export function NumberPuzzle({ seed, daily }: { seed: string | null; daily?: boo
 
   return (
     <div className="puzzle" data-won={won || undefined} aria-busy={!puzzle}>
-      <p className="puzzle-goal">
-        Make <strong>{puzzle?.target ?? "··"}</strong>
-      </p>
+      {!round && (
+        <p className="puzzle-goal">
+          Make <strong>{puzzle?.target ?? "··"}</strong>
+        </p>
+      )}
       <div className="puzzle-tiles" role="group" aria-label="Numbers">
         {tiles.map((t, i) => (
           <button key={i} type="button" className="puzzle-tile" onClick={() => tap(i)} aria-pressed={picked === i} disabled={t === null} aria-label={t === null ? "Used" : String(t)}>
@@ -137,7 +147,8 @@ export function NumberPuzzle({ seed, daily }: { seed: string | null; daily?: boo
             <Share2 aria-hidden /> Challenge a friend
           </button>
         ) : (
-          !won && (
+          !won &&
+          !round && (
             <button type="button" className="puzzle-small" onClick={() => setAnswer(true)} disabled={!puzzle || answer}>
               <Lightbulb aria-hidden /> Show an answer
             </button>

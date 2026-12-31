@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <ProsePage title="Privacy" intro="Your files and text stay on your device.">
+    <ProsePage title="Privacy" intro="Your files and text stay on your device. We only keep what you choose to show others.">
       <h2>Files and text you use in tools</h2>
       <p>
         They are read and processed by code running in your browser. They are not uploaded, stored on our side or
@@ -28,6 +28,13 @@ export default function PrivacyPage() {
         browser, not to us: we read your first name from it, throw the rest away, and never see your password. There is still no account
         on our side, so nothing follows you to another device.
       </p>
+      <h2>The puzzle leaderboard</h2>
+      <p>
+        You can play the daily puzzles without it, and then nothing leaves your browser. If you choose to play for the leaderboard, our server stores the
+        name and picture you picked, your answers’ score, your time, and a fingerprint of a random number that your browser made, so that your
+        days can be added up. Everyone can see the name, picture, score and time. Rows are deleted after two weeks when new rounds are played, and
+        “Take me off the board” under the <Link href="/puzzles#board">leaderboard</Link> deletes yours at once. A nickname is fine.
+      </p>
       <h2>Shared phones and computers</h2>
       <p>
         Anyone who uses the same browser profile can open what is stored in it. You can put a passphrase on your kept files, which encrypts them. It
@@ -36,7 +43,8 @@ export default function PrivacyPage() {
       <h2>Messages and payments</h2>
       <p>
         If you email us, we receive your address and whatever you write. If you buy a coffee, you pay on Stripe&apos;s own page; we never see your
-        card details.
+        card details. A name and message you leave with it are stored by us and shown on the supporters’ shelf once the payment has gone
+        through. If it doesn’t, they are deleted after two days, when the next note is left. Write to us and we take yours down.
       </p>
       <h2>Analytics and advertising</h2>
       <p>There are none.</p>

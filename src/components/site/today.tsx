@@ -3,10 +3,11 @@
 import Link from "next/link";
 import { useToday } from "@/lib/use-minutes";
 import { IconTile } from "./icon";
-import { NumberPuzzle } from "./number-puzzle";
+import { DailyPuzzles } from "./daily/daily-puzzles";
+import { Leaderboard } from "./daily/leaderboard";
 import type { ToolLite } from "./tool-lite";
 
-/** The part of the front page that is different every morning: the date, one tool to meet, and one puzzle. */
+/** The part of the front page that is different every morning: the date, one tool to meet, and ten puzzles. */
 export function Today({ picks, watcher }: { picks: ToolLite[]; watcher?: React.ReactNode }) {
   const day = useToday();
   const date = day ? new Date(`${day}T12:00:00`) : null;
@@ -37,9 +38,12 @@ export function Today({ picks, watcher }: { picks: ToolLite[]; watcher?: React.R
         </div>
       </div>
       <div className="today-play">
-        <h3 className="font-heading text-xl font-semibold">Today’s number puzzle</h3>
-        <NumberPuzzle key={day ?? "wait"} seed={day} daily />
+        <h3 className="game-title">Today’s ten puzzles</h3>
+        <DailyPuzzles />
         {watcher}
+      </div>
+      <div className="today-board">
+        <Leaderboard compact />
       </div>
     </div>
   );

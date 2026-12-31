@@ -1,5 +1,7 @@
 /** Root-level paths that tool and category slugs may never use (plan §6.2). */
 export const RESERVED_SLUGS = new Set([
+  "not",
+  "puzzles",
   "about",
   "accessibility",
   "api",

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Email } from "@/components/site/email";
 import { NameCard } from "@/components/site/name-card";
 import { Prose } from "@/components/site/prose-page";
-import { CONTACT_EMAIL, COFFEE_URL, MAKER } from "@/lib/site";
+import { COFFEE_OPEN, CONTACT_EMAIL, MAKER } from "@/lib/site";
 import { tools } from "@/registry";
 
 export const metadata: Metadata = {
@@ -52,7 +52,7 @@ export default function AboutPage() {
           </ul>
           <h2>Why I can&apos;t see your files</h2>
           <p>
-            There is no server behind the tools for your files to go to, and no database of visitors. Your browser is also told to block these pages
+            There is no server behind the tools for your files to go to, and no database of visitors. The only things we keep are the ones people choose to put on the puzzle leaderboard and the supporters’ shelf. Your browser is also told to block these pages
             from sending data to any other site. You can check: open a tool, switch off your internet, and it still works.
           </p>
           <h2>Make it yours</h2>
@@ -60,7 +60,7 @@ export default function AboutPage() {
             If you visit often, open <Link href="/my-space">your own space</Link> for suggestions and saved files. It stays on your device, and
             everything works without it.
           </p>
-          {(CONTACT_EMAIL || COFFEE_URL) && (
+          {(CONTACT_EMAIL || COFFEE_OPEN) && (
             <>
               <h2>Talk to me</h2>
               <p>
@@ -70,7 +70,7 @@ export default function AboutPage() {
                     <Link href="/feedback">use the form</Link> and it fills in the email for you.{" "}
                   </>
                 )}
-                {COFFEE_URL && (
+                {COFFEE_OPEN && (
                   <>
                     If DailyUse saved you some time, you can <Link href="/coffee">buy me a coffee</Link>.
                   </>

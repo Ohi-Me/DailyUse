@@ -1,59 +1,78 @@
 import Link from "next/link";
-import { COFFEE_URL, CONTACT_EMAIL, MAKER } from "@/lib/site";
-import { categories, tools } from "@/registry";
+import { CONTACT_EMAIL, GITHUB_URL, MAKER } from "@/lib/site";
+import { tools } from "@/registry";
 import { Email } from "./email";
 import { Logo } from "./logo";
 import { Peekers } from "./peekers";
 
-/** While building, unfinished pages are linked so they can be reviewed. */
-const DEV = process.env.NODE_ENV === "development";
-const COMPANY = [
-  { href: "/about", label: "About" },
-  { href: "/my-space", label: "My space" },
-  ...(CONTACT_EMAIL || DEV ? [{ href: "/feedback", label: "Suggest or report" }] : []),
-  ...(COFFEE_URL || DEV ? [{ href: "/coffee", label: "Buy me a coffee" }] : []),
-  { href: "/privacy", label: "Privacy" },
-  { href: "/terms", label: "Terms" },
+const COLUMNS: { title: string; links: { href: string; label: string }[] }[] = [
+  {
+    title: "Every day",
+    links: [
+      { href: "/puzzles", label: "Ten daily puzzles" },
+      { href: "/puzzles#board", label: "Leaderboard" },
+      { href: "/my-space", label: "My space" },
+      { href: "/tools", label: `All ${tools.length} tools` },
+    ],
+  },
+  {
+    title: "Take part",
+    links: [
+      { href: "/feedback", label: "Suggest a tool" },
+      { href: "/feedback?about=wrong", label: "Report a mistake" },
+      { href: "/coffee", label: "Buy a coffee" },
+      { href: "/coffee#shelf", label: "Supporters" },
+      ...(GITHUB_URL ? [{ href: GITHUB_URL, label: "Code on GitHub" }] : []),
+    ],
+  },
+  {
+    title: "The small print",
+    links: [
+      { href: "/about", label: "About" },
+      { href: "/feedback", label: "Contact" },
+      { href: "/privacy", label: "Privacy policy" },
+      { href: "/terms", label: "Terms" },
+    ],
+  },
 ];
 
-/** The foot of every page: where to go next, then the name in huge letters with the characters looking over it. */
+/** The foot of every page: who is behind it and how to join in, then the name in huge letters with the characters looking over it. */
 export function SiteFooter() {
   return (
     <footer className="night">
-      <div className="relative mx-auto grid w-full max-w-content gap-10 px-4 pt-12 text-sm sm:pt-16 md:grid-cols-[1.4fr_2.4fr_1fr]">
+      <div className="relative mx-auto grid w-full max-w-content gap-10 px-4 pt-12 text-sm sm:pt-16 lg:grid-cols-[1.5fr_2.5fr]">
         <div className="space-y-4">
           <Logo />
-          <p className="max-w-56 text-base text-balance">{tools.length} free tools that work on your device and keep nothing.</p>
+          <p className="max-w-80 text-lg text-balance">Made by {MAKER}, one person who wanted small jobs to stay small. Your files never leave your device.</p>
           {CONTACT_EMAIL && (
             <p>
-              <Email address={CONTACT_EMAIL} className="font-medium underline underline-offset-4" />
+              <span className="block text-[#eacddc]">Say hello</span>
+              <Email address={CONTACT_EMAIL} className="text-base font-medium underline underline-offset-4" />
             </p>
           )}
         </div>
-        <nav aria-label="Categories">
-          <h2 className="mb-3 text-base font-semibold">Tools</h2>
-          <ul className="grid grid-cols-2 gap-x-4 lg:grid-cols-3">
-            {categories.map((c) => (
-              <li key={c.id}>
-                <Link href={`/${c.slug}`} className="night-link">
-                  {c.name}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
-        <nav aria-label="About DailyUse">
-          <h2 className="mb-3 text-base font-semibold">DailyUse</h2>
-          <ul className="grid grid-cols-2 gap-x-4 md:block">
-            {COMPANY.map((l) => (
-              <li key={l.href}>
-                <Link href={l.href} className="night-link">
-                  {l.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
+        <div className="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3">
+          {COLUMNS.map((c) => (
+            <nav key={c.title} aria-label={c.title}>
+              <h2 className="mb-3 text-lg font-semibold">{c.title}</h2>
+              <ul>
+                {c.links.map((l) => (
+                  <li key={l.label}>
+                    {l.href.startsWith("http") ? (
+                      <a href={l.href} target="_blank" rel="noopener noreferrer" className="night-link">
+                        {l.label}
+                      </a>
+                    ) : (
+                      <Link href={l.href} className="night-link">
+                        {l.label}
+                      </Link>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ))}
+        </div>
       </div>
       <div className="wordmark">
         <Peekers />
@@ -63,7 +82,7 @@ export function SiteFooter() {
           </text>
         </svg>
         <p className="night-bye">
-          <span>Made by {MAKER}.</span> <span>See you tomorrow.</span>
+          <span>Free, and kept that way.</span> <span>See you tomorrow.</span>
         </p>
       </div>
     </footer>

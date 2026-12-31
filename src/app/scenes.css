@@ -14,7 +14,7 @@
   .drawer-hero {
     --floor: #ffc02e;
     --deep: #f0a306;
-    --on: #232544;
+    --on: #3c1c2f;
     position: relative;
     z-index: 10;
     isolation: isolate;
@@ -35,8 +35,8 @@
   }
   .drawer-hero[data-phase="night"],
   .dark .drawer-hero {
-    --floor: #343a8c;
-    --deep: #252a6e;
+    --floor: #6f2554;
+    --deep: #561940;
     --on: #fff;
   }
   .drawer-top {
@@ -191,7 +191,7 @@
     font-weight: 600;
     white-space: nowrap;
     background: #fff;
-    color: #232544;
+    color: #3c1c2f;
     transform: translateX(-50%);
     transition: transform 0.2s cubic-bezier(0.3, 1.6, 0.5, 1);
     pointer-events: none;
@@ -200,7 +200,7 @@
     z-index: 3;
   }
   .thing:is(:hover, :focus-visible) .thing-name {
-    background: #232544;
+    background: #3c1c2f;
     color: #fff;
     transform: translateX(-50%) scale(1.18);
   }
@@ -236,7 +236,7 @@
     animation: shake 0.4s ease;
   }
   :is(.drawer-shake, .drawer-link, .leash-fling):focus-visible {
-    box-shadow: 0 0 0 3px #fff, 0 0 0 6px #5560c9;
+    box-shadow: 0 0 0 3px #fff, 0 0 0 6px #ab3e83;
   }
   .show-range {
     appearance: none;
@@ -301,7 +301,7 @@
     border-radius: 2rem;
     background: #fff;
     box-shadow: 0 0 0 1px var(--border);
-    color: #232544;
+    color: #3c1c2f;
     text-align: center;
   }
   .leaf-top {
@@ -334,7 +334,7 @@
   }
   .leaf-tool > h3 {
     padding-top: 1rem;
-    border-top: 2px dashed #d9dbee;
+    border-top: 2px dashed #e6d8df;
     font-size: 1.125rem;
     font-weight: 600;
   }
@@ -347,20 +347,20 @@
     outline: none;
   }
   .leaf-link:focus-visible {
-    box-shadow: 0 0 0 3px #fff, 0 0 0 6px #5560c9;
+    box-shadow: 0 0 0 3px #fff, 0 0 0 6px #ab3e83;
   }
   .leaf .tile {
-    background: oklch(0.94 0.045 var(--tile-h, 286));
-    color: oklch(0.46 0.13 var(--tile-h, 286));
+    background: oklch(0.94 0.045 var(--tile-h, 345));
+    color: oklch(0.46 0.13 var(--tile-h, 345));
   }
   .today-play {
     padding: 1.5rem 1.25rem;
     border-radius: 2rem;
-    background: #cfc8ff;
-    color: #232544;
+    background: #ebc2d8;
+    color: #3c1c2f;
   }
   .puzzle {
-    --pz-ink: #232544;
+    --pz-ink: #3c1c2f;
     display: grid;
     gap: 0.875rem;
     justify-items: start;
@@ -396,7 +396,7 @@
     font-weight: 700;
     line-height: 1;
     background: #fff;
-    box-shadow: 0 0.3125rem 0 #9a90e6;
+    box-shadow: 0 0.3125rem 0 #d47caf;
     color: var(--pz-ink);
     transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
   }
@@ -418,7 +418,7 @@
     font-size: 1.625rem;
     font-weight: 600;
     line-height: 1;
-    background: #3a3f8f;
+    background: #732c58;
     color: #fff;
     transition: background-color 0.15s ease, opacity 0.15s ease;
   }
@@ -457,7 +457,7 @@
     height: 1.0625rem;
   }
   .puzzle button:focus-visible {
-    box-shadow: 0 0 0 3px #fff, 0 0 0 6px #5560c9;
+    box-shadow: 0 0 0 3px #fff, 0 0 0 6px #ab3e83;
   }
   .puzzle-new {
     animation: pop 0.3s cubic-bezier(0.3, 1.5, 0.5, 1);
@@ -473,8 +473,8 @@
     max-width: none;
     padding: 1.25rem;
     border-radius: 1.25rem;
-    background: #cfc8ff;
-    color: #232544;
+    background: #ebc2d8;
+    color: #3c1c2f;
   }
   @media (min-width: 40rem) {
     .today-play {
@@ -507,7 +507,7 @@
       height: 15.5rem;
       overflow: hidden;
       border-radius: 50vw 50vw 0 0;
-      background: #b3a9f7;
+      background: #dba1c1;
     }
     .today-watcher > span {
       position: absolute;
@@ -550,7 +550,7 @@
     transition: border-color 0.15s ease;
   }
   .provider:hover:not(:disabled) {
-    border-color: #5560c9;
+    border-color: #ab3e83;
   }
   .provider:focus-visible {
     box-shadow: 0 0 0 3px color-mix(in oklch, var(--ring) 60%, transparent);
@@ -624,7 +624,7 @@
     height: 0.625rem;
     border-radius: 0.25rem;
     background: var(--frame);
-    box-shadow: 0 0.1875rem 0 color-mix(in oklch, var(--pane) 80%, #1c1d38);
+    box-shadow: 0 0.1875rem 0 color-mix(in oklch, var(--pane) 80%, #311626);
   }
   .window-in {
     position: absolute;
@@ -657,7 +657,7 @@
     box-shadow: 0 0 0 0.3125rem var(--frame), 0 0 0 0.375rem var(--edge);
   }
   .host .window::after {
-    box-shadow: 0 0 0 0.0625rem var(--edge), 0 0.25rem 0 color-mix(in oklch, var(--pane) 88%, #1c1d38);
+    box-shadow: 0 0 0 0.0625rem var(--edge), 0 0.25rem 0 color-mix(in oklch, var(--pane) 88%, #311626);
   }
   .host .window-in > svg {
     transform: scale(1.02);
@@ -919,7 +919,7 @@
     padding: 0.5rem;
     border-radius: 1rem;
     background: #fff;
-    color: #1d2546;
+    color: #3c1a2f;
     fill: currentColor;
   }
   .show-step {
@@ -1065,7 +1065,7 @@
     border-radius: 1.5rem;
     font-size: 1rem;
     background: #ffc02e;
-    color: #232544;
+    color: #3c1c2f;
     outline: none;
   }
 
@@ -1076,7 +1076,7 @@
     gap: 0.5rem;
     padding: 0.625rem;
     border-radius: 2rem;
-    background: #232544;
+    background: #3c1c2f;
   }
   .drawer {
     position: relative;
@@ -1084,8 +1084,8 @@
     height: 11rem;
     overflow: hidden;
     border-radius: 1.375rem;
-    background: #14152c;
-    color: #1c1d38;
+    background: #260f1d;
+    color: #311626;
     outline: none;
   }
   .drawer:focus-visible {
@@ -1300,13 +1300,13 @@
     margin-top: 6rem;
     overflow: hidden;
     border-radius: 2.5rem 2.5rem 0 0;
-    background: #232660;
+    background: #4c1839;
     color: #f1f2ff;
   }
   .night-link {
     display: inline-block;
     padding: 0.3rem 0;
-    color: #cfd3fa;
+    color: #eacddc;
     text-underline-offset: 4px;
   }
   .night-link:hover {
@@ -1319,7 +1319,7 @@
     outline-offset: 2px;
   }
   .night .logo :is(rect, svg > path:not(.logo-line)) {
-    fill: #14163f;
+    fill: #330824;
   }
   .night .logo-line {
     stroke: #f1f2ff;
@@ -1426,7 +1426,7 @@
     /* Clip, so that the card can stay in view while a long form scrolls. */
     overflow: clip;
     background: oklch(0.83 0.115 var(--tile-h));
-    color: #1c1d38;
+    color: #311626;
     transition: background-color 0.5s ease;
   }
   /* Doorways one inside the other, lightest where the card hangs. */
@@ -1467,7 +1467,7 @@
     --stripe: oklch(0.8 0.115 var(--tile-h));
     width: 2rem;
     height: var(--ribbon, 5rem);
-    background: linear-gradient(90deg, #232544 16%, var(--stripe) 16% 26%, #232544 26% 74%, var(--stripe) 74% 84%, #232544 84%);
+    background: linear-gradient(90deg, #3c1c2f 16%, var(--stripe) 16% 26%, #3c1c2f 26% 74%, var(--stripe) 74% 84%, #3c1c2f 84%);
   }
   .card {
     position: relative;
@@ -1486,7 +1486,7 @@
     width: 3.25rem;
     height: 0.625rem;
     border-radius: 1rem;
-    background: #232544;
+    background: #3c1c2f;
     transform: translateX(-50%);
   }
   .card-pic {
@@ -1551,7 +1551,7 @@
     white-space: nowrap;
   }
   .card-name[data-empty] {
-    color: #8587a3;
+    color: #9d808f;
   }
   .card-line {
     display: grid;
@@ -1747,7 +1747,7 @@
   .maker-tabs > [aria-pressed="true"] {
     font-weight: 600;
     background: oklch(0.83 0.115 var(--tile-h));
-    color: #1c1d38;
+    color: #311626;
   }
   .face-grid {
     display: grid;
@@ -1967,7 +1967,7 @@
     font-weight: 500;
     text-align: center;
     background: var(--strip);
-    color: #1c1d38;
+    color: #311626;
   }
   .week li {
     display: grid;
@@ -1982,7 +1982,7 @@
     aspect-ratio: 1 / 1.2;
     overflow: hidden;
     border-radius: 50% 50% 12% 12% / 42% 42% 10% 10%;
-    background: #454b8c;
+    background: #763c5e;
   }
   .week [data-used] .week-pane::before {
     content: "";
@@ -2004,7 +2004,7 @@
     font-weight: 700;
   }
   .week [data-today] .week-pane {
-    box-shadow: 0 0 0 2px var(--strip), 0 0 0 4px #1c1d38;
+    box-shadow: 0 0 0 2px var(--strip), 0 0 0 4px #311626;
   }
   @media (min-width: 40rem) {
     .week {
@@ -2054,20 +2054,20 @@
     padding: 0 1.125rem;
     border-radius: 0.75rem;
     font-weight: 500;
-    background: #1c1d38;
+    background: #311626;
     color: #fff;
     outline: none;
     transition: background-color 0.15s ease;
   }
   .room-button:hover {
-    background: #34365f;
+    background: #522d42;
   }
   .room-button:focus-visible {
-    box-shadow: 0 0 0 3px #fff, 0 0 0 6px #1c1d38;
+    box-shadow: 0 0 0 3px #fff, 0 0 0 6px #311626;
   }
   .room-soft {
     background: rgb(255 255 255 / 0.42);
-    color: #1c1d38;
+    color: #311626;
   }
   .room-soft:hover {
     background: rgb(255 255 255 / 0.68);

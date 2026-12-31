@@ -17,7 +17,7 @@ import { categories, tools, toolsInCategory } from "@/registry";
 
 const PROMISES = [
   { title: "Nothing is sent", text: "Tools run inside your browser. The files you open and the text you type stay on your device." },
-  { title: "Nothing is kept by us", text: "You never need an account, and there is no database of visitors or tracking. What you save stays in your own browser." },
+  { title: "Nothing is kept by us", text: "You never need an account, and nobody is tracked. What you save stays in your own browser. Only a puzzle time or a coffee you choose to share is shown to others." },
   { title: "Nothing to pay", text: "No watermarks and no daily limits." },
 ];
 

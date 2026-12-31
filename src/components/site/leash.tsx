@@ -104,14 +104,14 @@ export function Leash() {
         <path d="M210 109v30M195 124h30" stroke="#fff4de" strokeWidth="4" />
         {/* The room: a tall arched doorway with the lamp on. */}
         <path d="M112 334v-46c0-50 42-88 98-88s98 38 98 88v46Z" fill="#fff4de" />
-        <path d="M122 334v-46c0-44 37-78 88-78s88 34 88 78v46Z" fill="#30356e" />
-        <path d="M150 222v17" stroke="#c9cdf0" strokeWidth="2.5" />
+        <path d="M122 334v-46c0-44 37-78 88-78s88 34 88 78v46Z" fill="#5a2746" />
+        <path d="M150 222v17" stroke="#e2c7d5" strokeWidth="2.5" />
         <path d="M150 250 128 330h70Z" fill="#ffd77f" opacity=".16" />
         <path d="M137 252c0-8 6-14 13-14s13 6 13 14Z" fill="#ffc02e" />
         <path d="M258 236h24v30h-24Z" fill="#ffc02e" />
         <path d="M262 240h16v22h-16Z" fill="#fff4de" />
         <path d="m263 258 5-7 4 4 3-3 2 6Z" fill="#3aa384" />
-        <path d="M122 318h176v16H122Z" fill="#4c5297" />
+        <path d="M122 318h176v16H122Z" fill="#804267" />
         <ellipse cx="210" cy="322" rx="56" ry="7" fill="#ff9d86" />
         <path d="M104 334h212v11H104ZM90 345h240v11H90Z" fill="#fff4de" />
         <path d="M90 345h240v4H90Z" fill="#dcbf94" />
@@ -141,13 +141,13 @@ export function Leash() {
           onPointerCancel={letGo}
         >
           <path d="M-30-46h42l24 24v62a6 6 0 0 1-6 6h-60a6 6 0 0 1-6-6v-80a6 6 0 0 1 6-6Z" fill="#fff" />
-          <path d="M24-34 36-22v62a6 6 0 0 1-6 6H16C26 22 28-6 24-34Z" fill="#e9edfc" />
-          <path d="M12-46v18a6 6 0 0 0 6 6h18Z" fill="#b9c6f2" />
+          <path d="M24-34 36-22v62a6 6 0 0 1-6 6H16C26 22 28-6 24-34Z" fill="#f6eaf0" />
+          <path d="M12-46v18a6 6 0 0 0 6 6h18Z" fill="#dfbccf" />
           <ellipse cx="-19" cy="8" rx="6" ry="4" fill="#ff9d86" opacity=".6" />
           <ellipse cx="21" cy="8" rx="6" ry="4" fill="#ff9d86" opacity=".6" />
-          <circle cx="-11" cy="-4" r="4.5" fill="#232544" />
-          <circle cx="13" cy="-4" r="4.5" fill="#232544" />
-          <path d="M-9 13q10 9 20 0" fill="none" stroke="#232544" strokeWidth="4" strokeLinecap="round" />
+          <circle cx="-11" cy="-4" r="4.5" fill="#3c1c2f" />
+          <circle cx="13" cy="-4" r="4.5" fill="#3c1c2f" />
+          <path d="M-9 13q10 9 20 0" fill="none" stroke="#3c1c2f" strokeWidth="4" strokeLinecap="round" />
         </g>
       </svg>
       <p className="leash-say">

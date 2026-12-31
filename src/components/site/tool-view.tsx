@@ -6,10 +6,13 @@ import { getCategory, relatedTools, type ToolDef } from "@/registry";
 import { CONTACT_EMAIL, SITE_URL } from "@/lib/site";
 import { ToolHost } from "@/tool-ui/loaders";
 import { Breadcrumbs } from "./breadcrumbs";
+import { Cheer } from "./cheer";
 import { HostCounter } from "./host-window";
-import { Icon, IconTile } from "./icon";
+import { IconTile } from "./icon";
 import { JsonLd } from "./json-ld";
 import { ToolActions } from "./tool-actions";
+import { toLite } from "./tool-lite";
+import { ToolTile } from "./tool-tile";
 
 export function ToolView({ tool }: { tool: ToolDef }) {
   const category = getCategory(tool.category);
@@ -48,6 +51,7 @@ export function ToolView({ tool }: { tool: ToolDef }) {
           <ToolHost id={tool.id} />
         </section>
         <HostCounter category={tool.category} />
+        <Cheer />
       </div>
 
       {(CONTACT_EMAIL || process.env.NODE_ENV === "development") && (
@@ -64,13 +68,10 @@ export function ToolView({ tool }: { tool: ToolDef }) {
         <h2 id="next-tools" className="mb-3 text-lg font-semibold">
           Goes well with this
         </h2>
-        <ul className="flex flex-wrap gap-2">
-          {relatedTools(tool).map((t) => (
-            <li key={t.id}>
-              <Link href={`/${t.slug}`} className="chip" style={{ "--tile-h": getCategory(t.category).hue } as React.CSSProperties}>
-                <Icon name={t.icon} className="size-4 shrink-0" />
-                {t.name}
-              </Link>
+        <ul className="ttiles ttiles-small">
+          {relatedTools(tool).map((t, i) => (
+            <li key={t.id} style={{ "--i": i } as React.CSSProperties}>
+              <ToolTile tool={toLite(t)} small />
             </li>
           ))}
         </ul>
@@ -79,7 +80,7 @@ export function ToolView({ tool }: { tool: ToolDef }) {
       <div className="mt-10 grid gap-8 md:grid-cols-2">
         <section>
           <h2 className="text-lg font-semibold">How to use it</h2>
-          <ol className="mt-3 list-decimal space-y-1.5 pl-5 text-sm">
+          <ol className="how">
             {tool.howTo.map((step) => (
               <li key={step}>{step}</li>
             ))}

@@ -4,7 +4,8 @@ import { Search, X } from "lucide-react";
 import Link from "next/link";
 import { useDeferredValue, useMemo, useState } from "react";
 import { cn } from "cn";
-import { LiteCard, type ToolLite } from "./tool-lite";
+import type { ToolLite } from "./tool-lite";
+import { ToolTile } from "./tool-tile";
 
 type Sort = "popular" | "az";
 
@@ -72,10 +73,10 @@ export function ToolsBrowser({ tools, categories }: { tools: ToolLite[]; categor
         {shown.length === tools.length ? `${shown.length} tools` : `${shown.length} of ${tools.length} tools`}
       </p>
       {shown.length ? (
-        <ul className="-mx-3 grid gap-1 sm:grid-cols-2 lg:grid-cols-3">
-          {shown.map((t) => (
-            <li key={t.slug}>
-              <LiteCard tool={t} />
+        <ul className="ttiles">
+          {shown.map((t, i) => (
+            <li key={t.slug} style={{ "--i": i % 12 } as React.CSSProperties}>
+              <ToolTile tool={t} />
             </li>
           ))}
         </ul>

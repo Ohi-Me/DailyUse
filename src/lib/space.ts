@@ -24,7 +24,7 @@ export interface Profile {
   via?: Provider;
 }
 
-const PROFILE = "du-profile", COUNTS = "du-counts", AUDIENCE = "du-audience", DAYS = "du-days", PUZZLE = "du-puzzle";
+const PROFILE = "du-profile", COUNTS = "du-counts", AUDIENCE = "du-audience", DAYS = "du-days", PUZZLE = "du-puzzle", DAILY = "du-daily", PLAYER = "du-player", PAST = "du-daily-past";
 /** Everything the site and its tools store starts with one of these. */
 const OURS = /^(du-|dailyuse:)/;
 export const SPACE_HUES = [50, 155, 200, 250, 300, 350];
@@ -127,6 +127,53 @@ export function saveProfile(p: Omit<Profile, "since"> & { since?: string }) {
 export const usePuzzleDay = () => useSyncExternalStore(subscribe, () => read(PUZZLE, (x) => (typeof x === "string" ? x : "")), () => "");
 export const savePuzzleDay = (day: string) => write(PUZZLE, JSON.stringify(day));
 
+/** One round of the ten daily puzzles, as far as it got. `answers` holds "" for a puzzle that was passed. */
+export interface Round {
+  day: string;
+  started: number;
+  /** Played for the leaderboard: the server holds the clock too. */
+  ranked: boolean;
+  answers: string[];
+  /** What each puzzle took. */
+  times: number[];
+  wrong: number;
+  /** The final time, once all ten are done. */
+  ms?: number;
+  /** Whether the leaderboard has it, or why not. */
+  sent?: boolean | string;
+}
+const isTime = (x: unknown): x is number => typeof x === "number" && Number.isFinite(x) && x >= 0;
+export function parseRound(x: unknown): Round | null {
+  if (typeof x !== "object" || x === null) return null;
+  const r = x as Record<string, unknown>;
+  if (typeof r.day !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(r.day) || !isTime(r.started) || !Number.isInteger(r.wrong) || !isTime(r.wrong)) return null;
+  if (!Array.isArray(r.answers) || r.answers.length > 10 || !r.answers.every((a) => typeof a === "string" && a.length <= 80)) return null;
+  if (!Array.isArray(r.times) || r.times.length !== r.answers.length || !r.times.every(isTime)) return null;
+  if (r.answers.length === 10 && !isTime(r.ms)) return null;
+  return { day: r.day, started: r.started, ranked: r.ranked === true, answers: r.answers, times: r.times, wrong: r.wrong, ms: r.answers.length === 10 ? (r.ms as number) : undefined, sent: r.sent === true ? true : typeof r.sent === "string" ? r.sent.slice(0, 200) : undefined };
+}
+export const useRound = () => useSyncExternalStore<Round | null | undefined>(subscribe, () => read(DAILY, parseRound), () => undefined);
+export const saveRound = (r: Round) => write(DAILY, JSON.stringify(r));
+
+/** Who this browser is on the leaderboard: a random number that only this browser knows, and the name and face to show. */
+export interface Player { id: string; name: string; face: string }
+export function parsePlayer(x: unknown): Player | null {
+  const p = (typeof x === "object" && x !== null ? x : {}) as Record<string, unknown>;
+  return typeof p.id === "string" && /^[0-9a-f]{32}$/.test(p.id) && typeof p.name === "string" && typeof p.face === "string" ? { id: p.id, name: p.name.slice(0, 40), face: p.face.slice(0, 20) } : null;
+}
+export const usePlayer = () => useSyncExternalStore<Player | null | undefined>(subscribe, () => read(PLAYER, parsePlayer), () => undefined);
+export const readPlayer = () => read(PLAYER, parsePlayer);
+export const savePlayer = (p: Player | null) => write(PLAYER, p && JSON.stringify(p));
+
+/** My own finished rounds, newest first, for the days without a leaderboard. */
+export interface Past { day: string; solved: number; ms: number }
+const NO_PAST: readonly Past[] = Object.freeze([]);
+export function parsePast(x: unknown): readonly Past[] {
+  return Array.isArray(x) ? x.filter((p): p is Past => typeof p === "object" && p !== null && /^\d{4}-\d{2}-\d{2}$/.test(String(p.day)) && isTime(p.solved) && p.solved <= 10 && isTime(p.ms)).slice(0, 14) : NO_PAST;
+}
+export const usePast = () => useSyncExternalStore(subscribe, () => read(PAST, parsePast), () => NO_PAST);
+export const addPast = (p: Past) => write(PAST, JSON.stringify([p, ...read(PAST, parsePast).filter((x) => x.day !== p.day)].slice(0, 14)));
+
 /** Counted only for people who made a space, so nobody else is profiled. */
 export function countUse(slug: string) {
   if (!read(PROFILE, parseProfile)) return;
@@ -161,6 +208,9 @@ export const removeDraft = (key: string) => write(key, null);
 
 /** Signs out: removes the profile, history, favourites and every tool draft. Files are cleared separately. */
 export function eraseSpace() {
+  // The leaderboard is the one thing kept outside this browser, so it is told as well.
+  const player = readPlayer();
+  if (player) void fetch("/api/board/remove", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: player.id }), keepalive: true }).catch(() => {});
   try {
     for (const k of Object.keys(localStorage)) if (OURS.test(k)) localStorage.removeItem(k);
   } catch {

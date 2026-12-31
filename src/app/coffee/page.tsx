@@ -1,41 +1,55 @@
-import { Coffee } from "lucide-react";
 import type { Metadata } from "next";
 import { Art } from "@/components/site/art";
+import { CoffeeCounter, SupporterShelf } from "@/components/site/coffee-counter";
 import { Gaze } from "@/components/site/gaze";
 import { castOf } from "@/lib/cast";
-import { COFFEE_URL, MAKER } from "@/lib/site";
+import { COFFEE_OPEN, MAKER } from "@/lib/site";
 import { tools } from "@/registry";
 
 export const metadata: Metadata = {
-  title: "Buy me a coffee",
-  description: `Support ${MAKER} and keep DailyUse free.`,
+  title: "Buy a coffee, keep the tools free",
+  description: `Every tool on DailyUse is free. A coffee for ${MAKER} keeps it that way, and your note goes on the shelf.`,
   alternates: { canonical: "/coffee" },
-  robots: COFFEE_URL ? undefined : { index: false },
+  robots: COFFEE_OPEN ? undefined : { index: false, follow: true },
 };
 
 export default function CoffeePage() {
   return (
     <div className="mx-auto w-full max-w-content px-4 pt-4 pb-12 sm:pt-6">
-      <section className="card-stage room coffee" style={{ "--tile-h": 250 } as React.CSSProperties}>
+      <section className="card-stage room coffee" style={{ "--tile-h": 160 } as React.CSSProperties}>
         <div className="room-text">
           <div>
-            <h1 className="text-5xl font-bold text-balance sm:text-7xl">Buy me a coffee</h1>
-            <p className="mt-4 max-w-md text-lg text-pretty sm:text-xl">
-              All {tools.length} tools are free, with no ads. If one of them saved you some time, a coffee helps pay for the site and the next tool.
+            <h1 className="text-5xl font-bold text-balance sm:text-7xl">The tools are on the house</h1>
+            <p className="mt-4 max-w-lg text-lg text-pretty sm:text-xl">
+              All {tools.length} of them, for everyone, every day, with no ads. Behind the counter is one person, {MAKER}. When a tool saves someone an
+              evening, some of them leave a coffee, and that keeps it free for the next person who walks in.
             </p>
           </div>
-          {COFFEE_URL ? (
+          <dl className="coffee-uses">
             <div>
-              <a href={COFFEE_URL} target="_blank" rel="noopener noreferrer" className="room-button h-13 px-6 text-lg">
-                <Coffee className="size-5" aria-hidden /> Buy {MAKER} a coffee
-              </a>
-              <p className="mt-3 max-w-md text-sm">You pay on Stripe&apos;s secure page. DailyUse never sees your card details.</p>
+              <dt>The address and the server</dt>
+              <dd>so the door is open every day</dd>
             </div>
-          ) : (
-            <p className="max-w-md font-medium">Coffee isn&apos;t on sale just yet. Telling a friend about DailyUse helps just as much.</p>
-          )}
+            <div>
+              <dt>Hours for fixing</dt>
+              <dd>every mistake somebody reports</dd>
+            </div>
+            <div>
+              <dt>The next tool</dt>
+              <dd>often one that somebody asked for</dd>
+            </div>
+          </dl>
         </div>
         <Mug />
+      </section>
+
+      <CoffeeCounter />
+
+      <section aria-labelledby="shelf" className="mt-16">
+        <h2 id="shelf" className="mb-6 text-4xl font-semibold text-balance sm:text-5xl">
+          Who left a coffee
+        </h2>
+        <SupporterShelf />
       </section>
     </div>
   );
@@ -54,7 +68,7 @@ function Mug() {
           <svg x="38" y="-10.5" width="148" height="148" viewBox="0 0 64 64">
             <Art id="tiger" stock={castOf("tiger").stock} />
           </svg>
-          <ellipse cx="112" cy="225" rx="100" ry="10" fill="#1c1d38" opacity=".16" />
+          <ellipse cx="112" cy="225" rx="100" ry="10" fill="#301525" opacity=".16" />
           <ellipse cx="112" cy="219" rx="100" ry="10.5" fill="#fffdf8" />
           <ellipse cx="112" cy="217" rx="60" ry="6" fill="#dfe4f3" />
           <path d="M176 128h13a25 25 0 0 1 0 50h-19" fill="none" stroke="#eceff9" strokeWidth="14" />

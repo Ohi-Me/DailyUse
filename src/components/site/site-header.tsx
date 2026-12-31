@@ -20,6 +20,9 @@ export function SiteHeader() {
           <Link href="/tools" className="head-link hidden sm:inline-flex md:hidden">
             All tools
           </Link>
+          <Link href="/puzzles" className="head-link hidden sm:inline-flex">
+            Puzzles
+          </Link>
           <Link href="/about" className="head-link hidden md:inline-flex">
             About
           </Link>

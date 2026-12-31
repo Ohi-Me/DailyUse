@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { HostWindow } from "@/components/site/host-window";
 import { SearchTrigger } from "@/components/site/search-trigger";
-import { ToolGrid } from "@/components/site/tool-card";
+import { toLite } from "@/components/site/tool-lite";
+import { ToolTile } from "@/components/site/tool-tile";
 import { tools } from "@/registry";
 
 export const metadata: Metadata = { title: "Page not found" };
@@ -25,7 +26,13 @@ export default function NotFound() {
       </div>
       <SearchTrigger size="hero" className="mt-10 mb-8" />
       <h2 className="mb-3 text-lg font-semibold">Popular tools</h2>
-      <ToolGrid tools={tools.slice(0, 6)} />
+      <ul className="ttiles">
+        {tools.slice(0, 6).map((t, i) => (
+          <li key={t.id} style={{ "--i": i } as React.CSSProperties}>
+            <ToolTile tool={toLite(t)} />
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }

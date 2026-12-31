@@ -1,19 +1,38 @@
 # Putting DailyUse online
 
-It is a Next.js site with no database and no secrets. Any host that runs Next.js works; on Vercel, import the repository and press Deploy.
+It is a Next.js site. The tools need no server at all. The leaderboard of the daily puzzles and the supporters’ shelf need a small database;
+without one the site works, the puzzles can be played, and the two boards say that they are closed.
 
 ## Settings (environment variables)
 
-All are optional, and all are public values that end up in the pages. Set them before building.
+All are optional. Names that begin with `NEXT_PUBLIC_` are public values that end up in the pages: set them before building.
 
 | Name | What it does |
 | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | The address of the site, such as `https://example.com`. Used in the sitemap and shared links. |
 | `NEXT_PUBLIC_CONTACT_EMAIL` | The address shown on the About and feedback pages. |
-| `NEXT_PUBLIC_COFFEE_URL` | A Stripe Payment Link (`https://buy.stripe.com/…`). Without it there is no coffee page link. |
+| `NEXT_PUBLIC_COFFEE_CHAI`, `_FILTER`, `_CAPPUCCINO`, `_POT` | One Stripe Payment Link (`https://buy.stripe.com/…`) for each cup. Without them the coffee page says that the till opens soon. |
+| `BOARD_DB` | Server only. The path of a SQLite file for the leaderboard and the shelf; it is made when it is missing. Needs Node 24 and a disk that stays. |
+| `STRIPE_WEBHOOK_SECRET` | Server only and **secret** (`whsec_…`). Keep it in the host’s settings, never in the repository. |
 | `NEXT_PUBLIC_GOOGLE_CLIENT_ID` | Shows "Continue with Google" in My space. |
 | `NEXT_PUBLIC_MICROSOFT_CLIENT_ID` | Shows "Continue with Microsoft" (Outlook, Hotmail, work and school addresses). |
 | `NEXT_PUBLIC_SIGN_IN_DOMAINS` | Only these email domains may use the two buttons, such as `gmail.com, outlook.com`. Empty means everyone. |
+
+## The coffee counter
+
+1. In Stripe make one product and one **Payment Link** for each cup, with the prices in `COFFEES` in `src/lib/site.ts`. The page only shows
+   those prices; Stripe’s are the ones that are paid, so change both together.
+2. As the page after payment choose `https://YOUR-SITE/coffee#shelf`.
+3. Under *Developers*, *Webhooks* add the address `https://YOUR-SITE/api/stripe` with the events `checkout.session.completed` and
+   `checkout.session.async_payment_succeeded`, and put its signing secret in `STRIPE_WEBHOOK_SECRET`.
+
+A name and message are saved when somebody goes to pay, and appear only after Stripe has confirmed the payment. To take one down:
+`UPDATE supporters SET shown = 0 WHERE name = '…';`
+
+## The boards on another host
+
+`src/server/boards.ts` knows nothing about Next.js or Node: it gets a `Request` and a database with two functions (`src/server/db.ts`).
+On Cloudflare the same file can answer in a Worker with D1. The tables are in `SCHEMA`.
 
 ## Google
 

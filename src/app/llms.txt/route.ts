@@ -24,6 +24,7 @@ export function GET() {
     "## About",
     "",
     `- [All tools](${url("tools")}): searchable list of every tool`,
+    `- [Daily puzzles](${url("puzzles")}): ten puzzles a day, the same for everyone, with a daily and a weekly leaderboard`,
     `- [Privacy](${url("privacy")}): processing happens on the device; nothing is uploaded`,
     "",
   ];
