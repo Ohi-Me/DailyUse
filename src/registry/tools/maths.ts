@@ -1,0 +1,156 @@
+import { defineTool } from "../define";
+import type { ToolInput } from "../schema";
+
+/** Wave 3 school and college maths (configs in src/tool-ui/configs/maths.ts). */
+type Input = Omit<Parameters<typeof defineTool>[0], "template" | "category" | "group">;
+const maths = (t: Input) => defineTool({ ...t, template: "calculator", category: "calculators", group: "Maths" });
+
+export const mathsTools: ToolInput[] = [
+  maths({
+    id: "calculators.matrix", slug: "matrix-calculator", name: "Matrix Calculator",
+    summary: "Determinant, inverse, transpose, rank, A², and A × B, A + B, A − B for matrices of any size.",
+    tags: ["matrix", "determinant", "inverse", "rank", "class 12", "linear algebra"], aliases: ["determinant calculator", "inverse matrix calculator", "matrix multiplication", "rank of matrix", "transpose matrix"],
+    faq: [["When does a matrix have no inverse?", "When its determinant is 0. Such a matrix is called singular."], ["Can I use fractions?", "Yes, type entries like 1/2 or -3/4."]],
+    related: ["calculators.linear-equations", "calculators.vector"], icon: "Grid3x3", popularity: 46,
+  }),
+  maths({
+    id: "calculators.linear-equations", slug: "system-of-equations-solver", name: "System of Linear Equations Solver",
+    summary: "Solve 2, 3 or more simultaneous linear equations typed as you write them, like 2x + 3y = 8.",
+    tags: ["simultaneous equations", "linear equations", "cramer's rule", "elimination", "class 10"], aliases: ["simultaneous equations solver", "solve for x and y", "3 variable equation solver", "pair of linear equations"],
+    faq: [["How do I know if there's no solution?", "The solver tells you when equations contradict each other (parallel lines) or depend on each other (infinitely many solutions)."]],
+    related: ["calculators.matrix", "calculators.quadratic"], icon: "SquareFunction", popularity: 48,
+  }),
+  maths({
+    id: "calculators.logarithm", slug: "log-calculator", name: "Logarithm & Antilog Calculator",
+    summary: "log base 10, natural log (ln), log base 2 or any base, plus the antilog.",
+    tags: ["log", "logarithm", "ln", "antilog", "class 11"], aliases: ["ln calculator", "log base 2", "antilog calculator", "natural log calculator", "log table"],
+    faq: [["How do I find log to any base?", "log_b(x) = log(x) ÷ log(b). Pick 'Other' and type the base."]],
+    related: ["calculators.exponent-root", "calculators.scientific-notation"], icon: "ChartLine", popularity: 40,
+  }),
+  maths({
+    id: "calculators.arithmetic-progression", slug: "arithmetic-progression-calculator", name: "Arithmetic Progression (AP) Calculator",
+    summary: "nth term and sum of an AP, the first terms, and whether a number belongs to it.",
+    tags: ["ap", "arithmetic progression", "sequence", "nth term", "class 10"], aliases: ["ap calculator", "sum of ap", "nth term of ap", "arithmetic sequence calculator"],
+    faq: [["Is 301 a term of 5, 11, 17, …?", "Enter a = 5, d = 6 and 301 in the check box: (301 − 5)/6 + 1 = 50.33 isn't whole, so no."]],
+    related: ["calculators.geometric-progression"], icon: "ListOrdered", popularity: 40,
+  }),
+  maths({
+    id: "calculators.geometric-progression", slug: "geometric-progression-calculator", name: "Geometric Progression (GP) Calculator",
+    summary: "nth term, sum of n terms and sum to infinity of a GP.",
+    tags: ["gp", "geometric progression", "sequence", "series", "class 11"], aliases: ["gp calculator", "sum of gp", "geometric series calculator", "sum to infinity"],
+    faq: [["When does a GP have a sum to infinity?", "Only when the common ratio is between −1 and 1; the sum is a ÷ (1 − r)."]],
+    related: ["calculators.arithmetic-progression", "finance.compound-interest"], icon: "TrendingUp", popularity: 32,
+  }),
+  maths({
+    id: "calculators.trigonometry", slug: "trigonometry-calculator", name: "Trigonometry Calculator",
+    summary: "All six trig ratios for any angle with exact surd values, or the angle from a ratio (sin⁻¹, cos⁻¹, tan⁻¹).",
+    tags: ["trigonometry", "sin", "cos", "tan", "inverse trig", "class 10"], aliases: ["sin cos tan calculator", "trig ratios", "arcsin calculator", "inverse trigonometry", "unit circle"],
+    faq: [["Does it show exact values?", "Yes, for multiples of 30° and 45°: sin 60° = √3/2, tan 135° = −1, and so on."]],
+    related: ["calculators.triangle", "calculators.complex-number"], icon: "Triangle", popularity: 44,
+  }),
+  maths({
+    id: "calculators.complex-number", slug: "complex-number-calculator", name: "Complex Number Calculator",
+    summary: "Add, subtract, multiply, divide and raise complex numbers to powers, with modulus, argument and polar form.",
+    tags: ["complex numbers", "iota", "polar form", "argand", "class 11"], aliases: ["imaginary number calculator", "modulus and argument", "polar form calculator", "de moivre"],
+    faq: [["How do I type a complex number?", "Like 3 + 4i, -2i or 5. You can also use j instead of i."]],
+    related: ["calculators.quadratic", "calculators.cubic-equation"], icon: "Sigma", popularity: 30,
+  }),
+  maths({
+    id: "calculators.binomial-expansion", slug: "binomial-expansion-calculator", name: "Binomial Expansion Calculator",
+    summary: "Expand (ax + by)ⁿ with every term and coefficient, using Pascal's triangle values.",
+    tags: ["binomial theorem", "expansion", "pascal's triangle", "ncr", "class 11"], aliases: ["binomial theorem calculator", "expand (a+b)^n", "pascal triangle", "general term binomial"],
+    faq: [["How many terms are there?", "(a + b)ⁿ always has n + 1 terms."]],
+    related: ["calculators.permutation-combination", "calculators.factorial"], icon: "Pi", popularity: 28,
+  }),
+  maths({
+    id: "calculators.cubic-equation", slug: "cubic-equation-solver", name: "Cubic Equation Solver",
+    summary: "All roots of ax³ + bx² + cx + d = 0, real and complex.",
+    tags: ["cubic", "polynomial", "roots", "cardano", "equation"], aliases: ["cubic equation calculator", "solve cubic", "polynomial roots", "third degree equation"],
+    faq: [["Does every cubic have a real root?", "Yes, at least one. The other two are either real or a complex conjugate pair."]],
+    related: ["calculators.quadratic", "calculators.complex-number"], icon: "SquareFunction", popularity: 28,
+  }),
+  maths({
+    id: "calculators.section-formula", slug: "section-formula-calculator", name: "Section Formula & Midpoint",
+    summary: "The point dividing a line segment in a ratio m : n, internally or externally, with the midpoint and length.",
+    tags: ["section formula", "midpoint", "coordinate geometry", "ratio", "class 10"], aliases: ["midpoint calculator", "point dividing a line in ratio", "internal division formula"],
+    faq: [["What's the midpoint?", "The section formula with m = n = 1: the average of the x's and of the y's."]],
+    related: ["calculators.slope-distance", "calculators.coordinate-triangle"], icon: "Ruler", popularity: 30,
+  }),
+  maths({
+    id: "calculators.coordinate-triangle", slug: "area-of-triangle-coordinates", name: "Triangle from Coordinates",
+    summary: "Area, perimeter, centroid and type of a triangle from its three vertices; checks collinearity.",
+    tags: ["area of triangle", "coordinates", "centroid", "collinear", "class 10"], aliases: ["area of triangle with vertices", "collinear points checker", "centroid calculator"],
+    faq: [["How do I check whether three points are collinear?", "If the area comes out as 0, they lie on one straight line."]],
+    related: ["calculators.section-formula", "calculators.triangle"], icon: "Triangle", popularity: 30,
+  }),
+  defineTool({
+    id: "education.grouped-data", slug: "grouped-data-mean-median-mode", name: "Grouped Data Mean, Median & Mode", category: "education", template: "calculator",
+    summary: "Mean, median, mode and standard deviation of a frequency table with class intervals, with the full working.",
+    tags: ["grouped data", "frequency distribution", "statistics", "class 10", "class 11"], aliases: ["mean median mode grouped data", "frequency table calculator", "class interval mean", "median of grouped data"],
+    faq: [["What if my classes are 10-19, 20-29?", "They're made continuous automatically (9.5–19.5, 19.5–29.5), as taught in class 10."]],
+    related: ["calculators.average", "calculators.z-score"], icon: "ChartBar", popularity: 38,
+  }),
+  maths({
+    id: "calculators.probability", slug: "probability-calculator", name: "Probability Calculator (Two Events)",
+    summary: "P(A and B), P(A or B), conditional probability and more, for independent, exclusive or overlapping events.",
+    tags: ["probability", "events", "conditional probability", "independent events", "class 12"], aliases: ["conditional probability calculator", "p(a or b)", "independent events calculator", "and or probability"],
+    faq: [["Independent or mutually exclusive?", "Independent: one doesn't affect the other. Mutually exclusive: they can't happen together."]],
+    related: ["calculators.dice-probability", "calculators.permutation-combination"], icon: "Percent", popularity: 34,
+  }),
+  maths({
+    id: "calculators.dice-probability", slug: "dice-probability-calculator", name: "Dice Probability Calculator",
+    summary: "Exact chance of rolling a total, at least or at most a total, with up to 30 dice of any common type.",
+    tags: ["dice", "probability", "odds", "board games", "d20"], aliases: ["dice odds", "probability of rolling", "2d6 probability", "chance of rolling 7"],
+    faq: [["What's the most likely total with two dice?", "7, with 6 of the 36 outcomes (16.67%)."]],
+    related: ["calculators.probability", "fun.dice-roller"], icon: "Dice5", popularity: 30,
+  }),
+  maths({
+    id: "calculators.set-operations", slug: "set-operations-calculator", name: "Set Operations (Venn) Calculator",
+    summary: "Union, intersection, difference, complement and symmetric difference of two sets, with their sizes.",
+    tags: ["sets", "union", "intersection", "venn diagram", "class 11"], aliases: ["union and intersection calculator", "venn diagram calculator", "set theory calculator", "complement of a set"],
+    faq: [["Can elements be words?", "Yes: any comma-separated items, such as names or letters."]],
+    related: ["calculators.probability"], icon: "Blend", popularity: 26,
+  }),
+  maths({
+    id: "calculators.vector", slug: "vector-calculator", name: "Vector Calculator (Dot & Cross Product)",
+    summary: "Dot and cross product, angle, projection, magnitudes and areas for two 3D vectors in i, j, k form.",
+    tags: ["vectors", "dot product", "cross product", "projection", "class 12"], aliases: ["cross product calculator", "dot product calculator", "angle between vectors", "vector projection"],
+    faq: [["How do I check if vectors are perpendicular?", "Their dot product is 0. Parallel vectors have a zero cross product."]],
+    related: ["calculators.matrix", "calculators.trigonometry"], icon: "Orbit", popularity: 32,
+  }),
+  maths({
+    id: "calculators.percentage-error", slug: "percentage-error-calculator", name: "Percentage Error Calculator",
+    summary: "Absolute, relative and percentage error between a measured value and the true value.",
+    tags: ["percentage error", "relative error", "absolute error", "practical", "lab"], aliases: ["percent error", "experimental error calculator", "relative error calculator"],
+    faq: [["Why use the absolute value?", "Percentage error measures how far off you are, whichever direction; the result also says if you over- or under-estimated."]],
+    related: ["calculators.percentage", "calculators.scientific-notation"], icon: "Target", popularity: 30,
+  }),
+  maths({
+    id: "calculators.scientific-notation", slug: "scientific-notation-converter", name: "Scientific Notation & Significant Figures",
+    summary: "Convert to scientific, E and engineering notation, count significant figures and round to any number of them.",
+    tags: ["scientific notation", "significant figures", "sig figs", "standard form", "rounding"], aliases: ["sig fig calculator", "standard form calculator", "significant figures counter", "e notation"],
+    faq: [["Do trailing zeros count?", "Only after a decimal point: 1200 has 2 significant figures, 1200. and 1200.0 have 4 and 5."]],
+    related: ["calculators.logarithm", "calculators.percentage-error"], icon: "Binary", popularity: 34,
+  }),
+  maths({
+    id: "calculators.exponent-root", slug: "exponent-calculator", name: "Exponent & Root Calculator",
+    summary: "Raise any number to a power (exact for whole numbers, even huge ones) or find any nth root.",
+    tags: ["exponent", "power", "root", "square root", "cube root"], aliases: ["power calculator", "nth root calculator", "cube root calculator", "2 to the power of"],
+    faq: [["How big can the answer be?", "Whole-number powers are exact up to thousands of digits, such as 2^1000."]],
+    related: ["calculators.logarithm", "calculators.factorial"], icon: "Radical", popularity: 36,
+  }),
+  maths({
+    id: "calculators.long-division", slug: "long-division-calculator", name: "Long Division Calculator with Steps",
+    summary: "Quotient, remainder and step-by-step long division, plus the decimal with any repeating digits marked.",
+    tags: ["long division", "division", "remainder", "repeating decimal", "steps"], aliases: ["division with remainder", "long division steps", "recurring decimal", "division calculator"],
+    faq: [["What does 0.(142857) mean?", "The digits in brackets repeat forever: 1/7 = 0.142857142857…"]],
+    related: ["calculators.fraction", "calculators.lcm-gcd"], icon: "Divide", popularity: 36,
+  }),
+  maths({
+    id: "calculators.factorial", slug: "factorial-calculator", name: "Factorial Calculator",
+    summary: "Exact n! for n up to 20,000, with its digit count and trailing zeros.",
+    tags: ["factorial", "n!", "permutations", "big numbers"], aliases: ["n factorial", "100 factorial", "trailing zeros in factorial"],
+    faq: [["Why is 0! equal to 1?", "There's exactly one way to arrange nothing, and it keeps formulas like n! = n × (n − 1)! working."]],
+    related: ["calculators.permutation-combination", "calculators.binomial-expansion"], icon: "Hash", popularity: 30,
+  }),
+];
