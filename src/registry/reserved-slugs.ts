@@ -15,6 +15,7 @@ export const RESERVED_SLUGS = new Set([
   "new",
   "opengraph-image",
   "privacy",
+  "refunds",
   "reset-password",
   "robots.txt",
   "search",

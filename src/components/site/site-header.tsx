@@ -28,7 +28,7 @@ export function SiteHeader() {
           </Link>
         </nav>
         <div className="ml-auto flex items-center gap-1">
-          <SearchTrigger className="h-9 border-transparent bg-muted sm:w-56 lg:w-72" />
+          <SearchTrigger />
           <ThemeToggle />
           <SpaceLink />
         </div>

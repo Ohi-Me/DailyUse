@@ -12,9 +12,9 @@
 @layer components {
   /* ------------------------------------------------------------ the open drawer (top of the home page) */
   .drawer-hero {
-    --floor: #ffc02e;
-    --deep: #f0a306;
-    --on: #3c1c2f;
+    --floor: #fbe6c4;
+    --deep: #f3c98d;
+    --on: #332421;
     position: relative;
     z-index: 10;
     isolation: isolate;
@@ -26,17 +26,17 @@
     color: var(--on);
   }
   .drawer-hero[data-phase="dawn"] {
-    --floor: #ffb3a1;
-    --deep: #f58e7a;
+    --floor: #fdeedb;
+    --deep: #f7d3b0;
   }
   .drawer-hero[data-phase="dusk"] {
-    --floor: #ff8d5c;
-    --deep: #ec6c3a;
+    --floor: #ffcf9e;
+    --deep: #f3ab6e;
   }
   .drawer-hero[data-phase="night"],
   .dark .drawer-hero {
-    --floor: #6f2554;
-    --deep: #561940;
+    --floor: #5d3c35;
+    --deep: #482c26;
     --on: #fff;
   }
   .drawer-top {
@@ -191,7 +191,7 @@
     font-weight: 600;
     white-space: nowrap;
     background: #fff;
-    color: #3c1c2f;
+    color: #332421;
     transform: translateX(-50%);
     transition: transform 0.2s cubic-bezier(0.3, 1.6, 0.5, 1);
     pointer-events: none;
@@ -200,7 +200,7 @@
     z-index: 3;
   }
   .thing:is(:hover, :focus-visible) .thing-name {
-    background: #3c1c2f;
+    background: #332421;
     color: #fff;
     transform: translateX(-50%) scale(1.18);
   }
@@ -236,7 +236,7 @@
     animation: shake 0.4s ease;
   }
   :is(.drawer-shake, .drawer-link, .leash-fling):focus-visible {
-    box-shadow: 0 0 0 3px #fff, 0 0 0 6px #ab3e83;
+    box-shadow: 0 0 0 3px #fff, 0 0 0 6px #df4527;
   }
   .show-range {
     appearance: none;
@@ -301,7 +301,7 @@
     border-radius: 2rem;
     background: #fff;
     box-shadow: 0 0 0 1px var(--border);
-    color: #3c1c2f;
+    color: #332421;
     text-align: center;
   }
   .leaf-top {
@@ -334,7 +334,7 @@
   }
   .leaf-tool > h3 {
     padding-top: 1rem;
-    border-top: 2px dashed #e6d8df;
+    border-top: 2px dashed #f0e4da;
     font-size: 1.125rem;
     font-weight: 600;
   }
@@ -347,20 +347,20 @@
     outline: none;
   }
   .leaf-link:focus-visible {
-    box-shadow: 0 0 0 3px #fff, 0 0 0 6px #ab3e83;
+    box-shadow: 0 0 0 3px #fff, 0 0 0 6px #df4527;
   }
   .leaf .tile {
-    background: oklch(0.94 0.045 var(--tile-h, 345));
-    color: oklch(0.46 0.13 var(--tile-h, 345));
+    background: oklch(0.94 0.045 var(--tile-h, 32));
+    color: oklch(0.46 0.13 var(--tile-h, 32));
   }
   .today-play {
     padding: 1.5rem 1.25rem;
     border-radius: 2rem;
-    background: #ebc2d8;
-    color: #3c1c2f;
+    background: #f6d2b3;
+    color: #332421;
   }
   .puzzle {
-    --pz-ink: #3c1c2f;
+    --pz-ink: #332421;
     display: grid;
     gap: 0.875rem;
     justify-items: start;
@@ -396,7 +396,7 @@
     font-weight: 700;
     line-height: 1;
     background: #fff;
-    box-shadow: 0 0.3125rem 0 #d47caf;
+    box-shadow: 0 0.3125rem 0 #eb7861;
     color: var(--pz-ink);
     transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
   }
@@ -404,7 +404,7 @@
     display: inline-block;
   }
   .puzzle-tile[aria-pressed="true"] {
-    background: #ffc02e;
+    background: #ff7a55;
     box-shadow: 0 0.125rem 0 #d08e00;
     transform: translateY(0.1875rem);
   }
@@ -418,7 +418,7 @@
     font-size: 1.625rem;
     font-weight: 600;
     line-height: 1;
-    background: #732c58;
+    background: #62413a;
     color: #fff;
     transition: background-color 0.15s ease, opacity 0.15s ease;
   }
@@ -426,7 +426,7 @@
     opacity: 0.55;
   }
   .puzzle-op[aria-pressed="true"] {
-    background: #ffc02e;
+    background: #ff7a55;
     color: var(--pz-ink);
   }
   .puzzle-say {
@@ -457,7 +457,7 @@
     height: 1.0625rem;
   }
   .puzzle button:focus-visible {
-    box-shadow: 0 0 0 3px #fff, 0 0 0 6px #ab3e83;
+    box-shadow: 0 0 0 3px #fff, 0 0 0 6px #df4527;
   }
   .puzzle-new {
     animation: pop 0.3s cubic-bezier(0.3, 1.5, 0.5, 1);
@@ -473,8 +473,8 @@
     max-width: none;
     padding: 1.25rem;
     border-radius: 1.25rem;
-    background: #ebc2d8;
-    color: #3c1c2f;
+    background: #f6d2b3;
+    color: #332421;
   }
   @media (min-width: 40rem) {
     .today-play {
@@ -507,7 +507,7 @@
       height: 15.5rem;
       overflow: hidden;
       border-radius: 50vw 50vw 0 0;
-      background: #dba1c1;
+      background: #e6b386;
     }
     .today-watcher > span {
       position: absolute;
@@ -550,7 +550,7 @@
     transition: border-color 0.15s ease;
   }
   .provider:hover:not(:disabled) {
-    border-color: #ab3e83;
+    border-color: #df4527;
   }
   .provider:focus-visible {
     box-shadow: 0 0 0 3px color-mix(in oklch, var(--ring) 60%, transparent);
@@ -624,7 +624,7 @@
     height: 0.625rem;
     border-radius: 0.25rem;
     background: var(--frame);
-    box-shadow: 0 0.1875rem 0 color-mix(in oklch, var(--pane) 80%, #311626);
+    box-shadow: 0 0.1875rem 0 color-mix(in oklch, var(--pane) 80%, #2a1d1a);
   }
   .window-in {
     position: absolute;
@@ -657,7 +657,7 @@
     box-shadow: 0 0 0 0.3125rem var(--frame), 0 0 0 0.375rem var(--edge);
   }
   .host .window::after {
-    box-shadow: 0 0 0 0.0625rem var(--edge), 0 0.25rem 0 color-mix(in oklch, var(--pane) 88%, #311626);
+    box-shadow: 0 0 0 0.0625rem var(--edge), 0 0.25rem 0 color-mix(in oklch, var(--pane) 88%, #2a1d1a);
   }
   .host .window-in > svg {
     transform: scale(1.02);
@@ -919,7 +919,7 @@
     padding: 0.5rem;
     border-radius: 1rem;
     background: #fff;
-    color: #3c1a2f;
+    color: #332320;
     fill: currentColor;
   }
   .show-step {
@@ -1012,7 +1012,7 @@
 
   /* ------------------------------------------------------------ files stay home */
   .stay {
-    background: #14443f;
+    background: #8c2f1f;
     color: #f2fbf6;
     overflow: hidden;
   }
@@ -1025,7 +1025,7 @@
     overflow: visible;
   }
   .leash-cloud {
-    fill: #2c6a62;
+    fill: #a84a38;
   }
   .leash-no {
     fill: none;
@@ -1035,11 +1035,11 @@
   }
   .leash-band {
     fill: none;
-    stroke: #ffc02e;
+    stroke: #ff7a55;
     stroke-linecap: round;
   }
   .leash-pin {
-    fill: #ffc02e;
+    fill: #ff7a55;
   }
   .leash-file {
     cursor: grab;
@@ -1064,8 +1064,8 @@
     padding: 0 1.25rem;
     border-radius: 1.5rem;
     font-size: 1rem;
-    background: #ffc02e;
-    color: #3c1c2f;
+    background: #ff7a55;
+    color: #332421;
     outline: none;
   }
 
@@ -1076,7 +1076,7 @@
     gap: 0.5rem;
     padding: 0.625rem;
     border-radius: 2rem;
-    background: #3c1c2f;
+    background: #332421;
   }
   .drawer {
     position: relative;
@@ -1084,12 +1084,12 @@
     height: 11rem;
     overflow: hidden;
     border-radius: 1.375rem;
-    background: #260f1d;
-    color: #311626;
+    background: #201513;
+    color: #2a1d1a;
     outline: none;
   }
   .drawer:focus-visible {
-    box-shadow: 0 0 0 4px #ffc02e;
+    box-shadow: 0 0 0 4px #ff7a55;
   }
   .drawer-inside {
     position: absolute;
@@ -1209,6 +1209,96 @@
   .head-link[data-open] svg {
     transform: rotate(180deg);
   }
+  /* Search: a pill with a lens at its end. On phones only the lens. */
+  .find {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    height: 2.5rem;
+    border-radius: 1.25rem;
+    outline: none;
+  }
+  .find:focus-visible {
+    box-shadow: 0 0 0 3px var(--ring);
+  }
+  .find-lens {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    background: #ff7a55;
+    color: #332421;
+  }
+  .find-lens svg {
+    transition: transform 0.3s cubic-bezier(0.3, 1.6, 0.5, 1);
+  }
+  .find:hover .find-lens svg {
+    transform: rotate(-14deg) scale(1.2);
+  }
+  .find-words,
+  .find kbd {
+    display: none;
+  }
+  @media (min-width: 40rem) {
+    .find {
+      width: 13rem;
+      padding-left: 1rem;
+      border: 2px solid var(--foreground);
+      background: var(--card);
+    }
+    .find-lens {
+      width: 2rem;
+      height: 2rem;
+      margin-right: 0.125rem;
+    }
+    .find-words {
+      display: block;
+      flex: 1;
+      height: 1.5rem;
+      overflow: hidden;
+      font-size: 0.9375rem;
+      font-weight: 500;
+      line-height: 1.5rem;
+      text-align: left;
+      white-space: nowrap;
+    }
+    /* Three jobs roll past once, then it rests on the last line. */
+    .find-words > span {
+      display: grid;
+      transform: translateY(-75%);
+      animation: find-roll 6s cubic-bezier(0.7, 0, 0.2, 1) 1.2s backwards;
+    }
+    .find kbd {
+      display: block;
+      min-width: 1.375rem;
+      border-radius: 0.375rem;
+      background: var(--muted);
+      font-family: var(--font-geist-mono), monospace;
+      font-size: 0.8125rem;
+      text-align: center;
+    }
+  }
+  @media (min-width: 64rem) {
+    .find {
+      width: 17rem;
+    }
+  }
+  @keyframes find-roll {
+    0%,
+    24% {
+      transform: none;
+    }
+    32%,
+    57% {
+      transform: translateY(-25%);
+    }
+    65%,
+    90% {
+      transform: translateY(-50%);
+    }
+  }
   .head-cta,
   .head-face {
     display: none;
@@ -1300,13 +1390,13 @@
     margin-top: 6rem;
     overflow: hidden;
     border-radius: 2.5rem 2.5rem 0 0;
-    background: #4c1839;
-    color: #f1f2ff;
+    background: #402823;
+    color: #f8f2f0;
   }
   .night-link {
     display: inline-block;
     padding: 0.3rem 0;
-    color: #eacddc;
+    color: #f4dbc6;
     text-underline-offset: 4px;
   }
   .night-link:hover {
@@ -1315,14 +1405,14 @@
   }
   .night :is(a, button):focus-visible {
     border-radius: 0.25rem;
-    outline: 3px solid #ffc02e;
+    outline: 3px solid #ff7a55;
     outline-offset: 2px;
   }
   .night .logo :is(rect, svg > path:not(.logo-line)) {
-    fill: #330824;
+    fill: #291612;
   }
   .night .logo-line {
-    stroke: #f1f2ff;
+    stroke: #f8f2f0;
   }
   /* The name, with everyone looking over it. All of it is measured in parts of the name's width. */
   .wordmark {
@@ -1336,7 +1426,7 @@
     position: relative;
     display: block;
     width: 100%;
-    fill: #ffc02e;
+    fill: #ff7a55;
     font-family: var(--font-anek), sans-serif;
     font-size: 262px;
     font-weight: 800;
@@ -1426,7 +1516,7 @@
     /* Clip, so that the card can stay in view while a long form scrolls. */
     overflow: clip;
     background: oklch(0.83 0.115 var(--tile-h));
-    color: #311626;
+    color: #2a1d1a;
     transition: background-color 0.5s ease;
   }
   /* Doorways one inside the other, lightest where the card hangs. */
@@ -1467,7 +1557,7 @@
     --stripe: oklch(0.8 0.115 var(--tile-h));
     width: 2rem;
     height: var(--ribbon, 5rem);
-    background: linear-gradient(90deg, #3c1c2f 16%, var(--stripe) 16% 26%, #3c1c2f 26% 74%, var(--stripe) 74% 84%, #3c1c2f 84%);
+    background: linear-gradient(90deg, #332421 16%, var(--stripe) 16% 26%, #332421 26% 74%, var(--stripe) 74% 84%, #332421 84%);
   }
   .card {
     position: relative;
@@ -1486,7 +1576,7 @@
     width: 3.25rem;
     height: 0.625rem;
     border-radius: 1rem;
-    background: #3c1c2f;
+    background: #332421;
     transform: translateX(-50%);
   }
   .card-pic {
@@ -1551,7 +1641,7 @@
     white-space: nowrap;
   }
   .card-name[data-empty] {
-    color: #9d808f;
+    color: #948683;
   }
   .card-line {
     display: grid;
@@ -1747,7 +1837,7 @@
   .maker-tabs > [aria-pressed="true"] {
     font-weight: 600;
     background: oklch(0.83 0.115 var(--tile-h));
-    color: #311626;
+    color: #2a1d1a;
   }
   .face-grid {
     display: grid;
@@ -1967,7 +2057,7 @@
     font-weight: 500;
     text-align: center;
     background: var(--strip);
-    color: #311626;
+    color: #2a1d1a;
   }
   .week li {
     display: grid;
@@ -1982,7 +2072,7 @@
     aspect-ratio: 1 / 1.2;
     overflow: hidden;
     border-radius: 50% 50% 12% 12% / 42% 42% 10% 10%;
-    background: #763c5e;
+    background: #674b45;
   }
   .week [data-used] .week-pane::before {
     content: "";
@@ -2004,7 +2094,7 @@
     font-weight: 700;
   }
   .week [data-today] .week-pane {
-    box-shadow: 0 0 0 2px var(--strip), 0 0 0 4px #311626;
+    box-shadow: 0 0 0 2px var(--strip), 0 0 0 4px #2a1d1a;
   }
   @media (min-width: 40rem) {
     .week {
@@ -2054,20 +2144,20 @@
     padding: 0 1.125rem;
     border-radius: 0.75rem;
     font-weight: 500;
-    background: #311626;
+    background: #2a1d1a;
     color: #fff;
     outline: none;
     transition: background-color 0.15s ease;
   }
   .room-button:hover {
-    background: #522d42;
+    background: #483632;
   }
   .room-button:focus-visible {
-    box-shadow: 0 0 0 3px #fff, 0 0 0 6px #311626;
+    box-shadow: 0 0 0 3px #fff, 0 0 0 6px #2a1d1a;
   }
   .room-soft {
     background: rgb(255 255 255 / 0.42);
-    color: #311626;
+    color: #2a1d1a;
   }
   .room-soft:hover {
     background: rgb(255 255 255 / 0.68);

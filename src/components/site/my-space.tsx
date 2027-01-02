@@ -18,6 +18,7 @@ import { useMinutes } from "@/lib/use-minutes";
 import { clearRecent, useToolList } from "@/lib/user-tools";
 import { NameCard } from "./name-card";
 import { SignIn } from "./sign-in";
+import { RememberSwitch, SpaceStory } from "./space-story";
 import { LockControls, UnlockForm, type LockState } from "./space-lock";
 import { LiteCard } from "./tool-lite";
 
@@ -157,6 +158,8 @@ function Room({ profile, onEdit }: { profile: Profile; onEdit: () => void }) {
         <NameCard face={profile} audience={profile.audience} />
       </header>
 
+      <SpaceStory docOf={mod?.docBySlug} saved={favs.length} kept={files?.length ?? 0} />
+
       <Section title="Suggested for you" note={most.length ? "Based on the tools you use most." : "Use a few tools and these get closer to what you need."}>
         <Grid docs={forYou} />
       </Section>
@@ -249,6 +252,8 @@ function Room({ profile, onEdit }: { profile: Profile; onEdit: () => void }) {
           </ul>
         </Section>
       )}
+
+      <RememberSwitch />
 
       <div className="flex flex-wrap items-center justify-between gap-4 border-t pt-6">
         <p className="max-w-md text-sm text-muted-foreground">

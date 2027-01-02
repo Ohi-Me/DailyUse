@@ -13,12 +13,13 @@ import { ToolShow } from "@/components/site/tool-show";
 import { castOf, type CharacterId } from "@/lib/cast";
 import { AUDIENCES, SLOT_TOOLS, type Slot } from "@/lib/day";
 import type { Look } from "@/lib/look";
+import { VisitCard } from "@/components/site/visit-card";
 import { categories, tools, toolsInCategory } from "@/registry";
 
 const PROMISES = [
-  { title: "Nothing is sent", text: "Tools run inside your browser. The files you open and the text you type stay on your device." },
-  { title: "Nothing is kept by us", text: "You never need an account, and nobody is tracked. What you save stays in your own browser. Only a puzzle time or a coffee you choose to share is shown to others." },
-  { title: "Nothing to pay", text: "No watermarks and no daily limits." },
+  { title: "Nothing is uploaded", text: "The tools work inside your browser. Your files and text stay on your device." },
+  { title: "Nothing is kept by us", text: "No account and no tracking. What you save stays in your own browser. Others see only what you choose to share, like a puzzle time." },
+  { title: "Nothing to pay", text: "No watermarks and no limits." },
 ];
 
 /** The family looking over the search box. Small screens have room for the second one first (scenes.css). */
@@ -90,14 +91,14 @@ export default function Home() {
 
       <section aria-labelledby="show" className="mx-auto w-full max-w-content px-4">
         <h2 id="show" className="mb-6 max-w-2xl text-4xl font-semibold text-balance sm:text-5xl">
-          Small jobs, done before the tea gets cold
+          Small jobs, done in seconds
         </h2>
         <ToolShow />
       </section>
 
       <section aria-labelledby="fits" className="mx-auto w-full max-w-content px-4">
         <h2 id="fits" className="mb-6 text-4xl font-semibold text-balance sm:text-5xl">
-          Which one is you?
+          Pick what fits you
         </h2>
         <AudiencePicker groups={groups} />
       </section>
@@ -107,7 +108,7 @@ export default function Home() {
           <Leash />
           <div>
             <h2 id="stay" className="text-5xl font-bold text-balance sm:text-6xl">
-              Your files never leave home
+              Your files stay with you
             </h2>
             <dl className="mt-6 space-y-5">
               {PROMISES.map((p) => (
@@ -117,7 +118,7 @@ export default function Home() {
                 </div>
               ))}
             </dl>
-            <p className="mt-6 max-w-md">Try it: open a tool, switch off your internet, and it keeps working.</p>
+            <p className="mt-6 max-w-md">See for yourself: open a tool, switch off your internet, and it still works.</p>
           </div>
         </div>
       </section>
@@ -157,6 +158,8 @@ export default function Home() {
           })}
         </ul>
       </section>
+
+      <VisitCard />
     </div>
   );
 }

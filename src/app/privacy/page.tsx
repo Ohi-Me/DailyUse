@@ -18,8 +18,9 @@ export default function PrivacyPage() {
       </p>
       <h2>What is stored in your browser</h2>
       <p>
-        Your theme, saved and recent tools, and anything a tool is meant to remember, such as notes or a habit list. If you open your own space, it
-        also holds your name and picture, how often and on which days you use each tool, and the files you press Keep on. All of it stays in this browser and is never sent
+        Your theme, saved and recent tools, the currency you picked, and anything a tool is meant to remember, such as notes or a habit list. If you say
+        yes to being remembered, or open your own space, it also holds how often and on which days you use each tool. You can switch that off in My space,
+        which forgets it. Your space holds your name and picture too, and the files you press Keep on. All of it stays in this browser and is never sent
         to us. You can remove single items, or everything at once, in <Link href="/my-space">My space</Link>. DailyUse sets no tracking cookies.
       </p>
       <h2>Continuing with Google or Microsoft</h2>
@@ -30,7 +31,7 @@ export default function PrivacyPage() {
       </p>
       <h2>The puzzle leaderboard</h2>
       <p>
-        You can play the daily puzzles without it, and then nothing leaves your browser. If you choose to play for the leaderboard, our server stores the
+        You can play the daily puzzles without it, and then nothing about your game leaves your browser. If you choose to play for the leaderboard, our server stores the
         name and picture you picked, your answers’ score, your time, and a fingerprint of a random number that your browser made, so that your
         days can be added up. Everyone can see the name, picture, score and time. Rows are deleted after two weeks when new rounds are played, and
         “Take me off the board” under the <Link href="/puzzles#board">leaderboard</Link> deletes yours at once. A nickname is fine.
@@ -42,11 +43,16 @@ export default function PrivacyPage() {
       </p>
       <h2>Messages and payments</h2>
       <p>
-        If you email us, we receive your address and whatever you write. If you buy a coffee, you pay on Stripe&apos;s own page; we never see your
-        card details. A name and message you leave with it are stored by us and shown on the supporters’ shelf once the payment has gone
+        If you email us, we receive your address and whatever you write. If you buy a coffee, you pay on the page of Razorpay or Stripe, whichever handles your currency. They may ask for your name, phone number, email or address there. We never see your
+        card details. The page picks a currency from your browser&apos;s time zone and language; it does not ask for your location. A name and message you leave with it are stored by us and shown on the supporters’ shelf once the payment has gone
         through. If it doesn’t, they are deleted after two days, when the next note is left. Write to us and we take yours down.
       </p>
-      <h2>Analytics and advertising</h2>
+      <h2>Counting visits</h2>
+      <p>
+        We keep one number for each day: how many visits there were. Your browser asks us to add one, once a day, and remembers by itself that it did.
+        We don&apos;t save your address, your device, the pages you open or anything else that could tell you apart from others.
+      </p>
+      <h2>Advertising and trackers</h2>
       <p>There are none.</p>
       <h2>Hosting</h2>
       <p>

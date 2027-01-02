@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { CONTACT_EMAIL, GITHUB_URL, MAKER } from "@/lib/site";
+import { CONTACT_EMAIL, MAKER } from "@/lib/site";
 import { tools } from "@/registry";
 import { Email } from "./email";
 import { Logo } from "./logo";
@@ -21,17 +21,17 @@ const COLUMNS: { title: string; links: { href: string; label: string }[] }[] = [
       { href: "/feedback", label: "Suggest a tool" },
       { href: "/feedback?about=wrong", label: "Report a mistake" },
       { href: "/coffee", label: "Buy a coffee" },
-      { href: "/coffee#shelf", label: "Supporters" },
-      ...(GITHUB_URL ? [{ href: GITHUB_URL, label: "Code on GitHub" }] : []),
+      { href: "/coffee#shelf", label: "People who helped" },
     ],
   },
   {
-    title: "The small print",
+    title: "Good to know",
     links: [
       { href: "/about", label: "About" },
       { href: "/feedback", label: "Contact" },
       { href: "/privacy", label: "Privacy policy" },
       { href: "/terms", label: "Terms" },
+      { href: "/refunds", label: "Refunds" },
     ],
   },
 ];
@@ -43,10 +43,10 @@ export function SiteFooter() {
       <div className="relative mx-auto grid w-full max-w-content gap-10 px-4 pt-12 text-sm sm:pt-16 lg:grid-cols-[1.5fr_2.5fr]">
         <div className="space-y-4">
           <Logo />
-          <p className="max-w-80 text-lg text-balance">Made by {MAKER}, one person who wanted small jobs to stay small. Your files never leave your device.</p>
+          <p className="max-w-80 text-lg text-balance">Made by {MAKER}, one person who likes simple tools. Your files stay on your device.</p>
           {CONTACT_EMAIL && (
             <p>
-              <span className="block text-[#eacddc]">Say hello</span>
+              <span className="block text-[#f4dbc6]">Say hello</span>
               <Email address={CONTACT_EMAIL} className="text-base font-medium underline underline-offset-4" />
             </p>
           )}
@@ -58,15 +58,9 @@ export function SiteFooter() {
               <ul>
                 {c.links.map((l) => (
                   <li key={l.label}>
-                    {l.href.startsWith("http") ? (
-                      <a href={l.href} target="_blank" rel="noopener noreferrer" className="night-link">
-                        {l.label}
-                      </a>
-                    ) : (
-                      <Link href={l.href} className="night-link">
-                        {l.label}
-                      </Link>
-                    )}
+                    <Link href={l.href} className="night-link">
+                      {l.label}
+                    </Link>
                   </li>
                 ))}
               </ul>
@@ -82,7 +76,7 @@ export function SiteFooter() {
           </text>
         </svg>
         <p className="night-bye">
-          <span>Free, and kept that way.</span> <span>See you tomorrow.</span>
+          <span>Free for everyone.</span> <span>See you tomorrow.</span>
         </p>
       </div>
     </footer>

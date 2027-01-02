@@ -3,39 +3,38 @@ import { Art } from "@/components/site/art";
 import { CoffeeCounter, SupporterShelf } from "@/components/site/coffee-counter";
 import { Gaze } from "@/components/site/gaze";
 import { castOf } from "@/lib/cast";
-import { COFFEE_OPEN, MAKER } from "@/lib/site";
+import { MAKER } from "@/lib/site";
 import { tools } from "@/registry";
 
 export const metadata: Metadata = {
   title: "Buy a coffee, keep the tools free",
   description: `Every tool on DailyUse is free. A coffee for ${MAKER} keeps it that way, and your note goes on the shelf.`,
   alternates: { canonical: "/coffee" },
-  robots: COFFEE_OPEN ? undefined : { index: false, follow: true },
 };
 
 export default function CoffeePage() {
   return (
     <div className="mx-auto w-full max-w-content px-4 pt-4 pb-12 sm:pt-6">
-      <section className="card-stage room coffee" style={{ "--tile-h": 160 } as React.CSSProperties}>
+      <section className="card-stage room coffee" style={{ "--tile-h": 78 } as React.CSSProperties}>
         <div className="room-text">
           <div>
-            <h1 className="text-5xl font-bold text-balance sm:text-7xl">The tools are on the house</h1>
+            <h1 className="text-4xl font-bold text-balance sm:text-6xl">The tools are free. Coffee keeps them free.</h1>
             <p className="mt-4 max-w-lg text-lg text-pretty sm:text-xl">
-              All {tools.length} of them, for everyone, every day, with no ads. Behind the counter is one person, {MAKER}. When a tool saves someone an
-              evening, some of them leave a coffee, and that keeps it free for the next person who walks in.
+              All {tools.length} of them, for everyone, with no ads. One person, {MAKER}, builds and fixes them. If a tool saved you time, you can buy a
+              coffee. Any amount helps.
             </p>
           </div>
           <dl className="coffee-uses">
             <div>
-              <dt>The address and the server</dt>
-              <dd>so the door is open every day</dd>
+              <dt>Keeps the site online</dt>
+              <dd>the web address and the server</dd>
             </div>
             <div>
-              <dt>Hours for fixing</dt>
-              <dd>every mistake somebody reports</dd>
+              <dt>Pays for fixes</dt>
+              <dd>every mistake that you report</dd>
             </div>
             <div>
-              <dt>The next tool</dt>
+              <dt>Builds the next tool</dt>
               <dd>often one that somebody asked for</dd>
             </div>
           </dl>
@@ -47,7 +46,7 @@ export default function CoffeePage() {
 
       <section aria-labelledby="shelf" className="mt-16">
         <h2 id="shelf" className="mb-6 text-4xl font-semibold text-balance sm:text-5xl">
-          Who left a coffee
+          People who bought a coffee
         </h2>
         <SupporterShelf />
       </section>
@@ -68,7 +67,7 @@ function Mug() {
           <svg x="38" y="-10.5" width="148" height="148" viewBox="0 0 64 64">
             <Art id="tiger" stock={castOf("tiger").stock} />
           </svg>
-          <ellipse cx="112" cy="225" rx="100" ry="10" fill="#301525" opacity=".16" />
+          <ellipse cx="112" cy="225" rx="100" ry="10" fill="#291c19" opacity=".16" />
           <ellipse cx="112" cy="219" rx="100" ry="10.5" fill="#fffdf8" />
           <ellipse cx="112" cy="217" rx="60" ry="6" fill="#dfe4f3" />
           <path d="M176 128h13a25 25 0 0 1 0 50h-19" fill="none" stroke="#eceff9" strokeWidth="14" />

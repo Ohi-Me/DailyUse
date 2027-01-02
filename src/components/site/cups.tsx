@@ -1,4 +1,4 @@
-import type { CoffeeId } from "@/lib/site";
+import type { CupId } from "@/lib/site";
 
 const Steam = () => (
   <g className="cup-steam">
@@ -7,7 +7,7 @@ const Steam = () => (
   </g>
 );
 /** What is on the menu, drawn on a 64 by 64 grid with its foot at the bottom. */
-const ART: Record<CoffeeId, React.ReactNode> = {
+const ART: Record<CupId, React.ReactNode> = {
   chai: (
     <>
       <path d="M19 24h26l-4 38H23Z" fill="#fff" opacity=".75" />
@@ -39,19 +39,33 @@ const ART: Record<CoffeeId, React.ReactNode> = {
   ),
   pot: (
     <>
-      <path d="M46 28c12-2 12 20 0 22" fill="none" stroke="#653250" strokeWidth="5" />
-      <path d="M17 36 6 26l5-3 9 6Z" fill="#8a3d6c" />
-      <path d="M18 24h28l4 38H14Z" fill="#ab3e83" />
-      <path d="M38 24h8l4 38H38Z" fill="#8a3d6c" />
-      <path d="M17 24c1-8 29-8 30 0Z" fill="#cc69a4" />
-      <circle cx="32" cy="15" r="3.5" fill="#ffc02e" />
-      <path d="M32 53c-6-4-9-7-9-11a4.6 4.6 0 0 1 9-2 4.6 4.6 0 0 1 9 2c0 4-3 7-9 11Z" fill="#ffc02e" />
+      <path d="M46 28c12-2 12 20 0 22" fill="none" stroke="#573f3a" strokeWidth="5" />
+      <path d="M17 36 6 26l5-3 9 6Z" fill="#77524b" />
+      <path d="M18 24h28l4 38H14Z" fill="#df4527" />
+      <path d="M38 24h8l4 38H38Z" fill="#77524b" />
+      <path d="M17 24c1-8 29-8 30 0Z" fill="#b28379" />
+      <circle cx="32" cy="15" r="3.5" fill="#ff7a55" />
+      <path d="M32 53c-6-4-9-7-9-11a4.6 4.6 0 0 1 9-2 4.6 4.6 0 0 1 9 2c0 4-3 7-9 11Z" fill="#ff7a55" />
+    </>
+  ),
+  // A jar that somebody drops coins into.
+  own: (
+    <>
+      <path d="M16 26h32v28a8 8 0 0 1-8 8H24a8 8 0 0 1-8-8Z" fill="#fff" opacity=".8" />
+      <path d="M19 42h26v11a6 6 0 0 1-6 6H25a6 6 0 0 1-6-6Z" fill="#ff7a55" />
+      <circle cx="26" cy="43" r="5.5" fill="#ffd772" />
+      <circle cx="38" cy="42" r="5.5" fill="#e3ab3c" />
+      <circle cx="32" cy="48" r="5.5" fill="#ffe3a0" />
+      <path d="M41 26h7v28a8 8 0 0 1-8 8h-3c3-2 4-5 4-8Z" fill="#fff" opacity=".45" />
+      <rect x="13" y="20" width="38" height="7" rx="3.5" fill="#ef6a4c" />
+      <circle cx="32" cy="11" r="6" fill="#ff7a55" />
+      <circle cx="32" cy="11" r="3" fill="#e3ab3c" />
     </>
   ),
 };
-export const Cup = ({ kind, className }: { kind: CoffeeId; className?: string }) => (
+export const Cup = ({ kind, className }: { kind: CupId; className?: string }) => (
   <svg viewBox="0 0 64 64" aria-hidden="true" className={className}>
-    <Steam />
+    {kind !== "own" && <Steam />}
     {ART[kind]}
   </svg>
 );

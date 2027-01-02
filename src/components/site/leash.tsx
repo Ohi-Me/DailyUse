@@ -79,12 +79,12 @@ export function Leash() {
         <path d="M86 58a21 21 0 1 0 24 29 24 24 0 0 1-24-29Z" fill="#ffe7ae" />
         <path
           d="M146 62h.01M58 132h.01M404 58h.01M384 118h.01M590 226h.01M446 206h.01M-70 70h.01M-150 190h.01M-260 110h.01M-380 220h.01M-470 60h.01M-590 160h.01M-720 90h.01M1300 80h.01M1390 200h.01M1500 120h.01M1640 60h.01"
-          stroke="#8fc9b8"
+          stroke="#f3b79f"
           strokeWidth="5"
           strokeLinecap="round"
         />
-        <path d="M-1600 352c240-74 520-100 800-44s710 88 800 30 176-46 290-20 214-44 364-8c150 36 330 44 520-2s420-66 680-26 500 48 746 18v100H-1600Z" fill="#1a524b" />
-        <path d="M-1600 356h4200v900h-4200Z" fill="#0f3733" />
+        <path d="M-1600 352c240-74 520-100 800-44s710 88 800 30 176-46 290-20 214-44 364-8c150 36 330 44 520-2s420-66 680-26 500 48 746 18v100H-1600Z" fill="#742417" />
+        <path d="M-1600 356h4200v900h-4200Z" fill="#57190f" />
         <g className="leash-cloud">
           <path d="M470 150a34 34 0 0 1 4-67 47 47 0 0 1 90-6 38 38 0 0 1 18 73Z" />
           <path d="m506 98 28 28m0-28-28 28" className="leash-no" />
@@ -104,14 +104,14 @@ export function Leash() {
         <path d="M210 109v30M195 124h30" stroke="#fff4de" strokeWidth="4" />
         {/* The room: a tall arched doorway with the lamp on. */}
         <path d="M112 334v-46c0-50 42-88 98-88s98 38 98 88v46Z" fill="#fff4de" />
-        <path d="M122 334v-46c0-44 37-78 88-78s88 34 88 78v46Z" fill="#5a2746" />
-        <path d="M150 222v17" stroke="#e2c7d5" strokeWidth="2.5" />
+        <path d="M122 334v-46c0-44 37-78 88-78s88 34 88 78v46Z" fill="#4d3530" />
+        <path d="M150 222v17" stroke="#ecd5c1" strokeWidth="2.5" />
         <path d="M150 250 128 330h70Z" fill="#ffd77f" opacity=".16" />
-        <path d="M137 252c0-8 6-14 13-14s13 6 13 14Z" fill="#ffc02e" />
-        <path d="M258 236h24v30h-24Z" fill="#ffc02e" />
+        <path d="M137 252c0-8 6-14 13-14s13 6 13 14Z" fill="#ff7a55" />
+        <path d="M258 236h24v30h-24Z" fill="#ff7a55" />
         <path d="M262 240h16v22h-16Z" fill="#fff4de" />
         <path d="m263 258 5-7 4 4 3-3 2 6Z" fill="#3aa384" />
-        <path d="M122 318h176v16H122Z" fill="#804267" />
+        <path d="M122 318h176v16H122Z" fill="#70524c" />
         <ellipse cx="210" cy="322" rx="56" ry="7" fill="#ff9d86" />
         <path d="M104 334h212v11H104ZM90 345h240v11H90Z" fill="#fff4de" />
         <path d="M90 345h240v4H90Z" fill="#dcbf94" />
@@ -141,13 +141,13 @@ export function Leash() {
           onPointerCancel={letGo}
         >
           <path d="M-30-46h42l24 24v62a6 6 0 0 1-6 6h-60a6 6 0 0 1-6-6v-80a6 6 0 0 1 6-6Z" fill="#fff" />
-          <path d="M24-34 36-22v62a6 6 0 0 1-6 6H16C26 22 28-6 24-34Z" fill="#f6eaf0" />
-          <path d="M12-46v18a6 6 0 0 0 6 6h18Z" fill="#dfbccf" />
+          <path d="M24-34 36-22v62a6 6 0 0 1-6 6H16C26 22 28-6 24-34Z" fill="#fdf3eb" />
+          <path d="M12-46v18a6 6 0 0 0 6 6h18Z" fill="#eacbb1" />
           <ellipse cx="-19" cy="8" rx="6" ry="4" fill="#ff9d86" opacity=".6" />
           <ellipse cx="21" cy="8" rx="6" ry="4" fill="#ff9d86" opacity=".6" />
-          <circle cx="-11" cy="-4" r="4.5" fill="#3c1c2f" />
-          <circle cx="13" cy="-4" r="4.5" fill="#3c1c2f" />
-          <path d="M-9 13q10 9 20 0" fill="none" stroke="#3c1c2f" strokeWidth="4" strokeLinecap="round" />
+          <circle cx="-11" cy="-4" r="4.5" fill="#332421" />
+          <circle cx="13" cy="-4" r="4.5" fill="#332421" />
+          <path d="M-9 13q10 9 20 0" fill="none" stroke="#332421" strokeWidth="4" strokeLinecap="round" />
         </g>
       </svg>
       <p className="leash-say">

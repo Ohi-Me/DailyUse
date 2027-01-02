@@ -2,9 +2,11 @@ import type { Metadata, Viewport } from "next";
 import { Anek_Latin, Geist, Geist_Mono } from "next/font/google";
 import { BottomNav } from "@/components/site/bottom-nav";
 import { CommandPalette } from "@/components/site/command-palette";
+import { RememberAsk } from "@/components/site/remember-ask";
 import { SiteFooter } from "@/components/site/site-footer";
 import { SiteHeader } from "@/components/site/site-header";
 import { ThemeProvider } from "@/components/site/theme-provider";
+import { VisitCount } from "@/components/site/visit-count";
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_TAGLINE, SITE_URL } from "@/lib/site";
@@ -26,8 +28,8 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   viewportFit: "cover",
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#fdf9fb" },
-    { media: "(prefers-color-scheme: dark)", color: "#1f0b17" },
+    { media: "(prefers-color-scheme: light)", color: "#f8f4f2" },
+    { media: "(prefers-color-scheme: dark)", color: "#1a100e" },
   ],
 };
 
@@ -50,6 +52,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <SiteFooter />
             <BottomNav />
             <CommandPalette />
+            <RememberAsk />
+            <VisitCount />
             <Toaster mobileOffset={{ bottom: "calc(4.75rem + env(safe-area-inset-bottom))" }} />
           </TooltipProvider>
         </ThemeProvider>

@@ -24,7 +24,7 @@ export interface Profile {
   via?: Provider;
 }
 
-const PROFILE = "du-profile", COUNTS = "du-counts", AUDIENCE = "du-audience", DAYS = "du-days", PUZZLE = "du-puzzle", DAILY = "du-daily", PLAYER = "du-player", PAST = "du-daily-past";
+const PROFILE = "du-profile", COUNTS = "du-counts", AUDIENCE = "du-audience", DAYS = "du-days", PUZZLE = "du-puzzle", DAILY = "du-daily", PLAYER = "du-player", PAST = "du-daily-past", REMEMBER = "du-remember", CURRENCY = "du-currency";
 /** Everything the site and its tools store starts with one of these. */
 const OURS = /^(du-|dailyuse:)/;
 export const SPACE_HUES = [50, 155, 200, 250, 300, 350];
@@ -174,14 +174,33 @@ export function parsePast(x: unknown): readonly Past[] {
 export const usePast = () => useSyncExternalStore(subscribe, () => read(PAST, parsePast), () => NO_PAST);
 export const addPast = (p: Past) => write(PAST, JSON.stringify([p, ...read(PAST, parsePast).filter((x) => x.day !== p.day)].slice(0, 14)));
 
-/** Counted only for people who made a space, so nobody else is profiled. */
+/**
+ * Whether this browser may remember which tools are used, for suggestions: "yes", "no", or "" while nobody has answered.
+ * Making a space is a yes as well, until it is switched off there.
+ */
+export type Remember = "yes" | "no" | "";
+const parseRemember = (x: unknown): Remember => (x === "yes" || x === "no" ? x : "");
+const readRemember = (): Remember => read(REMEMBER, parseRemember) || (read(PROFILE, parseProfile) ? "yes" : "");
+/** undefined on the server and the first render. */
+export const useRemember = () => useSyncExternalStore<Remember | undefined>(subscribe, readRemember, () => undefined);
+/** Saying no also forgets what was remembered so far. */
+export function saveRemember(yes: boolean) {
+  if (!yes) for (const k of [COUNTS, DAYS]) write(k, null);
+  return write(REMEMBER, JSON.stringify(yes ? "yes" : "no"));
+}
+
+/** Counted only for people who said yes, so nobody else is profiled. */
 export function countUse(slug: string) {
-  if (!read(PROFILE, parseProfile)) return;
+  if (readRemember() !== "yes") return;
   const days = read(DAYS, parseDays), today = dayKey(new Date());
   if (!days.includes(today)) write(DAYS, JSON.stringify([...days, today].slice(-60)));
   const c = read(COUNTS, parseCounts);
   write(COUNTS, JSON.stringify({ ...c, [slug]: Math.min(999, (c[slug] ?? 0) + 1) }));
 }
+
+/** The currency somebody chose on the coffee page, or "" to go by where they are. */
+export const useCurrencyChoice = () => useSyncExternalStore<string | undefined>(subscribe, () => read(CURRENCY, (x) => (typeof x === "string" ? x : "")), () => undefined);
+export const saveCurrency = (c: string) => write(CURRENCY, JSON.stringify(c));
 
 export const readAudience = () => {
   try {

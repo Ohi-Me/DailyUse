@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Email } from "@/components/site/email";
 import { NameCard } from "@/components/site/name-card";
 import { Prose } from "@/components/site/prose-page";
-import { COFFEE_OPEN, CONTACT_EMAIL, MAKER } from "@/lib/site";
+import { CONTACT_EMAIL, MAKER } from "@/lib/site";
 import { tools } from "@/registry";
 
 export const metadata: Metadata = {
@@ -52,32 +52,25 @@ export default function AboutPage() {
           </ul>
           <h2>Why I can&apos;t see your files</h2>
           <p>
-            There is no server behind the tools for your files to go to, and no database of visitors. The only things we keep are the ones people choose to put on the puzzle leaderboard and the supporters’ shelf. Your browser is also told to block these pages
-            from sending data to any other site. You can check: open a tool, switch off your internet, and it still works.
+            The tools have no server that your files could go to. We keep only three things: what people choose to put on the puzzle leaderboard, the notes
+            of people who bought a coffee, and how many visits there were each day, as a plain number. Your browser is also told to block these pages from
+            sending data to any other site. You can check: open a tool, switch off your internet, and it still works.
           </p>
           <h2>Make it yours</h2>
           <p>
             If you visit often, open <Link href="/my-space">your own space</Link> for suggestions and saved files. It stays on your device, and
             everything works without it.
           </p>
-          {(CONTACT_EMAIL || COFFEE_OPEN) && (
-            <>
-              <h2>Talk to me</h2>
-              <p>
-                {CONTACT_EMAIL && (
-                  <>
-                    Missing a tool, or found a wrong answer? Write to <Email address={CONTACT_EMAIL} />, or{" "}
-                    <Link href="/feedback">use the form</Link> and it fills in the email for you.{" "}
-                  </>
-                )}
-                {COFFEE_OPEN && (
-                  <>
-                    If DailyUse saved you some time, you can <Link href="/coffee">buy me a coffee</Link>.
-                  </>
-                )}
-              </p>
-            </>
-          )}
+          <h2>Talk to me</h2>
+          <p>
+            {CONTACT_EMAIL && (
+              <>
+                Missing a tool, or found a wrong answer? Write to <Email address={CONTACT_EMAIL} />, or <Link href="/feedback">use the form</Link> and it
+                fills in the email for you.{" "}
+              </>
+            )}
+            If DailyUse saved you some time, you can <Link href="/coffee">buy me a coffee</Link>.
+          </p>
         </Prose>
       </div>
     </article>

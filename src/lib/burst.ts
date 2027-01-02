@@ -1,4 +1,4 @@
-const COLOURS = ["#ffc02e", "#ef6a4c", "#2f9e6b", "#ab3e83", "#ff9ec4", "#fff"];
+const COLOURS = ["#ff7a55", "#ef6a4c", "#2f9e6b", "#df4527", "#feba7d", "#fff"];
 
 /** Paper windows, stars and strips fly out of an element and fall. Nothing happens for people who prefer less motion. */
 export function burst(from: Element, pieces = 26, power = 1) {

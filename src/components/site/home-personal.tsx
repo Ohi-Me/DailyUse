@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { AUDIENCES } from "@/lib/day";
 import type { SearchDoc } from "@/lib/search/client";
-import { useCounts, useProfile } from "@/lib/space";
+import { useCounts, useProfile, useRemember } from "@/lib/space";
 import { clearRecent, useToolList } from "@/lib/user-tools";
 import { Icon } from "./icon";
 import { Avatar } from "./my-space-avatar";
@@ -19,7 +19,7 @@ type SearchModule = typeof import("@/lib/search/client");
 export function HomePersonal() {
   const favs = useToolList("favs"), recent = useToolList("recent");
   const [mod, setMod] = useState<SearchModule>();
-  const profile = useProfile(), counts = useCounts();
+  const profile = useProfile(), counts = useCounts(), remember = useRemember();
   const any = favs.length + recent.length > 0 || !!profile;
 
   useEffect(() => {
@@ -30,7 +30,7 @@ export function HomePersonal() {
   const pick = (list: readonly string[]) => list.flatMap((s) => mod.docBySlug(s) ?? []);
   const saved = pick(favs), last = pick(recent.filter((s) => !favs.includes(s)));
   const chosen = AUDIENCES.find((a) => a.id === profile?.audience)?.slugs ?? [];
-  const forYou = profile ? mod.suggest(counts, chosen.length ? chosen : mod.popularDocs.map((d) => d.slug), 4) : [];
+  const forYou = profile || (remember === "yes" && Object.keys(counts).length) ? mod.suggest(counts, chosen.length ? chosen : mod.popularDocs.map((d) => d.slug), 4) : [];
   if (!saved.length && !last.length && !forYou.length) return null;
 
   return (
@@ -40,10 +40,10 @@ export function HomePersonal() {
           <div className="mb-3 flex items-center justify-between gap-4">
             <h2 className="flex min-w-0 items-center gap-3 text-2xl font-semibold">
               {profile && <Avatar {...profile} className="size-12 text-xl" />}
-              <span className="min-w-0 truncate">For you, {profile?.name.split(" ")[0]}</span>
+              <span className="min-w-0 truncate">For you{profile && `, ${profile.name.split(" ")[0]}`}</span>
             </h2>
             <Link href="/my-space" className="shrink-0 py-1 font-medium underline underline-offset-4">
-              Open my space
+              {profile ? "Open my space" : "Make your card"}
             </Link>
           </div>
           <ul className="rise -mx-3 grid gap-1 sm:grid-cols-2 lg:grid-cols-4">
